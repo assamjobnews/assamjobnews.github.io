@@ -429,7 +429,7 @@ async function writeFile(path, text, sha, message){
 /* ---------------- LOGIN ---------------- */
 (function guessRepo(){
   const m = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
-  if(m){ const seg = location.pathname.split("/").filter(Boolean); if(seg.length > 1) $("lgRepo").value = seg[0]; }
+  if(m){ const seg = location.pathname.split("/").filter(Boolean); $("lgRepo").value = seg.length > 1 ? seg[0] : location.hostname.toLowerCase(); }   // project site → /jobnews/, user site → <name>.github.io
   $("hdrSite").textContent = (CFG.name || "JobNews");
 })();
 async function login(saved){

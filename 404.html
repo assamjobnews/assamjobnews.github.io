@@ -18,5 +18,5 @@ a.btn{display:inline-block;margin:6px 4px;padding:10px 18px;border-radius:10px;b
 <p><a class="btn" href="/">🏠 Latest Jobs</a><a class="btn o" href="/tools.html">📷 Photo Tools</a></p>
 </div>
 <script>/* GitHub Pages project sites live under /<repo>/ – fix the links */
-(function(){var p=location.pathname.split("/").filter(Boolean);if(location.hostname.endsWith("github.io")&&p.length){var b="/"+p[0]+"/";document.querySelectorAll("a.btn,link[rel=icon]").forEach(function(a){var h=a.getAttribute("href");a.setAttribute("href",b+h.replace(/^\//,""));});}})();</script>
+(function(){var p=location.pathname.split("/").filter(Boolean);if(location.hostname.endsWith("github.io")&&p.length&&p[0]==="jobnews"){var b="/"+p[0]+"/";document.querySelectorAll("a.btn,link[rel=icon]").forEach(function(a){var h=a.getAttribute("href");a.setAttribute("href",b+h.replace(/^\//,""));});}})();</script>
 </body></html>
