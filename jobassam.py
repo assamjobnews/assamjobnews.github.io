@@ -103,7 +103,7 @@ def parse_post(p, cats):
             rich.insert(0, {"p": ex[:600], "ex": 1})
     except Exception:
         rich = []
-    return {"rich": rich, "rv": 2, "t": title, "u": p.get("link") or "", "day": day, "mod": str(p.get("modified") or "")[:19], "cat": cat,
+    return {"rich": rich, "rv": 3, "t": title, "u": p.get("link") or "", "day": day, "mod": str(p.get("modified") or "")[:19], "cat": cat,
             "last": last or "", "start": start or "", "ok": 1 if dv and last else 0, "ext": 1 if ext else 0,
             "notice": notice, "apply": apply, "get": get, "site": site, "sum": first_p}
 
@@ -144,7 +144,7 @@ def refresh(here, log=print):
             pid = str(p.get("id"))
             seen.add(pid)
             old = cache["posts"].get(pid)
-            if old and old.get("mod") == str(p.get("modified") or "")[:19] and "rich" in old and old.get("rv") == 2:
+            if old and old.get("mod") == str(p.get("modified") or "")[:19] and "rich" in old and old.get("rv") == 3:
                 continue                                        # unchanged
             cache["posts"][pid] = parse_post(p, cache["cats"])
         if full:

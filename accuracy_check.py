@@ -486,6 +486,7 @@ def run(auto_jobs, manual_jobs, extra_items, raw_settings, here, log=print, chec
     if check_net:
         own_links = [j["applyLink"] for j in manual_jobs if str(j.get("applyLink", "")).startswith("http")]
         auto_links = [j["applyLink"] for j in auto_jobs + extra_items if str(j.get("applyLink", "")).startswith("http")]
+        auto_links += [j["ap"] for j in auto_jobs if str(j.get("ap", "")).startswith("http")]      # "Apply Online" buttons too
         # owner's posts first, then the newest automatic posts
         urls = list(dict.fromkeys(own_links + auto_links))
         checked = check_links(urls, cache, now, LINK_RECHECK_HOURS, LINKS_PER_RUN, log)

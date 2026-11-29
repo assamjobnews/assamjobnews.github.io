@@ -362,6 +362,7 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
   .modal td:first-child{font-weight:700;color:var(--blue);width:38%}
   .modal .close-x{float:right;background:#f1f5f9;border:none;width:34px;height:34px;border-radius:8px;font-size:1.1rem;cursor:pointer}
   .modal .btn-apply{display:inline-block}
+  .modal #mNotice{display:inline-block;margin:8px 0 0 6px}
   .modal td a{color:#1d4ed8;text-decoration:underline;word-break:break-all}
   .side-card li a[target]{color:#1d4ed8}
 
@@ -1267,6 +1268,7 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
     <table id="mTable"></table>
     <div id="mFull"></div>
     <a class="btn btn-apply" id="mApply" href="#" target="_blank" rel="noopener">Apply Online →</a>
+    <a class="btn btn-details" id="mNotice" href="#" target="_blank" rel="noopener" style="display:none">📄 Official Notification →</a>
     <div class="m-extra" id="mExtra"></div>
   </div>
 </div>
@@ -1401,6 +1403,9 @@ const $ = id => document.getElementById(id);
 const ts = j => { const t = new Date(j.postedAt || j.posted).getTime(); return isNaN(t) ? 0 : t; };
 /* visitors see ONLY official websites: auto posts need an official link ("off"), owner posts use their own link */
 function offUrl(j){ return j.off || (j.auto ? "" : j.applyLink) || ""; }
+/* the real "Apply Online" / "Application Form" link (from the post's Important Links), else the official notice */
+function applyUrl(j){ return j.ap && /^https?:\/\//i.test(j.ap) ? j.ap : offUrl(j); }
+function applyText(j){ return j.apk === "form" ? "📝 Application Form →" : "📝 Apply Online →"; }
 function offHost(u){ try{ return new URL(u).hostname.replace(/^www\./, ""); }catch(e){ return ""; } }
 function normalizeJobs(list){
   return list.filter(j => j && j.title && offUrl(j)).map(j => {
@@ -1614,7 +1619,7 @@ function render(){
     const isJob = j.category === "govt" || j.category === "private";
     const closed = isClosed(j);
     const isNew = (Date.now() - ts(j)) / 86400000 <= 2;
-    const btnText = closed ? "Closed" : isJob ? "Official Notice & Apply →" : (j.news || j.category === "scheme") ? "Official Website →" : "Official Link →";
+    const btnText = closed ? "Closed" : j.ap ? applyText(j) : isJob ? "Official Notice & Apply →" : (j.news || j.category === "scheme") ? "Official Website →" : "Official Link →";
     return `
     <article class="job">
       <div class="job-top">
@@ -1635,7 +1640,7 @@ function render(){
       ${datesHtml(j)}
       <div class="job-actions">
         ${closed ? `<span class="btn btn-apply disabled">${btnText}</span>`
-                 : `<a class="btn btn-apply" href="${esc(safeUrl(offUrl(j)))}" target="_blank" rel="noopener">${btnText}</a>`}
+                 : `<a class="btn btn-apply" href="${esc(safeUrl(applyUrl(j)))}" target="_blank" rel="noopener">${btnText}</a>`}
         <button class="btn btn-details" onclick="openModal(${Number(j.id)})">View Details</button>
       </div>
     </article>`;
@@ -1884,9 +1889,12 @@ function openModal(id){
     return `<tr><td>${esc(k)}</td><td>${val}</td></tr>`;
   }).join("");
   showFull(j);
-  $("mApply").href = safeUrl(offUrl(j));
   const mClosed = isClosed(j);
-  $("mApply").textContent = mClosed ? "⛔ Last date is over – see the notice →" : ["govt","private"].includes(j.category) ? "Official Notice & Apply →" : (j.news || j.category === "scheme") ? "Open Official Website →" : "Open Official Link →";
+  $("mApply").href = safeUrl(mClosed ? offUrl(j) : applyUrl(j));
+  const mNote = !mClosed && j.ap && offUrl(j) && offUrl(j) !== j.ap;
+  $("mNotice").style.display = mNote ? "" : "none";
+  $("mNotice").href = mNote ? safeUrl(offUrl(j)) : "#";
+  $("mApply").textContent = mClosed ? "⛔ Last date is over – see the notice →" : j.ap ? applyText(j) : ["govt","private"].includes(j.category) ? "Official Notice & Apply →" : (j.news || j.category === "scheme") ? "Open Official Website →" : "Open Official Link →";
   $("mApply").classList.toggle("is-closed", mClosed);
   const box = $("modalBg").querySelector(".modal"); if(box) box.scrollTop = 0;
   if(!$("modalBg").classList.contains("open")){
@@ -1936,6 +1944,7 @@ function fullHtml(b, j){
     const off = safeUrl(offUrl(j)), rows = [];
     let root = "";
     try{ root = off && off !== "#" ? new URL(off).origin + "/" : ""; }catch(e){}
+    if(j.ap && /^https?:\/\//i.test(j.ap)) rows.push([j.apk === "form" ? "Application Form" : "Apply Online", ["Click Here", j.ap]]);
     if(off && off !== "#" && off !== root) rows.push(["Official Notification", ["Click Here", off]]);
     if(root) rows.push(["Official Website", ["Click Here", root]]);
     h += `<h3 class="fd-h">Important Links</h3>` + linkTableHtml(rows);

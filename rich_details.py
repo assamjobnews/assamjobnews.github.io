@@ -29,7 +29,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 CACHE_NAME = "rich_cache.json"
 OUT_DIR = "d"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
-FORMAT = 2                    # change → every saved article is read again in the new layout
+FORMAT = 3                    # change → every saved article is read again in the new layout
 MAX_FETCH = 400               # new article pages downloaded per run (the rest come next run)
 ARTICLE_HOSTS = ("freejobalert.com", "indgovtjobs.in", "dailyassamjob.in", "nenow.in", "gyaanjob.com", "jobassam.in")
 
@@ -107,9 +107,16 @@ def _links(h):
     out = []
     for href, inner in re.findall(r'(?is)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', h or ""):
         u = html.unescape(href).strip()
-        if u.startswith("http") and not not_official(u) and not BRAND.search(u):
+        if u.startswith("http") and ((not not_official(u) and not BRAND.search(u)) or GFORM.search(u)):
             out.append((_text(inner) or "Open", u))
     return out
+
+
+# the office's own Google Form (many small offices take applications this way)
+GFORM = re.compile(r"(?i)^https://(docs\.google\.com/forms/|forms\.gle/)")
+# rows of the Important Links table that are about applying / the form / the notice
+APPLY_LAB = re.compile(r"(?i)apply|application|online\s*form|registration|register|log\s*in|login|form\s*fill|e-?form|\bform\b")
+NOTICE_LAB = re.compile(r"(?i)notification|advertisement|advt|notice|brochure|prospectus|bulletin")
 
 
 def _had_link(h):
@@ -180,6 +187,10 @@ def blocks_from(content, title=""):
                         break
                     lk = _links(ch)
                     if _had_link(ch) and not lk and not re.sub(r"(?i)click\s*here|open|link|download|apply\s*online|check\s*here|here", "", t).strip():
+                        lab = cells[0] if len(cells) == 1 and isinstance(cells[0], str) else ""
+                        if lab and len(lab) < 60 and (APPLY_LAB.search(lab) or NOTICE_LAB.search(lab)):
+                            cells.append(["Click Here", "jn:form" if APPLY_LAB.search(lab) and not NOTICE_LAB.search(lab) else "jn:notice"])
+                            continue                                   # the website kept its own copy → the official one is put here later
                         bad = True                                     # only a link to some other website
                         break
                     cells.append([t if t and not re.fullmatch(r"(?i)click\s*here|here|link|open", t) else lk[0][0], lk[0][1]] if lk else t[:400])
@@ -305,6 +316,47 @@ def _base(h):
     return ".".join(p[-3:]) if len(p) >= 3 and len(p[-2]) <= 3 else ".".join(p[-2:])
 
 
+def official_pair(job):
+    """→ (official notification link, official website) of a post – both official, or ''"""
+    u = job.get("off") or ""
+    if not u.startswith("http") or not_official(u):
+        return "", ""
+    pr = urllib.parse.urlsplit(u)
+    root = f"{pr.scheme}://{pr.netloc}/"
+    w = str((job.get("details") or {}).get("Official Website") or "")
+    if w and "://" not in w and " " not in w:
+        w = "https://" + w
+    site = w if w.startswith("http") and not not_official(w) else root
+    return ("" if u.rstrip("/") == root.rstrip("/") else u), site
+
+
+APPLY_BEST = re.compile(r"(?i)apply\s*online|online\s*application|online\s*form|registration|register|log\s*in|login|apply\s*(link|now|here)|form\s*fill")
+
+
+def apply_link(blocks, link_cache=None):
+    """the real "Apply Online" / "Application Form" link of a post (from its Important Links rows) → (url, kind) or ('', '')"""
+    best = []
+    for b in blocks:
+        for r in b.get("kv") or []:
+            if not isinstance(r[1], list) or not str(r[1][1]).startswith("http"):
+                continue
+            lab, u = str(r[0]), r[1][1]
+            if r[1][0] in ("In the Official Notification", "On the Official Website"):
+                continue                                         # only a pointer to the notice / website, not the form itself
+            if not APPLY_LAB.search(lab) or NOTICE_LAB.search(lab) and not APPLY_BEST.search(lab):
+                continue
+            if re.search(r"(?i)fee|payment|status|result|admit|answer|syllabus|correction|edit", lab):
+                continue
+            if (link_cache or {}).get(u, {}).get("fails", 0) >= 2:
+                continue                                         # dead on two checks in a row
+            kind = "form" if re.search(r"(?i)\.(pdf|docx?)(\?|$)", u) else "online"     # a form to download, or an online form
+            best.append((0 if APPLY_BEST.search(lab) and kind == "online" else 1 if kind == "online" else 2, u, kind))
+    if not best:
+        return "", ""
+    best.sort(key=lambda x: x[0])
+    return best[0][1], best[0][2]
+
+
 def clean_links(blocks, job):
     """Only official links: government / institute addresses, or the post's own official website."""
     own = {_base(_host(u)) for u in (job.get("off"), job.get("offPre"), (job.get("details") or {}).get("Official Website")) if u}
@@ -315,10 +367,34 @@ def clean_links(blocks, job):
         h = _host(u)
         return bool(h) and not not_official(u) and not NEWS_HOST.search(h) and (OFFICIAL_TLD.search(h) or _base(h) in own)
 
+    def good_apply(u):
+        """the online form / registration portal of the post: offices often use exam-agency portals (.com) or a Google Form"""
+        h = _host(u)
+        return bool(h) and (GFORM.search(u) or (not not_official(u) and not NEWS_HOST.search(h) and not BRAND.search(u)))
+
+    off, site = official_pair(job)
+
+    def fix(r):
+        """→ the row with a working official link, or None (row is dropped)"""
+        if not isinstance(r[1], list):
+            return r
+        u = r[1][1]
+        if u == "jn:form":
+            if off:
+                return [r[0], ["In the Official Notification", off]]
+            return [r[0], ["On the Official Website", site]] if site else None
+        if u == "jn:notice":
+            if off:
+                return [r[0], [r[1][0], off]]
+            return [r[0], ["On the Official Website", site]] if site else None
+        if good(u) or (APPLY_LAB.search(str(r[0])) and good_apply(u)):
+            return r
+        return None
+
     out = []
     for b in blocks:
         if "kv" in b:
-            kv = [r for r in b["kv"] if not isinstance(r[1], list) or good(r[1][1])]
+            kv = [x for x in (fix(r) for r in b["kv"]) if x]
             if kv:
                 out.append(dict(b, kv=kv))
         elif "t" in b:
@@ -330,7 +406,7 @@ def clean_links(blocks, job):
                 out.append({"t": t})
         elif "ul" in b or "ol" in b:
             k = "ul" if "ul" in b else "ol"
-            items = [x for x in b[k] if not isinstance(x, list) or good(x[1])]
+            items = [x for x in b[k] if not isinstance(x, list) or good(x[1]) or (APPLY_LAB.search(str(x[0])) and good_apply(x[1]))]
             if items:
                 out.append({k: items})
         else:
@@ -642,6 +718,11 @@ def update(jobs, here, log=print, extra=()):
 
     out_dir = os.path.join(here, OUT_DIR)
     os.makedirs(out_dir, exist_ok=True)
+    try:
+        with open(os.path.join(here, "link_cache.json"), encoding="utf-8") as f:
+            link_cache = json.load(f)
+    except Exception:
+        link_cache = {}
     wrote = set()
     own_ids = {id(j) for j in extra}
     for j in list(jobs) + extra:
@@ -649,6 +730,8 @@ def update(jobs, here, log=print, extra=()):
         b = plan.get(jid)
         if not b:
             j.pop("rx", None)
+            j.pop("ap", None)
+            j.pop("apk", None)
             continue
         if id(j) not in own_ids:                       # owner's post: its dates are never changed, only the article is added
             if j.get("dsa") and not j.get("dschk"):
@@ -670,6 +753,12 @@ def update(jobs, here, log=print, extra=()):
                     j["dnote"] = nd                                       # no separate start date: apply from the notice date
         b = fit_dates(clean_links(b, j), j)
         b = links_list_to_table(b)
+        ap, kind = apply_link(b, link_cache)
+        if ap:
+            j["ap"], j["apk"] = ap, kind                    # the real "Apply Online" / "Application Form" link (button on the site)
+        else:
+            j.pop("ap", None)
+            j.pop("apk", None)
         _full_org(j, b)
         if not size_ok(b):
             j.pop("rx", None)

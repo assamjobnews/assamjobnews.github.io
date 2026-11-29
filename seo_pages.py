@@ -348,12 +348,17 @@ def page_html(j, all_jobs, base, name, today):
             facts.append((k, v)); have.add(k.lower())
     facts_html = "".join(f"<tr><th>{e(k)}</th><td>{e(v)}</td></tr>" for k, v in facts if v)
 
-    apply = _safe_url(j.get("off") or ("" if j.get("auto") else j.get("applyLink")))
+    notice = _safe_url(j.get("off") or ("" if j.get("auto") else j.get("applyLink")))
+    apply = _safe_url(j.get("ap") or "") or notice                # the real "Apply Online" / "Application Form" link first
     btn_txt = {"result": "Check Result (official link)", "admit": "Download Admit Card (official link)",
                "notify": "Open Official Notice", "examdate": "Open Exam Schedule", "syllabus": "Download Syllabus",
                "qpaper": "Open Answer Key / Paper", "entrance": "Read Notice & Register", "scheme": "Open Official Website",
                "competitive": "Open Official Link"}.get(cat, "Read Notice & Apply (official link)")
+    if j.get("ap"):
+        btn_txt = "📝 Download Application Form" if j.get("apk") == "form" else "📝 Apply Online (official link)"
     btns = (f'<span class="btn dis">⛔ Closed</span>' if closed else (f'<a class="btn b1" href="{e(apply)}" target="_blank" rel="noopener nofollow">{e(btn_txt)} →</a>' if apply else ""))
+    if j.get("ap") and apply != notice and notice and not closed:
+        btns += f'<a class="btn b2" href="{e(notice)}" target="_blank" rel="noopener nofollow">📄 Official Notification</a>'
     if host:
         btns += f'<a class="btn b2" href="https://{e(host)}" target="_blank" rel="noopener nofollow">🌐 Official website</a>'
 
