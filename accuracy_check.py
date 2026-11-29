@@ -39,7 +39,13 @@ from datetime import datetime, timedelta, timezone
 
 IST = timezone(timedelta(hours=5, minutes=30))
 APPLY_CATS = {"govt", "private", "admission", "scholarship", "entrance"}   # posts with a real "last date to apply"
-CLOSED_GRACE_DAYS = 7          # closed posts stay 7 days with a "⛔ Closed" label, then leave
+CLOSED_GRACE_DAYS = 2          # owner: old posts must go – a closed post stays only 2 days with a "⛔ Closed" label
+CLOSED_GRACE_UNSURE = 7        # last date not confirmed: 7 days (a wrong early date must not remove a still-open job)
+# owner: "old posts must go away by themselves" – how many days a post without a last date stays on the website
+CAT_NAME = {"admit": "admit card", "result": "result", "examdate": "exam date", "qpaper": "answer key / paper", "notify": "notice",
+            "competitive": "GK / preparation", "syllabus": "syllabus", "scheme_news": "scheme news", "scheme": "scheme"}
+SHOW_DAYS = {"admit": 30, "result": 45, "examdate": 45, "qpaper": 30, "notify": 45,
+             "syllabus": 120, "scheme_news": 45, "scheme": 150}
 LINK_RECHECK_HOURS = 12
 LINKS_PER_RUN = 150
 LINK_TIME_BUDGET = 70          # seconds for the whole link check
@@ -470,7 +476,21 @@ def run(auto_jobs, manual_jobs, extra_items, raw_settings, here, log=print, chec
     # 3) hide misleading automatic posts -------------------------------------------------
     keep = []
     grace = (now - timedelta(days=CLOSED_GRACE_DAYS)).date().isoformat()
-    grace_unsure = (now - timedelta(days=30)).date().isoformat()   # date not confirmed → never hidden quickly
+    grace_unsure = (now - timedelta(days=CLOSED_GRACE_UNSURE)).date().isoformat()   # date not confirmed → not hidden too quickly
+
+    def too_old(j):
+        c = j.get("category", "govt")
+        # scheme NEWS ("Assam releases / launches / approves …") is short-lived; scheme GUIDES (how to apply, list, form) stay longer
+        k = "scheme_news" if c == "scheme" and re.search(r"(?i)\b(releas|launch|approv|announc|pledg|expand|unveil|cabinet|sanction|inaugurat|distribut|disburs|rolls? out|flows?)", j.get("title", "")) else c
+        days = SHOW_DAYS.get(k)
+        if not days or c in APPLY_CATS:
+            return None
+        if c == "examdate" and re.search(r"\b(20\d\d)\b", j.get("title", "")) and max(int(y) for y in re.findall(r"\b(20\d\d)\b", j.get("title", ""))) > now.year:
+            return None                                       # a routine for next year's exam stays until that exam
+        p = str(j.get("posted") or "")[:10]
+        if re.match(r"\d{4}-\d\d-\d\d$", p) and p < (now - timedelta(days=days)).date().isoformat():
+            return f"old post – {CAT_NAME.get(k, c)} posts stay {days} days (posted {nice(p)})"
+        return None
     for j in auto_jobs:
         why = None
         t = j.get("title", "")
@@ -486,7 +506,9 @@ def run(auto_jobs, manual_jobs, extra_items, raw_settings, here, log=print, chec
             why = f"old notice (about {max(all_years)}) – not current"
         elif j.get("category", "govt") in APPLY_CATS and j.get("lastDate", "—") not in ("—", "") and (
                 j["lastDate"] < grace if (j.get("dv") or 0) >= 1 else j["lastDate"] < grace_unsure):
-            why = f"last date {nice(j['lastDate'])} passed more than {CLOSED_GRACE_DAYS if (j.get('dv') or 0) >= 1 else 30} days ago"
+            why = f"last date {nice(j['lastDate'])} passed more than {CLOSED_GRACE_DAYS if (j.get('dv') or 0) >= 1 else CLOSED_GRACE_UNSURE} days ago"
+        else:
+            why = too_old(j)
         if why and int(j.get("id", 0) or 0) not in allowed:
             note("hidden", j, why)
         else:
@@ -588,6 +610,14 @@ def run(auto_jobs, manual_jobs, extra_items, raw_settings, here, log=print, chec
     for k in ("fixed", "hidden"):
         report[k] = report[k][:150]
     log("Accuracy check: " + ", ".join(f"{k} {v}" for k, v in report["stats"].items()))
+    keep = []
+    for j in extra_items or []:
+        why = too_old(j)
+        if why and int(j.get("id", 0) or 0) not in allowed:
+            note("hidden", j, why)
+        else:
+            keep.append(j)
+    extra_items = keep
     return auto_jobs, manual_jobs, extra_items, report
 
 

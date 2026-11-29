@@ -3,6 +3,19 @@
 The robot (update_jobs.py and its helpers) and anyone who changes this website must follow these
 rules. They are permanent until the owner changes them. Newest first.
 
+## 🧹 000. Old posts go away by themselves (29 Nov 2026)
+> "nije nije hobo lagiya kam … purana post najay"
+
+- A job / admission / scholarship / entrance post leaves the website **2 days** after its last date
+  (7 days when the last date is not confirmed yet). Until then it shows "⛔ Closed" at the END of the list
+  and never in the home page boxes.
+- Posts without a last date: Admit Card 30 days · Answer Key / Paper 30 days · Result 45 days ·
+  Exam Date / Routine 45 days (a routine for next year's exam stays until that year) · Notice 45 days ·
+  Scheme news 45 days · Scheme guides 150 days · Syllabus 120 days. GK study material stays.
+- Job-website names are taken out of titles ("Assam Career 2026: …" → "… College Recruitment 2026: …").
+- The robot is asked to run 4 times an hour (GitHub skips busy minutes) so the list really updates about every 30 minutes.
+- The owner's own posts are never removed by this rule. File: `accuracy_check.py` (SHOW_DAYS, CLOSED_GRACE_DAYS).
+
 ## 🔎 00. FINAL CHECK on Google (29 Nov 2026)
 > "Google r search barot search korile xokolu details powa hay … etu final check t thoi diya"
 
