@@ -1455,6 +1455,7 @@ function offUrl(j){ return j.off || (j.auto ? "" : j.applyLink) || ""; }
 function applyUrl(j){ return j.ap && /^https?:\/\//i.test(j.ap) ? j.ap : offUrl(j); }
 /* an Apply link that is only an office HOME page (no direct form found anywhere yet) is named honestly */
 function apHome(j){
+  if(j.apd) return false;                // the robot checked: a direct apply / login / registration page
   try{ const x = new URL(j.ap), h = x.hostname.replace(/^www\./, "");
     return /^\/?((index|default|home)\.(html?|php|aspx?|jsp))?\/?$/i.test(x.pathname) && !x.search &&
       !/^(recruit|career|jobs?|apply|online|reg|erecruit|eform|portal|ora|candidate|exam|admission)/i.test(h) &&
@@ -2030,6 +2031,16 @@ function linkTableHtml(rows){
 }
 function fullHtml(b, j){
   let h = '<div class="fd">', links = false;
+  const hasLinks = b.some(isLinkTable);
+  /* an "Important Links" heading followed only by link NAMES (the links themselves were not official) is dropped –
+     the full Important Links table with the real official links is made at the end */
+  b = b.filter((x, i) => {
+    const isTxtList = y => y && (y.ul || y.ol) && !JSON.stringify(y).includes("http");
+    if(hasLinks) return true;
+    if(x.h && /important\s+links/i.test(x.h) && isTxtList(b[i + 1])) return false;
+    if(isTxtList(x) && b[i - 1] && b[i - 1].h && /important\s+links/i.test(b[i - 1].h)) return false;
+    return true;
+  });
   for(const x of b){
     if(x.h) h += `<h3 class="fd-h${x.l === 3 ? " sub" : ""}">${esc(String(x.h).replace(/^[^\w(₹]+\s*/u, ""))}</h3>`;
     else if(!links && isLinkTable(x)){ links = true; h += linkTableHtml(x.kv); }

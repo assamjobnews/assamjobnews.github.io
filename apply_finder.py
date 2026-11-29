@@ -502,6 +502,12 @@ def run(jobs, here, log=print):
     ncache_keep = {u for u in (str(j.get("off") or "") for j in jobs) if u}
     cache["_notice"] = {u: c for u, c in ncache.items() if u in ncache_keep}
 
+    for j in jobs:                                         # flag for the website: 1 = a DIRECT apply / login / form page
+        if j.get("ap") and is_direct(j["ap"]):
+            j["apd"] = 1
+        else:
+            j.pop("apd", None)
+
     keep = {u for _, urls in todo for u in urls} | {"_notice"}
     cache = {u: c for u, c in cache.items() if u in keep or str(c.get("ts", "")) >= (now - timedelta(days=20)).isoformat()}
     try:
