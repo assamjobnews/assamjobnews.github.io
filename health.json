@@ -1,5 +1,5 @@
 {
- "site": "http://localhost:8001/",
+ "site": "https://mahiray127-svg.github.io/jobnews/",
  "status": "ok",
  "since": "2026-11-27T18:12:49+05:30",
  "lastAlert": null,
@@ -10,53 +10,90 @@
   {
    "name": "Home page",
    "ok": true,
-   "ms": 8,
+   "ms": 122,
    "info": ""
   },
   {
    "name": "Photo tools page",
    "ok": true,
-   "ms": 1,
+   "ms": 114,
    "info": ""
   },
   {
    "name": "Settings file",
    "ok": true,
-   "ms": 0,
+   "ms": 91,
    "info": ""
   },
   {
    "name": "Guides page",
    "ok": true,
-   "ms": 0,
+   "ms": 86,
    "info": ""
   },
   {
    "name": "Background-remover AI file",
    "ok": true,
-   "ms": 0,
+   "ms": 267,
    "info": ""
   },
   {
    "name": "Job list",
    "ok": true,
-   "ms": 1,
-   "info": "304 jobs, updated 0.5 h ago, 8 sources working"
+   "ms": 92,
+   "info": "185 jobs, updated 0.4 h ago, 14 sources working"
+  },
+  {
+   "name": "Accuracy check",
+   "ok": true,
+   "ms": 0,
+   "info": "464 posts checked, 43 corrected, 9 taken off, 410 links open"
+  },
+  {
+   "name": "Date check",
+   "ok": false,
+   "ms": 0,
+   "info": "246 last dates confirmed, 20 need checking"
+  },
+  {
+   "name": "Auto doctor",
+   "ok": true,
+   "ms": 0,
+   "info": "0 problem(s) repaired automatically today, 0 need you"
+  },
+  {
+   "name": "Coverage check",
+   "ok": true,
+   "ms": 0,
+   "info": "all recent posts are on the site"
+  },
+  {
+   "name": "HTTPS certificate",
+   "ok": true,
+   "ms": 0,
+   "info": "30 days left"
   }
  ],
  "jobs": {
-  "count": 304,
-  "updatedAt": "2026-11-27T17:42:14+05:30",
-  "ageHours": 0.5,
+  "count": 185,
+  "updatedAt": "2026-11-29T15:06:05+05:30",
+  "ageHours": 0.4,
   "sources": [
    "FreeJobAlert (100)",
    "GovtJobsBlog (50)",
    "AssamJobAlert (10)",
-   "IndGovtJobs (25)",
+   "IndGovtJobs (100)",
    "NENow Assam Career (10)",
-   "DailyAssamJob (25)",
-   "GyaanJob (25)",
-   "Official websites (14 sites, 38 new)"
+   "DailyAssamJob (100)",
+   "GyaanJob (50)",
+   "Education News (7)",
+   "Education News India (11)",
+   "Scholarship News (20)",
+   "GK & Exam Preparation (9)",
+   "Exam Preparation (7)",
+   "Official websites (14 sites, 0 new)",
+   "JobAssam (38, 3 already here)"
   ]
- }
+ },
+ "dateMailed": []
 }
