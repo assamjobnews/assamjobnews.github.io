@@ -1,45 +1,45 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-11-29T19:33:58+05:30",
+"updatedAt": "2026-11-29T19:52:06+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-29T19:33:58+05:30",
+"last": "2026-11-29T19:52:06+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-29T19:33:58+05:30",
+"last": "2026-11-29T19:52:06+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-29T19:33:58+05:30",
+"last": "2026-11-29T19:52:06+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-29T19:33:58+05:30",
+"last": "2026-11-29T19:52:06+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-29T19:33:58+05:30",
+"last": "2026-11-29T19:52:06+05:30",
 "why": "official"
 },
 "https://dee.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-29T19:33:58+05:30",
+"last": "2026-11-29T19:52:06+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-29T19:33:58+05:30",
+"last": "2026-11-29T19:52:06+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-29T19:33:58+05:30",
+"last": "2026-11-29T19:52:06+05:30",
 "why": "official"
 },
 "https://gauhati.ac.in/wp-json/wp/v2/gu_notice?per_page=40&_fields=date,title,link": {
@@ -76,6 +76,21 @@
 "since": "2026-11-29T11:46:54+05:30",
 "last": "2026-11-29T11:46:54+05:30",
 "why": "official"
+},
+"https://nhmssd.assam.gov.in/eHRMIS_latest/uploadAdmin/uploads/job225-doc-1.pdf": {
+"since": "2026-11-29T15:52:56+05:30",
+"last": "2026-11-29T19:52:06+05:30",
+"why": "page"
+},
+"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtCABS_JRF27112026.pdf": {
+"since": "2026-11-29T15:34:11+05:30",
+"last": "2026-11-29T19:52:06+05:30",
+"why": "page"
+},
+"https://nhmssd.assam.gov.in/eHRMIS_latest/uploadAdmin/uploads/job224-doc-1.pdf": {
+"since": "2026-11-29T15:34:11+05:30",
+"last": "2026-11-29T19:52:06+05:30",
+"why": "page"
 },
 "https://gauhatint.samarth.edu.in/": {
 "since": "2026-11-29T12:22:18+05:30",
@@ -217,11 +232,6 @@
 "last": "2026-11-29T15:52:56+05:30",
 "why": "page"
 },
-"https://nhmssd.assam.gov.in/eHRMIS_latest/uploadAdmin/uploads/job225-doc-1.pdf": {
-"since": "2026-11-29T15:52:56+05:30",
-"last": "2026-11-29T15:52:56+05:30",
-"why": "page"
-},
 "https://www.careerpower.in/blog/dvc-executive-trainee-recruitment-2026": {
 "since": "2026-11-29T15:52:56+05:30",
 "last": "2026-11-29T15:52:56+05:30",
@@ -253,16 +263,6 @@
 "why": "page"
 },
 "https://careers.bhel.in": {
-"since": "2026-11-29T15:34:11+05:30",
-"last": "2026-11-29T15:34:11+05:30",
-"why": "page"
-},
-"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtCABS_JRF27112026.pdf": {
-"since": "2026-11-29T15:34:11+05:30",
-"last": "2026-11-29T15:34:11+05:30",
-"why": "page"
-},
-"https://nhmssd.assam.gov.in/eHRMIS_latest/uploadAdmin/uploads/job224-doc-1.pdf": {
 "since": "2026-11-29T15:34:11+05:30",
 "last": "2026-11-29T15:34:11+05:30",
 "why": "page"
