@@ -1453,7 +1453,15 @@ const ts = j => { const t = new Date(j.postedAt || j.posted).getTime(); return i
 function offUrl(j){ return j.off || (j.auto ? "" : j.applyLink) || ""; }
 /* the real "Apply Online" / "Application Form" link (from the post's Important Links), else the official notice */
 function applyUrl(j){ return j.ap && /^https?:\/\//i.test(j.ap) ? j.ap : offUrl(j); }
-function applyText(j){ return j.apk === "form" ? "📝 Application Form →" : "📝 Apply Online →"; }
+/* an Apply link that is only an office HOME page (no direct form found anywhere yet) is named honestly */
+function apHome(j){
+  try{ const x = new URL(j.ap), h = x.hostname.replace(/^www\./, "");
+    return /^\/?((index|default|home)\.(html?|php|aspx?|jsp))?\/?$/i.test(x.pathname) && !x.search &&
+      !/^(recruit|career|jobs?|apply|online|reg|erecruit|eform|portal|ora|candidate|exam|admission)/i.test(h) &&
+      !/apply|recruit|career|ibps|digialm|registrationform|samarth|apprenticeship|nats\.|scholarships|forms\.gle|docs\.google/i.test(h);
+  }catch(e){ return false; }
+}
+function applyText(j){ return j.apk === "form" ? "📝 Application Form →" : apHome(j) ? "🌐 Apply on Official Website →" : "📝 Apply Online →"; }
 function offHost(u){ try{ return new URL(u).hostname.replace(/^www\./, ""); }catch(e){ return ""; } }
 function normalizeJobs(list){
   return list.filter(j => j && j.title && offUrl(j)).map(j => {

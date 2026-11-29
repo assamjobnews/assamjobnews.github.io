@@ -79,7 +79,7 @@ jobs:
           git config user.email "jobnews-bot@users.noreply.github.com"
           git add jobs.json
           [ -d d ] && git add -A d || true
-          for f in india_urls.json coverage.json office_match.json rich_details_pre.json doctor.json doctor_state.json official_overrides.json schemes.json flagged.json trust_cache.json official_seen.json quality.json link_cache.json official_cache.json date_cache.json cross_cache.json source_seen.json jobassam_cache.json rich_cache.json; do [ -f "$f" ] && git add "$f"; done
+          for f in india_urls.json coverage.json office_match.json rich_details_pre.json doctor.json doctor_state.json official_overrides.json schemes.json flagged.json trust_cache.json official_seen.json quality.json link_cache.json official_cache.json date_cache.json cross_cache.json source_seen.json jobassam_cache.json rich_cache.json apply_cache.json; do [ -f "$f" ] && git add "$f"; done
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else

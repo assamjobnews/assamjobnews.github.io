@@ -1057,6 +1057,11 @@ def _update():
         rich_details.update(merged, HERE, log, extra=manual)     # owner's posts: full details too (when the trusted website has them)
     except Exception as e:
         log("  ! full details failed:", e)
+    try:                                # 🔗 DIRECT Apply Online / Login / Registration / Form link – read inside every job website post
+        import apply_finder
+        apply_finder.run(merged, HERE, log)
+    except Exception as e:
+        log("  ! apply link finder failed:", e)
 
     new_count = len(set(j["id"] for j in merged) - before) if before else 0
     data = {
