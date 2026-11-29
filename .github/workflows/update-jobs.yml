@@ -35,6 +35,8 @@ jobs:
       HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}   # always the newest saved data (a waiting run must not start from an old copy)
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -61,7 +63,11 @@ jobs:
           else
             git commit -m "Auto-update jobs $(date -u +'%Y-%m-%d %H:%M') [skip ci]"
             # --autostash: other files (job pages etc.) changed by the run must not stop the save
-            ok=no; for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push -q && { ok=yes; break; }; sleep 7; done
+            # -X theirs: when another run saved at the same time, this run's newer data wins (never a half-merged file)
+            ok=no; for i in 1 2 3 4 5; do
+              if git pull --rebase --autostash -X theirs -q; then git push -q && { ok=yes; break; }; else git rebase --abort 2>/dev/null || true; fi
+              sleep 7
+            done
             [ "$ok" = yes ] || echo "::warning::Could not save the new job list to GitHub this time – the next run tries again"
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
@@ -72,6 +78,8 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}   # your address (e.g. https://assamjobnews.in/) → correct sitemap.xml for Google
         run: |
           # only the files visitors need go online (no Python scripts, caches or owner lists) + job pages + sitemap.xml
+          git rebase --abort 2>/dev/null || true                     # never build from a half-finished save
+          if grep -l '^<<<<<<< ' jobs.json schemes.json >/dev/null 2>&1; then git checkout -- jobs.json schemes.json 2>/dev/null || true; fi
           python3 build_public.py public
           python3 site_guard.py public public   # stops here (nothing published) if any page is broken
           echo "go=true" >> "$GITHUB_OUTPUT"
@@ -92,5 +100,13 @@ jobs:
         with:
           path: public
       - name: Publish to GitHub Pages
+        id: pages1
         if: steps.build.outputs.go == 'true' && env.HAS_CF != 'true'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Publish to GitHub Pages (2nd try – GitHub's own service sometimes has a short hiccup)
+        if: steps.build.outputs.go == 'true' && env.HAS_CF != 'true' && steps.pages1.outcome == 'failure'
+        run: sleep 45
+      - name: Publish to GitHub Pages (2nd try)
+        if: steps.build.outputs.go == 'true' && env.HAS_CF != 'true' && steps.pages1.outcome == 'failure'
         uses: actions/deploy-pages@v4
