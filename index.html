@@ -373,8 +373,18 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
   .j-wa{background:#16a34a}.j-tg{background:#0284c7}.j-yt{background:#dc2626}
   /* Quick board */
   .board{padding:26px 0 6px}
-  .board .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .board #boardGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+  .board .board-head h2{font-size:1.25rem;margin:0 0 14px}
+  .board .board-head h2 small{display:block;font-size:.8rem;font-weight:600;color:var(--muted,#64748b);margin-top:2px}
+  .bc-c1 h3{background:linear-gradient(135deg,#1d4ed8,#2563eb)} .bc-c2 h3{background:linear-gradient(135deg,#7c3aed,#a855f7)}
+  .bc-c3 h3{background:linear-gradient(135deg,#d97706,#ea580c)} .bc-c4 h3{background:linear-gradient(135deg,#0f766e,#14b8a6)}
+  .bc-c5 h3{background:linear-gradient(135deg,#be123c,#e11d48)} .bc-c6 h3{background:linear-gradient(135deg,#15803d,#22c55e)}
+  .bc-c7 h3{background:linear-gradient(135deg,#0369a1,#0ea5e9)} .bc-c8 h3{background:linear-gradient(135deg,#a16207,#ca8a04)}
+  .bc-c9 h3{background:linear-gradient(135deg,#4338ca,#6366f1)} .bc-c10 h3{background:linear-gradient(135deg,#334155,#64748b)}
+  .bc-c11 h3{background:linear-gradient(135deg,#9d174d,#db2777)} .bc-c12 h3{background:linear-gradient(135deg,#166534,#16a34a)}
+  .bc-c13 h3{background:linear-gradient(135deg,#475569,#94a3b8)}
   .bcol{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  @media (min-width:721px) and (max-width:1024px){.board #boardGrid{grid-template-columns:repeat(2,1fr)}}
   .bcol h3{font-size:1rem;color:#fff;padding:11px 16px;display:flex;justify-content:space-between;align-items:center}
   .bcol h3 small{font-weight:600;font-size:.75rem;opacity:.9}
   .bc-job h3{background:var(--blue)} .bc-res h3{background:#b45309} .bc-adm h3{background:#6d28d9}
@@ -495,7 +505,8 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
     .topsearch{padding:10px 0}
     .topsearch .searchbar button{padding:12px 16px}
     nav.main a.nav-admin{border:none;border-top:1px solid var(--border);border-radius:0;margin-top:6px;padding-top:12px}
-    .board .wrap{grid-template-columns:1fr}
+    .board #boardGrid{grid-template-columns:1fr}
+    #boardGrid .bcol li:nth-child(n+6){display:none}
   }
 
   /* 📖 full post details – article layout (red heading bars, bordered tables, "Label: value" lines) */
@@ -898,11 +909,8 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
 <!-- Hero -->
 <!-- Quick updates board -->
 <section class="board" id="board">
-  <div class="wrap">
-    <div class="bcol bc-job"><h3>💼 Job Updates <small id="bcJobN"></small></h3><ul id="bcJob"></ul><button class="bmore" data-cat="govt">View all jobs →</button></div>
-    <div class="bcol bc-res"><h3>🏆 Exam Results <small id="bcResN"></small></h3><ul id="bcRes"></ul><button class="bmore" data-cat="result">View all results →</button></div>
-    <div class="bcol bc-adm"><h3>🎫 Admit Cards <small id="bcAdmN"></small></h3><ul id="bcAdm"></ul><button class="bmore" data-cat="admit">View all admit cards →</button></div>
-  </div>
+  <div class="wrap board-head"><h2>📂 All Updates by Category <small>Category অনুসৰি সকলো Update</small></h2></div>
+  <div class="wrap" id="boardGrid"></div>
 </section>
 
 <!-- Categories -->
@@ -1653,19 +1661,29 @@ function render(){
 function shortT(t){ t = String(t || ""); return t.length > 96 ? t.slice(0, 92).replace(/\s+\S*$/, "") + "…" : t; }
 function renderBoard(){
   const recent = [...JOBS].sort((a,b) => ts(b) - ts(a));
-  const fill = (ulId, nId, cats) => {
-    const all = recent.filter(j => cats.includes(j.category));
-    $(nId).textContent = all.length ? all.length + " posts" : "";
-    $(ulId).innerHTML = all.slice(0, 8).map(j => {
+  const grid = $("boardGrid"); if(!grid) return;
+  grid.innerHTML = BOARD_CATS.map((c, i) => {
+    const all = recent.filter(j => j.category === c[0]);
+    if(!all.length) return "";
+    const items = all.slice(0, 8).map(j => {
       const isNew = (Date.now() - ts(j)) / 86400000 <= 2;
       return `<li><a class="hl" href="#" onclick="openModal(${Number(j.id)});return false;">${logoHtml(j,"sm")}<span class="t">${esc(shortT(j.title))}${isNew ? '<span class="nw">NEW</span>' : ''}</span></a></li>`;
-    }).join("") || '<li><a>No updates yet — check back soon.</a></li>';
-  };
-  fill("bcJob", "bcJobN", ["govt","private"]);
-  fill("bcRes", "bcResN", ["result"]);
-  fill("bcAdm", "bcAdmN", ["admit"]);
+    }).join("");
+    return `<div class="bcol bc-c${i + 1}"><h3>${c[1]} <small>${all.length} ${all.length === 1 ? "post" : "posts"}</small></h3><ul>${items}</ul><button class="bmore" data-cat="${c[0]}">${c[2]} →</button></div>`;
+  }).join("");
 }
-document.querySelectorAll(".bmore").forEach(b => b.onclick = () => {
+/* home page: one box per category (like the big job websites) – empty categories are not shown */
+const BOARD_CATS = [
+  ["govt", "💼 Latest Govt Jobs", "View all govt jobs"], ["admit", "🎫 Admit Card", "View all admit cards"],
+  ["result", "🏆 Result", "View all results"], ["qpaper", "📄 Answer Key / Question Paper", "View all answer keys & papers"],
+  ["syllabus", "📖 Syllabus", "View all syllabus"], ["examdate", "📅 Exam Date", "View all exam dates"],
+  ["admission", "🎓 Admission", "View all admissions"], ["entrance", "📝 Entrance Exam", "View all entrance exams"],
+  ["scholarship", "💰 Scholarship", "View all scholarships"], ["private", "🏢 Private Jobs", "View all private jobs"],
+  ["competitive", "📚 Competitive Exam", "View all competitive exams"], ["scheme", "🏛️ Govt Schemes", "View all schemes"],
+  ["notify", "📌 Miscellaneous", "View all miscellaneous"]
+];
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest(".bmore"); if(!b || !b.dataset.cat) return;
   setCategory(b.dataset.cat); searchTerm = ""; $("searchInput").value = ""; showLimit = 30; render();
   document.getElementById("jobs").scrollIntoView({behavior:"smooth"});
 });
