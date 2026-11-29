@@ -254,6 +254,15 @@ def fix_facts(j, today, found, is_manual=False):
             found.append(f"“Last Date” box ({d['Last Date']}) did not match → {nice(ld)}")
             d["Last Date"] = nice(ld)
 
+    org = str(j.get("org") or "").strip()
+    if re.fullmatch(r"(?i)assam|india|all india", org) and not j.get("news") and j.get("category") in APPLY_CATS:
+        # the office name was not read (only "Assam") → take it from the title: "Assam Jobs 2026: Pragjyotish College Guwahati Recruitment"
+        t = re.sub(r"(?i)^\s*(assam\s+(jobs?|career|govt\s+jobs?)|latest\s+jobs?|govt\s+jobs?)\s*(20\d\d)?\s*[:\-–|]\s*", "", j.get("title", ""))
+        t = re.split(r"(?i)\s+(recruitment|notification|vacancy|vacancies|apply|job|jobs|bharti|walk[\s-]*in|admit|result)\b|\s+20\d\d\b|\s*[:\-–|(]", t)[0].strip()
+        if 4 <= len(t) <= 80 and t.lower() != org.lower() and not re.fullmatch(r"(?i)assam|india|govt", t):
+            found.append(f"office name “{org}” was only a place → “{t}”")
+            j["org"] = t
+
     posts = str(j.get("posts") or "—").strip()
     pm = _TITLE_POSTS.search(j.get("title", ""))
     if pm and cat in ("govt", "private"):
@@ -473,6 +482,29 @@ def run(auto_jobs, manual_jobs, extra_items, raw_settings, here, log=print, chec
             j["_dup"] = True
         else:
             groups.append({"cat": j.get("category"), "tk": tk, "title": j.get("title", "")})
+    auto_jobs = [j for j in auto_jobs if not j.pop("_dup", False)]
+
+    # the SAME recruitment written differently by two websites ("RRB Recruitment 2026: 1250 Station Master Vacancy" /
+    # "RRB Station Master Recruitment 2026 – 1,265 Posts"): same office words, same start date AND same last date
+    seen = []
+    for j in sorted(auto_jobs, key=_rank, reverse=True):
+        ld, sd = j.get("lastDate") or "", j.get("startDate") or ""
+        if j.get("category") not in APPLY_CATS or not re.match(r"\d{4}-\d\d-\d\d$", ld) or not sd:
+            continue
+        words = {t for t in _tokens(j.get("title", "")) if not t.isdigit() and t not in _GENERIC and len(t) > 1}
+        dup = None
+        for g in seen:
+            if g["ld"] != ld or g["sd"] != sd or g["grp"] != (j.get("category") in ("govt", "private")):
+                continue
+            small, big = sorted((words, g["w"]), key=len)
+            if len(small) >= 2 and small <= big and len(big - small) <= 2:
+                dup = g
+                break
+        if dup and int(j.get("id", 0) or 0) not in allowed:
+            note("hidden", j, f"same recruitment is already on the website (“{dup['title'][:70]}”)")
+            j["_dup"] = True
+        else:
+            seen.append({"ld": ld, "sd": sd, "w": words, "title": j.get("title", ""), "grp": j.get("category") in ("govt", "private")})
     auto_jobs = [j for j in auto_jobs if not j.pop("_dup", False)]
 
     # 4) live link check (dead links on two checks in a row are hidden) ----------------

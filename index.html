@@ -1492,6 +1492,8 @@ function daysLeft(d){
 function dateOk(j){ return !j.auto || (j.dv || 0) >= 1; }
 const dl = (j, d) => { const v = daysLeft(j.lastDate); return v == null ? d : v; };   // days left, or d when unknown (works on older phones too)
 function isClosed(j){ return ["govt","private"].includes(j.category) && dateOk(j) && dl(j, 1) < 0; }
+/* the last date (to apply) has passed – such posts are not shown in the home page boxes and go to the END of the list */
+function isOver(j){ return HAS_LASTDATE.includes(j.category) && dl(j, 1) < 0; }
 function lastTxt(j){
   if(j.dalt && j.dalt.length > 1) return j.dalt.map(fmtDate).join(" or ");
   return fmtDate(j.lastDate);
@@ -1568,7 +1570,7 @@ function filteredJobs(){
     : -ts(j);
   // when searching for several words, posts that contain the exact words together come first
   const phrase = searchTerm.includes(" ") ? (j => (j.title + " " + j.org).toLowerCase().includes(searchTerm) ? 1 : 0) : (() => 0);
-  return list.sort((a,b) => (searchTerm && phrase(b) - phrase(a)) || (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || (isAssam(b) ? 1 : 0) - (isAssam(a) ? 1 : 0) || key(a) - key(b));
+  return list.sort((a,b) => (searchTerm && phrase(b) - phrase(a)) || (isOver(a) ? 1 : 0) - (isOver(b) ? 1 : 0) || (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || (isAssam(b) ? 1 : 0) - (isAssam(a) ? 1 : 0) || key(a) - key(b));
 }
 
 /* ===== Organisation badges (our own short-name text badge for each office – no official logos) ===== */
@@ -1669,7 +1671,7 @@ function render(){
   $("listTitle").textContent = activeCat === "all" ? "Latest Jobs" : (CAT_MENU.find(x => x[0] === activeCat) || [0, "", CAT_LABEL[activeCat] || "Latest Jobs"])[2].replace(/\s*\(.*\)$/, "");
   const list = filteredJobs();
   $("resultCount").textContent = list.length + " post(s) found";
-  $("statJobs").textContent = JOBS.filter(j => !j.news && (!["govt","private"].includes(j.category) || dl(j, 1) >= 0)).length;
+  $("statJobs").textContent = JOBS.filter(j => !j.news && !isOver(j)).length;
 
   if(list.length === 0){
     if(!liveInfo){ $("jobList").innerHTML = failCount ? '<div class="empty">⚠️ Could not load the job list right now (internet problem?). Trying again automatically…<br><br><button class="btn btn-details" onclick="loadLiveJobs(true)">🔄 Try again</button></div>' : '<div class="empty">⏳ Loading the latest jobs…</div>'; $("moreBtn").style.display = "none"; return; }
@@ -1717,12 +1719,13 @@ function render(){
 
 function shortT(t){ t = String(t || ""); return t.length > 96 ? t.slice(0, 92).replace(/\s+\S*$/, "") + "…" : t; }
 function renderBoard(){
-  const recent = [...JOBS].sort((a,b) => ts(b) - ts(a));
+  const recent = JOBS.filter(j => !isOver(j)).sort((a,b) => ts(b) - ts(a));
   const grid = $("boardGrid"); if(!grid) return;
   grid.innerHTML = BOARD_CATS.map((c, i) => {
-    const all = recent.filter(j => j.category === c[0]);
-    if(!all.length) return "";
-    const items = all.slice(0, 8).map(j => {
+    const open = recent.filter(j => j.category === c[0]);
+    const all = JOBS.filter(j => j.category === c[0]);                  // count = the same number as the category list
+    if(!open.length) return "";
+    const items = open.slice(0, 8).map(j => {
       const isNew = (Date.now() - ts(j)) / 86400000 <= 2;
       return `<li><a class="hl" href="#" onclick="openModal(${Number(j.id)});return false;">${logoHtml(j,"sm")}<span class="t">${esc(shortT(j.title))}${isNew ? '<span class="nw">NEW</span>' : ''}</span></a></li>`;
     }).join("");
@@ -1747,6 +1750,14 @@ document.addEventListener("click", e => {
   document.getElementById("jobs").scrollIntoView({behavior:"smooth"});
 });
 
+/* a long office name is cut at a whole word ("… Health Sciences" not "… Health Scienc", no lonely "(") */
+function shortOrg(o){
+  o = String(o || "").replace(/\s+/g, " ").trim();
+  if(o.length <= 48) return o;
+  let t = o.slice(0, 48).replace(/\s+\S*$/, "").replace(/[\s(,–\-:;]+$/, "");
+  if((t.match(/\(/g) || []).length > (t.match(/\)/g) || []).length) t = t.replace(/\s*\([^)]*$/, "");
+  return t + "…";
+}
 /* one short line of key facts under a title: posts · last date (days left) / date · office */
 function metaLine(j){
   const bits = [];
@@ -1757,12 +1768,12 @@ function metaLine(j){
       bits.push(`⏰ Last date <b>${esc(fmtDate(j.lastDate))}</b>` + (n !== null && n >= 0 ? (n <= 7 ? ` <span class="hl-soon">(${n === 0 ? "today!" : n + " days left"})</span>` : ` (${n} days left)`) : (n !== null && n < 0 ? " (closed)" : "")));
     } else if(j.wk) bits.push("🚶 Walk-in");
   } else if(has){ bits.push(`📅 <b>${esc(fmtDate(j.lastDate))}</b>`); }
-  if(bits.length < 2 && j.org) bits.push("🏢 " + esc(String(j.org).slice(0, 48)));
+  if(bits.length < 2 && j.org && !/^(assam|india|all india|govt\.?|government|central govt)$/i.test(String(j.org).trim())) bits.push("🏢 " + esc(shortOrg(j.org)));
   return bits.join(" · ");
 }
 function renderHeroLive(){
   const ul = $("heroLive"); if(!ul) return;
-  const open = JOBS.filter(j => !j.news && j.category !== "scheme" && !isClosed(j));
+  const open = JOBS.filter(j => !j.news && j.category !== "scheme" && !isOver(j));
   const per = {}, list = [];
   open.sort((a,b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || ts(b) - ts(a)).forEach(j => {     // at most 2 of one kind → a good mix
     const k = j.category; if(list.length < 8 && (per[k] || 0) < 2){ per[k] = (per[k] || 0) + 1; list.push(j); }
@@ -1782,7 +1793,7 @@ function renderHeroLive(){
 function renderAssam(){
   const recent = JOBS.filter(isAssam).sort((a,b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || ts(b) - ts(a));
   const fill = (ulId, nId, cats) => {
-    const all = recent.filter(j => cats.includes(j.category) && !isClosed(j));
+    const all = recent.filter(j => cats.includes(j.category) && !isOver(j));
     $(nId).textContent = all.length ? all.length + (all.length === 1 ? " post" : " posts") : "";
     $(ulId).innerHTML = all.slice(0, 8).map(j => {
       const isNew = (Date.now() - ts(j)) / 86400000 <= 2;
@@ -1836,7 +1847,7 @@ function renderLatest(){
   renderBoard();
   renderAssam();
   renderHeroLive();
-  const latest = JOBS.filter(j => !j.news).sort((a,b) => ts(b) - ts(a)).slice(0,6);
+  const latest = JOBS.filter(j => !j.news && !isOver(j)).sort((a,b) => ts(b) - ts(a)).slice(0,6);
   $("latestList").innerHTML = latest.map(j =>
     `<li><a href="#" onclick="openModal(${Number(j.id)});return false;">${esc(j.title)}</a><small>${CAT_LABEL[j.category] || "Job"}${j.lastDate && j.lastDate !== "—" ? ` · ${HAS_LASTDATE.includes(j.category) ? "Last Date" : "Date"}: ${lastTxt(j)}` : ""}</small></li>`
   ).join("");
@@ -2182,11 +2193,14 @@ $("newsBtn").onclick = async () => {
 $("menuBtn").onclick = () => $("mainNav").classList.toggle("open");
 if("IntersectionObserver" in window){
   const navLinks = [...document.querySelectorAll("#mainNav a")];
+  /* the menu item of the part of the page you are looking at is lit (parts with no menu item of their own light the nearest one) */
+  const NAV_OF = {search: "#", newest: "#jobs", board: "#jobs", catPills: "#jobs", "photo-tools": "#tools", about: "#tools"};
   const io = new IntersectionObserver(entries => entries.forEach(en => {
     if(!en.isIntersecting) return;
-    navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+    const want = NAV_OF[en.target.id] || "#" + en.target.id;
+    navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === want));
   }), {rootMargin: "-45% 0px -50% 0px"});
-  navLinks.forEach(a => { const id = a.getAttribute("href").slice(1); const el = id && document.getElementById(id); if(el) io.observe(el); });
+  ["search","assam","newest","board","schemes","catPills","jobs","upcoming","photo-tools","pdf-tools","tools","about"].forEach(id => { const el = document.getElementById(id); if(el) io.observe(el); });
   window.addEventListener("scroll", () => { if(scrollY < 200) navLinks.forEach((a,i) => a.classList.toggle("active", i === 0)); }, {passive: true});
 }
 $("mainNav").addEventListener("click", e => { if(e.target.closest("a")) $("mainNav").classList.remove("open"); });
@@ -2960,8 +2974,8 @@ earlyFetch("schemes.json").then(r => r.ok ? r.json() : Promise.reject(r.status))
   top.onclick = function(){ scrollTo({ top: 0, behavior: "smooth" }); };
   var links = [].slice.call(document.querySelectorAll("#bnav a[data-sec]"));
   if("IntersectionObserver" in window){
-    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) links.forEach(function(a){ a.classList.toggle("on", a.dataset.sec === (e.target.id === "board" ? "jobs" : e.target.id)); }); }); }, { rootMargin: "-45% 0px -50% 0px" });
-    ["search","assam","schemes","board","jobs","upcoming","photo-tools","pdf-tools","tools","about","contact"].forEach(function(id){ var el = document.getElementById(id); if(el) io.observe(el); });
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) links.forEach(function(a){ a.classList.toggle("on", a.dataset.sec === ((e.target.id === "board" || e.target.id === "newest") ? "jobs" : e.target.id)); }); }); }, { rootMargin: "-45% 0px -50% 0px" });
+    ["search","assam","newest","schemes","board","jobs","upcoming","photo-tools","pdf-tools","tools","about","contact"].forEach(function(id){ var el = document.getElementById(id); if(el) io.observe(el); });
   }
 })();
 </script>
