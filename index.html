@@ -611,6 +611,38 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
   .hero2 .stats div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:10px 14px}
   .hero2 .stats b{font-size:1.45rem;display:block;font-weight:800}
   .hero2 .stats small{color:#c7d2fe;font-size:.78rem}
+  /* hero: newest posts visible on the first screen */
+  .h-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start}
+  .h-left,.h-live{min-width:0}
+  .h-live{background:#fff;color:var(--text);border-radius:18px;box-shadow:0 18px 40px rgba(2,6,23,.35);overflow:hidden}
+  .hl-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#fff7ed;border-bottom:1px solid #fde4cc;font-size:.92rem}
+  .hl-head a{color:#c2410c;font-weight:700;font-size:.85rem}
+  #heroLive{list-style:none;margin:0;padding:0}
+  #heroLive li{border-bottom:1px solid #f1f5f9}
+  #heroLive li:last-child{border-bottom:0}
+  #heroLive a{display:block;padding:9px 16px;color:var(--text)}
+  #heroLive a:hover{background:#f8faff}
+  #heroLive .hl-t{display:block;font-weight:600;font-size:.88rem;line-height:1.35;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #heroLive .hl-m{display:block;font-size:.75rem;color:#64748b;margin-top:2px}
+  .hl-c{display:inline-block;font-size:.66rem;font-weight:800;padding:1px 6px;border-radius:5px;margin-right:5px;background:#eef2ff;color:#3730a3;vertical-align:1px}
+  .hl-c.c-admit{background:#f3e8ff;color:#6b21a8} .hl-c.c-result{background:#ffedd5;color:#9a3412} .hl-c.c-as{background:#dcfce7;color:#166534}
+  .hl-soon{color:#b91c1c;font-weight:700}
+  .hl-empty{padding:14px 16px;color:#64748b;font-size:.88rem}
+  .h-soon{margin-top:18px;max-width:720px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 14px}
+  .hs-head{font-weight:800;font-size:.92rem;margin-bottom:8px;color:#fde68a}
+  #heroSoon a{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:7px 0;color:#fff;border-top:1px solid rgba(255,255,255,.1);font-size:.86rem}
+  #heroSoon a:first-child{border-top:0}
+  #heroSoon a span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #heroSoon a i{font-style:normal;flex:0 0 auto;background:#dc2626;color:#fff;font-weight:800;font-size:.72rem;padding:2px 8px;border-radius:999px}
+  #heroSoon a:hover span{text-decoration:underline}
+  /* Assam Corner: more details on every line */
+  .as-grid .bcol li a.hl{align-items:flex-start}
+  .as-grid .bcol .as-m{display:block;font-size:.76rem;color:#64748b;margin-top:3px;line-height:1.35}
+  .as-grid .bcol .as-m b{color:#334155;font-weight:700}
+  .as-grid .bcol .as-m .hl-soon{color:#b91c1c}
+  @media (max-width:1024px){.h-grid{grid-template-columns:minmax(0,1fr)}.h-live{max-width:720px}}
+  @media (max-width:720px){.hero2 .stats{display:none}#heroLive li:nth-child(n+6){display:none}#heroSoon a:nth-child(n+4){display:none}.hero2 h1{font-size:1.45rem}}
+
 
   /* section boxes */
   .assam .wrap{border-radius:24px;box-shadow:var(--sh);border-color:#bbf7d0;background:linear-gradient(135deg,#ecfdf5 0%,#f0fdf4 45%,#ffffff 100%)}
@@ -833,6 +865,7 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
 <section class="hero2" id="search">
   <div class="wrap">
     <div class="h-top"><span class="chip-g"><i></i>LIVE · Latest updates</span><span class="chip-g" id="todayDate"></span></div>
+    <div class="h-grid"><div class="h-left">
     <h1>Latest <span>Assam Jobs</span> &amp; Central Govt Jobs — all India</h1>
     <p class="as-line">চাকৰি · Result · Admit Card · Scheme · Scholarship — সকলো এক ঠাইতে।</p>
     <div class="searchbar">
@@ -854,6 +887,13 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
       <div><b>13</b><small>Categories</small></div>
       <div><b>100%</b><small>Free</small></div>
     </div>
+    <div class="h-soon" id="heroSoonBox" style="display:none"><div class="hs-head">⏰ শেষ তাৰিখ ওচৰ · Last date soon</div><div id="heroSoon"></div></div>
+    </div>
+    <aside class="h-live" aria-label="Newest posts">
+      <div class="hl-head"><b>🔥 নতুন Update · Newest posts</b><a href="#board">All →</a></div>
+      <ul id="heroLive"><li class="hl-empty">Loading…</li></ul>
+    </aside>
+    </div>
   </div>
 </section>
 
@@ -868,9 +908,9 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
       <button class="btn btn-apply" id="asAll">সকলো Assam Update চাওক →</button>
     </div>
     <div class="as-grid">
-      <div class="bcol bc-job"><h3>💼 Assam Jobs <small id="asJobN"></small></h3><ul id="asJob"></ul></div>
-      <div class="bcol bc-adm"><h3>🎫 Admit Card / Exam <small id="asAdmN"></small></h3><ul id="asAdm"></ul></div>
-      <div class="bcol bc-res"><h3>🏆 Assam Results <small id="asResN"></small></h3><ul id="asRes"></ul></div>
+      <div class="bcol bc-job"><h3>💼 Assam Jobs <small id="asJobN"></small></h3><ul id="asJob"></ul><button class="bmore" data-cat="govt" data-state="Assam">সকলো Assam চাকৰি · View all →</button></div>
+      <div class="bcol bc-adm"><h3>🎫 Admit Card / Exam <small id="asAdmN"></small></h3><ul id="asAdm"></ul><button class="bmore" data-cat="admit" data-state="Assam">সকলো Admit Card · View all →</button></div>
+      <div class="bcol bc-res"><h3>🏆 Assam Results <small id="asResN"></small></h3><ul id="asRes"></ul><button class="bmore" data-cat="result" data-state="Assam">সকলো Result · View all →</button></div>
     </div>
     <div class="as-track">
       <h3>📋 Assam Exam &amp; Admit Card Tracker <small id="asTrackDate"></small></h3>
@@ -878,6 +918,12 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
     </div>
     <div class="as-links" id="asLinks"></div>
   </div>
+</section>
+
+<!-- Quick updates board -->
+<section class="board" id="board">
+  <div class="wrap board-head"><h2>📂 All Updates by Category <small>Category অনুসৰি সকলো Update</small></h2></div>
+  <div class="wrap" id="boardGrid"></div>
 </section>
 
 <!-- Assam Govt Schemes -->
@@ -906,12 +952,6 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
   </div></div>
 </section>
 
-<!-- Hero -->
-<!-- Quick updates board -->
-<section class="board" id="board">
-  <div class="wrap board-head"><h2>📂 All Updates by Category <small>Category অনুসৰি সকলো Update</small></h2></div>
-  <div class="wrap" id="boardGrid"></div>
-</section>
 
 <!-- Categories -->
 <div class="cats">
@@ -1684,18 +1724,52 @@ const BOARD_CATS = [
 ];
 document.addEventListener("click", e => {
   const b = e.target.closest && e.target.closest(".bmore"); if(!b || !b.dataset.cat) return;
-  setCategory(b.dataset.cat); searchTerm = ""; $("searchInput").value = ""; showLimit = 30; render();
+  setCategory(b.dataset.cat); searchTerm = ""; $("searchInput").value = "";
+  if(typeof activeState !== "undefined"){ activeState = b.dataset.state || "all"; if(typeof renderStates === "function") renderStates(); }
+  showLimit = 30; render();
   document.getElementById("jobs").scrollIntoView({behavior:"smooth"});
 });
 
+/* one short line of key facts under a title: posts · last date (days left) / date · office */
+function metaLine(j){
+  const bits = [];
+  if(j.posts && j.posts !== "—" && String(j.posts).length < 30) bits.push(`👥 <b>${esc(j.posts)}</b> posts`);
+  const has = j.lastDate && j.lastDate !== "—";
+  if(HAS_LASTDATE.includes(j.category)){
+    if(has){ const n = daysLeft(j.lastDate);
+      bits.push(`⏰ Last date <b>${esc(fmtDate(j.lastDate))}</b>` + (n !== null && n >= 0 ? (n <= 7 ? ` <span class="hl-soon">(${n === 0 ? "today!" : n + " days left"})</span>` : ` (${n} days left)`) : (n !== null && n < 0 ? " (closed)" : "")));
+    } else if(j.wk) bits.push("🚶 Walk-in");
+  } else if(has){ bits.push(`📅 <b>${esc(fmtDate(j.lastDate))}</b>`); }
+  if(bits.length < 2 && j.org) bits.push("🏢 " + esc(String(j.org).slice(0, 48)));
+  return bits.join(" · ");
+}
+function renderHeroLive(){
+  const ul = $("heroLive"); if(!ul) return;
+  const open = JOBS.filter(j => !j.news && j.category !== "scheme" && !isClosed(j));
+  const per = {}, list = [];
+  open.sort((a,b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || ts(b) - ts(a)).forEach(j => {     // at most 2 of one kind → a good mix
+    const k = j.category; if(list.length < 7 && (per[k] || 0) < 2){ per[k] = (per[k] || 0) + 1; list.push(j); }
+  });
+  const soon = JOBS.filter(j => ["govt","private","admission","scholarship","entrance"].includes(j.category) && dateOk(j) && j.lastDate && j.lastDate !== "—")
+    .map(j => [j, daysLeft(j.lastDate)]).filter(x => x[1] !== null && x[1] >= 0 && x[1] <= 7).sort((a,b) => a[1] - b[1]).slice(0, 5);
+  if($("heroSoonBox")){
+    $("heroSoonBox").style.display = soon.length ? "" : "none";
+    $("heroSoon").innerHTML = soon.map(x => `<a href="#" onclick="openModal(${Number(x[0].id)});return false;"><span>${esc(shortT(x[0].title))}</span><i>${x[1] === 0 ? "Today!" : x[1] + (x[1] === 1 ? " day" : " days")}</i></a>`).join("");
+  }
+  ul.innerHTML = list.map(j => {
+    const c = j.category, as = isAssam(j);
+    const tag = as ? '<span class="hl-c c-as">ASSAM</span>' : "";
+    return `<li><a href="#" onclick="openModal(${Number(j.id)});return false;"><span class="hl-t">${tag}<span class="hl-c c-${esc(c)}">${esc((CAT_LABEL[c] || "Job").toUpperCase())}</span>${esc(shortT(j.title))}</span><span class="hl-m">${metaLine(j)}</span></a></li>`;
+  }).join("") || '<li class="hl-empty">New posts appear here soon.</li>';
+}
 function renderAssam(){
   const recent = JOBS.filter(isAssam).sort((a,b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || ts(b) - ts(a));
   const fill = (ulId, nId, cats) => {
-    const all = recent.filter(j => cats.includes(j.category));
-    $(nId).textContent = all.length ? all.length + " posts" : "";
+    const all = recent.filter(j => cats.includes(j.category) && !isClosed(j));
+    $(nId).textContent = all.length ? all.length + (all.length === 1 ? " post" : " posts") : "";
     $(ulId).innerHTML = all.slice(0, 8).map(j => {
       const isNew = (Date.now() - ts(j)) / 86400000 <= 2;
-      return `<li><a class="hl" href="#" onclick="openModal(${Number(j.id)});return false;">${logoHtml(j,"sm")}<span class="t">${esc(shortT(j.title))}${isNew ? '<span class="nw">NEW</span>' : ''}</span></a></li>`;
+      return `<li><a class="hl" href="#" onclick="openModal(${Number(j.id)});return false;">${logoHtml(j,"sm")}<span class="t">${esc(shortT(j.title))}${isNew ? '<span class="nw">NEW</span>' : ''}<span class="as-m">${metaLine(j)}</span></span></a></li>`;
     }).join("") || '<li><a>No Assam updates in this section right now — see the tracker below.</a></li>';
   };
   fill("asJob", "asJobN", ["govt","private","admission","scholarship"]);
@@ -1721,6 +1795,7 @@ function renderAssamStatic(){
 function renderLatest(){
   renderBoard();
   renderAssam();
+  renderHeroLive();
   const latest = JOBS.filter(j => !j.news).sort((a,b) => ts(b) - ts(a)).slice(0,6);
   $("latestList").innerHTML = latest.map(j =>
     `<li><a href="#" onclick="openModal(${Number(j.id)});return false;">${esc(j.title)}</a><small>${CAT_LABEL[j.category] || "Job"}${j.lastDate && j.lastDate !== "—" ? ` · ${HAS_LASTDATE.includes(j.category) ? "Last Date" : "Date"}: ${lastTxt(j)}` : ""}</small></li>`
