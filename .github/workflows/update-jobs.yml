@@ -28,6 +28,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 45          # a normal run takes ~11 min; a stuck run is stopped so the next one can start
     environment:
       name: github-pages
     env:
@@ -59,7 +60,9 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "Auto-update jobs $(date -u +'%Y-%m-%d %H:%M') [skip ci]"
-            for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+            # --autostash: other files (job pages etc.) changed by the run must not stop the save
+            ok=no; for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push -q && { ok=yes; break; }; sleep 7; done
+            [ "$ok" = yes ] || echo "::warning::Could not save the new job list to GitHub this time – the next run tries again"
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Build public folder
