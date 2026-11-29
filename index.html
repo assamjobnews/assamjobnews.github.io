@@ -424,6 +424,7 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
   #asTrack td{padding:10px 12px;border-top:1px solid #f1f5f9;vertical-align:top}
   #asTrack td b{color:var(--blue-dark)}
   #asTrack td a{color:var(--blue);font-weight:600;word-break:break-all}
+  #asTrack td b a{word-break:normal;overflow-wrap:break-word;color:var(--blue-dark)}
   .st{display:inline-block;font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
   .st-out{background:#dcfce7;color:#166534}.st-open{background:#dbeafe;color:#1e40af}.st-wait{background:#fef3c7;color:#92400e}
   .st-soon{background:#ede9fe;color:#5b21b6}.st-closed{background:#f1f5f9;color:#475569}
@@ -756,6 +757,8 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
     .assam .wrap,.sc-box{margin-left:10px;margin-right:10px;padding:16px 14px;border-radius:20px}
     .schemes .wrap{padding-left:0;padding-right:0}
   }
+  /* speed: the browser skips drawing the far-down sections until the visitor scrolls near them (old phones ignore this) */
+  #photo-tools,#pdf-tools,#tools,#about,footer#contact{content-visibility:auto;contain-intrinsic-size:auto 1100px}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
   /* phones: tracker table becomes simple cards (no side-scroll, nothing cut off) */
   @media(max-width:700px){
@@ -1402,17 +1405,17 @@ const UPCOMING = [
    ============================================================ */
 const ASSAM_TRACKER_DATE = "26 Nov 2026";
 const ASSAM_TRACKER = [
-  { exam:"Assam Police ASI (UB) Departmental Exam DPE-2026", status:"out", label:"Admit Card Out", info:"Released 13 Nov 2026. Login with Roll No + Year of Birth. Serving personnel only.", site:"https://slprbassam.in" },
-  { exam:"Assam Police 5,734 posts (Constable, SI, Forest Guard, Fireman, Jail Warder, APRO…)", status:"wait", label:"PET/PST Admit Awaited", info:"Physical test & written exam admit cards not released yet.", site:"https://slprbassam.in" },
-  { exam:"ADRE 3.0 – Grade III & IV (SLRC)", status:"soon", label:"Notification Expected", info:"Expected Nov–Dec 2026. Exam likely early 2027.", site:"https://sebaonline.org" },
-  { exam:"Assam HSLC 2027 (Class 10)", status:"out", label:"Routine Out", info:"Theory 25 Feb – 16 Mar 2027 · Practical 27 Jan – 2 Feb 2027.", site:"https://site.sebaonline.org" },
-  { exam:"Assam HS Final 2027 (Class 12)", status:"out", label:"Routine Out", info:"Theory 12 Mar – 5 Apr 2027.", site:"https://ahsec.assam.gov.in" },
-  { exam:"Assam Agriculture CSS-ATMA – 310 posts", status:"open", label:"Apply Open", info:"Last date 11 Dec 2026, 4 PM.", site:"https://www.aau.ac.in" },
-  { exam:"BTC TET (GT & PGT) – 852 posts", status:"wait", label:"Admit Card Awaited", info:"Applications closed 19 Nov 2026. Exam date to be announced.", site:"https://education.bodoland.gov.in" },
-  { exam:"SLRC Field Assistant (Statistics) – 72 posts", status:"wait", label:"Exam Date Awaited", info:"Applications closed 14 Nov 2026.", site:"https://sebaonline.org" },
-  { exam:"Land Record Assistant (DLRS) – 579 posts", status:"wait", label:"Exam Date Awaited", info:"Applications closed. Written & skill test dates to be announced.", site:"https://dlrs.assam.gov.in" },
-  { exam:"Special Assam TET 2026 (Bodo / Garo / Manipuri / Hmar)", status:"out", label:"Result Out", info:"Result declared 7 Nov 2026.", site:"https://dee.assam.gov.in" },
-  { exam:"DEE Assam Teacher 2026 – 6,027 posts", status:"closed", label:"Apply Closed", info:"Applications closed 30 Apr 2026. Watch for merit list / next cycle.", site:"https://dee.assam.gov.in" },
+  { k:/\basi\b.*(dpe|departmental)/i, exam:"Assam Police ASI (UB) Departmental Exam DPE-2026", status:"out", label:"Admit Card Out", info:"Released 13 Nov 2026. Login with Roll No + Year of Birth. Serving personnel only.", site:"https://slprbassam.in" },
+  { k:/(slprb|assam police).*(constable|\bsi\b|sub.?inspector|5,?734|forest guard|fireman)/i, exam:"Assam Police 5,734 posts (Constable, SI, Forest Guard, Fireman, Jail Warder, APRO…)", status:"wait", label:"PET/PST Admit Awaited", info:"Physical test & written exam admit cards not released yet.", site:"https://slprbassam.in" },
+  { k:/\badre\b/i, exam:"ADRE 3.0 – Grade III & IV (SLRC)", status:"soon", label:"Notification Expected", info:"Expected Nov–Dec 2026. Exam likely early 2027.", site:"https://sebaonline.org" },
+  { k:/hslc.*2027|2027.*hslc/i, exam:"Assam HSLC 2027 (Class 10)", status:"out", label:"Routine Out", info:"Theory 25 Feb – 16 Mar 2027 · Practical 27 Jan – 2 Feb 2027.", site:"https://site.sebaonline.org" },
+  { k:/(\bhs\b|ahsec|higher secondary).*2027/i, exam:"Assam HS Final 2027 (Class 12)", status:"out", label:"Routine Out", info:"Theory 12 Mar – 5 Apr 2027.", site:"https://ahsec.assam.gov.in" },
+  { k:/\batma\b/i, exam:"Assam Agriculture CSS-ATMA – 310 posts", status:"open", last:"2026-12-11", label:"Apply Open", info:"Last date 11 Dec 2026, 4 PM.", site:"https://www.aau.ac.in" },
+  { k:/(btc|bodoland).*\btet\b/i, exam:"BTC TET (GT & PGT) – 852 posts", status:"wait", label:"Admit Card Awaited", info:"Applications closed 19 Nov 2026. Exam date to be announced.", site:"https://education.bodoland.gov.in" },
+  { k:/field assistant/i, exam:"SLRC Field Assistant (Statistics) – 72 posts", status:"wait", label:"Exam Date Awaited", info:"Applications closed 14 Nov 2026.", site:"https://sebaonline.org" },
+  { k:/land record|\bdlrs\b/i, exam:"Land Record Assistant (DLRS) – 579 posts", status:"wait", label:"Exam Date Awaited", info:"Applications closed. Written & skill test dates to be announced.", site:"https://dlrs.assam.gov.in" },
+  { k:/special.*\btet\b|assam tet result/i, exam:"Special Assam TET 2026 (Bodo / Garo / Manipuri / Hmar)", status:"out", label:"Result Out", info:"Result declared 7 Nov 2026.", site:"https://dee.assam.gov.in" },
+  { k:/\bdee assam\b|6,?027/i, exam:"DEE Assam Teacher 2026 – 6,027 posts", status:"closed", label:"Apply Closed", info:"Applications closed 30 Apr 2026. Watch for merit list / next cycle.", site:"https://dee.assam.gov.in" },
 ];
 const ASSAM_LINKS = [
   ["SLPRB (Police)","https://slprbassam.in"], ["APSC","https://apsc.nic.in"], ["SEBA / SLRC (ADRE)","https://sebaonline.org"],
@@ -1804,13 +1807,45 @@ function renderAssam(){
   fill("asAdm", "asAdmN", ["admit","notify","examdate"]);
   fill("asRes", "asResN", ["result"]);
 }
-function renderAssamStatic(){
-  $("asTrackDate").textContent = "Last checked: " + ASSAM_TRACKER_DATE;
-  $("asTrack").querySelector("tbody").innerHTML = ASSAM_TRACKER.map(t => `<tr>
-    <td><b>${esc(t.exam)}</b></td>
+/* Exam & Admit Card tracker – updates ITSELF from the live posts every time the robot refreshes the list:
+   a row's status follows the newest matching post (admit card / result / exam date / apply open / closed),
+   and new Assam admit-card / result / exam-date posts are added on top automatically. */
+function renderTracker(){
+  const live = JOBS.filter(j => isAssam(j) && !j.news);
+  const used = {};
+  const stOf = (j) => {
+    const c = j.category;
+    if(c === "result") return ["out", "Result Out", "Result published " + fmtDate(String(j.posted || "").slice(0,10)) + "."];
+    if(c === "admit") return ["out", "Admit Card Out", "Admit card released " + fmtDate(String(j.posted || "").slice(0,10)) + "."];
+    if(c === "examdate") return ["out", "Exam Date Out", "Exam date / routine published " + fmtDate(String(j.posted || "").slice(0,10)) + "."];
+    if(HAS_LASTDATE.includes(c) && j.lastDate && j.lastDate !== "—")
+      return isOver(j) ? ["closed", "Apply Closed", "Applications closed " + fmtDate(j.lastDate) + "."] : ["open", "Apply Open", "Last date " + fmtDate(j.lastDate) + "."];
+    return null;
+  };
+  const rows = ASSAM_TRACKER.map(t => {
+    const m = t.k ? live.filter(j => t.k.test(j.title)).sort((a, b) => ts(b) - ts(a)) : [];
+    m.forEach(j => used[j.id] = 1);
+    const j = m.find(x => stOf(x)), st = j && stOf(j);
+    /* a hand-written "Apply Open" row whose date has passed is shown as closed */
+    /* already "out" in the hand-written row (e.g. routine with full exam dates): keep that fuller text, just link the post */
+    if(st && st[0] === "out" && t.status === "out") return Object.assign({}, t, { id: j.id, site: offUrl(j) || t.site });
+    return st ? { exam: t.exam, status: st[0], label: st[1], info: st[2], site: offUrl(j) || t.site, id: j.id }
+              : (t.status === "open" && t.last && daysLeft(t.last) < 0 ? Object.assign({}, t, { status: "closed", label: "Apply Closed", info: "Applications closed " + fmtDate(t.last) + "." }) : t);
+  });
+  const extra = live.filter(j => !used[j.id] && ["admit", "result", "examdate"].includes(j.category) && Date.now() - ts(j) < 21 * 86400000)
+    .sort((a, b) => ts(b) - ts(a)).slice(0, 6)
+    .map(j => { const st = stOf(j); return { exam: shortT(j.title), status: st[0], label: st[1], info: st[2], site: offUrl(j), id: j.id }; });
+  const all = extra.concat(rows);
+  const upd = liveInfo && liveInfo.updatedAt ? new Date(liveInfo.updatedAt) : null;
+  $("asTrackDate").textContent = "Last checked: " + (upd && !isNaN(upd) ? upd.toLocaleDateString("en-IN", {day:"numeric", month:"short", year:"numeric"}) : ASSAM_TRACKER_DATE);
+  $("asTrack").querySelector("tbody").innerHTML = all.map(t => `<tr>
+    <td><b>${t.id ? `<a href="#" onclick="openModal(${Number(t.id)});return false;">${esc(t.exam)}</a>` : esc(t.exam)}</b></td>
     <td><span class="st st-${esc(t.status)}">${esc(t.label)}</span></td>
     <td>${esc(t.info)}</td>
-    <td><a href="${esc(safeUrl(t.site))}" target="_blank" rel="noopener">${esc(t.site.replace(/^https?:\/\//,""))}</a></td></tr>`).join("");
+    <td>${t.site ? `<a href="${esc(safeUrl(t.site))}" target="_blank" rel="noopener">${esc(offHost(t.site) || t.site.replace(/^https?:\/\//,""))}</a>` : ""}</td></tr>`).join("");
+}
+function renderAssamStatic(){
+  renderTracker();
   $("asLinks").innerHTML = "<b>Official websites:</b>" + ASSAM_LINKS.map(([n,u]) =>
     `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${esc(n)}</a>`).join("");
   $("asAll").onclick = () => {
@@ -1846,6 +1881,7 @@ function renderAssamStatic(){
 function renderLatest(){
   renderBoard();
   renderAssam();
+  try{ renderTracker(); }catch(e){}
   renderHeroLive();
   const latest = JOBS.filter(j => !j.news && !isOver(j)).sort((a,b) => ts(b) - ts(a)).slice(0,6);
   $("latestList").innerHTML = latest.map(j =>

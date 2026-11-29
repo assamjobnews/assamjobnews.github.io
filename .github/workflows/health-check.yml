@@ -10,7 +10,7 @@ name: Website health check
 
 on:
   schedule:
-    - cron: "15,45 * * * *"     # every 30 minutes (between the job updates)
+    - cron: "4,19,34,49 * * * *"     # asked 4x an hour at quiet minutes → really runs about every 30 minutes
   workflow_dispatch:            # "Run workflow" button = check now
 
 permissions:

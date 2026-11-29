@@ -11,7 +11,10 @@ name: Auto-update jobs
 
 on:
   schedule:
-    - cron: "*/30 * * * *"     # every 30 minutes
+    # GitHub often skips/delays runs at :00 and :30 (busiest minutes), so the list was updated only about once
+    # an hour. Asking 4 times an hour at quiet minutes gives a real update at least every ~30 minutes.
+    # (Runs never overlap – see "concurrency" below. Free for public repositories.)
+    - cron: "7,22,37,52 * * * *"
   push:
     branches: [main, master]
   workflow_dispatch:            # "Run workflow" button in the Actions tab
