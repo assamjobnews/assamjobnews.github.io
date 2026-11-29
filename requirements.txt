@@ -1,0 +1,3 @@
+# Python packages for the automatic job update (GitHub Actions installs these by itself).
+# Everything else the scripts use is built into Python 3.
+pypdf>=4.0        # reads the dates inside official notice PDFs (the update still works without it)

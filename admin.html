@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png"><meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#1b3a6b">
+<meta name="robots" content="noindex, nofollow">
+<title>Owner Panel – JobNews</title>
+<script src="config.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f1f4f9;color:#1f2937;font-size:15px}
+a{color:#1d4ed8}
+header{background:#0f2b5b;color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header b{font-size:1.1rem}header small{opacity:.75}
+.wrap{max-width:1050px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 6px rgba(15,43,91,.08);margin-bottom:16px}
+h2{margin:0 0 12px;font-size:1.15rem;color:#0f2b5b}h3{margin:16px 0 8px;font-size:1rem;color:#0f2b5b}
+label{display:block;font-size:.85rem;font-weight:600;margin:10px 0 4px;color:#374151}
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:#fff}
+textarea{min-height:90px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:9px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;background:#1d4ed8;color:#fff;text-decoration:none}
+.btn:disabled{opacity:.6;cursor:wait}.btn.alt{background:#e2e8f0;color:#0f2b5b}.btn.red{background:#dc2626}.btn.green{background:#16a34a}.btn.sm{padding:6px 10px;font-size:.85rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:0;background:#e2e8f0;color:#0f2b5b;padding:10px 14px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+.tabs button.on{background:#0f2b5b;color:#fff}
+.tab{display:none}.tab.on{display:block}
+.help{font-size:.85rem;color:#6b7280;margin:4px 0 0}
+.as{font-size:.85rem;color:#6b7280}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #eef2f7}
+.sw:last-child{border-bottom:0}
+.sw .t{flex:1;min-width:0}.sw .t span{word-break:break-word}
+.sw .t b{display:block;font-size:.95rem}.sw .t span{font-size:.82rem;color:#6b7280}
+.tg{position:relative;flex:0 0 52px;height:30px;margin:0}
+.tg input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.tg i{position:absolute;top:0;right:0;bottom:0;left:0;background:#cbd5e1;border-radius:999px;transition:.2s}
+.tg i:after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.tg input:checked + i{background:#16a34a}.tg input:checked + i:after{left:25px}
+.tg input:focus-visible + i{outline:3px solid #93c5fd}
+.state{font-size:.75rem;font-weight:800;min-width:30px;text-align:right}.state.on{color:#16a34a}.state.off{color:#dc2626}
+.dim{opacity:.45;pointer-events:none}
+.msg{padding:10px 12px;border-radius:9px;margin:10px 0;font-size:.9rem;display:none}
+.msg.on{display:block}.msg.ok{background:#dcfce7;color:#166534}.msg.err{background:#fee2e2;color:#991b1b}.msg.info{background:#e0f2fe;color:#075985}
+.fk{border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin:8px 0;display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.fk .t{font-weight:700;color:#0f2b5b}.fk .m{font-size:.82rem;color:#6b7280;margin-top:2px}.fk ul{margin:4px 0 0 18px;padding:0;font-size:.84rem;color:#7c2d12}
+.fk .b{display:flex;gap:6px;flex-wrap:wrap}.fk.warn{background:#fffbeb;border-color:#fde68a}.fk.gone{background:#f8fafc}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px}
+.kpi b{display:block;font-size:1.7rem;color:#0f2b5b}.kpi span{font-size:.85rem;color:#6b7280}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #f1f5f9;font-size:.92rem}
+.list li .bar{flex:1;height:8px;background:#e2e8f0;border-radius:4px;align-self:center;max-width:120px;overflow:hidden}
+.list li .bar i{display:block;height:100%;background:#3b82f6}
+.list li span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}
+.seg{display:inline-flex;background:#e2e8f0;border-radius:10px;padding:3px;gap:3px;margin-bottom:12px}
+.seg button{border:0;background:none;padding:7px 12px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;color:#0f2b5b}
+.seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.chk{display:flex;gap:8px;align-items:center;font-weight:500}
+.chk input{width:auto}
+.status{display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;font-weight:700;font-size:1.05rem}
+.status.ok{background:#dcfce7;color:#166534}.status.problem{background:#fef3c7;color:#92400e}.status.down{background:#fee2e2;color:#991b1b}.status.unk{background:#e2e8f0;color:#334155}
+.status .dot{font-size:1.6rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #eef2f7;vertical-align:top}
+th{color:#475569;font-size:.8rem;text-transform:uppercase}
+.pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:.78rem;font-weight:700}
+.pill.ok{background:#dcfce7;color:#166534}.pill.bad{background:#fee2e2;color:#991b1b}.pill.run{background:#e0f2fe;color:#075985}.pill.gray{background:#e2e8f0;color:#334155}
+.chart{width:100%;height:170px}
+.job{border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.job .t{font-weight:700;color:#0f2b5b}.job .m{font-size:.85rem;color:#6b7280}
+.login{max-width:520px;margin:30px auto}
+.hide{display:none!important}
+@media(max-width:700px){.row,.grid2{grid-template-columns:1fr}.wrap{padding:10px}.card{padding:14px}}
+</style>
+<style id="device-fix">html{-webkit-text-size-adjust:100%;text-size-adjust:100%}@supports (-webkit-touch-callout:none){input,select,textarea{font-size:max(16px,1em)!important}}</style></head>
+<body>
+<header>
+  <div><b>🔐 Owner Panel</b> <small id="hdrSite"></small></div>
+  <div id="hdrRight" class="hide"><a class="btn alt sm" href="./" target="_blank">Open website ↗</a> <button class="btn alt sm" id="logoutBtn">Log out</button></div>
+</header>
+
+<!-- ================= LOGIN ================= -->
+<div class="wrap login" id="loginBox">
+  <div class="card">
+    <h2>Owner login</h2>
+    <p class="as">এই page কেৱল website-ৰ মালিকৰ বাবে। আপোনাৰ নিজৰ "key" নহ'লে কোনেও একো চাব বা সলনি কৰিব নোৱাৰে।</p>
+    <div class="row">
+      <div><label>GitHub username</label><input id="lgOwner" autocomplete="username" placeholder="e.g. rahuljobs"></div>
+      <div><label>Repository name</label><input id="lgRepo" value="jobnews"></div>
+    </div>
+    <label>GitHub key (fine-grained token)</label>
+    <input id="lgToken" type="password" autocomplete="current-password" placeholder="github_pat_…">
+    <p class="help">How to make it: GitHub → Settings → Developer settings → Fine-grained tokens → Generate. Repository access: <b>only jobnews</b>. Permissions: <b>Contents: Read and write</b>, <b>Actions: Read and write</b>.</p>
+    <label>GoatCounter API key <span class="as">(optional – for visitor numbers)</span></label>
+    <input id="lgGc" type="password" placeholder="from goatcounter.com → your name → API">
+    <label class="chk"><input type="checkbox" id="lgRemember" checked> Remember me on this device (only on your own phone / computer)</label>
+    <label class="chk"><input type="checkbox" id="lgNoCount" checked> Don't count my own visits on this device</label>
+    <div class="msg" id="lgMsg"></div>
+    <p><button class="btn" id="loginBtn">Log in →</button></p>
+  </div>
+</div>
+
+<!-- ================= PANEL ================= -->
+<div class="wrap hide" id="panel">
+  <div class="tabs" id="tabs">
+    <button data-t="visitors" class="on">📊 Visitors</button>
+    <button data-t="health">🩺 Website health</button>
+    <button data-t="jobs">📝 My jobs</button>
+    <button data-t="auto">🔄 Auto-update ON/OFF</button>
+    <button data-t="fake">🛡️ Fake check</button>
+    <button data-t="acc">✅ Accuracy check <span class="pill bad hide" id="acBadge"></span></button>
+    <button data-t="dates">📅 Dates <span class="pill bad hide" id="dtBadge"></span></button>
+    <button data-t="settings">⚙️ Settings & contacts</button>
+  </div>
+
+  <!-- VISITORS -->
+  <section class="tab on" id="t-visitors">
+    <div class="card">
+      <h2>Visitors <span class="as">কিমান মানুহে চাইছে</span></h2>
+      <div class="seg" id="vRange"><button data-r="today" class="on">Today</button><button data-r="7">7 days</button><button data-r="30">30 days</button></div>
+      <div class="msg" id="vMsg"></div>
+      <div id="vBody">
+        <div class="kpis">
+          <div class="kpi"><b id="vTotal">–</b><span>Visitors</span></div>
+          <div class="kpi"><b id="vPhone">–</b><span>📱 On mobile</span></div>
+          <div class="kpi"><b id="vPc">–</b><span>💻 On computer</span></div>
+          <div class="kpi"><b id="vTop">–</b><span>Busiest page</span></div>
+        </div>
+        <h3 id="vChartTitle">Visitors per hour</h3>
+        <svg class="chart" id="vChart" viewBox="0 0 600 170" preserveAspectRatio="none"></svg>
+        <div class="grid2">
+          <div><h3>📄 Pages people opened</h3><ul class="list" id="vPages"></ul></div>
+          <div><h3>📍 Where they are (state)</h3><ul class="list" id="vRegions"></ul><h3>🌏 Country</h3><ul class="list" id="vCountries"></ul></div>
+          <div><h3>🔗 Where they came from</h3><ul class="list" id="vRefs"></ul></div>
+          <div><h3>📱 Device / system</h3><ul class="list" id="vSizes"></ul><ul class="list" id="vSystems" style="margin-top:8px"></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HEALTH -->
+  <section class="tab" id="t-health">
+    <div class="card">
+      <h2>Website health <span class="as">website ঠিকে চলি আছে নে</span></h2>
+      <div class="status unk" id="hStatus"><span class="dot">⏳</span><span>Checking…</span></div>
+      <p class="help">GitHub checks your website every 30 minutes. If something goes wrong you get an e-mail on your Gmail. While the problem continues you get a reminder every 6 hours.</p>
+      <p><button class="btn" id="hNow">🔄 Check again now</button> <button class="btn alt" id="hRunCheck">Run full check on GitHub</button> <button class="btn alt" id="hRunJobs">Update jobs now</button></p>
+      <div class="msg" id="hMsg"></div>
+      <h3>Live check from your device</h3>
+      <table><thead><tr><th>What</th><th>Result</th><th>Time</th></tr></thead><tbody id="hLive"></tbody></table>
+      <h3>Job list</h3>
+      <div id="hJobs" class="as">–</div>
+      <h3>🩺 Auto Doctor <span class="as">নিজে নিজে ঠিক কৰা সমস্যা</span></h3>
+      <div id="hDoc" class="as">–</div>
+      <h3>Last automatic check (GitHub)</h3>
+      <div id="hAuto" class="as">–</div>
+      <h3>Recent automatic runs</h3>
+      <table><thead><tr><th>Task</th><th>Result</th><th>When</th><th></th></tr></thead><tbody id="hRuns"></tbody></table>
+    </div>
+  </section>
+
+  <!-- MY JOBS -->
+  <section class="tab" id="t-jobs">
+    <div class="card">
+      <h2>My jobs <span class="as">নিজে চাকৰিৰ খবৰ দিয়ক – website-ৰ একেবাৰে ওপৰত দেখুৱাব</span></h2>
+      <div class="msg" id="jMsg"></div>
+      <p><button class="btn green" id="jAdd">＋ Add a new job</button></p>
+      <div id="jList" class="as">Loading…</div>
+    </div>
+    <div class="card hide" id="jForm">
+      <h2 id="jFormTitle">Add job</h2>
+      <label>Title *</label><input id="fTitle" placeholder="e.g. Assam Police Constable Recruitment 2026 – 5,734 Posts">
+      <div class="row">
+        <div><label>Organisation *</label><input id="fOrg" placeholder="e.g. SLPRB Assam"></div>
+        <div><label>Location</label><input id="fLoc" list="locs" value="Assam"><datalist id="locs"><option>Assam</option><option>All India</option></datalist></div>
+      </div>
+      <div class="row">
+        <div><label>Type</label><select id="fCat"><option value="govt">Govt Job</option><option value="private">Private Job</option><option value="result">Result</option><option value="admit">Admit Card</option><option value="entrance">Entrance Exam</option><option value="admission">Admission</option><option value="scholarship">Scholarship</option><option value="scheme">Scheme</option><option value="examdate">Exam Date</option><option value="syllabus">Syllabus</option><option value="qpaper">Question Paper / Answer Key</option><option value="competitive">Competitive Exam (GK)</option><option value="notify">Miscellaneous / Notice</option></select></div>
+        <div><label>Total posts</label><input id="fPosts" placeholder="e.g. 310 (or leave empty)"></div>
+      </div>
+      <div class="row">
+        <div><label>Application start date</label><input id="fStart" type="date"></div>
+        <div><label>Last date</label><input id="fLast" type="date"></div>
+        <div><label>Remove from website after</label><input id="fExp" type="date"><p class="help">Empty = 30 days after the last date</p></div>
+      </div>
+      <label>Apply / official link *</label><input id="fLink" placeholder="https://…">
+      <label>Details <span class="as">(one per line, like  Qualification: HSLC passed)</span></label>
+      <textarea id="fDetails" placeholder="Qualification: 10th / 12th pass&#10;Age Limit: 18–40 years&#10;Application Fee: Rs 250&#10;Apply Mode: Online"></textarea>
+      <p><button class="btn" id="fSave">💾 Save to website</button> <button class="btn alt" id="fCancel">Cancel</button></p>
+    </div>
+  </section>
+
+  <!-- AUTO-UPDATE SWITCHES (settings.json) -->
+  <section class="tab" id="t-auto">
+    <div class="card">
+      <h2>Auto-update ON / OFF <span class="as">কি কি নিজে নিজে আহিব, আপুনি ঠিক কৰক</span></h2>
+      <div class="msg" id="aMsg"></div>
+      <div class="sw"><div class="t"><b>🔄 Automatic jobs from other websites</b><span>OFF = no automatic jobs at all; the website shows only your own jobs (“My jobs”).</span></div>
+        <span class="state" id="aMasterState"></span><label class="tg"><input type="checkbox" id="aMaster" aria-label="Automatic jobs"><i></i></label></div>
+      <div class="sw"><div class="t"><b>🏛️ Assam scheme news (আঁচনিৰ খবৰ)</b><span>OFF = the “Latest Assam scheme news” list is hidden. The main scheme cards stay.</span></div>
+        <span class="state" id="aSchemeState"></span><label class="tg"><input type="checkbox" id="aScheme" aria-label="Scheme news"><i></i></label></div>
+    </div>
+    <div class="card" id="aCatCard">
+      <h2>Job types <span class="as">কোন ধৰণৰ খবৰ আহিব</span></h2>
+      <div id="aCats"></div>
+    </div>
+    <div class="card" id="aSrcCard">
+      <h2>Job websites (sources) <span class="as">কোন website-ৰ পৰা খবৰ আহিব</span></h2>
+      <div id="aSrcs"></div>
+      <h3 style="margin:16px 0 4px;font-size:1rem">＋ Add a new source <span class="as">(পিছত ভাল website পালে)</span></h3>
+      <p class="help">Paste the RSS feed link of a job website. Most WordPress sites: <b>https://site.com/feed/</b> · Blogger sites: <b>https://site.com/feeds/posts/default?alt=rss</b></p>
+      <div class="row">
+        <div><label>Name</label><input id="aNewName" placeholder="e.g. Assam Career" maxlength="40"></div>
+        <div><label>RSS link</label><input id="aNewUrl" placeholder="https://…/feed/"></div>
+      </div>
+      <p><button class="btn alt sm" id="aAddSrc">＋ Add to list</button></p>
+    </div>
+    <div class="card">
+      <p><button class="btn" id="aSave">💾 Save ON/OFF settings</button></p>
+      <p class="help">After saving, GitHub runs the job update by itself. The website changes in about <b>3–5 minutes</b>. Turning a switch OFF removes those posts from the website; turning it ON brings the newest posts back.</p>
+    </div>
+  </section>
+
+  <!-- FAKE CHECK (flagged.json + settings.json) -->
+  <section class="tab" id="t-fake">
+    <div class="card">
+      <h2>🛡️ Fake job check <span class="as">ভুৱা / প্ৰতাৰণাৰ চাকৰিৰ খবৰ ধৰা আৰু আঁতৰোৱা</span></h2>
+      <div class="msg" id="fkMsg"></div>
+      <p class="help">Every 30 minutes each automatic job is checked: is the official website a govt (.gov.in / .nic.in) site, how old the website is, is the same news on other job sites, and does it ask for money / WhatsApp / Telegram etc. Clear fakes are removed by themselves. <b>You always have the final say</b> — use the buttons below.</p>
+      <div class="kpis">
+        <div class="kpi"><b id="fkChecked">–</b><span>Jobs checked</span></div>
+        <div class="kpi"><b id="fkVerified">–</b><span>✅ Official site verified</span></div>
+        <div class="kpi"><b id="fkOk">–</b><span>🙂 No warning signs</span></div>
+        <div class="kpi"><b id="fkCheck">–</b><span>⚠️ Please check</span></div>
+        <div class="kpi"><b id="fkRemoved">–</b><span>🗑️ Removed</span></div>
+      </div>
+      <p class="help" id="fkWhen"></p>
+    </div>
+    <div class="card">
+      <h2>⚠️ Please check these <span class="as">সন্দেহজনক – আপুনি চাই ঠিক কৰক</span></h2>
+      <p class="help">These are still on the website with a “⚠️ Verify first” label. Open the link, then press <b>Remove</b> (fake) or <b>Genuine</b> (real – the warning goes away).</p>
+      <div id="fkCheckList" class="as">Loading…</div>
+    </div>
+    <div class="card">
+      <h2>🔎 Remove any job quickly <span class="as">যিকোনো খবৰ বিচাৰি আঁতৰাওক</span></h2>
+      <input id="fkSearch" placeholder="Type a few words of the job title, or the job number…">
+      <div id="fkFound"></div>
+    </div>
+    <div class="card">
+      <h2>🗑️ Removed jobs <span class="as">আঁতৰোৱা খবৰ (৬০ দিন মনত ৰাখে)</span></h2>
+      <p class="help">If a real job was removed by mistake, press <b>Bring back</b>.</p>
+      <div id="fkRemovedList" class="as">Loading…</div>
+    </div>
+    <div class="card">
+      <h2>Fake check settings</h2>
+      <div class="sw"><div class="t"><b>🤖 Remove clear fakes automatically</b><span>OFF = nothing is removed by itself; fakes are only marked “⚠️ Verify first” and listed above for you.</span></div>
+        <span class="state" id="fkAutoState"></span><label class="tg"><input type="checkbox" id="fkAuto" aria-label="Auto remove"><i></i></label></div>
+      <div class="sw"><div class="t"><b>🔒 Strict mode</b><span>ON = also remove jobs with smaller warning signs (“Please check” jobs). Safer, but a few real jobs may be removed too.</span></div>
+        <span class="state" id="fkStrictState"></span><label class="tg"><input type="checkbox" id="fkStrict" aria-label="Strict mode"><i></i></label></div>
+      <label>Blocked words <span class="as">(one per line – any job containing these is removed)</span></label>
+      <textarea id="fkWords" placeholder="registration fee&#10;xyz coaching"></textarea>
+      <label>Blocked websites <span class="as">(one per line – jobs from / linking to these are removed)</span></label>
+      <textarea id="fkDomains" placeholder="fake-jobs-site.in"></textarea>
+      <p><button class="btn" id="fkSave">💾 Save fake check settings</button></p>
+      <p class="help">Every change here starts a job update by itself; the website changes in about <b>3–5 minutes</b>.</p>
+    </div>
+  </section>
+
+  <!-- DATE CHECK (quality.json → dateIssues, made by date_check.py every 30 min) -->
+  <section class="tab" id="t-dates">
+    <div class="card">
+      <h2>📅 Date check <span class="as">আৰম্ভণি আৰু শেষ তাৰিখ ঠিক আছে নে – প্ৰতি ৩০ মিনিটত</span></h2>
+      <div class="msg" id="dtMsg"></div>
+      <p class="help">For every job / admission / scholarship post the website opens the <b>full notice page</b>, reads the <b>start date</b> and <b>last date</b> from the “Important Dates” part and compares it with the title and the summary.
+      If everything agrees the date gets a ✔ on the website. If the dates <b>do not agree</b>, the post shows <b>“⚠️ Date not confirmed – check the notice”</b> (never a wrong “Closed”) and it is listed below for you.
+      Open posts are read again every 12 hours, so <b>extended dates</b> are picked up by themselves.<br>
+      <b>Second opinion:</b> the <b>start date and the last date</b> are also checked against the <b>official notice itself</b> (PDFs are read too) and against <b>other job websites</b> that wrote about the same recruitment. If they show a different date, the post is listed below.</p>
+      <div class="kpis">
+        <div class="kpi"><b id="dtChecked">–</b><span>Posts with dates</span></div>
+        <div class="kpi"><b id="dtOk">–</b><span>✔ Last date confirmed</span></div>
+        <div class="kpi"><b id="dtBad">–</b><span>⚠️ Please check</span></div>
+        <div class="kpi"><b id="dtFixedN">–</b><span>🔧 Corrected by itself</span></div>
+        <div class="kpi"><b id="dtOff">–</b><span>🏛️ Same as official notice</span></div>
+        <div class="kpi"><b id="dtMatch">–</b><span>🔁 Same on other websites</span></div>
+        <div class="kpi"><b id="dtSOff">–</b><span>🟢 Start date = official / other sites</span></div>
+      </div>
+      <p class="help" id="dtWhen"></p>
+    </div>
+    <div class="card">
+      <h2>⚠️ Please check these dates <span class="as">এই তাৰিখবোৰ নিশ্চিত নহয় – official notice চাই ঠিক কৰক</span></h2>
+      <p class="help">Open the notice, see the right date, then press the right date button – or type the dates and press <b>Save</b>. Your date is used from the next update (about 3–5 minutes) and gets a ✔.</p>
+      <div id="dtList" class="as">Loading…</div>
+    </div>
+    <div class="card">
+      <h2>✍️ Dates set by you <span class="as">আপুনি ঠিক কৰা তাৰিখ</span></h2>
+      <div id="dtOwn" class="as">Loading…</div>
+    </div>
+    <div class="card">
+      <h2>🔧 Corrected by itself <span class="as">নিজে নিজে শুধৰোৱা তাৰিখ</span></h2>
+      <details><summary class="help" style="cursor:pointer">Show the list</summary><div id="dtFixedList"></div></details>
+    </div>
+  </section>
+
+  <!-- ACCURACY CHECK (quality.json, made by accuracy_check.py every 30 min) -->
+  <section class="tab" id="t-acc">
+    <div class="card">
+      <h2>✅ Accuracy check <span class="as">ভুল তথ্য নিজে নিজে ধৰা আৰু ঠিক কৰা – প্ৰতি ৩০ মিনিটত</span></h2>
+      <div class="msg" id="acMsg"></div>
+      <p class="help">With every job update (every 30 minutes) each post is checked by itself: <b>spelling</b>, broken symbols, <b>last date</b> (real date? matches the title? already passed?), <b>number of posts</b>, old-year notices, the <b>same news twice</b>, and whether the <b>link really opens</b>. Small mistakes are corrected automatically; misleading posts are taken off the website. <b>Your own posts are never changed in your file</b> — you get a message below instead.</p>
+      <div class="kpis">
+        <div class="kpi"><b id="acChecked">–</b><span>Posts checked</span></div>
+        <div class="kpi"><b id="acFixed">–</b><span>🔧 Corrected by itself</span></div>
+        <div class="kpi"><b id="acHidden">–</b><span>🙈 Taken off (misleading)</span></div>
+        <div class="kpi"><b id="acLinks">–</b><span>🔗 Links that open</span></div>
+        <div class="kpi"><b id="acOwn">–</b><span>📝 Fix in your posts</span></div>
+      </div>
+      <p class="help" id="acWhen"></p>
+    </div>
+    <div class="card">
+      <h2>📝 Please fix in your own posts <span class="as">আপোনাৰ নিজৰ post-ত ভুল</span></h2>
+      <p class="help">Open <b>“📝 My jobs”</b>, edit the post and save. This list empties by itself after the next check.</p>
+      <div id="acOwnList" class="as">Loading…</div>
+    </div>
+    <div class="card">
+      <h2>⏳ Waiting for confirmation <span class="as">১০০% নিশ্চিত নোহোৱালৈকে ৱেবছাইটত নেদেখুৱায়</span></h2>
+      <p class="help">These jobs are <b>not shown</b> yet: they are not found on any other job website, or the dates do not match. They are checked again with every update and appear <b>by themselves</b> once confirmed. If you checked the official notice yourself, press <b>✅ Show it</b>.</p>
+      <div id="acHeldList" class="as">Loading…</div>
+    </div>
+    <div class="card">
+      <h2>🙈 Taken off the website <span class="as">ভুল বা পুৰণি বুলি আঁতৰোৱা</span></h2>
+      <p class="help">If a post here is actually correct, press <b>↩️ It is correct</b> – it comes back with the next update and is never taken off again.</p>
+      <div id="acHiddenList" class="as">Loading…</div>
+    </div>
+    <div class="card">
+      <h2>⚠️ Home page links <span class="as">Scheme card / exam tracker-ৰ link</span></h2>
+      <div id="acWarnList" class="as">Loading…</div>
+    </div>
+    <div class="card">
+      <h2>🔧 Corrected by itself <span class="as">নিজে নিজে শুধৰোৱা (শেষৰ check)</span></h2>
+      <details><summary class="help" style="cursor:pointer">Show the list</summary><div id="acFixedList"></div></details>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="tab" id="t-settings">
+    <div class="card">
+      <h2>Settings & contacts <span class="as">নাম, email, WhatsApp আদি</span></h2>
+      <div class="msg" id="sMsg"></div>
+      <div class="row">
+        <div><label>Website name</label><input id="sName"></div>
+        <div><label>Your name (owner)</label><input id="sOwner"></div>
+      </div>
+      <label>Contact e-mail</label><input id="sEmail" type="email">
+      <label>Website address (for Google)</label><input id="sSiteUrl" placeholder="https://www.yourdomain.in  (leave empty on GitHub Pages)">
+      <p class="help">Used for the Google sitemap and page links. Fill it after you buy your own domain. Empty = the GitHub Pages address is used automatically.</p>
+      <div class="row">
+        <div><label>WhatsApp channel link</label><input id="sWhatsapp" placeholder="https://whatsapp.com/channel/…"></div>
+        <div><label>Telegram link</label><input id="sTelegram" placeholder="https://t.me/…"></div>
+      </div>
+      <div class="row">
+        <div><label>YouTube link</label><input id="sYoutube" placeholder="https://youtube.com/@…"></div>
+        <div><label>Facebook page link</label><input id="sFacebook" placeholder="https://facebook.com/…"></div>
+      </div>
+      <div class="row">
+        <div><label>Google AdSense id</label><input id="sAdsenseClient" placeholder="ca-pub-1234567890123456"><p class="help">Only after AdSense approves you.</p></div>
+        <div><label>GoatCounter code (visitor counter)</label><input id="sGoatcounter" placeholder="e.g. rahuljobs"><p class="help">From https://<b>CODE</b>.goatcounter.com</p></div>
+      </div>
+      <p><button class="btn" id="sSave">💾 Save settings</button></p>
+      <p class="help">After saving, the website updates by itself in about 2 minutes.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+// the owner's own day (India time) – toISOString() would give yesterday's date before 5:30 AM
+function localDay(d){ d = d || new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+
+/* ============================================================
+   Owner panel. Everything runs in your browser.
+   - GitHub API (your token) → read/save files in your repository
+   - GoatCounter API (your key) → visitor numbers
+   Nothing secret is stored in the website itself.
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CFG = window.SITE_CONFIG || {};
+const S = { owner:"", repo:"", token:"", gc:"", branch:"main" };
+const store = () => localStorage.getItem("jn_admin") ? localStorage : sessionStorage;
+
+function msg(id, text, kind = "info"){ const m = $(id); if(!text){ m.className = "msg"; return; } m.className = "msg on " + kind; m.innerHTML = text; }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const b64enc = str => { const b = new TextEncoder().encode(str); let s = ""; for(let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };
+const b64dec = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, "")), c => c.charCodeAt(0)));
+function ago(iso){ if(!iso) return "–"; const s = (Date.now() - new Date(iso)) / 1000; if(s < 90) return "just now"; if(s < 3600) return Math.round(s / 60) + " min ago"; if(s < 86400) return Math.round(s / 3600) + " h ago"; return Math.round(s / 86400) + " days ago"; }
+function fmt(iso){ try{ return new Date(iso).toLocaleString("en-IN", {day:"numeric", month:"short", hour:"numeric", minute:"2-digit"}); }catch(e){ return iso; } }
+
+/* ---------------- GitHub API ---------------- */
+async function gh(path, opt = {}){
+  const r = await fetch("https://api.github.com" + path, {
+    ...opt,
+    headers: { "Authorization": "Bearer " + S.token, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(opt.body ? {"Content-Type": "application/json"} : {}) },
+  });
+  if(r.status === 204) return {};
+  const j = await r.json().catch(() => ({}));
+  if(!r.ok){ const e = new Error(j.message || ("GitHub error " + r.status)); e.status = r.status; throw e; }
+  return j;
+}
+const repoPath = p => `/repos/${encodeURIComponent(S.owner)}/${encodeURIComponent(S.repo)}${p}`;
+/* the FULL job list (with source names + waiting posts) is read from GitHub; the public website only has the shown posts */
+async function allJobs(tag){
+  try{ const r = await fetch("https://api.github.com" + repoPath("/contents/jobs.json?ref=" + encodeURIComponent(S.branch)),
+      { cache: "no-store", headers: { "Authorization": "Bearer " + S.token, "Accept": "application/vnd.github.raw+json", "X-GitHub-Api-Version": "2022-11-28" } });
+    if(r.ok) return await r.json(); }catch(e){}
+  try{ const r = await fetch("jobs.json?" + tag + "=" + Date.now(), { cache: "no-store" }); if(r.ok) return await r.json(); }catch(e){}
+  return null;
+}
+async function readFile(path){
+  try{ const j = await gh(repoPath("/contents/" + path + "?ref=" + encodeURIComponent(S.branch))); return { text: b64dec(j.content), sha: j.sha }; }
+  catch(e){ if(e.status === 404) return { text: null, sha: null }; throw e; }
+}
+async function writeFile(path, text, sha, message){
+  const body = { message, content: b64enc(text), branch: S.branch }; if(sha) body.sha = sha;
+  return gh(repoPath("/contents/" + path), { method: "PUT", body: JSON.stringify(body) });
+}
+
+/* ---------------- LOGIN ---------------- */
+(function guessRepo(){
+  const m = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+  if(m){ $("lgOwner").value = m[1]; const seg = location.pathname.split("/").filter(Boolean); if(seg.length > 1) $("lgRepo").value = seg[0]; }
+  $("hdrSite").textContent = (CFG.name || "JobNews");
+})();
+async function login(saved){
+  const owner = (saved ? saved.owner : $("lgOwner").value).trim(), repo = (saved ? saved.repo : $("lgRepo").value).trim();
+  const token = (saved ? saved.token : $("lgToken").value).trim(), gc = (saved ? saved.gc : $("lgGc").value).trim();
+  if(!owner || !repo || !token){ msg("lgMsg", "Please fill GitHub username, repository and key.", "err"); return; }
+  $("loginBtn").disabled = true; msg("lgMsg", "Checking…", "info");
+  Object.assign(S, { owner, repo, token, gc });
+  try{
+    const r = await gh(repoPath(""));
+    if(!r.permissions || !r.permissions.push) throw new Error("This key cannot change this repository. Give it 'Contents: Read and write'.");
+    S.branch = r.default_branch || "main";
+    if(!saved){
+      const data = JSON.stringify({ owner, repo, token, gc });
+      localStorage.removeItem("jn_admin"); sessionStorage.removeItem("jn_admin");
+      ($("lgRemember").checked ? localStorage : sessionStorage).setItem("jn_admin", data);
+      if($("lgNoCount").checked) localStorage.setItem("jn_owner_nocount", "1"); else localStorage.removeItem("jn_owner_nocount");
+    }
+    $("loginBox").classList.add("hide"); $("panel").classList.remove("hide"); $("hdrRight").classList.remove("hide");
+    $("hdrSite").textContent = `${CFG.name || "JobNews"} · ${owner}/${repo}`;
+    loadVisitors(); loadHealth(); loadJobs(); loadSettings(); loadAuto(); loadFake(); loadAcc();
+  }catch(e){
+    msg("lgMsg", "❌ Login failed: " + esc(e.status === 401 ? "the key is wrong or expired" : e.status === 404 ? "repository not found (check username / repository name, and that the key has access to it)" : e.message), "err");
+    if(saved){ localStorage.removeItem("jn_admin"); sessionStorage.removeItem("jn_admin"); }
+  }finally{ $("loginBtn").disabled = false; }
+}
+$("loginBtn").onclick = () => login(null);
+$("lgToken").addEventListener("keydown", e => { if(e.key === "Enter") login(null); });
+$("logoutBtn").onclick = () => { localStorage.removeItem("jn_admin"); sessionStorage.removeItem("jn_admin"); location.reload(); };
+try{ const sv = JSON.parse(localStorage.getItem("jn_admin") || sessionStorage.getItem("jn_admin") || "null"); if(sv) login(sv); }catch(e){}
+
+/* tabs */
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return;
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.id === "t-" + b.dataset.t)); });
+
+/* ---------------- VISITORS (GoatCounter) ---------------- */
+let vRange = "today";
+$("vRange").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; vRange = b.dataset.r;
+  $("vRange").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); loadVisitors(); });
+const PAGE_NAMES = { "/":"Home page", "/index.html":"Home page", "/tools.html":"Photo tools", "/guides.html":"Guides", "/about.html":"About", "/contact.html":"Contact", "/privacy.html":"Privacy" };
+function pageName(p){ const k = "/" + p.replace(/^\/+/, "").replace(new RegExp("^" + S.repo + "/"), ""); return PAGE_NAMES[k] || (k.startsWith("/guide-") ? "Guide: " + k.slice(7).replace(".html", "").replace(/-/g, " ") : k); }
+function listHtml(items, total){
+  if(!items.length) return `<li><span class="as">No data yet</span></li>`;
+  const max = Math.max(...items.map(i => i.count), 1);
+  return items.map(i => `<li><span title="${esc(i.name)}">${esc(i.name)}</span><span class="bar"><i style="width:${(i.count / max * 100).toFixed(0)}%"></i></span><b>${i.count}</b></li>`).join("");
+}
+function deviceGroup(name){ const n = (name || "").toLowerCase(); if(n.includes("phone")) return "phone"; if(n.includes("tablet")) return "tablet"; if(n.includes("computer") || n.includes("monitor") || n.includes("desktop") || n.includes("laptop")) return "pc"; return "other"; }
+async function loadVisitors(){
+  const code = (CFG.goatcounter || "").replace(/[^a-z0-9-]/gi, "");
+  if(!code || !S.gc){
+    $("vBody").classList.add("hide");
+    msg("vMsg", `<b>Visitor counter is not set up yet.</b><br>1. Make a free account at <a href="https://www.goatcounter.com/signup" target="_blank" rel="noopener">goatcounter.com</a> (use your Gmail). Choose a code, e.g. <i>rahuljobs</i>.<br>2. Put that code in <b>Settings → GoatCounter code</b> and save.<br>3. In GoatCounter: your name (top right) → <b>API</b> → create a key with “Read statistics”. Log out here and log in again with that key.<br>Counting starts from then on (old visits cannot be counted).`, "info");
+    return;
+  }
+  $("vBody").classList.remove("hide"); msg("vMsg", "Loading…", "info");
+  const now = new Date(); const end = new Date(Math.ceil(now / 3600e3) * 3600e3);
+  let start;
+  if(vRange === "today"){ const ist = new Date(now.getTime() + 5.5 * 3600e3); ist.setUTCHours(0, 0, 0, 0); start = new Date(Math.floor((ist.getTime() - 5.5 * 3600e3) / 3600e3) * 3600e3); }
+  else start = new Date(Math.floor((now - (+vRange) * 86400e3) / 3600e3) * 3600e3);
+  const iso = d => d.toISOString().replace(/\.\d+Z$/, "Z");
+  const q = `start=${iso(start)}&end=${iso(end)}`;
+  const base = `https://${code}.goatcounter.com/api/v0`;
+  const gcf = async p => { const r = await fetch(base + p, { headers: { "Authorization": "Bearer " + S.gc, "Content-Type": "application/json" } });
+    if(r.status === 429){ await sleep(1200); return gcf(p); }
+    const j = await r.json().catch(() => ({})); if(!r.ok) throw new Error(j.error || ("GoatCounter error " + r.status)); return j; };
+  try{
+    const total = await gcf(`/stats/total?${q}`); await sleep(260);
+    const hits = await gcf(`/stats/hits?${q}&limit=10`); await sleep(260);
+    const sizes = await gcf(`/stats/sizes?${q}&limit=10`); await sleep(260);
+    const systems = await gcf(`/stats/systems?${q}&limit=6`); await sleep(260);
+    const locs = await gcf(`/stats/locations?${q}&limit=8`); await sleep(260);
+    const refs = await gcf(`/stats/toprefs?${q}&limit=8`); await sleep(260);
+    let regions = { stats: [] };
+    const top = (locs.stats || []).find(l => l.id) ; if(top){ regions = await gcf(`/stats/locations/${encodeURIComponent(top.id)}?${q}&limit=10`).catch(() => ({ stats: [] })); }
+
+    $("vTotal").textContent = (total.total == null ? 0 : total.total).toLocaleString("en-IN");
+    const sz = sizes.stats || []; const sum = g => sz.filter(s => deviceGroup(s.name) === g).reduce((a, s) => a + s.count, 0);
+    const all = sz.reduce((a, s) => a + s.count, 0) || 1;
+    $("vPhone").textContent = Math.round((sum("phone") + sum("tablet") * 0.5) / all * 100) + "%";
+    $("vPc").textContent = Math.round((sum("pc") + sum("tablet") * 0.5) / all * 100) + "%";
+    const hl = (hits.hits || []).filter(h => !h.event);
+    $("vTop").textContent = hl[0] ? pageName(hl[0].path) : "–";
+    $("vPages").innerHTML = listHtml(hl.map(h => ({ name: pageName(h.path), count: h.count })));
+    $("vCountries").innerHTML = listHtml((locs.stats || []).map(s => ({ name: s.name || "(unknown)", count: s.count })));
+    $("vRegions").innerHTML = listHtml((regions.stats || []).map(s => ({ name: s.name || "(unknown)", count: s.count })));
+    $("vRefs").innerHTML = listHtml((refs.stats || []).map(s => ({ name: s.name || "Direct / typed / WhatsApp app", count: s.count })));
+    const icon = n => ({ phone:"📱 ", tablet:"📲 ", pc:"💻 " }[deviceGroup(n)] || "");
+    $("vSizes").innerHTML = listHtml(sz.map(s => ({ name: icon(s.name) + (s.name || "(unknown)"), count: s.count })));
+    $("vSystems").innerHTML = listHtml((systems.stats || []).map(s => ({ name: s.name || "(unknown)", count: s.count })));
+    // chart
+    let pts = [], labels = [];
+    const days = total.stats || [];
+    if(vRange === "today"){ const d = days[days.length - 1]; pts = d && d.hourly ? d.hourly : []; labels = pts.map((_, i) => i); $("vChartTitle").textContent = "Visitors per hour (today, UTC hours)"; }
+    else { pts = days.map(d => d.daily || 0); labels = days.map(d => d.day.slice(5)); $("vChartTitle").textContent = "Visitors per day"; }
+    drawChart(pts, labels);
+    msg("vMsg", "");
+  }catch(e){ msg("vMsg", "❌ Could not load visitor numbers: " + esc(e.message) + ". Check the GoatCounter code in Settings and your GoatCounter API key.", "err"); }
+}
+function drawChart(pts, labels){
+  const W = 600, H = 170, n = pts.length || 1, max = Math.max(...pts, 1), bw = W / n;
+  let s = "";
+  pts.forEach((v, i) => { const h = v / max * (H - 30); s += `<rect x="${(i * bw + bw * 0.12).toFixed(1)}" y="${(H - 18 - h).toFixed(1)}" width="${(bw * 0.76).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="#3b82f6"><title>${esc(labels[i])}: ${v}</title></rect>`;
+    if(n <= 31 && (n <= 12 || i % Math.ceil(n / 10) === 0)) s += `<text x="${(i * bw + bw / 2).toFixed(1)}" y="${H - 4}" font-size="10" text-anchor="middle" fill="#64748b">${esc(labels[i])}</text>`; });
+  s += `<text x="4" y="12" font-size="11" fill="#64748b">max ${max}</text>`;
+  $("vChart").innerHTML = s;
+}
+
+/* ---------------- HEALTH ---------------- */
+const LIVE = [ ["Home page", "./", "GET"], ["Photo tools", "tools.html", "GET"], ["Guides", "guides.html", "GET"], ["Settings file", "config.js", "GET"], ["Background-remover AI", "models/modnet.onnx", "HEAD"], ["Job list", "jobs.json", "GET"] ];
+async function liveCheck(){
+  const rows = []; let bad = 0, jobs = null;
+  for(const [name, path, method] of LIVE){
+    const t0 = performance.now(); let ok = false, info = "";
+    try{ const r = await fetch(path + (path.includes("?") ? "&" : "?") + "hc=" + Date.now(), { method, cache: "no-store" });
+      ok = r.ok; info = r.ok ? "OK" : "Error " + r.status;
+      if(ok && path === "jobs.json") jobs = await r.json();
+    }catch(e){ info = "Not reachable"; }
+    if(!ok) bad++;
+    rows.push(`<tr><td>${name}</td><td><span class="pill ${ok ? "ok" : "bad"}">${ok ? "✔ " : "✘ "}${esc(info)}</span></td><td>${Math.round(performance.now() - t0)} ms</td></tr>`);
+  }
+  $("hLive").innerHTML = rows.join("");
+  let stale = false;
+  if(jobs){
+    const age = (Date.now() - new Date(jobs.updatedAt)) / 3600e3; const autoOn = !jobs.auto || (jobs.auto.enabled !== false && jobs.auto.sourcesOn !== 0); stale = autoOn && age > ((jobs.auto && jobs.auto.sourcesOn < 3) ? 24 : 3);
+    $("hJobs").innerHTML = `<b>${(jobs.jobs || []).length}</b> jobs · last updated <b>${ago(jobs.updatedAt)}</b> ${!autoOn ? '<span class="pill">automatic jobs turned OFF by you</span>' : stale ? '<span class="pill bad">auto-update stopped?</span>' : '<span class="pill ok">auto-update working</span>'}<br>Sources working: ${esc((jobs.sources || []).join(", ") || "none")}`;
+  }
+  return { bad, stale };
+}
+async function loadHealth(){
+  $("hNow").disabled = true;
+  const live = await liveCheck().catch(() => ({ bad: 9, stale: false }));
+  let auto = null;
+  try{ const f = await readFile("health.json"); if(f.text) auto = JSON.parse(f.text); }catch(e){}
+  if(auto){
+    $("hAuto").innerHTML = `Status: <span class="pill ${auto.status === "ok" ? "ok" : "bad"}">${esc(auto.status)}</span> since ${esc(fmt(auto.since))}` +
+      (auto.issues && auto.issues.length ? `<ul>${auto.issues.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : "") +
+      (auto.warnings && auto.warnings.length ? `<div>Early warnings:<ul>${auto.warnings.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>` : "");
+  }else $("hAuto").textContent = "No automatic check saved yet (it appears after the first problem, or press “Run full check on GitHub”).";
+  let doc = null;
+  try{ const f = await readFile("doctor.json"); if(f.text) doc = JSON.parse(f.text); }catch(e){}
+  if(doc){
+    const fx = (doc.fixed || []).slice(0, 12), nd = doc.needsOwner || [];
+    $("hDoc").innerHTML = `Last visit: <b>${esc(ago(doc.lastRun))}</b> · ` + (nd.length ? `<span class="pill bad">${nd.length} need you</span>` : '<span class="pill ok">nothing needs you</span>') +
+      (nd.length ? `<ul>${nd.map(x => `<li>⚠️ ${esc(x)}</li>`).join("")}</ul>` : "") +
+      (fx.length ? `<div>Repaired by itself:<ul>${fx.map(x => `<li>✅ ${esc(x.what)} <small>(${esc(ago(x.at))})</small></li>`).join("")}</ul></div>` : "<div>No repairs were needed so far.</div>");
+  }else $("hDoc").textContent = "The auto doctor report appears after the next job update.";
+  let runs = [];
+  try{ runs = (await gh(repoPath("/actions/runs?per_page=12"))).workflow_runs || []; }catch(e){ $("hRuns").innerHTML = `<tr><td colspan="4" class="as">Could not read GitHub runs: ${esc(e.message)} (the key needs “Actions: Read”).</td></tr>`; }
+  if(runs.length) $("hRuns").innerHTML = runs.map(r => { const c = r.status !== "completed" ? ["run", "running…"] : r.conclusion === "success" ? ["ok", "✔ OK"] : r.conclusion === "skipped" || r.conclusion === "cancelled" ? ["gray", r.conclusion] : ["bad", "✘ " + r.conclusion];
+    return `<tr><td>${esc(r.name)}</td><td><span class="pill ${c[0]}">${esc(c[1])}</span></td><td>${esc(ago(r.created_at))}</td><td><a href="${esc(r.html_url)}" target="_blank" rel="noopener">details</a></td></tr>`; }).join("");
+  const lastJobsRun = runs.find(r => /auto-update/i.test(r.name));
+  const st = live.bad >= 3 ? ["down", "🔴", "Website is NOT working from your device"] :
+             live.bad || live.stale || (auto && auto.status !== "ok") || (lastJobsRun && lastJobsRun.conclusion === "failure") ? ["problem", "🟡", "Website works, but something needs attention (see below)"] :
+             ["ok", "🟢", "Everything is working"];
+  $("hStatus").className = "status " + st[0]; $("hStatus").innerHTML = `<span class="dot">${st[1]}</span><span>${st[2]}<br><small style="font-weight:500">checked ${new Date().toLocaleTimeString("en-IN")}</small></span>`;
+  $("hNow").disabled = false;
+}
+$("hNow").onclick = loadHealth;
+async function dispatch(file, label){
+  msg("hMsg", "Starting " + label + "…", "info");
+  try{ await gh(repoPath(`/actions/workflows/${file}/dispatches`), { method: "POST", body: JSON.stringify({ ref: S.branch }) });
+    msg("hMsg", `✅ ${label} started. Results appear in “Recent automatic runs” in 1–3 minutes.`, "ok"); setTimeout(loadHealth, 8000); }
+  catch(e){ msg("hMsg", "❌ " + esc(e.message) + " (the key needs “Actions: Read and write”).", "err"); }
+}
+$("hRunCheck").onclick = () => dispatch("health-check.yml", "Health check");
+$("hRunJobs").onclick = () => dispatch("update-jobs.yml", "Job update");
+
+/* ---------------- MY JOBS (manual_jobs.json) ---------------- */
+let JOBS = [], JSHA = null, editIdx = -1;
+const CATS = { govt:"Govt Job", private:"Private Job", result:"Result", admit:"Admit Card", notify:"Miscellaneous", admission:"Admission", scholarship:"Scholarship",
+  entrance:"Entrance Exam", scheme:"Scheme", examdate:"Exam Date", syllabus:"Syllabus", qpaper:"Question Paper / Answer Key", competitive:"Competitive Exam" };
+async function loadJobs(){
+  try{ const f = await readFile("manual_jobs.json"); JSHA = f.sha; JOBS = f.text ? JSON.parse(f.text) : []; if(!Array.isArray(JOBS)) JOBS = []; renderJobs(); }
+  catch(e){ $("jList").innerHTML = `<span class="msg on err">Could not load your jobs: ${esc(e.message)}</span>`; }
+}
+function renderJobs(){
+  const today = localDay();
+  if(!JOBS.length){ $("jList").innerHTML = "No jobs added yet. Press “Add a new job”."; return; }
+  $("jList").innerHTML = JOBS.map((j, i) => { const exp = j.expires && j.expires < today;
+    return `<div class="job"><div><div class="t">${esc(j.title)}</div><div class="m">${esc(j.org)} · ${esc(j.location || "")} · ${esc(CATS[j.category] || j.category || "")}${j.lastDate && j.lastDate !== "—" ? " · Last date " + esc(j.lastDate) : ""}${j.expires ? " · shown until " + esc(j.expires) : ""} ${exp ? '<span class="pill gray">expired – hidden</span>' : '<span class="pill ok">on website</span>'}</div></div>
+    <div style="white-space:nowrap"><button class="btn alt sm" data-edit="${i}">Edit</button> <button class="btn red sm" data-del="${i}">Delete</button></div></div>`; }).join("");
+}
+$("jList").addEventListener("click", async e => {
+  const ed = e.target.closest("[data-edit]"), del = e.target.closest("[data-del]");
+  if(ed) openForm(+ed.dataset.edit);
+  if(del){ const i = +del.dataset.del; if(!confirm("Delete “" + JOBS[i].title + "” from the website?")) return;
+    const copy = JOBS.slice(); copy.splice(i, 1); await saveJobs(copy, "Admin: delete job"); }
+});
+function openForm(i){
+  editIdx = i; const j = i >= 0 ? JOBS[i] : { location: "Assam", category: "govt" };
+  $("jFormTitle").textContent = i >= 0 ? "Edit job" : "Add job";
+  $("fTitle").value = j.title || ""; $("fOrg").value = j.org || ""; $("fLoc").value = j.location || ""; $("fCat").value = j.category || "govt";
+  $("fPosts").value = j.posts && j.posts !== "—" ? j.posts : ""; $("fLast").value = /^\d{4}-\d{2}-\d{2}$/.test(j.lastDate || "") ? j.lastDate : "";
+  $("fStart").value = /^\d{4}-\d{2}-\d{2}$/.test(j.startDate || "") ? j.startDate : "";
+  $("fExp").value = j.expires || ""; $("fLink").value = j.applyLink || "";
+  $("fDetails").value = Object.entries(j.details || {}).map(([k, v]) => k + ": " + v).join("\n");
+  $("jForm").classList.remove("hide"); $("jForm").scrollIntoView({ behavior: "smooth" }); $("fTitle").focus();
+}
+$("jAdd").onclick = () => openForm(-1);
+$("fCancel").onclick = () => $("jForm").classList.add("hide");
+$("fSave").onclick = async () => {
+  const title = $("fTitle").value.trim(), org = $("fOrg").value.trim(), link = $("fLink").value.trim();
+  if(!title || !org){ alert("Please fill Title and Organisation."); return; }
+  if(!/^https?:\/\/[^\s]+\.[^\s]+/i.test(link)){ alert("Please give a full link starting with https://"); return; }
+  const details = {};
+  $("fDetails").value.split("\n").forEach(line => { const m = line.match(/^\s*([^:]{1,60}):\s*(.+)$/); if(m) details[m[1].trim()] = m[2].trim(); });
+  const last = $("fLast").value, start = $("fStart").value;
+  if(start && last && start > last){ alert("The start date is after the last date – please check the dates in the official notice."); return; }
+  let exp = $("fExp").value;
+  if(!exp){ const d = last ? new Date(last + "T12:00:00") : new Date(); d.setDate(d.getDate() + 30); exp = localDay(d); }
+  const old = editIdx >= 0 ? JOBS[editIdx] : {};
+  const nextId = Math.max(900100, ...JOBS.map(j => +j.id || 0)) + 1;
+  const job = { ...old, id: old.id || nextId, title, org, location: $("fLoc").value.trim() || "All India", posts: $("fPosts").value.trim() || "—",
+    lastDate: last || "—", category: $("fCat").value, posted: old.posted || localDay(), applyLink: link, pinned: true, expires: exp, details };
+  if(start) job.startDate = start; else delete job.startDate;
+  const copy = JOBS.slice(); if(editIdx >= 0) copy[editIdx] = job; else copy.unshift(job);
+  if(await saveJobs(copy, editIdx >= 0 ? "Admin: edit job" : "Admin: add job")) $("jForm").classList.add("hide");
+};
+async function saveJobs(list, message){
+  msg("jMsg", "Saving…", "info"); $("fSave").disabled = true;
+  try{
+    const r = await writeFile("manual_jobs.json", JSON.stringify(list, null, 2) + "\n", JSHA, message);
+    JSHA = r.content.sha; JOBS = list; renderJobs();
+    msg("jMsg", "✅ Saved. The website will show it in about 2–3 minutes.", "ok"); return true;
+  }catch(e){
+    msg("jMsg", "❌ Could not save: " + esc(e.status === 409 ? "the file was changed somewhere else – reloading, please try again" : e.message), "err");
+    if(e.status === 409) loadJobs(); return false;
+  }finally{ $("fSave").disabled = false; }
+}
+
+/* ---------------- SETTINGS (config.js) ---------------- */
+const KEYS = ["name", "siteUrl", "owner", "email", "whatsapp", "telegram", "youtube", "facebook", "adsenseClient", "goatcounter"];
+let CTEXT = null, CSHA = null;
+const fieldId = k => "s" + k[0].toUpperCase() + k.slice(1);
+async function loadSettings(){
+  try{ const f = await readFile("config.js"); CTEXT = f.text; CSHA = f.sha;
+    KEYS.forEach(k => { const m = CTEXT && CTEXT.match(new RegExp("\\b" + k + ":\\s*\"((?:[^\"\\\\]|\\\\.)*)\"")); $(fieldId(k)).value = m ? m[1].replace(/\\"/g, '"').replace(/\\\\/g, "\\") : ""; });
+  }catch(e){ msg("sMsg", "Could not load settings: " + esc(e.message), "err"); }
+}
+$("sSave").onclick = async () => {
+  if(!CTEXT){ msg("sMsg", "Settings file not found in the repository.", "err"); return; }
+  const v = {}; KEYS.forEach(k => v[k] = $(fieldId(k)).value.trim());
+  for(const k of ["whatsapp", "telegram", "youtube", "facebook"]) if(v[k] && !/^https:\/\/\S+$/i.test(v[k])){ msg("sMsg", `“${k}” must be a full link starting with https://`, "err"); return; }
+  v.siteUrl = v.siteUrl.replace(/\/+$/, "");
+  if(v.siteUrl && !/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[\w\-\/]*)?$/i.test(v.siteUrl)){ msg("sMsg", "Website address must look like https://www.yourdomain.in", "err"); return; }
+  if(v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){ msg("sMsg", "E-mail looks wrong.", "err"); return; }
+  if(v.adsenseClient && !/^ca-pub-\d{10,20}$/.test(v.adsenseClient)){ msg("sMsg", "AdSense id must look like ca-pub-1234567890123456", "err"); return; }
+  v.goatcounter = v.goatcounter.replace(/^https?:\/\//, "").replace(/\.goatcounter\.com.*$/, "").replace(/[^a-z0-9-]/gi, "");
+  let text = CTEXT;
+  for(const k of KEYS){
+    const val = v[k].replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/[\r\n]/g, " ");
+    const re = new RegExp("(\\b" + k + ":\\s*)\"(?:[^\"\\\\]|\\\\.)*\"");
+    if(re.test(text)) text = text.replace(re, (_, a) => a + '"' + val + '"');
+    else text = text.replace(/(window\.SITE_CONFIG\s*=\s*\{)/, `$1\n  ${k}: "${val}",`);
+  }
+  if(text === CTEXT){ msg("sMsg", "Nothing changed.", "info"); return; }
+  $("sSave").disabled = true; msg("sMsg", "Saving…", "info");
+  try{ const r = await writeFile("config.js", text, CSHA, "Admin: update settings"); CSHA = r.content.sha; CTEXT = text;
+    Object.assign(CFG, v); msg("sMsg", "✅ Saved. The website updates in about 2 minutes." + (v.goatcounter ? " Visitor counting starts after that." : ""), "ok"); }
+  catch(e){ msg("sMsg", "❌ Could not save: " + esc(e.message), "err"); if(e.status === 409) loadSettings(); }
+  finally{ $("sSave").disabled = false; }
+};
+
+/* ---------------- AUTO-UPDATE SWITCHES (settings.json) ---------------- */
+const BUILTIN_SOURCES = [
+  ["Official websites", "🏛️ Straight from 22 official sites: SLPRB, SEBA/SLRC, APSC, APSC online portal, Gauhati HC, NHM, universities, NIT, IIT, AEGCL, Oil India, NEIGRIHMS, ISRO…"],
+  ["FreeJobAlert", "All-India govt jobs, results, admit cards"],
+  ["Education News", "🎓 Assam / North-East admission, entrance (CEE, PAT, B.Ed CET), counselling, scholarship news"],
+  ["Education News India", "🎓 All-India entrance, admission, syllabus, question paper & answer key news"],
+  ["Scholarship News", "💰 Scholarship news: NSP, INSPIRE, NMMS, PM YASASVI, state scholarships"],
+  ["GK & Exam Preparation", "📚 GK notes and exam preparation guides (Competitive Exam section)"],
+  ["GovtJobsBlog", "All-India govt jobs"],
+  ["AssamJobAlert", "Assam jobs"],
+  ["IndGovtJobs", "All-India govt & PSU jobs"],
+  ["NENow Assam Career", "Assam / North-East jobs"],
+  ["DailyAssamJob", "Assam jobs"],
+  ["GyaanJob", "Assam & all-India jobs"],
+  ["JobAssam", "⭐ Assam jobs, results, admit cards – also the most trusted checker for start & last dates"]
+];
+const CAT_INFO = { govt:"🏛️ Govt jobs", private:"🏢 Private jobs", result:"🏆 Results", admit:"🎫 Admit cards", entrance:"📝 Entrance exams (CEE, NEET, JEE, CUET, TET…)",
+  admission:"🎓 Admissions & counselling", scholarship:"💰 Scholarships", scheme:"🏛️ Scheme news (Orunodoi, Nijut Moina, PM Kisan…)", examdate:"📅 Exam dates / routines",
+  syllabus:"📖 Syllabus & exam pattern", qpaper:"📄 Question papers & answer keys", competitive:"📚 Competitive exam GK / study notes", notify:"📌 Miscellaneous notices (lists, corrigendum, extension…)" };
+let AST = null, ASHA = null, ACOUNT = {}, ACAT = {};
+function stateLbl(id, on){ const e = $(id); e.textContent = on ? "ON" : "OFF"; e.className = "state " + (on ? "on" : "off"); }
+function swRow(key, title, sub, on, extra){
+  return `<div class="sw"><div class="t"><b>${title}</b><span>${sub}</span></div>${extra || ""}<span class="state ${on ? "on" : "off"}">${on ? "ON" : "OFF"}</span><label class="tg"><input type="checkbox" data-k="${esc(key)}" ${on ? "checked" : ""}><i></i></label></div>`;
+}
+async function loadAuto(){
+  try{
+    const f = await readFile("settings.json"); ASHA = f.sha;
+    let st = {}; try{ st = f.text ? JSON.parse(f.text) : {}; }catch(e){ st = {}; }
+    AST = { autoJobs: st.autoJobs !== false, schemeNews: st.schemeNews !== false,
+      categories: Object.assign({}, st.categories || {}), sources: Object.assign({}, st.sources || {}),
+      extraSources: Array.isArray(st.extraSources) ? st.extraSources.filter(x => x && x.name && /^https:\/\//.test(x.url || "")) : [] };
+    try{ const j = await allJobs("admin"); if(j){
+      (j.sources || []).forEach(x => { const m = String(x).match(/^(.*) \((\d+)\)$/); if(m) ACOUNT[m[1]] = +m[2]; });
+      ACAT = {}; (j.jobs || []).forEach(x => { if(x.auto) ACAT[x.category] = (ACAT[x.category] || 0) + 1; }); } }catch(e){}
+    renderAuto();
+  }catch(e){ msg("aMsg", "Could not load the ON/OFF settings: " + esc(e.message), "err"); }
+}
+function renderAuto(){
+  $("aMaster").checked = AST.autoJobs; stateLbl("aMasterState", AST.autoJobs);
+  $("aScheme").checked = AST.schemeNews; stateLbl("aSchemeState", AST.schemeNews);
+  $("aCatCard").classList.toggle("dim", !AST.autoJobs); $("aSrcCard").classList.toggle("dim", !AST.autoJobs);
+  $("aCats").innerHTML = Object.keys(CAT_INFO).map(c => swRow("cat:" + c, CAT_INFO[c], ACAT[c] ? `${ACAT[c]} on the website now` : "none on the website now", AST.categories[c] !== false)).join("");
+  const rows = BUILTIN_SOURCES.map(([n, d]) => swRow("src:" + n, esc(n), esc(d) + (ACOUNT[n] != null ? ` · ${ACOUNT[n]} posts last time` : ""), AST.sources[n] !== false));
+  AST.extraSources.forEach((x, i) => rows.push(swRow("src:" + x.name, esc(x.name) + ' <span class="pill">added by you</span>', esc(x.url) + (ACOUNT[x.name] != null ? ` · ${ACOUNT[x.name]} posts last time` : " · not checked yet"), AST.sources[x.name] !== false,
+    `<button class="btn red sm" data-rm="${i}" title="Remove this source">Remove</button>`)));
+  $("aSrcs").innerHTML = rows.join("");
+}
+$("t-auto").addEventListener("change", e => {
+  const inp = e.target; if(!AST || inp.type !== "checkbox") return;
+  if(inp.id === "aMaster") AST.autoJobs = inp.checked;
+  else if(inp.id === "aScheme") AST.schemeNews = inp.checked;
+  else if(inp.dataset.k){ const [kind, ...rest] = inp.dataset.k.split(":"); const key = rest.join(":");
+    if(kind === "cat") AST.categories[key] = inp.checked; else AST.sources[key] = inp.checked; }
+  renderAuto(); msg("aMsg", "Not saved yet — press <b>💾 Save ON/OFF settings</b> below.", "info");
+});
+$("t-auto").addEventListener("click", e => {
+  const b = e.target.closest("[data-rm]"); if(!b || !AST) return;
+  const x = AST.extraSources[+b.dataset.rm]; if(!x || !confirm(`Remove “${x.name}” from the list?`)) return;
+  AST.extraSources.splice(+b.dataset.rm, 1); delete AST.sources[x.name]; renderAuto();
+  msg("aMsg", "Removed. Not saved yet — press <b>💾 Save ON/OFF settings</b>.", "info");
+});
+$("aAddSrc").onclick = () => {
+  if(!AST) return;
+  const name = $("aNewName").value.trim().replace(/[<>"]/g, ""), url = $("aNewUrl").value.trim();
+  if(!name){ msg("aMsg", "Please give the source a name.", "err"); return; }
+  if(!/^https:\/\/[^\s/]+\.[^\s]+$/i.test(url)){ msg("aMsg", "The RSS link must be a full link starting with https://", "err"); return; }
+  const all = BUILTIN_SOURCES.map(x => x[0].toLowerCase()).concat(AST.extraSources.map(x => x.name.toLowerCase()));
+  if(all.includes(name.toLowerCase())){ msg("aMsg", "A source with this name already exists.", "err"); return; }
+  if(AST.extraSources.some(x => x.url === url)){ msg("aMsg", "This link is already in the list.", "err"); return; }
+  if(AST.extraSources.length >= 15){ msg("aMsg", "You can add up to 15 sources.", "err"); return; }
+  AST.extraSources.push({ name, url }); AST.sources[name] = true;
+  $("aNewName").value = ""; $("aNewUrl").value = ""; renderAuto();
+  msg("aMsg", `Added “${esc(name)}”. Press <b>💾 Save ON/OFF settings</b> to use it. If the link is not a working RSS feed, it will show “not checked yet” / no posts.`, "ok");
+};
+$("aSave").onclick = async () => {
+  if(!AST) return;
+  $("aSave").disabled = true; msg("aMsg", "Saving…", "info");
+  try{
+    await saveSettings({ autoJobs: AST.autoJobs, schemeNews: AST.schemeNews, categories: AST.categories, sources: AST.sources, extraSources: AST.extraSources }, "Admin: auto-update ON/OFF settings");
+    msg("aMsg", "✅ Saved. GitHub is updating the website now — the change shows in about 3–5 minutes.", "ok");
+  }catch(e){
+    msg("aMsg", "❌ Could not save: " + esc(e.status === 409 ? "the file was changed somewhere else – reloading, please try again" : e.message), "err");
+    if(e.status === 409) loadAuto();
+  }finally{ $("aSave").disabled = false; }
+};
+
+/* ---------------- shared: save settings.json without losing other keys ---------------- */
+let SAVING = Promise.resolve();
+function saveSettings(patch, message){
+  const run = SAVING.then(async () => {
+    const f = await readFile("settings.json");
+    let st = {}; try{ st = f.text ? JSON.parse(f.text) : {}; }catch(e){ st = {}; }
+    if(typeof patch === "function") patch(st); else Object.assign(st, patch);
+    st._note = "Website switches. Edit from admin.html (Auto-update / Fake check tabs). true = ON, false = OFF.";
+    const r = await writeFile("settings.json", JSON.stringify(st, null, 2) + "\n", f.sha, message);
+    ASHA = r.content.sha; FST = st; return st;
+  });
+  SAVING = run.catch(() => {});
+  return run;
+}
+
+/* ---------------- FAKE CHECK ---------------- */
+let FST = {}, FLAG = null, FJOBS = [], HIDE_REQ = null;
+{ const m = location.hash.match(/hide=(\d+)/); if(m){ HIDE_REQ = +m[1]; history.replaceState(null, "", location.pathname + location.search); } }
+const idList = (st, k) => (Array.isArray(st[k]) ? st[k] : []).map(Number).filter(Boolean);
+async function loadFake(){
+  try{
+    const [fs, ff] = await Promise.all([readFile("settings.json"), readFile("flagged.json")]);
+    try{ FST = fs.text ? JSON.parse(fs.text) : {}; }catch(e){ FST = {}; }
+    try{ FLAG = ff.text ? JSON.parse(ff.text) : null; }catch(e){ FLAG = null; }
+    try{ const j = await allJobs("fk"); if(j){ FJOBS = (j.jobs || []).filter(x => x.auto); } }catch(e){}
+    renderFake();
+    if(ACC) renderDates();
+    if(HIDE_REQ){ const id = HIDE_REQ; HIDE_REQ = null; document.querySelector('#tabs [data-t="fake"]').click();
+      const j = FJOBS.find(x => +x.id === id); if(j) fkHide(id, j.title); else { $("fkSearch").value = String(id); fkFind(); } }
+  }catch(e){ msg("fkMsg", "Could not load the fake check: " + esc(e.message), "err"); }
+}
+function fkReasons(r){ return (r || []).length ? `<ul>${r.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""; }
+function fkLink(u){ return /^https?:\/\//.test(u || "") ? ` · <a href="${esc(u)}" target="_blank" rel="noopener">open ↗</a>` : ""; }
+function renderFake(){
+  const hidden = idList(FST, "hiddenJobs"), allowed = idList(FST, "allowedJobs");
+  const st = (FLAG && FLAG.stats) || {};
+  [["fkChecked","checked"],["fkVerified","verified"],["fkOk","ok"],["fkCheck","check"],["fkRemoved","removed"]].forEach(([id, k]) => $(id).textContent = st[k] != null ? st[k] : "–");
+  $("fkWhen").innerHTML = FLAG && FLAG.updatedAt ? "Last check: " + esc(ago(FLAG.updatedAt)) : "No check has run yet — it runs with the next job update (every 30 min).";
+  const chk = ((FLAG && FLAG.check) || []).filter(c => !hidden.includes(+c.id) && !allowed.includes(+c.id));
+  $("fkCheckList").innerHTML = chk.length ? chk.map(c => `<div class="fk warn"><div><div class="t">${esc(c.title)}</div><div class="m">${esc(c.source || "")} · score ${esc(c.score)}/100 · #${esc(c.id)}${fkLink(c.link)}</div>${fkReasons(c.reasons)}</div>
+    <div class="b"><button class="btn red sm" data-fkhide="${+c.id}">🗑️ Remove</button><button class="btn green sm" data-fkok="${+c.id}">✅ Genuine</button></div></div>`).join("") : "🎉 Nothing to check right now.";
+  const rem = ((FLAG && FLAG.removed) || []).filter(r => r.job && !allowed.includes(+r.job.id));
+  const pend = hidden.filter(id => !rem.some(r => +r.job.id === id));
+  $("fkRemovedList").innerHTML = (rem.length || pend.length) ? rem.map(r => `<div class="fk gone"><div><div class="t">${esc(r.job.title)}</div><div class="m">${r.by === "owner" ? "Removed by you" : "Removed automatically" + (r.score != null ? " · score " + esc(r.score) + "/100" : "")} · ${esc(ago(r.date))} · #${esc(r.job.id)}${fkLink(r.job.applyLink)}</div>${r.by === "owner" ? "" : fkReasons(r.reasons)}</div>
+    <div class="b"><button class="btn alt sm" data-fkback="${+r.job.id}">↩️ Bring back</button></div></div>`).join("")
+    + pend.map(id => `<div class="fk gone"><div><div class="t">Job #${id}</div><div class="m">Removed by you · leaves the website with the next update</div></div><div class="b"><button class="btn alt sm" data-fkback="${id}">↩️ Bring back</button></div></div>`).join("")
+    : "No removed jobs.";
+  const ad = FST.autoDeleteFake !== false, sm = FST.strictFakeCheck === true;
+  $("fkAuto").checked = ad; stateLbl("fkAutoState", ad); $("fkStrict").checked = sm; stateLbl("fkStrictState", sm);
+  if(document.activeElement !== $("fkWords")) $("fkWords").value = (FST.blockWords || []).join("\n");
+  if(document.activeElement !== $("fkDomains")) $("fkDomains").value = (FST.blockDomains || []).join("\n");
+  fkFind();
+}
+function fkFind(){
+  const q = $("fkSearch").value.trim().toLowerCase(), hidden = idList(FST, "hiddenJobs");
+  if(q.length < 2){ $("fkFound").innerHTML = ""; return; }
+  const words = q.split(/\s+/);
+  const hits = FJOBS.filter(j => String(j.id) === q || words.every(w => (j.title || "").toLowerCase().includes(w) || (j.org || "").toLowerCase().includes(w))).slice(0, 15);
+  $("fkFound").innerHTML = hits.length ? hits.map(j => { const t = j.trust || {}, gone = hidden.includes(+j.id);
+    return `<div class="fk"><div><div class="t">${esc(j.title)}</div><div class="m">${esc(j.source || "")} · ${t.l === "verified" ? "✅ verified" : t.l === "check" ? "⚠️ check" : "🙂 ok"}${t.s != null ? " · score " + esc(t.s) : ""} · #${esc(j.id)}${fkLink(j.applyLink)}</div></div>
+    <div class="b">${gone ? '<span class="pill gray">removing…</span>' : `<button class="btn red sm" data-fkhide="${+j.id}">🗑️ Remove</button>`}</div></div>`; }).join("")
+    : `<p class="help">No automatic job found. (Your own jobs are in “📝 My jobs”.)</p>`;
+}
+$("fkSearch").addEventListener("input", fkFind);
+function fkTitle(id){
+  const j = FJOBS.find(x => +x.id === id) || (((FLAG && FLAG.removed) || []).find(r => r.job && +r.job.id === id) || {}).job || ((FLAG && FLAG.check) || []).find(c => +c.id === id);
+  return j ? j.title : "job #" + id;
+}
+async function fkChange(id, mode){
+  const lbl = { hide: "Removing", ok: "Marking as genuine", back: "Bringing back" }[mode];
+  msg("fkMsg", lbl + "…", "info");
+  try{
+    await saveSettings(st => {
+      const h = new Set(idList(st, "hiddenJobs")), a = new Set(idList(st, "allowedJobs"));
+      if(mode === "hide"){ h.add(id); a.delete(id); } else { h.delete(id); a.add(id); }
+      st.hiddenJobs = [...h].slice(-500); st.allowedJobs = [...a].slice(-500);
+    }, `Admin: ${mode === "hide" ? "remove" : mode === "ok" ? "mark genuine" : "bring back"} job ${id}`);
+    renderFake();
+    msg("fkMsg", `✅ Done: “${esc(fkTitle(id))}” ${mode === "hide" ? "will disappear" : "will show normally"} on the website in about 3–5 minutes.`, "ok");
+  }catch(e){ msg("fkMsg", "❌ Could not save: " + esc(e.message), "err"); }
+}
+function fkHide(id, title){ if(confirm(`Remove this job from the website?\n\n${title || fkTitle(id)}`)) fkChange(id, "hide"); }
+$("t-fake").addEventListener("click", e => {
+  const h = e.target.closest("[data-fkhide]"), o = e.target.closest("[data-fkok]"), b = e.target.closest("[data-fkback]");
+  if(h) fkHide(+h.dataset.fkhide);
+  if(o) fkChange(+o.dataset.fkok, "ok");
+  if(b) fkChange(+b.dataset.fkback, "back");
+});
+/* ---------------- ACCURACY CHECK ---------------- */
+let ACC = null;
+async function loadAcc(){
+  try{
+    const f = await readFile("quality.json");
+    try{ ACC = f.text ? JSON.parse(f.text) : null; }catch(e){ ACC = null; }
+    renderAcc();
+  }catch(e){ msg("acMsg", "Could not load the accuracy check: " + esc(e.message), "err"); }
+}
+function renderAcc(){
+  const st = (ACC && ACC.stats) || {}, allowed = idList(FST, "allowedJobs");
+  [["acChecked","checked"],["acFixed","fixed"],["acHidden","hidden"],["acLinks","linksOk"],["acOwn","own"]].forEach(([id, k]) => $(id).textContent = st[k] != null ? st[k] : "–");
+  $("acWhen").innerHTML = ACC && ACC.checkedAt ? "Last saved result: " + esc(ago(ACC.checkedAt)) + " · runs again with every update (every 30 min)." : "No check has run yet — it runs with the next job update (every 30 min).";
+  if(ACC && ACC.otherStateLeftOut != null) $("acWhen").innerHTML += `<br>🏛️ Assam + Central Govt only: <b>${+ACC.otherStateLeftOut}</b> other-state posts left out this run.`;
+  const ind = ACC && ACC.india;
+  if(ind){ const ok = ind.helperAge != null && ind.helperAge < 7;
+    $("acWhen").innerHTML += `<br>🌏 Blocked official websites: <b>${ind.want || 0}</b> pages need a computer in India · India helper: ` +
+      (ind.helperAge == null ? "<b>not set up yet</b> (see INDIA_HELPER_GUIDE)" : (ok ? `✅ working (last upload ${(+ind.helperAge).toFixed(1)} h ago, ${ind.helperPages} pages)` : `⚠️ stopped – last upload ${(+ind.helperAge).toFixed(0)} h ago`)) +
+      ` · read from India this run: ${(ind.helper || 0) + (ind.proxy || 0)}`; }
+  const own = (ACC && ACC.own) || [];
+  $("acBadge").textContent = own.length; $("acBadge").classList.toggle("hide", !own.length);
+  $("acOwnList").innerHTML = own.length ? own.map(x => `<div class="fk warn"><div><div class="t">${esc(x.title)}</div><div class="m">${esc(x.why)}${fkLink(x.link)}</div></div></div>`).join("") : "🎉 No mistakes found in your posts.";
+  const hid = ((ACC && ACC.hidden) || []).filter(x => !allowed.includes(+x.id));
+  $("acHiddenList").innerHTML = hid.length ? hid.map(x => `<div class="fk gone"><div><div class="t">${esc(x.title)}</div><div class="m">${esc(x.why)} · ${esc(x.source || "")} · #${esc(x.id)}${fkLink(x.link)}</div></div>
+    <div class="b"><button class="btn alt sm" data-acok="${+x.id}">↩️ It is correct</button></div></div>`).join("") : "Nothing taken off.";
+  const held = ((ACC && ACC.held) || []).filter(x => !allowed.includes(+x.id));
+  $("acHeldList").innerHTML = held.length ? held.map(x => `<div class="fk warn"><div><div class="t">${esc(x.title)}</div><div class="m">${esc(x.why)}${x.start ? " · Start " + esc(x.start) : ""}${x.last ? " · Last " + esc(x.last) : ""} · #${esc(x.id)}${fkLink(x.link)}</div></div>
+    <div class="b"><button class="btn alt sm" data-acok="${+x.id}">✅ Show it</button></div></div>`).join("") : "✅ Nothing waiting – every job on the website is confirmed.";
+  const w = (ACC && ACC.warnings) || [];
+  $("acWarnList").innerHTML = w.length ? w.map(x => `<div class="fk warn"><div><div class="t">${esc(x.why)}</div><div class="m">Please tell the website builder, or change the link in index.html${fkLink(x.link)}</div></div></div>`).join("") : "✅ All official links on the home page open.";
+  renderDates();
+  const fx = (ACC && ACC.fixed) || [];
+  $("acFixedList").innerHTML = fx.length ? fx.map(x => `<div class="fk"><div><div class="t">${esc(x.title)}</div><div class="m">${esc(x.why)}</div></div></div>`).join("") : "<p class='help'>Nothing needed correcting.</p>";
+}
+$("t-acc").addEventListener("click", async e => {
+  const b = e.target.closest("[data-acok]"); if(!b) return;
+  const id = +b.dataset.acok;
+  msg("acMsg", "Saving…", "info");
+  try{
+    await saveSettings(st => { const a = new Set(idList(st, "allowedJobs")), h = new Set(idList(st, "hiddenJobs")); a.add(id); h.delete(id); st.allowedJobs = [...a].slice(-500); st.hiddenJobs = [...h].slice(-500); }, `Admin: accuracy – post ${id} is correct`);
+    FST.allowedJobs = [...new Set([...idList(FST, "allowedJobs"), id])];
+    renderAcc();
+    msg("acMsg", "✅ Done: the post comes back on the website in about 3–5 minutes.", "ok");
+  }catch(err){ msg("acMsg", "❌ Could not save: " + esc(err.message), "err"); }
+});
+/* ---------------- DATE CHECK ---------------- */
+const isoOk = v => /^\d{4}-\d{2}-\d{2}$/.test(v || "");
+function niceD(iso){ try{ return new Date(iso + "T00:00:00").toLocaleDateString("en-IN", {day:"numeric", month:"short", year:"numeric"}); }catch(e){ return iso; } }
+function renderDates(){
+  const st = (ACC && ACC.stats) || {}, fixes = (FST && typeof FST.dateFix === "object" && FST.dateFix) || {};
+  const issues = ((ACC && ACC.dateIssues) || []).filter(x => !fixes[String(x.id)]);
+  $("dtChecked").textContent = ACC && ACC.dateChecked != null ? ACC.dateChecked : "–";
+  $("dtOk").textContent = ACC && ACC.dateOk != null ? ACC.dateOk : "–";
+  $("dtBad").textContent = issues.length;
+  $("dtFixedN").textContent = ((ACC && ACC.dateFixed) || []).length;
+  $("dtOff").textContent = ACC && ACC.dateOfficial != null ? ACC.dateOfficial : "–";
+  $("dtMatch").textContent = ACC && ACC.dateMatched != null ? ACC.dateMatched : "–";
+  $("dtSOff").textContent = ACC && ACC.startOfficial != null ? (+ACC.startOfficial + +(ACC.startMatched || 0)) : "–";
+  $("dtBadge").textContent = issues.length; $("dtBadge").classList.toggle("hide", !issues.length);
+  $("dtWhen").innerHTML = ACC && ACC.dateAt ? "Last date check: " + esc(ago(ACC.dateAt)) + " · runs again with every update (every 30 min)." : "The date check runs with the next job update (every 30 min).";
+  const dp = ACC && ACC.deep;
+  if(dp && dp.deepOpen != null) $("dtWhen").innerHTML += `<br>🔬 Deep check (inside every post, PDFs to the last page): <b>${+dp.deepOpen - +(dp.deepBehind || 0)} of ${+dp.deepOpen}</b> open posts fully checked · this run ${+(dp.deepDone || 0)} searched, ${Math.max(0, +(dp.deepDue || 0) - +(dp.deepDone || 0))} left for the next runs` + (dp.deepBehind ? " ⏳" : " ✅");
+  $("dtList").innerHTML = issues.length ? issues.map(x => {
+    const alt = (x.alt || []).filter(isoOk);
+    const btns = alt.map(d => `<button class="btn alt sm" data-dtuse="${+x.id}" data-d="${esc(d)}">✔ Last date is ${esc(niceD(d))}</button>`).join(" ")
+      + " " + (x.salt || []).filter(isoOk).map(d => `<button class="btn alt sm" data-dtstart="${+x.id}" data-d="${esc(d)}">🟢 Start is ${esc(niceD(d))}</button>`).join(" ");
+    return `<div class="fk warn" data-dtrow="${+x.id}"><div><div class="t">${esc(x.title)}</div>
+      <div class="m">⚠️ ${esc(x.why)}${x.wit ? `<br>🔎 Second opinion: ${esc(x.wit)}` : ""}${x.own ? " · (your own post – fix it in “📝 My jobs”)" : ""}${fkLink(x.link)}${x.page && x.page !== x.link ? ` · <a href="${esc(x.page)}" target="_blank" rel="noopener">notice page ↗</a>` : ""}</div>
+      ${x.own ? "" : `<div class="m" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">${btns}
+        <label>Start <input type="date" data-dts value="${esc(isoOk(x.start) ? x.start : "")}"></label>
+        <label>Last date <input type="date" data-dtl value="${esc(isoOk(x.last) ? x.last : "")}"></label>
+        <button class="btn sm" data-dtsave="${+x.id}">💾 Save</button></div>`}</div></div>`;
+  }).join("") : "🎉 All last dates are confirmed. Nothing to check.";
+  const own = Object.entries(fixes);
+  $("dtOwn").innerHTML = own.length ? own.map(([id, f]) => `<div class="fk"><div><div class="t">#${esc(id)}${f.title ? " – " + esc(f.title) : ""}</div>
+      <div class="m">${f.start ? "Start " + esc(niceD(f.start)) + " · " : ""}Last date ${esc(isoOk(f.last) ? niceD(f.last) : "—")}</div></div>
+      <div class="b"><button class="btn alt sm" data-dtdel="${esc(id)}">↩️ Remove (use automatic date)</button></div></div>`).join("") : "<p class='help'>You have not set any date yourself.</p>";
+  const fx = (ACC && ACC.dateFixed) || [];
+  $("dtFixedList").innerHTML = fx.length ? fx.map(x => `<div class="fk"><div><div class="t">${esc(x.title)}</div><div class="m">${esc(x.why)}</div></div></div>`).join("") : "<p class='help'>Nothing needed correcting.</p>";
+}
+async function dtSave(id, start, last, title){
+  if(!isoOk(last)){ msg("dtMsg", "❌ Please choose the last date.", "err"); return; }
+  if(start && isoOk(start) && start > last){ msg("dtMsg", "❌ The start date is after the last date – please check.", "err"); return; }
+  msg("dtMsg", "Saving…", "info");
+  try{
+    await saveSettings(st => { const f = (st.dateFix && typeof st.dateFix === "object") ? st.dateFix : {}; f[String(id)] = { start: isoOk(start) ? start : "", last, title: (title || "").slice(0, 90), at: localDay() }; st.dateFix = f; }, `Admin: dates for post ${id}`);
+    renderDates();
+    msg("dtMsg", "✅ Saved. The website shows the new date with ✔ in about 3–5 minutes.", "ok");
+  }catch(e){ msg("dtMsg", "❌ Could not save: " + esc(e.message), "err"); }
+}
+$("t-dates").addEventListener("click", async e => {
+  const st0 = e.target.closest("[data-dtstart]");
+  if(st0){ const row = st0.closest("[data-dtrow]"); const l0 = row && row.querySelector("[data-dtl]"); await dtSave(+st0.dataset.dtstart, st0.dataset.d, l0 ? l0.value : "", (((ACC && ACC.dateIssues) || []).find(x => +x.id === +st0.dataset.dtstart) || {}).title || ""); return; }
+  const u = e.target.closest("[data-dtuse]"), sv = e.target.closest("[data-dtsave]"), del = e.target.closest("[data-dtdel]");
+  const titleOf = id => (((ACC && ACC.dateIssues) || []).find(x => +x.id === +id) || {}).title || "";
+  if(u){ const row = u.closest("[data-dtrow]"); const s0 = row && row.querySelector("[data-dts]"); await dtSave(+u.dataset.dtuse, s0 ? s0.value : "", u.dataset.d, titleOf(u.dataset.dtuse)); }
+  if(sv){ const row = sv.closest("[data-dtrow]"); await dtSave(+sv.dataset.dtsave, row.querySelector("[data-dts]").value, row.querySelector("[data-dtl]").value, titleOf(sv.dataset.dtsave)); }
+  if(del){
+    msg("dtMsg", "Saving…", "info");
+    try{ await saveSettings(st => { if(st.dateFix && typeof st.dateFix === "object") delete st.dateFix[del.dataset.dtdel]; }, `Admin: dates for post ${del.dataset.dtdel} back to automatic`); renderDates(); msg("dtMsg", "✅ Done – the automatic date is used again from the next update.", "ok"); }
+    catch(err){ msg("dtMsg", "❌ Could not save: " + esc(err.message), "err"); }
+  }
+});
+$("t-fake").addEventListener("change", e => {
+  if(e.target.id === "fkAuto") stateLbl("fkAutoState", e.target.checked);
+  if(e.target.id === "fkStrict") stateLbl("fkStrictState", e.target.checked);
+});
+$("fkSave").onclick = async () => {
+  const lines = id => [...new Set($(id).value.split("\n").map(x => x.trim()).filter(x => x.length >= 3))].slice(0, 200);
+  const doms = lines("fkDomains").map(d => d.toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0]).filter(d => d.includes("."));
+  $("fkSave").disabled = true; msg("fkMsg", "Saving…", "info");
+  try{
+    await saveSettings({ autoDeleteFake: $("fkAuto").checked, strictFakeCheck: $("fkStrict").checked, blockWords: lines("fkWords"), blockDomains: [...new Set(doms)] }, "Admin: fake check settings");
+    renderFake(); msg("fkMsg", "✅ Saved. The website updates in about 3–5 minutes.", "ok");
+  }catch(e){ msg("fkMsg", "❌ Could not save: " + esc(e.message), "err"); }
+  finally{ $("fkSave").disabled = false; }
+};
+</script>
+</body>
+</html>

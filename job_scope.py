@@ -1,0 +1,142 @@
+"""
+Which posts belong on JobNews (owner's rule, 29 Nov 2026):
+    ✔ Assam  – every Assam post (state govt, central offices in Assam, private, results, admit cards …)
+    ✔ Central Government – all India (SSC, UPSC, Railways, Banks, Defence, CAPF, PSUs, AIIMS/IIT/NIT,
+      central universities, CSIR/ICAR/DRDO/ISRO, KVS/NVS, NTA exams …) – wherever in India the office is
+    ✖ other states' own jobs/exams (state PSCs, state police, state boards, district courts, state
+      universities, state health missions, municipal corporations …)
+
+classify(job) -> "assam" | "central" | "other"
+Owner's own posts are never touched (update_jobs only calls this for automatic posts).
+"""
+import re
+
+# ---------------------------------------------------------------- central government bodies
+_C = r"""
+ ssc | staff\ selection\ commission | upsc | union\ public\ service | ibps | rrb | rrc | railway | railways | metro\ rail\ corporation\ \(central\)
+ | indian\ army | indian\ navy | indian\ air\ force | air\ force | iaf | coast\ guard | agniveer | agnipath | territorial\ army | sainik\ school
+ | assam\ rifles | crpf | bsf | cisf | itbp | ssb | sashastra\ seema | nsg | capf | intelligence\ bureau | \bib\b\ acio | cbi | nia | ncb | bro | border\ roads | mes
+ | defence | ministry\ of | government\ of\ india | govt\.?\ of\ india | central\ govt | central\ government | union\ territory\ of\ ladakh\ \(mha\)
+ | aiims | all\ india\ institute | jipmer | pgimer | nimhans | neigrihms | rims\ imphal | esic | cghs | safdarjung | ram\ manohar\ lohia | rml\ hospital
+ | lady\ hardinge | kalawati | ccras | ccrh | ccrum | ccryn | aiia | icmr | nihfw | ayush\ ministry
+ | central\ agricultural\ university | cau | central\ institute | iit | iiit(?=.{0,40}(ministry|moe|central)) | indian\ institute\ of | nit | national\ institute\ of | manit | mnnit | vnit | svnit | mnit | nitk | iiser | iisc | iim | niser
+ | iiest | nift | nielit | c-?dac | spa | central\ university | central\ univ | nalanda\ university | pondicherry\ university | university\ of\ allahabad
+ | allahabad\ university | banaras\ hindu | \bbhu\b | aligarh\ muslim | \bamu\b | jnu | jawaharlal\ nehru\ university | jamia\ millia | university\ of\ delhi
+ | delhi\ university | \bdu\b | university\ of\ hyderabad | visva[-\ ]?bharati | tezpur\ university | nehu | north[-\ ]eastern\ hill | manipur\ university
+ | mizoram\ university | nagaland\ university | tripura\ university | sikkim\ university | rajiv\ gandhi\ university | ignou | efl\ university | manuu
+ | tiss | tata\ institute | kvs | kendriya\ vidyalaya | nvs | navodaya | cbse | ncert | ugc | aicte | nta | national\ testing | ctet | nios | ncs\ portal
+ | csir | icar | drdo | isro | barc | bhabha | dae | tmc | tata\ memorial | hbch | hbchrc | homi\ bhabha | tifr | igcar | npcil | rrcat | vecc | iuac | aries | prl | ipr
+ | nrsc | sac | ursc | lpsc | vssc | shar | sdsc | nipgr | nii | niper | nipgr | icfre | bsi | zsi | gsi | geological\ survey | survey\ of\ india | imd
+ | archaeological\ survey | cgwb | cpwd | ncdc | nccs | ncl | semi-?conductor\ laboratory | scl | ccmb | cdri | nbri | iitr | ncl\ pune
+ | bel | bharat\ electronics | beml | bhel | hal | hindustan\ aeronautics | bdl | bharat\ dynamics | midhani | avnl | yantra\ india | munitions\ india
+ | ordnance | gun\ carriage | nmdc | sjvn | nhpc | ntpc | ongc | iocl | indian\ oil | gail | bpcl | hpcl | oil\ india | nrl | numaligarh | coal\ india | \bcil\b
+ | secl | mcl | ccl | bccl | wcl | ecl | nlc | neyveli | sail | steel\ authority | rinl | nalco | hindustan\ copper | moil | dvc | damodar\ valley
+ | bbmb | bhakra\ beas | power\ grid | powergrid | pgcil | rec\ limited | pfc | ireda | thdc | neepco | nhidcl | nhai | nbcc | eil | engineers\ india | hudco
+ | ircon | rites | rvnl | irctc | concor | aai | airports\ authority | air\ india | aiahl | pawan\ hans | cochin\ shipyard | grse | mazagon | \bmdl\b | goa\ shipyard
+ | hindustan\ shipyard | port\ authority | port\ trust | shipping\ corporation | bsnl | mtnl | ecil | itl | hll | bis | bureau\ of\ indian\ standards
+ | fci | food\ corporation\ of\ india | cwc | central\ warehousing | lic | gic | new\ india\ assurance | niacl | uiic | united\ india\ insurance
+ | oriental\ insurance | national\ insurance | nabard | sidbi | exim\ bank | rbi | reserve\ bank | sebi | irdai | pfrda | ippb | india\ post | postal
+ | sbi | state\ bank\ of\ india | pnb | punjab\ national | bank\ of\ baroda | bob | canara\ bank | union\ bank | indian\ bank | iob | indian\ overseas
+ | uco\ bank | bank\ of\ india | central\ bank | bank\ of\ maharashtra | punjab\ (&|and)\ sind | idbi | epfo | kvic | coconut\ development\ board
+ | coffee\ board | tea\ board | rubber\ board | spices\ board | tobacco\ board | mpeda | apeda | nddb | cotton\ corporation | jute\ corporation
+ | andrew\ yule | bridge\ (&|and)\ roof | hpcl | mecon | kiocl | hindustan\ salts | nfl | national\ fertilizers | rcf | brahmaputra\ valley\ fertilizer | bvfcl
+ | hindustan\ urvarak | nfdc | prasar\ bharati | doordarshan | all\ india\ radio | nhm\ central | supreme\ court | election\ commission | cag | comptroller
+ | cbic | cbdt | income\ tax | customs | gst | cgst | central\ excise | dgft | dgqa | mha | nhrc | lok\ sabha | rajya\ sabha | parliament
+ | nhsrcl | dfccil | nfr | northeast\ frontier\ railway | n\.?f\.?\ railway | nf\ railway | gate | cuet | jee | neet | ugc[-\ ]net | csir[-\ ]net | clat| cat\ 202\d
+"""
+CENTRAL = re.compile(r"\b(?:" + re.sub(r"\s*\|\s*", "|", _C.strip().replace("\n", " ")) + r")\b", re.I)
+
+# ---------------------------------------------------------------- other states' own bodies (location says "All India" by mistake)
+OTHER_STATE = re.compile(r"""\b(?:
+ hpsc|hssc|rpsc|rsmssb|rssb|uksssc|ukpsc|ossc|osssc|opsc|jpsc|jssc|cgpsc|vyapam|mppsc|mpesb|gpsc|gsssb|psssb|ppsc|hppsc|hprca|jkssb|jkpsc
+ |appsc|tspsc|tgpsc|kea|kpsc|kerala\ psc|tnpsc|tnusrb|trb|wbssc|wbpsc|wbp|wbjee|bssc|bpssc|bpsc|csbc|uppsc|upprpb|upsssc|dsssb|tpsc|mpsc|bsem|mbose
+ |nbse|msbshse|wbbse|wbchse|pseb|hbse|jac|cgbse|mpbse|gseb|kseab|rbse|bseb|upmsp|bse\ odisha|mht\ cet|kcet|ap\ eamcet|ts\ eamcet|ojee|bcece|upcet
+ |zila\ panchayat|gram\ panchayat|panchayat\ secretary|district\ court|family\ court|civil\ court|municipal\ corporation|nagar\ nigam|zilla\ parishad
+ |state\ health\ society|govt\.?\ medical\ college|government\ medical\ college|medical\ college|govt\.?\ iti|government\ (?:industrial\ training|iti)
+ |directorate\ of|district|medical\ university|technological\ university|agricultural\ university|krishi\ vidyapeeth|vishwavidyalaya
+ |nhm\ (?!assam)[a-z]+|(?<!gauhati\ )high\ court(?!.{0,20}gauhati)|state\ university|police\ (?:constable|si|sub[-\ ]inspector)(?!.{0,30}assam)
+)\b""".replace("\n", ""), re.I | re.X)
+
+ASSAM = re.compile(r"\b(assam|guwahati|gauhati|dispur|dibrugarh|silchar|jorhat|tezpur|nagaon|kokrajhar|bodoland|btc|btr|dima hasao|haflong|karbi|"
+                   r"diphu|tinsukia|sivasagar|golaghat|barpeta|nalbari|bongaigaon|dhubri|goalpara|karimganj|sribhumi|hailakandi|cachar|dhemaji|"
+                   r"majuli|morigaon|hojai|kamrup|darrang|udalguri|baksa|chirang|biswanath|sonitpur|charaideo|digboi|duliajan|numaligarh|apsc|"
+                   r"slprb|slrc|adre|seba|asseb|ahsec|ssuhs|apdcl|aegcl|apgcl|kkhsou|astu|nlujaa|lakhimpur)\b", re.I)
+
+# state names (any "location" that is one of these, except Assam, is another state)
+NOT_STATES = {"", "All India", "India", "Assam", "Online", "See notification"}
+
+
+STATE_NAMES = ["Andhra Pradesh", "Arunachal Pradesh", "Bihar", "Chhattisgarh", "Goa", "Gujarat", "Haryana", "Himachal Pradesh",
+               "Jharkhand", "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland",
+               "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand",
+               "West Bengal", "Delhi", "Jammu", "Kashmir", "Ladakh", "Puducherry", "Chandigarh", "Andaman", "Lakshadweep",
+               "Kolkata", "Chennai", "Mumbai", "Bengaluru", "Bangalore", "Hyderabad", "Lucknow", "Patna", "Bhopal", "Jaipur",
+               "Bhubaneswar", "Ranchi", "Raipur", "Thiruvananthapuram", "Kochi", "Kakinada", "Visakhapatnam", "Imphal", "Shillong"]
+STATE_TEXT = re.compile(r"\b(" + "|".join(re.escape(x) for x in STATE_NAMES) + r")\b", re.I)
+# state government web addresses: prd.kerala.gov.in, tn.gov.in, wb.gov.in, xyz.up.nic.in …
+STATE_HOST = re.compile(r"(^|\.)(kerala|tn|tamilnadu|ap|aponline|telangana|ts|wb|wbgov|up|upsdc|mp|mponline|bihar|odisha|orissa|rajasthan|"
+                        r"gujarat|maharashtra|mahaonline|karnataka|kar|punjab|haryana|hp|himachal|jk|jkgad|delhi|cg|chhattisgarh|jharkhand|"
+                        r"goa|uk|uttarakhand|manipur|meghalaya|mizoram|nagaland|tripura|arunachal|sikkim|puducherry|py|chd|ladakh)\.(gov|nic)\.in$", re.I)
+
+
+def _host(u):
+    m = re.match(r"(?:https?://)?([^/:?#\s]+)", (u or "").strip(), re.I)
+    return (m.group(1) if m else "").lower().removeprefix("www.")
+
+
+def classify(job):
+    title = job.get("title") or ""
+    org = job.get("org") or ""
+    loc = (job.get("location") or "").strip()
+    text = f"{title} {org}"
+    if loc == "Assam" or ASSAM.search(text):
+        return "assam"
+    # a state body named in the title wins over a central-looking word ("BPSC ... Railway Hospital")
+    other = OTHER_STATE.search(title)
+    central = CENTRAL.search(text)
+    if central and not (other and other.start() < central.start()):
+        return "central"
+    if other:
+        return "other"
+    if loc in NOT_STATES:
+        # nothing in the title says central or state: look at the official web address and the summary
+        det = job.get("details") if isinstance(job.get("details"), dict) else {}
+        hosts = [_host(job.get("off")), _host(job.get("applyLink")), _host(det.get("Official Website"))]
+        if any(h and STATE_HOST.search(h) for h in hosts):
+            return "other"
+        summ = f"{det.get('Summary', '')}"
+        if OTHER_STATE.search(summ) or (STATE_TEXT.search(summ) and not CENTRAL.search(summ)):
+            return "other"
+        return "central"           # national posts (All India exams, scholarships, NCS …)
+    return "other"                 # a post of another state with no central body in it
+
+
+LAST_LEFT_OUT = None
+
+
+def apply(jobs, log=print, again=False):
+    """Drops automatic posts of other states (Assam + Central Government only). Marks central posts."""
+    keep, dropped = [], []
+    for j in jobs:
+        if not j.get("auto"):
+            keep.append(j)
+            continue
+        s = classify(j)
+        if s == "other":
+            dropped.append(j)
+            continue
+        if s == "central":
+            j["scope"] = "central"
+        else:
+            j.pop("scope", None)
+        keep.append(j)
+    global LAST_LEFT_OUT
+    LAST_LEFT_OUT = (LAST_LEFT_OUT or 0) + len(dropped) if again else len(dropped)
+    if again:
+        if dropped and log:
+            log(f"Assam + Central Govt only (2nd check after the location fix): {len(dropped)} more other-state posts left out")
+        return keep, dropped
+    if log:
+        n_c = sum(1 for j in keep if j.get("scope") == "central")
+        log(f"Assam + Central Govt only: {len(dropped)} other-state posts left out · {n_c} central govt (all India) posts kept")
+    return keep, dropped

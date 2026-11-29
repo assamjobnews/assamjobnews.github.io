@@ -1,0 +1,51 @@
+# Checks your live website every 30 minutes.
+# If something is wrong, this run FAILS and GitHub e-mails you (to your GitHub e-mail / Gmail).
+# While the problem continues you get a reminder every 6 hours (not every 30 minutes).
+#
+# Optional settings (repo Settings → Secrets and variables → Actions):
+#   Variables:  SITE_URL   your address if you add your own domain, e.g. https://assamjobnews.in/
+#               ALERT_TO   another e-mail to receive alerts (only with the Gmail secrets below)
+#   Secrets:    GMAIL_USER and GMAIL_APP_PASSWORD  → detailed e-mails + a "website is back" e-mail
+name: Website health check
+
+on:
+  schedule:
+    - cron: "15,45 * * * *"     # every 30 minutes (between the job updates)
+  workflow_dispatch:            # "Run workflow" button = check now
+
+permissions:
+  contents: write
+
+concurrency:
+  group: health-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the live website
+        id: hc
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          ALERT_TO: ${{ vars.ALERT_TO }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: python3 health_check.py
+      - name: Save status for the owner panel
+        if: steps.hc.outputs.changed == 'true'
+        run: |
+          git config user.name "jobnews-bot"
+          git config user.email "jobnews-bot@users.noreply.github.com"
+          git add health.json
+          git commit -m "Health: ${{ steps.hc.outputs.status }} [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+      - name: "🚨 WEBSITE PROBLEM — open this run to see what is wrong"
+        if: steps.hc.outputs.alert == 'true'
+        env:
+          ISSUES: ${{ steps.hc.outputs.issues }}
+        run: |
+          echo "::error title=Website problem::$ISSUES"
+          exit 1

@@ -1,0 +1,39 @@
+# Cache + security headers for Cloudflare (Workers static assets / Pages) and Netlify
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+/
+  Cache-Control: no-cache
+
+/index.html
+  Cache-Control: no-cache
+
+/jobs.json
+  Cache-Control: public, max-age=60, stale-while-revalidate=600
+
+/logos/*
+  Cache-Control: public, max-age=604800
+
+/models/*
+  Cache-Control: public, max-age=2592000, immutable
+
+/tools.html
+  Cache-Control: no-cache
+
+/*.html
+  Cache-Control: no-cache
+
+/config.js
+  Cache-Control: no-cache
+
+/sw.js
+  Cache-Control: no-cache
+
+/sitemap.xml
+  Cache-Control: public, max-age=3600
+
+/admin.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store

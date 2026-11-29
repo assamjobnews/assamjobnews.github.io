@@ -1,0 +1,10 @@
+// Cloudflare Workers "static assets" site — free and unlimited requests for static files.
+// The GitHub workflow copies the public files into ./public and runs `wrangler deploy`.
+{
+  "name": "jobnews",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}

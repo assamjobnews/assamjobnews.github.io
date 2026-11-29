@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="config.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png"><meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="JobNews"><meta name="mobile-web-app-capable" content="yes"><meta property="og:image" content="og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b3a6b">
+<title>Free Photo Tools — Remove Background, Resize, Reduce KB, Exam Photo & Signature | JobNews</title>
+<meta name="description" content="Free online photo tools: remove background in seconds, resize image in pixel/cm/inch, reduce photo to 20KB/50KB/100KB, SSC/UPSC/IBPS/NEET photo & signature resizer, crop and convert. Works on your phone, 100% private." />
+<style>
+  :root{--blue:#1b3a6b;--blue-dark:#12294d;--accent:#f59e0b;--bg:#f4f6fb;--card:#fff;--text:#1f2937;--muted:#6b7280;--border:#e5e7eb;--green:#059669;--red:#e5322d;--brand:#4f46e5}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+  button{font:inherit;cursor:pointer}
+  input,select{font:inherit}
+  /* header */
+  header.site{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:12px}
+  .logo{display:flex;align-items:center;gap:10px;font-size:1.4rem;font-weight:800;color:var(--blue)}
+  .logo .icon{width:38px;height:38px;background:var(--blue);border-radius:10px;display:flex;align-items:center;justify-content:center}
+  .logo em{font-style:normal;color:var(--accent)}
+  .hnav{display:flex;gap:4px;flex-wrap:wrap}
+  .hnav a{padding:7px 12px;border-radius:8px;font-weight:600;font-size:.92rem}
+  .hnav a:hover{background:var(--bg);color:var(--blue)}
+  /* tool tabs */
+  .tabs{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:63px;z-index:40}
+  .tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;scrollbar-width:none}
+  .tabs a{flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;font-weight:700;font-size:.9rem;color:#374151;border:1px solid var(--border);background:#fff;white-space:nowrap}
+  .tabs a svg{width:20px;height:20px}
+  .tabs a.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+  /* tool page */
+  .tool{display:none;padding:34px 0 50px}
+  .tool.on{display:block}
+  .t-head{text-align:center;max-width:760px;margin:0 auto 22px}
+  .t-head h1,.t-head .h1{font-size:2.1rem;line-height:1.2;color:#111827}
+  .t-head p{color:var(--muted);font-size:1.05rem;margin-top:8px}
+  .drop{max-width:760px;margin:0 auto;background:#fff;border:2.5px dashed #c7d2fe;border-radius:22px;padding:38px 20px;text-align:center;transition:.15s}
+  .drop.over{border-color:var(--brand);background:#eef2ff}
+  .bigbtn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;border:none;border-radius:14px;padding:18px 40px;font-size:1.25rem;font-weight:800;box-shadow:0 8px 20px rgba(229,50,45,.3)}
+  .bigbtn:hover{filter:brightness(1.07)}
+  .drop small{display:block;color:var(--muted);margin-top:12px;font-size:.92rem}
+  .trust{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:.85rem;color:#374151}
+  .trust span{display:flex;align-items:center;gap:5px}
+  .ws{display:none;margin-top:10px}
+  .ws.on{display:block}
+  .tool.has > .wrap > .drop,.tool.has .howto{display:none}
+  .tool.has .t-head{margin-bottom:12px}
+  .tool.has .t-head p{display:none}
+  .tool.has .t-head h1,.tool.has .t-head .h1{font-size:1.5rem}
+  .grid2{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}
+  .card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px}
+  .card h3{font-size:1rem;margin-bottom:10px;color:#111827}
+  .side .card + .card{margin-top:14px}
+  label.f{display:block;font-size:.85rem;font-weight:700;color:#374151;margin:10px 0 4px}
+  .inp,select.inp{width:100%;border:1px solid #d1d5db;border-radius:10px;padding:10px 12px;font-size:.95rem;background:#fff}
+  .row{display:flex;gap:8px;align-items:center}
+  .row > *{flex:1}
+  .seg{display:flex;background:#f1f5f9;border-radius:10px;padding:3px;gap:3px}
+  .seg button{flex:1;border:none;background:transparent;border-radius:8px;padding:8px 6px;font-weight:700;font-size:.85rem;color:#475569}
+  .seg button.on{background:#fff;color:var(--blue);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1px solid #d1d5db;background:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:.82rem}
+  .chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .go{width:100%;background:var(--red);color:#fff;border:none;border-radius:12px;padding:15px;font-size:1.08rem;font-weight:800;margin-top:14px}
+  .go:disabled{opacity:.55;cursor:wait}
+  .btn2{background:#fff;border:1px solid #d1d5db;border-radius:10px;padding:10px 14px;font-weight:700;font-size:.9rem}
+  .btn-dl{background:var(--green);color:#fff;border:none;border-radius:12px;padding:13px 16px;font-weight:800;font-size:1rem;width:100%;margin-top:8px}
+  .btn-dl.alt{background:#fff;color:var(--green);border:2px solid var(--green)}
+  .note{font-size:.8rem;color:var(--muted);margin-top:8px}
+  /* queue */
+  .queue{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .qi{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;position:relative;font-size:.78rem}
+  .qi .th{height:120px;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(#e5e7eb 0 25%,#fff 0 50%) 0/16px 16px}
+  .qi .th img{max-width:100%;max-height:120px;object-fit:contain}
+  .qi .nm{padding:7px 9px 2px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .qi .sz{padding:0 9px 8px;color:var(--muted)}
+  .qi .sz b{color:var(--green)}
+  .qi .x{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:none;background:rgba(0,0,0,.55);color:#fff;font-weight:800;line-height:1}
+  .qi .dl{display:block;margin:0 9px 9px;text-align:center;background:var(--green);color:#fff;border-radius:8px;padding:6px;font-weight:800}
+  .qi.sel{outline:3px solid var(--brand)}
+  .qi .st{position:absolute;left:6px;top:6px;background:rgba(255,255,255,.92);border-radius:6px;padding:2px 7px;font-weight:800;font-size:.72rem}
+  .addmore{border:2px dashed #c7d2fe;border-radius:14px;background:#f8faff;color:var(--brand);font-weight:800;min-height:170px}
+  /* compare viewer */
+  .viewer{position:relative;border-radius:14px;overflow:hidden;background:repeating-conic-gradient(#e5e7eb 0 25%,#fff 0 50%) 0/20px 20px;user-select:none;touch-action:none;display:flex;align-items:center;justify-content:center;min-height:300px}
+  .viewer .layer{position:relative;display:inline-block;max-width:100%}
+  .viewer canvas,.viewer img{display:block;max-width:100%;max-height:62vh}
+  .viewer .before{position:absolute;top:0;right:0;bottom:0;left:0;-webkit-clip-path:inset(0 50% 0 0);clip-path:inset(0 50% 0 0)}
+  .viewer .before img{width:100%;height:100%;max-height:none}
+  .viewer .bar{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.4);transform:translateX(-50%)}
+  .viewer .knob{position:absolute;top:50%;left:50%;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.35);transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--blue);font-size:.9rem;cursor:ew-resize}
+  .viewer .lbl{position:absolute;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:6px}
+  .viewer .busy{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(255,255,255,.75);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-weight:800;color:var(--blue);text-align:center;padding:20px}
+  .viewer .busy.on{display:flex}
+  .spin{width:46px;height:46px;border:5px solid #c7d2fe;border-top-color:var(--brand);border-radius:50%;animation:sp 0.8s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .scan{position:absolute;left:0;right:0;height:60px;background:linear-gradient(180deg,transparent,rgba(79,70,229,.25),transparent);animation:scan 1.4s ease-in-out infinite;pointer-events:none}
+  @keyframes scan{0%{top:-60px}100%{top:100%}}
+  .sw{display:flex;flex-wrap:wrap;gap:8px}
+  .sw button{width:38px;height:38px;border-radius:10px;border:2px solid #d1d5db;position:relative}
+  .sw button.on{border-color:var(--brand);box-shadow:0 0 0 3px #c7d2fe}
+  .sw .tr{background:repeating-conic-gradient(#d1d5db 0 25%,#fff 0 50%) 0/10px 10px}
+  .sw input[type=color]{width:38px;height:38px;border:2px solid #d1d5db;border-radius:10px;padding:2px;background:#fff}
+  .ai-status{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;background:#fef3c7;color:#92400e}
+  .ai-status.ok{background:#d1fae5;color:#065f46}
+  .strip{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:4px}
+  .strip .qi{flex:0 0 110px}
+  .strip .qi .th{height:84px}
+  .strip .qi .th img{max-height:84px}
+  /* exam presets */
+  .presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+  .pre{background:#fff;border:2px solid var(--border);border-radius:14px;padding:12px;text-align:left}
+  .pre b{display:block;color:var(--blue);font-size:.95rem}
+  .pre small{color:var(--muted);font-size:.76rem;line-height:1.35;display:block;margin-top:3px}
+  .pre.on{border-color:var(--brand);background:#eef2ff}
+  .slots{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .slot .drop{padding:22px 14px;border-radius:16px}
+  .slot .bigbtn{font-size:1rem;padding:12px 22px}
+  .res{margin-top:12px;display:none;text-align:center}
+  .res.on{display:block}
+  .res img{max-width:100%;max-height:260px;border:1px solid var(--border);border-radius:8px;background:#fff}
+  .res .info{font-size:.85rem;margin:8px 0;color:#374151}
+  .ok{color:var(--green);font-weight:800}
+  /* crop */
+  .cropwrap{position:relative;display:inline-block;touch-action:none;user-select:none;max-width:100%;overflow:hidden;border-radius:6px}
+  .cropwrap canvas{display:block;max-width:100%}
+  .cbox{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.5);cursor:move}
+  .cbox::before,.cbox::after{content:"";position:absolute;top:33.3%;bottom:33.3%;left:0;right:0;border-top:1px solid rgba(255,255,255,.55);border-bottom:1px solid rgba(255,255,255,.55);pointer-events:none}
+  .cbox::after{top:0;bottom:0;left:33.3%;right:33.3%;border:0;border-left:1px solid rgba(255,255,255,.55);border-right:1px solid rgba(255,255,255,.55)}
+  .hd{position:absolute;width:18px;height:18px;background:#fff;border:2px solid var(--brand);border-radius:50%}
+  .hd.nw{left:-3px;top:-3px;cursor:nwse-resize}.hd.ne{right:-3px;top:-3px;cursor:nesw-resize}
+  .hd.sw2{left:-3px;bottom:-3px;cursor:nesw-resize}.hd.se{right:-3px;bottom:-3px;cursor:nwse-resize}
+  .center{text-align:center}
+  .howto{max-width:900px;margin:34px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .howto div{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;font-size:.88rem;color:#374151}
+  .howto b{display:block;color:var(--blue);font-size:1rem;margin-bottom:3px}
+  footer{background:var(--blue-dark);color:#cbd5e1;text-align:center;padding:22px 16px;font-size:.85rem}
+  footer a{color:#fff;font-weight:700}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#111827;color:#fff;padding:11px 18px;border-radius:10px;font-weight:700;font-size:.9rem;z-index:99;display:none}
+  @media(max-width:860px){
+    .grid2{grid-template-columns:1fr}
+    .slots{grid-template-columns:1fr}
+    .t-head h1,.t-head .h1{font-size:1.55rem}
+    .hnav{display:none}
+    .tabs{top:62px}
+    .bigbtn{padding:15px 28px;font-size:1.1rem}
+    .howto{grid-template-columns:1fr}
+  }
+</style>
+<style id="modern-ui">body{font-family:"Inter","Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans","Noto Sans Bengali",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;background:radial-gradient(1000px 420px at 100% -10%,#eef2ff 0%,transparent 60%),#f5f7fb}::selection{background:#c7d2fe;color:#1e1b4b}:focus-visible{outline:3px solid #818cf8;outline-offset:2px;border-radius:10px}h1,h2,h3{letter-spacing:-.015em}.logo em{background:linear-gradient(135deg,#fb923c,#ea580c);-webkit-background-clip:text;background-clip:text;color:transparent}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}header.site{background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid rgba(15,23,42,.06)}.logo{color:#0b1533;letter-spacing:-.02em}.logo .icon{background:linear-gradient(135deg,#1e40af,#4f46e5 55%,#7c3aed);border-radius:12px;box-shadow:0 6px 14px rgba(79,70,229,.35)}.hnav a{border-radius:10px;color:#334155}.hnav a:hover{background:#eef2ff;color:#3730a3}.tabs{background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.tabs a{box-shadow:0 1px 2px rgba(16,24,40,.05);transition:transform .15s,box-shadow .15s}.tabs a:hover{transform:translateY(-1px);border-color:#c7d2fe}.tabs a.on{background:linear-gradient(135deg,#1e40af,#4f46e5 55%,#7c3aed);border-color:transparent;box-shadow:0 6px 16px rgba(79,70,229,.3)}.t-head h1,.t-head .h1{font-weight:800;color:#0b1533;letter-spacing:-.025em}.drop{box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 30px rgba(16,24,40,.06);background:linear-gradient(180deg,#fff,#fafbff)}.bigbtn{background:linear-gradient(135deg,#fb923c,#ea580c);box-shadow:0 10px 24px rgba(234,88,12,.32);border-radius:16px;transition:transform .15s,filter .15s}.bigbtn:hover{transform:translateY(-2px)}.card{border-radius:20px;border-color:#e6e9f2;box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06)}.inp,select.inp{border-radius:12px}footer{background:linear-gradient(180deg,#0b1533,#070d22)}</style>
+<style id="phone-fix">@media(max-width:860px){header.site,.tabs{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#fff!important}header.site .wrap{flex-wrap:wrap;row-gap:4px}.hnav{display:flex!important;flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}.hnav::-webkit-scrollbar{display:none}.hnav a{flex:0 0 auto;white-space:nowrap;padding:6px 10px;font-size:.86rem}}</style>
+<style id="device-fix">html{-webkit-text-size-adjust:100%;text-size-adjust:100%}@supports (-webkit-touch-callout:none){input,select,textarea{font-size:max(16px,1em)!important}}</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#ec4899"/></linearGradient>
+    <linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
+    <linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#ef4444"/></linearGradient>
+  </defs>
+  <symbol id="i-bg" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3" fill="url(#gA)"/><circle cx="12" cy="10" r="3.3" fill="#fff"/><path d="M5.5 21c.6-4 3.3-6 6.5-6s5.9 2 6.5 6z" fill="#fff"/></symbol>
+  <symbol id="i-rs" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3" fill="url(#gB)"/><path d="M7 17l10-10M7 17v-5M7 17h5M17 7h-5M17 7v5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="i-kb" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3" fill="url(#gC)"/><text x="12" y="16" text-anchor="middle" font-family="Arial" font-weight="900" font-size="9" fill="#fff">KB</text></symbol>
+  <symbol id="i-ex" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3" fill="#1b3a6b"/><rect x="5" y="5" width="7" height="9" rx="1" fill="#fff"/><circle cx="8.5" cy="8.3" r="1.6" fill="#1b3a6b"/><path d="M6 14c0-2 1.2-3 2.5-3s2.5 1 2.5 3z" fill="#1b3a6b"/><path d="M5 18c2-2 3 1 5-1s3 1 4-.5 2 .5 5-.5" stroke="#fbbf24" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M14 7h5M14 10h5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-cr" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3" fill="#0ea5e9"/><path d="M8 4v12h12M4 8h12v12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-cv" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3" fill="#8b5cf6"/><path d="M6 9h10l-3-3M18 15H8l3 3" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M5 2h10l5 5v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z" fill="#fff" stroke="#cbd5e1"/><path d="M15 2v5h5z" fill="#e2e8f0"/><rect x="2" y="12" width="15" height="7" rx="1.2" fill="#dc2626"/><text x="9.5" y="17.6" text-anchor="middle" font-family="Arial" font-weight="900" font-size="5.2" fill="#fff">PDF</text></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M6 10l6-6 6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v3h16v-3" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="./">
+      <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
+      <span>Job<em>News</em></span>
+    </a>
+    <nav class="hnav">
+      <a href="./">Home</a>
+      <a href="./#assam">🟢 Assam Jobs</a>
+      <a href="./#jobs">Latest Jobs</a>
+      <a href="./#pdf-tools">Images → PDF</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="tabs"><div class="wrap" id="tabs">
+  <a href="#remove-background" data-t="remove-background"><svg><use href="#i-bg"/></svg>Remove Background</a>
+  <a href="#resize" data-t="resize"><svg><use href="#i-rs"/></svg>Resize Image</a>
+  <a href="#reduce-kb" data-t="reduce-kb"><svg><use href="#i-kb"/></svg>Reduce Size (KB)</a>
+  <a href="#exam-photo" data-t="exam-photo"><svg><use href="#i-ex"/></svg>Exam Photo &amp; Signature</a>
+  <a href="#crop" data-t="crop"><svg><use href="#i-cr"/></svg>Crop &amp; Rotate</a>
+  <a href="#convert" data-t="convert"><svg><use href="#i-cv"/></svg>Convert JPG/PNG</a>
+  <a href="./#pdf-tools"><svg><use href="#i-pdf"/></svg>Images to PDF</a>
+</div></nav>
+
+<!-- ================= REMOVE BACKGROUND ================= -->
+<section class="tool" id="t-remove-background"><div class="wrap">
+  <div class="t-head">
+    <h1>Remove Image Background</h1>
+    <p>100% automatic and free — in a few seconds. Make a white / blue background photo for job forms, or a transparent PNG.</p>
+  </div>
+  <div class="drop" data-input="bgIn">
+    <button class="bigbtn" type="button"><svg width="24" height="24"><use href="#i-up"/></svg>Upload Image</button>
+    <small>or drop images here · paste with Ctrl+V · many photos at once</small>
+    <div class="trust"><span>⚡ Super fast</span><span>🔒 Photo never leaves your phone</span><span>💸 Free, no sign-up</span><span id="aiChip" class="ai-status">AI loading…</span></div>
+  </div>
+  <input type="file" id="bgIn" accept="image/*" multiple hidden />
+  <div class="ws" id="bgWs">
+    <div class="grid2">
+      <div>
+        <div class="viewer" id="bgView">
+          <div class="layer" id="bgLayer">
+            <canvas id="bgOut"></canvas>
+            <div class="before" id="bgBefore"><img id="bgOrig" alt="original" /></div>
+            <div class="bar" id="bgBar"></div>
+            <div class="knob" id="bgKnob">⇆</div>
+            <span class="lbl" style="left:10px">Before</span><span class="lbl" style="right:10px">After</span>
+          </div>
+          <div class="busy" id="bgBusy"><div class="scan"></div><div class="spin"></div><div id="bgBusyTxt">Removing background…</div></div>
+        </div>
+        <div class="strip" id="bgStrip"></div>
+      </div>
+      <div class="side">
+        <div class="card">
+          <h3>Background</h3>
+          <div class="sw" id="bgSw">
+            <button class="tr on" data-c="" title="Transparent"></button>
+            <button style="background:#ffffff" data-c="#ffffff" title="White"></button>
+            <button style="background:#dbeafe" data-c="#dbeafe" title="Light blue"></button>
+            <button style="background:#1e88e5" data-c="#1e88e5" title="Blue"></button>
+            <button style="background:#d32f2f" data-c="#d32f2f" title="Red"></button>
+            <button style="background:#e5e7eb" data-c="#e5e7eb" title="Grey"></button>
+            <button style="background:#111827" data-c="#111827" title="Black"></button>
+            <input type="color" id="bgCustom" value="#ffe082" title="Any colour" />
+          </div>
+          <label class="f">AI quality</label>
+          <div class="seg" id="bgEng"><button class="on" data-e="fast">⚡ Fast (people)</button><button data-e="hd">🎯 HD (any object)</button></div>
+          <p class="note" id="bgEngNote">Fast: best for people / passport photos, ~1 second. HD: for products, animals and documents (slower, 44MB first time).</p>
+        </div>
+        <div class="card">
+          <h3>Download</h3>
+          <button class="btn-dl" id="bgDlPng">⬇ Download PNG (HD)</button>
+          <button class="btn-dl alt" id="bgDlJpg">⬇ Download JPG (smaller)</button>
+          <button class="btn-dl alt" id="bgDlZip" style="display:none">⬇ Download all (ZIP)</button>
+          <div class="row" style="margin-top:10px">
+            <button class="btn2" id="bgToResize">📐 Resize / KB</button>
+            <button class="btn2" id="bgAdd">＋ Add photos</button>
+          </div>
+          <p class="note" id="bgInfo"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="howto">
+    <div><b>1. Upload</b>Choose one or many photos from gallery or camera.</div>
+    <div><b>2. AI removes background</b>Done automatically in about a second, right on your phone.</div>
+    <div><b>3. Pick colour &amp; download</b>White / blue for forms, or transparent PNG.</div>
+  </div>
+</div></section>
+
+<!-- ================= RESIZE ================= -->
+<section class="tool" id="t-resize"><div class="wrap">
+  <div class="t-head">
+    <h2 class="h1">Resize Image</h2>
+    <p>Resize JPG, PNG or WebP by pixels, percentage, cm or inches. Many images at once.</p>
+  </div>
+  <div class="drop" data-input="rsIn">
+    <button class="bigbtn" type="button"><svg width="24" height="24"><use href="#i-up"/></svg>Select images</button>
+    <small>or drop images here · batch supported</small>
+  </div>
+  <input type="file" id="rsIn" accept="image/*" multiple hidden />
+  <div class="ws" id="rsWs">
+    <div class="grid2">
+      <div><div class="queue" id="rsQ"></div></div>
+      <div class="side"><div class="card">
+        <h3>Resize options</h3>
+        <div class="seg" id="rsMode"><button class="on" data-m="px">Pixels</button><button data-m="pct">Percent</button><button data-m="cm">cm</button><button data-m="in">inch</button></div>
+        <div id="rsDims">
+          <div class="row"><div><label class="f">Width</label><input class="inp" id="rsW" type="number" min="1"></div><div><label class="f">Height</label><input class="inp" id="rsH" type="number" min="1"></div></div>
+          <label style="display:flex;gap:6px;align-items:center;font-size:.85rem;margin-top:8px"><input type="checkbox" id="rsLock" checked> Keep aspect ratio</label>
+          <div id="rsDpiRow" style="display:none"><label class="f">Resolution (DPI)</label><input class="inp" id="rsDpi" type="number" value="300" min="50" max="1200"></div>
+        </div>
+        <div id="rsPctRow" style="display:none"><label class="f">Scale: <span id="rsPctV">50</span>%</label><input type="range" id="rsPct" min="5" max="200" value="50" style="width:100%"></div>
+        <label class="f">When shape is different</label>
+        <div class="seg" id="rsFit"><button class="on" data-f="stretch">Stretch</button><button data-f="crop">Crop</button><button data-f="fit">Fit + border</button></div>
+        <div class="row">
+          <div><label class="f">Format</label><select class="inp" id="rsFmt"><option value="same">Same as original</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>
+          <div><label class="f">Quality <span id="rsQV">90</span>%</label><input type="range" id="rsQual" min="10" max="100" value="90" style="width:100%;margin-top:10px"></div>
+        </div>
+        <label class="f">Border / background colour</label><input type="color" id="rsBg" value="#ffffff" style="width:100%;height:38px;border:1px solid #d1d5db;border-radius:10px">
+        <button class="go" id="rsGo">Resize images →</button>
+        <button class="btn-dl" id="rsZip" style="display:none">⬇ Download all (ZIP)</button>
+      </div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= REDUCE KB ================= -->
+<section class="tool" id="t-reduce-kb"><div class="wrap">
+  <div class="t-head">
+    <h2 class="h1">Reduce Photo Size in KB</h2>
+    <p>Compress to an exact size — 10KB, 20KB, 50KB, 100KB, 200KB… for any job form. Good quality, many photos at once.</p>
+  </div>
+  <div class="drop" data-input="kbIn">
+    <button class="bigbtn" type="button"><svg width="24" height="24"><use href="#i-up"/></svg>Select images</button>
+    <small>or drop images here · batch supported</small>
+  </div>
+  <input type="file" id="kbIn" accept="image/*" multiple hidden />
+  <div class="ws" id="kbWs">
+    <div class="grid2">
+      <div><div class="queue" id="kbQ"></div></div>
+      <div class="side"><div class="card">
+        <h3>Target size</h3>
+        <div class="chips" id="kbChips">
+          <button class="chip" data-kb="10">10 KB</button><button class="chip" data-kb="20">20 KB</button><button class="chip" data-kb="30">30 KB</button>
+          <button class="chip on" data-kb="50">50 KB</button><button class="chip" data-kb="100">100 KB</button><button class="chip" data-kb="200">200 KB</button>
+          <button class="chip" data-kb="300">300 KB</button><button class="chip" data-kb="500">500 KB</button><button class="chip" data-kb="1024">1 MB</button>
+        </div>
+        <div class="row">
+          <div><label class="f">Max size (KB)</label><input class="inp" id="kbMax" type="number" value="50" min="2"></div>
+          <div><label class="f">Min size (KB)</label><input class="inp" id="kbMin" type="number" placeholder="optional" min="0"></div>
+        </div>
+        <label class="f">Max width/height (px, optional)</label><input class="inp" id="kbSide" type="number" placeholder="keep original">
+        <label class="f">Format</label><select class="inp" id="kbFmt"><option value="image/jpeg">JPG (recommended)</option><option value="image/webp">WebP</option></select>
+        <button class="go" id="kbGo">Reduce size →</button>
+        <button class="btn-dl" id="kbZip" style="display:none">⬇ Download all (ZIP)</button>
+        <p class="note">Tip: forms often say "20 KB – 50 KB". Put 50 in Max and 20 in Min.</p>
+      </div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= EXAM PHOTO & SIGNATURE ================= -->
+<section class="tool" id="t-exam-photo"><div class="wrap">
+  <div class="t-head">
+    <h2 class="h1">Exam Photo &amp; Signature Resizer</h2>
+    <p>Pick your exam → upload photo and signature → get the exact size and KB in one click. Optional AI white background.</p>
+  </div>
+  <div class="presets" id="exPre"></div>
+  <p class="note center" style="margin-top:8px">Sizes are common requirements. Always match them with your official notification — you can change any number below.</p>
+  <div class="card" style="margin-top:14px">
+    <div class="row" style="flex-wrap:wrap">
+      <div><label class="f">Photo size (W × H px)</label><div class="row"><input class="inp" id="exPW" type="number"><input class="inp" id="exPH" type="number"></div></div>
+      <div><label class="f">Photo KB (min – max)</label><div class="row"><input class="inp" id="exPMin" type="number"><input class="inp" id="exPMax" type="number"></div></div>
+      <div><label class="f">Signature size (W × H px)</label><div class="row"><input class="inp" id="exSW" type="number"><input class="inp" id="exSH" type="number"></div></div>
+      <div><label class="f">Signature KB (min – max)</label><div class="row"><input class="inp" id="exSMin" type="number"><input class="inp" id="exSMax" type="number"></div></div>
+    </div>
+  </div>
+  <div class="slots">
+    <div class="slot card">
+      <h3>📷 Photo</h3>
+      <div class="drop" data-input="exPIn"><button class="bigbtn" type="button"><svg width="20" height="20"><use href="#i-up"/></svg>Upload photo</button></div>
+      <input type="file" id="exPIn" accept="image/*" hidden />
+      <label style="display:flex;gap:6px;align-items:center;font-size:.88rem;margin-top:10px"><input type="checkbox" id="exWhite"> Make background white (AI)</label>
+      <label style="display:flex;gap:6px;align-items:center;font-size:.88rem;margin-top:6px"><input type="checkbox" id="exFitP"> Fit whole photo (add white border instead of cropping)</label>
+      <label style="display:flex;gap:6px;align-items:center;font-size:.88rem;margin-top:6px"><input type="checkbox" id="exDate"> Add name &amp; date below photo</label>
+      <input class="inp" id="exName" placeholder="Your name (for name & date)" style="margin-top:6px;display:none">
+      <div class="res" id="exPRes"><img id="exPImg" alt=""><div class="info" id="exPInfo"></div><button class="btn-dl" id="exPDl">⬇ Download Photo</button></div>
+    </div>
+    <div class="slot card">
+      <h3>✍️ Signature</h3>
+      <div class="drop" data-input="exSIn"><button class="bigbtn" type="button"><svg width="20" height="20"><use href="#i-up"/></svg>Upload signature</button></div>
+      <input type="file" id="exSIn" accept="image/*" hidden />
+      <label style="display:flex;gap:6px;align-items:center;font-size:.88rem;margin-top:10px"><input type="checkbox" id="exClean" checked> Clean signature (white paper, dark ink)</label>
+      <label style="display:flex;gap:6px;align-items:center;font-size:.88rem;margin-top:6px"><input type="checkbox" id="exTrim" checked> Auto-trim empty paper around signature</label>
+      <div class="res" id="exSRes"><img id="exSImg" alt=""><div class="info" id="exSInfo"></div><button class="btn-dl" id="exSDl">⬇ Download Signature</button></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= CROP ================= -->
+<section class="tool" id="t-crop"><div class="wrap">
+  <div class="t-head">
+    <h2 class="h1">Crop &amp; Rotate Image</h2>
+    <p>Drag the box to crop. Passport size, square, 4:3 and more. Rotate and flip in one tap.</p>
+  </div>
+  <div class="drop" data-input="crIn">
+    <button class="bigbtn" type="button"><svg width="24" height="24"><use href="#i-up"/></svg>Select image</button>
+    <small>or drop an image here</small>
+  </div>
+  <input type="file" id="crIn" accept="image/*" hidden />
+  <div class="ws" id="crWs">
+    <div class="grid2">
+      <div class="card center"><div class="cropwrap" id="crWrap"><canvas id="crCv"></canvas><div class="cbox" id="crBox"><span class="hd nw" data-h="nw"></span><span class="hd ne" data-h="ne"></span><span class="hd sw2" data-h="sw"></span><span class="hd se" data-h="se"></span></div></div></div>
+      <div class="side"><div class="card">
+        <h3>Crop shape</h3>
+        <div class="chips" id="crAsp">
+          <button class="chip on" data-a="0">Free</button><button class="chip" data-a="0.7778">Passport 3.5×4.5</button><button class="chip" data-a="1">Square</button>
+          <button class="chip" data-a="0.75">3:4</button><button class="chip" data-a="1.3333">4:3</button><button class="chip" data-a="1.7778">16:9</button><button class="chip" data-a="2.3333">Signature 7:3</button>
+        </div>
+        <label class="f">Rotate &amp; flip</label>
+        <div class="row"><button class="btn2" id="crL">⟲ Left</button><button class="btn2" id="crR">⟳ Right</button><button class="btn2" id="crF">⇋ Flip</button></div>
+        <p class="note" id="crInfo"></p>
+        <div class="row">
+          <div><label class="f">Format</label><select class="inp" id="crFmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>
+          <div><label class="f">Max KB (optional)</label><input class="inp" id="crKB" type="number" placeholder="any"></div>
+        </div>
+        <button class="go" id="crGo">Crop &amp; Download</button>
+        <button class="btn2" id="crNew" style="width:100%;margin-top:8px">Choose another image</button>
+      </div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= CONVERT ================= -->
+<section class="tool" id="t-convert"><div class="wrap">
+  <div class="t-head">
+    <h2 class="h1">Convert Image Format</h2>
+    <p>Change PNG → JPG, JPG → PNG, WebP → JPG and more. Many images at once.</p>
+  </div>
+  <div class="drop" data-input="cvIn">
+    <button class="bigbtn" type="button"><svg width="24" height="24"><use href="#i-up"/></svg>Select images</button>
+    <small>or drop images here · batch supported</small>
+  </div>
+  <input type="file" id="cvIn" accept="image/*" multiple hidden />
+  <div class="ws" id="cvWs">
+    <div class="grid2">
+      <div><div class="queue" id="cvQ"></div></div>
+      <div class="side"><div class="card">
+        <h3>Convert to</h3>
+        <div class="seg" id="cvFmt"><button class="on" data-f="image/jpeg">JPG</button><button data-f="image/png">PNG</button><button data-f="image/webp">WebP</button></div>
+        <label class="f">Quality <span id="cvQV">92</span>%</label><input type="range" id="cvQual" min="10" max="100" value="92" style="width:100%">
+        <p class="note">Transparent parts become white in JPG.</p>
+        <button class="go" id="cvGo">Convert →</button>
+        <button class="btn-dl" id="cvZip" style="display:none">⬇ Download all (ZIP)</button>
+      </div></div>
+    </div>
+  </div>
+</div></section>
+
+<footer>© JobNews · Free tools for job seekers · All processing happens on your own device · <a href="./">← Back to Jobs</a><br><span style="font-weight:400"><a href="guides.html">Guides</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a> · <a href="disclaimer.html">Disclaimer</a></span></footer>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import {warmFast, fastCutout, fastReady, onFastProgress, hdCutout} from "./bg-engine.js?v=1";
+const $ = id => document.getElementById(id);
+const MAX_SIDE = 3000;
+
+/* ---------------- helpers ---------------- */
+const toast = (t, ms = 2200) => { const e = $("toast"); e.textContent = t; e.style.display = "block"; clearTimeout(toast._t); toast._t = setTimeout(() => e.style.display = "none", ms); };
+const kb = b => b < 1024 * 1024 ? (b / 1024).toFixed(b < 10240 ? 1 : 0) + " KB" : (b / 1048576).toFixed(2) + " MB";
+const extOf = t => ({"image/jpeg":"jpg","image/png":"png","image/webp":"webp"}[t] || "jpg");
+const base = n => n.replace(/\.[^.]+$/, "").replace(/[^\w\-]+/g, "_").slice(0, 60) || "image";
+function loadImg(file){
+  return new Promise((ok, bad) => { const u = URL.createObjectURL(file), i = new Image(); i.onload = () => { ok(i); }; i.onerror = () => { URL.revokeObjectURL(u); bad(new Error("bad image")); }; i.src = u; });
+}
+function toCanvas(src, maxSide = MAX_SIDE){
+  const w0 = src.naturalWidth || src.width, h0 = src.naturalHeight || src.height;
+  const s = Math.min(1, maxSide / Math.max(w0, h0));
+  const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w0 * s)); c.height = Math.max(1, Math.round(h0 * s));
+  const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(src, 0, 0, c.width, c.height); return c;
+}
+const toBlob = (c, type = "image/jpeg", q = 0.92) => new Promise(r => c.toBlob(r, type, q));
+function flatten(c, color = "#ffffff"){
+  const o = document.createElement("canvas"); o.width = c.width; o.height = c.height;
+  const x = o.getContext("2d"); x.fillStyle = color; x.fillRect(0, 0, o.width, o.height); x.drawImage(c, 0, 0); return o;
+}
+function scaleCanvas(c, w, h){
+  w = Math.max(1, Math.round(w)); h = Math.max(1, Math.round(h));
+  // step down by halves for better quality on big reductions
+  let src = c;
+  while(src.width / 2 > w && src.height / 2 > h){
+    const t = document.createElement("canvas"); t.width = Math.round(src.width / 2); t.height = Math.round(src.height / 2);
+    const tx = t.getContext("2d"); tx.imageSmoothingQuality = "high"; tx.drawImage(src, 0, 0, t.width, t.height); src = t;
+  }
+  const o = document.createElement("canvas"); o.width = w; o.height = h;
+  const x = o.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(src, 0, 0, w, h); return o;
+}
+/** place source into W×H: stretch | crop (cover) | fit (contain + border) */
+function fitInto(c, W, H, mode, bg = "#ffffff", focusY = 0.5){
+  const o = document.createElement("canvas"); o.width = Math.round(W); o.height = Math.round(H);
+  const x = o.getContext("2d"); x.imageSmoothingQuality = "high";
+  if(mode === "stretch"){ return scaleCanvas(c, W, H); }
+  if(mode === "fit"){ x.fillStyle = bg; x.fillRect(0, 0, W, H); const s = Math.min(W / c.width, H / c.height); const t = scaleCanvas(c, c.width * s, c.height * s); x.drawImage(t, (W - t.width) / 2, (H - t.height) / 2); return o; }
+  const s = Math.max(W / c.width, H / c.height); const sw = W / s, sh = H / s;
+  const sx = (c.width - sw) / 2, sy = Math.max(0, Math.min(c.height - sh, (c.height - sh) * focusY));
+  const crop = document.createElement("canvas"); crop.width = Math.max(1, Math.round(sw)); crop.height = Math.max(1, Math.round(sh));
+  crop.getContext("2d").drawImage(c, sx, sy, sw, sh, 0, 0, crop.width, crop.height);
+  return scaleCanvas(crop, W, H);
+}
+/* JPEG padding: add a comment block so the file reaches a minimum KB (image itself unchanged) */
+async function padJpeg(blob, minBytes){
+  const need = minBytes - blob.size + 64; if(need <= 0) return blob;
+  const src = new Uint8Array(await blob.arrayBuffer());
+  const parts = [src.slice(0, 2)]; let left = need;
+  while(left > 0){
+    const n = Math.min(65533, left); const seg = new Uint8Array(n + 4);
+    seg[0] = 0xFF; seg[1] = 0xFE; seg[2] = (n + 2) >> 8; seg[3] = (n + 2) & 255; seg.fill(32, 4);
+    parts.push(seg); left -= n;
+  }
+  parts.push(src.slice(2));
+  return new Blob(parts, {type:"image/jpeg"});
+}
+/** encode canvas to fit between minKB and maxKB (best quality possible) */
+async function encodeKB(canvas, maxKB, minKB = 0, type = "image/jpeg"){
+  const maxB = maxKB * 1024, minB = (minKB || 0) * 1024;
+  let c = flatten(canvas);
+  let best = null;
+  for(let round = 0; round < 10; round++){
+    let lo = 0.05, hi = 0.95, found = null;
+    const top = await toBlob(c, type, 0.95);
+    if(top.size <= maxB) found = {blob:top, q:0.95};
+    else{
+      const low = await toBlob(c, type, 0.05);
+      if(low.size > maxB){ const f = Math.max(0.5, Math.min(0.92, Math.sqrt(maxB / low.size) * 0.95)); c = scaleCanvas(c, c.width * f, c.height * f); continue; }
+      found = {blob:low, q:0.05};
+      for(let i = 0; i < 7; i++){ const q = (lo + hi) / 2; const b = await toBlob(c, type, q); if(b.size <= maxB){ found = {blob:b, q}; lo = q; } else hi = q; }
+    }
+    best = found; break;
+  }
+  if(!best) best = {blob: await toBlob(c, type, 0.05), q:0.05};
+  let blob = best.blob;
+  if(minB && blob.size < minB && type === "image/jpeg") blob = await padJpeg(blob, Math.min(minB + 1024, Math.max(minB, maxB - 512)));
+  return {blob, w:c.width, h:c.height, q:best.q};
+}
+function download(blob, name){
+  const u = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = u; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+}
+/* tiny ZIP writer (store, no compression — images are already compressed) */
+const CRC = (() => { const t = new Uint32Array(256); for(let n = 0; n < 256; n++){ let c = n; for(let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = u => { let c = 0xFFFFFFFF; for(let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+async function makeZip(files){
+  const enc = new TextEncoder(), chunks = [], central = []; let off = 0; const used = new Set();
+  for(const f of files){
+    let name = f.name, k = 1; while(used.has(name)){ name = f.name.replace(/(\.[^.]+)$/, `_${k++}$1`); } used.add(name);
+    const data = new Uint8Array(await f.blob.arrayBuffer()), nm = enc.encode(name), crc = crc32(data);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+    h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, nm.length, true);
+    chunks.push(new Uint8Array(h.buffer), nm, data);
+    const cd = new DataView(new ArrayBuffer(46));
+    cd.setUint32(0, 0x02014b50, true); cd.setUint16(4, 20, true); cd.setUint16(6, 20, true); cd.setUint16(8, 0x0800, true);
+    cd.setUint32(16, crc, true); cd.setUint32(20, data.length, true); cd.setUint32(24, data.length, true); cd.setUint16(28, nm.length, true); cd.setUint32(42, off, true);
+    central.push(new Uint8Array(cd.buffer), nm);
+    off += 30 + nm.length + data.length;
+  }
+  const cdSize = central.reduce((s, u) => s + u.length, 0);
+  const e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cdSize, true); e.setUint32(16, off, true);
+  return new Blob([...chunks, ...central, new Uint8Array(e.buffer)], {type:"application/zip"});
+}
+function segment(el, cb){ el.addEventListener("click", e => { const b = e.target.closest("button"); if(!b || !el.contains(b)) return; el.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); cb && cb(b); }); }
+const segVal = (el, key) => el.querySelector("button.on").dataset[key];
+
+/* drop zones */
+document.querySelectorAll(".drop[data-input]").forEach(d => {
+  const inp = $(d.dataset.input);
+  d.addEventListener("click", () => inp.click());
+  ["dragenter","dragover"].forEach(ev => d.addEventListener(ev, e => { e.preventDefault(); d.classList.add("over"); }));
+  ["dragleave","drop"].forEach(ev => d.addEventListener(ev, e => { e.preventDefault(); d.classList.remove("over"); }));
+  d.addEventListener("drop", e => { const fl = [...e.dataTransfer.files].filter(f => f.type.startsWith("image/")); if(fl.length) inp.onfiles(fl); });
+  inp.addEventListener("change", () => { const fl = [...inp.files]; inp.value = ""; if(fl.length) inp.onfiles(fl); });
+});
+
+/* ---------------- tab routing ---------------- */
+const TOOLS = ["remove-background","resize","reduce-kb","exam-photo","crop","convert"];
+function route(){
+  const t = TOOLS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "remove-background";
+  document.querySelectorAll(".tool").forEach(s => s.classList.toggle("on", s.id === "t-" + t));
+  document.querySelectorAll("#tabs a[data-t]").forEach(a => a.classList.toggle("on", a.dataset.t === t));
+  const on = document.querySelector(`#tabs a[data-t="${t}"]`); on && on.scrollIntoView({inline:"center", block:"nearest"});
+  if(t === "remove-background" || t === "exam-photo") preloadAI();
+}
+window.addEventListener("hashchange", () => { route(); window.scrollTo({top:0}); });
+
+/* ---------------- AI preload ---------------- */
+let aiStarted = false;
+function preloadAI(force){
+  if(aiStarted) return; const c = navigator.connection;
+  // the AI file is 13 MB: download it in advance only on Wi-Fi / computers, never on mobile data (saves visitors' data & speed)
+  const onWifi = c && (c.type === "wifi" || c.type === "ethernet") && !c.saveData && !/2g|3g/.test(c.effectiveType || "");
+  const desktop = !(c && (c.saveData || c.type === "cellular")) && innerWidth > 900 && !/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+  if(!force && !onWifi && !desktop){ $("aiChip").textContent = "AI loads when you upload"; return; }
+  aiStarted = true;
+  warmFast().then(() => setChip()).catch(() => { aiStarted = false; $("aiChip").textContent = "AI: check internet"; });
+}
+onFastProgress(p => { if(!fastReady()) $("aiChip").textContent = `AI loading ${p}%`; });
+function setChip(){ const c = $("aiChip"); c.textContent = "✓ AI ready"; c.classList.add("ok"); }
+
+/* =================== REMOVE BACKGROUND =================== */
+const bg = {items:[], sel:-1, color:"", engine:"fast", running:false};
+$("bgIn").onfiles = files => addBg(files);
+$("bgAdd").onclick = () => $("bgIn").click();
+document.addEventListener("paste", e => {
+  const fl = [...((e.clipboardData && e.clipboardData.files) || [])].filter(f => f.type.startsWith("image/"));
+  if(!fl.length) return;
+  const t = location.hash.slice(1) || "remove-background";
+  if(t === "remove-background") addBg(fl); else if($(({"resize":"rsIn","reduce-kb":"kbIn","convert":"cvIn","crop":"crIn"})[t])) $(({"resize":"rsIn","reduce-kb":"kbIn","convert":"cvIn","crop":"crIn"})[t]).onfiles(fl);
+});
+async function addBg(files){
+  preloadAI(true);
+  for(const f of files){
+    try{
+      const img = await loadImg(f);
+      const src = toCanvas(img, 2500);
+      bg.items.push({name:f.name, src, url:img.src, cut:null, status:"wait", time:0, engine:null});
+    }catch(e){ toast("Could not open " + f.name); }
+  }
+  $("bgWs").classList.add("on"); $("t-remove-background").classList.add("has");
+  if(bg.sel < 0) bg.sel = 0;
+  drawStrip(); showBg(); runBgQueue();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+async function runBgQueue(){
+  if(bg.running) return; bg.running = true;
+  try{
+    for(;;){
+      const i = bg.items.findIndex(it => it.status === "wait"); if(i < 0) break;
+      const it = bg.items[i]; it.status = "work"; drawStrip(); if(i === bg.sel) showBg();
+      const t0 = performance.now();
+      try{
+        it.cut = bg.engine === "hd"
+          ? await hdCutout(it.src, txt => { if(i === bg.sel) $("bgBusyTxt").textContent = txt; })
+          : await fastCutout(it.src);
+        it.engine = bg.engine; it.status = "done"; it.time = (performance.now() - t0) / 1000;
+        if(bg.engine === "fast") setChip();
+      }catch(e){ console.error(e); it.status = "err"; toast("AI could not load — check internet and try again"); }
+      drawStrip(); if(i === bg.sel) showBg();
+    }
+  }finally{ bg.running = false; }
+}
+function composite(it, color){
+  const c = document.createElement("canvas"); c.width = it.src.width; c.height = it.src.height;
+  const x = c.getContext("2d"); if(color){ x.fillStyle = color; x.fillRect(0, 0, c.width, c.height); }
+  x.drawImage(it.cut, 0, 0); return c;
+}
+function showBg(){
+  const it = bg.items[bg.sel]; if(!it) return;
+  const out = $("bgOut"); out.width = it.src.width; out.height = it.src.height;
+  const x = out.getContext("2d"); x.clearRect(0, 0, out.width, out.height);
+  if(it.cut){ x.drawImage(composite(it, bg.color), 0, 0); } else x.drawImage(it.src, 0, 0);
+  $("bgOrig").src = it.url;
+  const busy = it.status === "wait" || it.status === "work";
+  $("bgBusy").classList.toggle("on", busy);
+  if(busy) $("bgBusyTxt").textContent = fastReady() || bg.engine === "hd" ? "Removing background…" : "Loading AI (first time only)…";
+  ["bgBefore","bgBar","bgKnob"].forEach(id => $(id).style.display = it.cut ? "" : "none");
+  setSplit(it.cut ? 50 : 0);
+  $("bgDlZip").style.display = bg.items.length > 1 ? "" : "none";
+  $("bgInfo").textContent = it.status === "done" ? `✅ Done in ${it.time.toFixed(1)} s · ${it.src.width}×${it.src.height}px · ${it.engine === "hd" ? "HD" : "Fast"} AI` : it.status === "err" ? "❌ Failed — tap the photo below to retry" : "";
+}
+function drawStrip(){
+  const s = $("bgStrip");
+  s.innerHTML = "";
+  bg.items.forEach((it, i) => {
+    const d = document.createElement("div"); d.className = "qi" + (i === bg.sel ? " sel" : "");
+    d.innerHTML = `<div class="th"><img src="${it.url}" alt=""></div><span class="st">${({wait:"⏳",work:"⚙️",done:"✅",err:"❌ retry"})[it.status]}</span><button class="x" title="Remove">×</button>`;
+    d.onclick = e => {
+      if(e.target.classList.contains("x")){ bg.items.splice(i, 1); if(bg.sel >= bg.items.length) bg.sel = bg.items.length - 1; if(!bg.items.length){ $("bgWs").classList.remove("on"); $("t-remove-background").classList.remove("has"); bg.sel = -1; } drawStrip(); showBg(); return; }
+      if(it.status === "err"){ it.status = "wait"; runBgQueue(); }
+      bg.sel = i; drawStrip(); showBg();
+    };
+    s.appendChild(d);
+  });
+  if(bg.items.length > 1 || true){ const a = document.createElement("button"); a.className = "addmore"; a.style.cssText = "flex:0 0 110px;min-height:110px"; a.textContent = "＋ Add"; a.onclick = () => $("bgIn").click(); s.appendChild(a); }
+}
+/* compare slider */
+function setSplit(p){ p = Math.max(0, Math.min(100, p)); $("bgBefore").style.clipPath = $("bgBefore").style.webkitClipPath = `inset(0 ${100 - p}% 0 0)`; $("bgBar").style.left = p + "%"; $("bgKnob").style.left = p + "%"; }
+(() => { const L = $("bgLayer"); let drag = false;
+  const mv = e => { if(!drag) return; const r = L.getBoundingClientRect(); setSplit((e.clientX - r.left) / r.width * 100); };
+  L.addEventListener("pointerdown", e => { if(!(bg.items[bg.sel] || {}).cut) return; drag = true; L.setPointerCapture(e.pointerId); mv(e); });
+  L.addEventListener("pointermove", mv); L.addEventListener("pointerup", () => drag = false); L.addEventListener("pointercancel", () => drag = false);
+})();
+/* background colour */
+$("bgSw").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; $("bgSw").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); bg.color = b.dataset.c; showBg(); });
+$("bgCustom").addEventListener("input", e => { $("bgSw").querySelectorAll("button").forEach(x => x.classList.remove("on")); bg.color = e.target.value; showBg(); });
+segment($("bgEng"), b => {
+  bg.engine = b.dataset.e;
+  const it = bg.items[bg.sel];
+  if(it && it.status !== "work" && it.engine !== bg.engine){ it.status = "wait"; it.cut = null; showBg(); runBgQueue(); }
+});
+function bgName(it, ext){ return base(it.name) + "-no-bg." + ext; }
+$("bgDlPng").onclick = async () => { const it = bg.items[bg.sel]; if(!(it && it.cut)) return toast("Please wait — still working…"); download(await toBlob(composite(it, bg.color), "image/png"), bgName(it, "png")); };
+$("bgDlJpg").onclick = async () => { const it = bg.items[bg.sel]; if(!(it && it.cut)) return toast("Please wait — still working…"); download(await toBlob(composite(it, bg.color || "#ffffff"), "image/jpeg", 0.92), bgName(it, "jpg")); };
+$("bgDlZip").onclick = async () => {
+  const done = bg.items.filter(it => it.cut); if(!done.length) return toast("Nothing ready yet");
+  const files = []; for(const it of done) files.push({name:bgName(it, "png"), blob: await toBlob(composite(it, bg.color), "image/png")});
+  download(await makeZip(files), "no-background-photos.zip");
+};
+$("bgToResize").onclick = async () => {
+  const it = bg.items[bg.sel]; if(!(it && it.cut)) return toast("Please wait — still working…");
+  const blob = await toBlob(composite(it, bg.color || "#ffffff"), "image/jpeg", 0.95);
+  location.hash = "reduce-kb";
+  addBatch(KB, [new File([blob], bgName(it, "jpg"), {type:"image/jpeg"})]);
+};
+
+/* =================== generic BATCH tools (resize / KB / convert) =================== */
+function makeBatch(prefix, process){ return {prefix, items:[], process}; }
+async function addBatch(B, files){
+  for(const f of files){
+    try{ const img = await loadImg(f); B.items.push({file:f, name:f.name, img, url:img.src, w:img.naturalWidth, h:img.naturalHeight, size:f.size, out:null}); }
+    catch(e){ toast("Could not open " + f.name); }
+  }
+  $(B.prefix + "Ws").classList.add("on"); $(B.prefix + "Ws").closest(".tool").classList.add("has"); drawQueue(B);
+  if(B.onadd) B.onadd();
+}
+function drawQueue(B){
+  const q = $(B.prefix + "Q"); q.innerHTML = "";
+  B.items.forEach((it, i) => {
+    const d = document.createElement("div"); d.className = "qi";
+    const o = it.out;
+    d.innerHTML = `<div class="th"><img src="${o ? o.url : it.url}" alt=""></div><button class="x" title="Remove">×</button>
+      <div class="nm" title="${it.name.replace(/"/g, "")}">${it.name.replace(/</g, "&lt;")}</div>
+      <div class="sz">${it.w}×${it.h} · ${kb(it.size)}${o ? `<br>→ <b>${o.w}×${o.h} · ${kb(o.blob.size)}</b>` : ""}</div>
+      ${o ? `<a class="dl" href="#">⬇ Download</a>` : ""}`;
+    d.querySelector(".x").onclick = () => { B.items.splice(i, 1); if(!B.items.length){ $(B.prefix + "Ws").classList.remove("on"); $(B.prefix + "Ws").closest(".tool").classList.remove("has"); } drawQueue(B); };
+    const a = d.querySelector(".dl"); if(a) a.onclick = e => { e.preventDefault(); download(o.blob, o.name); };
+    q.appendChild(d);
+  });
+  const add = document.createElement("button"); add.className = "addmore"; add.textContent = "＋ Add more"; add.onclick = () => $(B.prefix + "In").click(); q.appendChild(add);
+  $(B.prefix + "Zip").style.display = B.items.filter(i => i.out).length > 1 ? "" : "none";
+}
+async function runBatch(B, btnId){
+  const btn = $(btnId), label = btn.textContent; btn.disabled = true;
+  try{
+    for(let i = 0; i < B.items.length; i++){
+      btn.textContent = `Working ${i + 1} / ${B.items.length}…`;
+      const it = B.items[i]; if(it.out) URL.revokeObjectURL(it.out.url);
+      const r = await B.process(it); r.url = URL.createObjectURL(r.blob); it.out = r;
+      await new Promise(r => setTimeout(r));
+    }
+    drawQueue(B);
+    if(B.items.length === 1) download(B.items[0].out.blob, B.items[0].out.name);
+    toast(`✅ ${B.items.length} image(s) ready`);
+  }catch(e){ console.error(e); toast("Something went wrong — try another image"); }
+  finally{ btn.disabled = false; btn.textContent = label; }
+}
+function wireZip(B, zipName){ $(B.prefix + "Zip").onclick = async () => download(await makeZip(B.items.filter(i => i.out).map(i => ({name:i.out.name, blob:i.out.blob}))), zipName); }
+
+/* ---- RESIZE ---- */
+const RS = makeBatch("rs", async it => {
+  const mode = segVal($("rsMode"), "m"), fit = segVal($("rsFit"), "f");
+  let W, H;
+  if(mode === "pct"){ const p = +$("rsPct").value / 100; W = it.w * p; H = it.h * p; }
+  else{
+    let w = +$("rsW").value, h = +$("rsH").value;
+    if(mode === "cm" || mode === "in"){ const dpi = +$("rsDpi").value || 300, f = mode === "cm" ? dpi / 2.54 : dpi; w *= f; h *= f; }
+    if($("rsLock").checked){ const r = it.w / it.h; if(w && !h) h = w / r; else if(h && !w) w = h * r; else if(w && h && fit === "stretch"){ if(Math.abs(w / h - r) > 0.01) h = w / r; } }
+    W = w || it.w; H = h || it.h;
+  }
+  const src = toCanvas(it.img, 6000);
+  const c = fitInto(src, W, H, mode === "pct" ? "stretch" : fit, $("rsBg").value);
+  let type = $("rsFmt").value; if(type === "same") type = ["image/png","image/webp","image/jpeg"].includes(it.file.type) ? it.file.type : "image/jpeg";
+  const q = +$("rsQual").value / 100;
+  const blob = await toBlob(type === "image/jpeg" ? flatten(c) : c, type, q);
+  return {blob, w:c.width, h:c.height, name: `${base(it.name)}-${c.width}x${c.height}.${extOf(type)}`};
+});
+$("rsIn").onfiles = f => addBatch(RS, f);
+RS.onadd = () => { const it = RS.items[0]; if(!$("rsW").value){ $("rsW").value = Math.round(it.w / 2); $("rsH").value = Math.round(it.h / 2); } };
+segment($("rsMode"), b => {
+  const m = b.dataset.m; $("rsDims").style.display = m === "pct" ? "none" : ""; $("rsPctRow").style.display = m === "pct" ? "" : "none";
+  $("rsDpiRow").style.display = m === "cm" || m === "in" ? "" : "none";
+  if(m === "cm"){ $("rsW").value = 3.5; $("rsH").value = 4.5; $("rsW").step = $("rsH").step = "0.1"; }
+  else if(m === "in"){ $("rsW").value = 2; $("rsH").value = 2; $("rsW").step = $("rsH").step = "0.1"; }
+  else if(m === "px" && RS.items[0]){ $("rsW").value = Math.round(RS.items[0].w / 2); $("rsH").value = Math.round(RS.items[0].h / 2); $("rsW").step = $("rsH").step = "1"; }
+});
+segment($("rsFit"));
+$("rsW").addEventListener("input", () => { const it = RS.items[0]; if(it && $("rsLock").checked && segVal($("rsMode"), "m") === "px" && segVal($("rsFit"), "f") === "stretch") $("rsH").value = Math.round(+$("rsW").value * it.h / it.w) || ""; });
+$("rsH").addEventListener("input", () => { const it = RS.items[0]; if(it && $("rsLock").checked && segVal($("rsMode"), "m") === "px" && segVal($("rsFit"), "f") === "stretch") $("rsW").value = Math.round(+$("rsH").value * it.w / it.h) || ""; });
+$("rsPct").oninput = () => $("rsPctV").textContent = $("rsPct").value;
+$("rsQual").oninput = () => $("rsQV").textContent = $("rsQual").value;
+$("rsGo").onclick = () => runBatch(RS, "rsGo"); wireZip(RS, "resized-images.zip");
+
+/* ---- REDUCE KB ---- */
+const KB = makeBatch("kb", async it => {
+  const max = +$("kbMax").value || 50, min = +$("kbMin").value || 0, side = +$("kbSide").value || 0, type = $("kbFmt").value;
+  let c = toCanvas(it.img, side || 4000);
+  const r = await encodeKB(c, max, min, type);
+  return {blob:r.blob, w:r.w, h:r.h, name:`${base(it.name)}-${Math.round(r.blob.size / 1024)}kb.${extOf(type)}`};
+});
+$("kbIn").onfiles = f => addBatch(KB, f);
+$("kbChips").addEventListener("click", e => { const b = e.target.closest(".chip"); if(!b) return; $("kbChips").querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b)); $("kbMax").value = b.dataset.kb; });
+$("kbGo").onclick = () => runBatch(KB, "kbGo"); wireZip(KB, "reduced-images.zip");
+
+/* ---- CONVERT ---- */
+const CV = makeBatch("cv", async it => {
+  const type = segVal($("cvFmt"), "f"); const c = toCanvas(it.img, 8000);
+  const blob = await toBlob(type === "image/jpeg" ? flatten(c) : c, type, +$("cvQual").value / 100);
+  return {blob, w:c.width, h:c.height, name:`${base(it.name)}.${extOf(type)}`};
+});
+$("cvIn").onfiles = f => addBatch(CV, f);
+segment($("cvFmt")); $("cvQual").oninput = () => $("cvQV").textContent = $("cvQual").value;
+$("cvGo").onclick = () => runBatch(CV, "cvGo"); wireZip(CV, "converted-images.zip");
+
+/* =================== EXAM PHOTO & SIGNATURE =================== */
+const PRESETS = [
+  {id:"ibps", name:"IBPS / SBI / RBI / LIC", note:"Bank PO, Clerk, SO, RRB", p:[200,230,20,50], s:[140,60,10,20]},
+  {id:"ssc", name:"SSC (CGL, CHSL, MTS, GD…)", note:"Photo is live-captured; signature 4×2 cm", p:[350,450,20,50], s:[140,60,10,20]},
+  {id:"upsc", name:"UPSC (CSE, CDS, NDA, CAPF)", note:"Photo 3:4, min 350 px", p:[360,480,20,300], s:[350,150,10,40]},
+  {id:"nta", name:"NTA (NEET, JEE, CUET)", note:"Photo 3.5×4.5 cm", p:[350,450,10,200], s:[350,150,4,30]},
+  {id:"gate", name:"GATE", note:"Photo 480×640 (3:4)", p:[480,640,5,200], s:[480,160,5,80]},
+  {id:"rrb", name:"Railway RRB / RRC", note:"Photo 3.5×4.5 cm", p:[350,450,20,50], s:[140,60,10,40]},
+  {id:"psc", name:"State PSC / Assam forms", note:"Common 3.5×4.5 cm — check notification", p:[350,450,20,100], s:[280,120,10,50]},
+  {id:"pass", name:"Passport size (general)", note:"3.5×4.5 cm at 300 DPI", p:[413,531,20,100], s:[280,120,10,50]},
+];
+const EX = {photo:null, sign:null};
+function setPreset(id){
+  const p = PRESETS.find(x => x.id === id) || PRESETS[0];
+  [$("exPW").value, $("exPH").value, $("exPMin").value, $("exPMax").value] = p.p;
+  [$("exSW").value, $("exSH").value, $("exSMin").value, $("exSMax").value] = p.s;
+  document.querySelectorAll(".pre").forEach(b => b.classList.toggle("on", b.dataset.id === p.id));
+  exRun();
+}
+$("exPre").innerHTML = PRESETS.map(p => `<button class="pre" data-id="${p.id}"><b>${p.name}</b><small>📷 ${p.p[0]}×${p.p[1]} px · ${p.p[2]}–${p.p[3]} KB<br>✍️ ${p.s[0]}×${p.s[1]} px · ${p.s[2]}–${p.s[3]} KB<br>${p.note}</small></button>`).join("");
+$("exPre").addEventListener("click", e => { const b = e.target.closest(".pre"); if(b) setPreset(b.dataset.id); });
+["exPW","exPH","exPMin","exPMax","exSW","exSH","exSMin","exSMax"].forEach(id => $(id).addEventListener("change", exRun));
+["exWhite","exFitP","exDate","exClean","exTrim"].forEach(id => $(id).addEventListener("change", () => { if(id === "exDate") $("exName").style.display = $("exDate").checked ? "" : "none"; exRun(); }));
+$("exName").addEventListener("change", exRun);
+$("exPIn").onfiles = async f => { const img = await loadImg(f[0]); EX.photo = {name:f[0].name, src:toCanvas(img, 2000), cut:null}; exPhoto(); };
+$("exSIn").onfiles = async f => { const img = await loadImg(f[0]); EX.sign = {name:f[0].name, src:toCanvas(img, 2000)}; exSign(); };
+function exRun(){ if(EX.photo) exPhoto(); if(EX.sign) exSign(); }
+async function exPhoto(){
+  const P = EX.photo; const W = +$("exPW").value, H = +$("exPH").value, mn = +$("exPMin").value, mx = +$("exPMax").value;
+  $("exPRes").classList.add("on"); $("exPInfo").textContent = "Working…";
+  let src = P.src;
+  if($("exWhite").checked){
+    try{ if(!P.cut){ $("exPInfo").textContent = fastReady() ? "Making background white…" : "Loading AI (first time only)…"; P.cut = await fastCutout(P.src); } src = flatten(P.cut, "#ffffff"); }
+    catch(e){ toast("AI could not load — using original background"); }
+  }
+  let dateH = 0;
+  if($("exDate").checked) dateH = Math.round(H * 0.14);
+  let c = fitInto(src, W, H - dateH, $("exFitP").checked ? "fit" : "crop", "#ffffff", 0.3);
+  if(dateH){
+    const o = document.createElement("canvas"); o.width = W; o.height = H; const x = o.getContext("2d");
+    x.fillStyle = "#fff"; x.fillRect(0, 0, W, H); x.drawImage(c, 0, 0);
+    x.fillStyle = "#000"; x.textAlign = "center"; x.textBaseline = "middle";
+    const d = new Date(), ds = String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear();
+    const nm = ($("exName").value || "").trim().toUpperCase();
+    const fs = Math.max(9, Math.round(dateH * (nm ? 0.36 : 0.5)));
+    x.font = `bold ${fs}px Arial`;
+    if(nm){ x.fillText(nm, W / 2, H - dateH * 0.68, W - 6); x.fillText(ds, W / 2, H - dateH * 0.27, W - 6); } else x.fillText(ds, W / 2, H - dateH / 2, W - 6);
+    c = o;
+  }
+  const r = await encodeKB(c, mx, mn, "image/jpeg");
+  P.out = r; $("exPImg").src = URL.createObjectURL(r.blob);
+  $("exPInfo").innerHTML = `<span class="ok">✓ ${r.w}×${r.h} px · ${kb(r.blob.size)}</span> (need ${mn}–${mx} KB) · JPG`;
+}
+function cleanSign(c, trim){
+  const x = c.getContext("2d", {willReadFrequently:true}); const im = x.getImageData(0, 0, c.width, c.height), d = im.data;
+  // estimate paper brightness, then make paper white and ink darker
+  let sum = 0, n = 0; for(let i = 0; i < d.length; i += 4 * 16){ sum += (d[i] + d[i + 1] + d[i + 2]) / 3; n++; }
+  const paper = sum / n, thr = paper * 0.78;
+  let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0;
+  for(let p = 0, i = 0; i < d.length; i += 4, p++){
+    const L = (d[i] + d[i + 1] + d[i + 2]) / 3;
+    if(L > thr){ d[i] = d[i + 1] = d[i + 2] = 255; }
+    else{
+      const k = Math.max(0, L / thr) * 0.55; d[i] *= k; d[i + 1] *= k; d[i + 2] *= k;
+      const px = p % c.width, py = (p / c.width) | 0; if(px < x0) x0 = px; if(px > x1) x1 = px; if(py < y0) y0 = py; if(py > y1) y1 = py;
+    }
+    d[i + 3] = 255;
+  }
+  x.putImageData(im, 0, 0);
+  if(trim && x1 > x0 && y1 > y0){
+    const pad = Math.round(Math.max(x1 - x0, y1 - y0) * 0.06);
+    x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(c.width - 1, x1 + pad); y1 = Math.min(c.height - 1, y1 + pad);
+    const t = document.createElement("canvas"); t.width = x1 - x0 + 1; t.height = y1 - y0 + 1; t.getContext("2d").drawImage(c, x0, y0, t.width, t.height, 0, 0, t.width, t.height); return t;
+  }
+  return c;
+}
+async function exSign(){
+  const S = EX.sign; const W = +$("exSW").value, H = +$("exSH").value, mn = +$("exSMin").value, mx = +$("exSMax").value;
+  $("exSRes").classList.add("on");
+  let c = document.createElement("canvas"); c.width = S.src.width; c.height = S.src.height; c.getContext("2d").drawImage(S.src, 0, 0);
+  if($("exClean").checked) c = cleanSign(c, $("exTrim").checked);
+  c = fitInto(c, W, H, "fit", "#ffffff");
+  const r = await encodeKB(c, mx, mn, "image/jpeg");
+  S.out = r; $("exSImg").src = URL.createObjectURL(r.blob);
+  $("exSInfo").innerHTML = `<span class="ok">✓ ${r.w}×${r.h} px · ${kb(r.blob.size)}</span> (need ${mn}–${mx} KB) · JPG`;
+}
+$("exPDl").onclick = () => EX.photo && EX.photo.out && download(EX.photo.out.blob, "photo-" + $("exPW").value + "x" + $("exPH").value + ".jpg");
+$("exSDl").onclick = () => EX.sign && EX.sign.out && download(EX.sign.out.blob, "signature-" + $("exSW").value + "x" + $("exSH").value + ".jpg");
+setPreset("ibps");
+
+/* =================== CROP =================== */
+const CR = {src:null, name:"", asp:0, r:null, scale:1};
+$("crIn").onfiles = async f => { const img = await loadImg(f[0]); CR.name = f[0].name; CR.src = toCanvas(img, 4000); $("crWs").classList.add("on"); $("t-crop").classList.add("has"); crDraw(true); $("crWs").scrollIntoView({behavior:"smooth"}); };
+$("crNew").onclick = () => $("crIn").click();
+function crDraw(reset){
+  const cv = $("crCv"), s = CR.src;
+  const maxW = Math.min(760, $("crWs").querySelector(".card").clientWidth - 40), maxH = window.innerHeight * 0.62;
+  CR.scale = Math.min(1, maxW / s.width, maxH / s.height);
+  cv.width = Math.round(s.width * CR.scale); cv.height = Math.round(s.height * CR.scale);
+  cv.getContext("2d").drawImage(s, 0, 0, cv.width, cv.height);
+  if(reset || !CR.r) crReset();
+  crBox();
+}
+function crReset(){
+  const s = CR.src; let w = s.width * 0.8, h = s.height * 0.8;
+  if(CR.asp){ if(w / h > CR.asp) w = h * CR.asp; else h = w / CR.asp; }
+  CR.r = {x:(s.width - w) / 2, y:(s.height - h) / 2, w, h};
+}
+function crBox(){
+  const b = $("crBox"), k = CR.scale, r = CR.r;
+  Object.assign(b.style, {left:r.x * k + "px", top:r.y * k + "px", width:r.w * k + "px", height:r.h * k + "px"});
+  $("crInfo").textContent = `Crop: ${Math.round(r.w)} × ${Math.round(r.h)} px`;
+}
+(() => {
+  const wrap = $("crWrap"); let st = null;
+  wrap.addEventListener("pointerdown", e => {
+    if(!CR.src) return; e.preventDefault(); wrap.setPointerCapture(e.pointerId);
+    const rect = $("crCv").getBoundingClientRect(), k = CR.scale * (rect.width / $("crCv").width);
+    const px = (e.clientX - rect.left) / k, py = (e.clientY - rect.top) / k;
+    const h = e.target.dataset.h;
+    if(h) st = {mode:h, k, r:{...CR.r}, px, py};
+    else if(e.target === $("crBox")) st = {mode:"move", k, r:{...CR.r}, px, py};
+    else{ st = {mode:"se", k, r:{x:px, y:py, w:1, h:1}, px, py}; CR.r = {...st.r}; }
+  });
+  wrap.addEventListener("pointermove", e => {
+    if(!st) return; const rect = $("crCv").getBoundingClientRect(), k = st.k, S = CR.src;
+    const px = Math.max(0, Math.min(S.width, (e.clientX - rect.left) / k)), py = Math.max(0, Math.min(S.height, (e.clientY - rect.top) / k));
+    let {x, y, w, h} = st.r;
+    if(st.mode === "move"){ x = Math.max(0, Math.min(S.width - w, x + px - st.px)); y = Math.max(0, Math.min(S.height - h, y + py - st.py)); }
+    else{
+      let x0 = x, y0 = y, x1 = x + w, y1 = y + h;
+      if(st.mode.includes("w")) x0 = px; else x1 = px;
+      if(st.mode.includes("n")) y0 = py; else y1 = py;
+      if(st.mode === "se" && st.r.w === 1){ x0 = st.r.x; y0 = st.r.y; x1 = px; y1 = py; }
+      let nx = Math.min(x0, x1), ny = Math.min(y0, y1), nw = Math.max(10, Math.abs(x1 - x0)), nh = Math.max(10, Math.abs(y1 - y0));
+      if(CR.asp){ if(nw / nh > CR.asp) nw = nh * CR.asp; else nh = nw / CR.asp;
+        if(st.mode.includes("w") || (x1 < x0)) nx = Math.max(x0, x1) - nw; if(st.mode.includes("n") || (y1 < y0)) ny = Math.max(y0, y1) - nh; }
+      nx = Math.max(0, nx); ny = Math.max(0, ny); nw = Math.min(nw, S.width - nx); nh = Math.min(nh, S.height - ny);
+      x = nx; y = ny; w = nw; h = nh;
+    }
+    CR.r = {x, y, w, h}; crBox();
+  });
+  const end = () => st = null; wrap.addEventListener("pointerup", end); wrap.addEventListener("pointercancel", end);
+})();
+$("crAsp").addEventListener("click", e => { const b = e.target.closest(".chip"); if(!b) return; $("crAsp").querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b)); CR.asp = +b.dataset.a; if(CR.src){ crReset(); crBox(); } });
+function crTransform(fn){ const s = CR.src, o = document.createElement("canvas"); fn(o, s); CR.src = o; crDraw(true); }
+$("crL").onclick = () => CR.src && crTransform((o, s) => { o.width = s.height; o.height = s.width; const x = o.getContext("2d"); x.translate(0, o.height); x.rotate(-Math.PI / 2); x.drawImage(s, 0, 0); });
+$("crR").onclick = () => CR.src && crTransform((o, s) => { o.width = s.height; o.height = s.width; const x = o.getContext("2d"); x.translate(o.width, 0); x.rotate(Math.PI / 2); x.drawImage(s, 0, 0); });
+$("crF").onclick = () => CR.src && crTransform((o, s) => { o.width = s.width; o.height = s.height; const x = o.getContext("2d"); x.translate(o.width, 0); x.scale(-1, 1); x.drawImage(s, 0, 0); });
+window.addEventListener("resize", () => { if(CR.src && $("t-crop").classList.contains("on")) crDraw(false); });
+$("crGo").onclick = async () => {
+  if(!CR.src) return; const r = CR.r, o = document.createElement("canvas");
+  o.width = Math.round(r.w); o.height = Math.round(r.h); o.getContext("2d").drawImage(CR.src, r.x, r.y, r.w, r.h, 0, 0, o.width, o.height);
+  const type = $("crFmt").value, maxKB = +$("crKB").value;
+  let blob;
+  if(maxKB && type !== "image/png") blob = (await encodeKB(o, maxKB, 0, type)).blob;
+  else blob = await toBlob(type === "image/jpeg" ? flatten(o) : o, type, 0.92);
+  download(blob, `${base(CR.name)}-cropped.${extOf(type)}`); toast(`✅ Cropped · ${o.width}×${o.height} · ${kb(blob.size)}`);
+};
+
+route();
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "JobNews – Assam & India Govt Jobs",
+  "short_name": "JobNews",
+  "description": "Latest Assam & India government jobs, results, admit cards, schemes and free photo tools – official links only.",
+  "start_url": "./?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f5f7fb",
+  "theme_color": "#1b3a6b",
+  "lang": "en-IN",
+  "categories": ["education", "news", "productivity"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Latest Jobs", "url": "./#jobs", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Photo Tools", "url": "./tools.html", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}

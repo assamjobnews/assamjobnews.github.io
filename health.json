@@ -1,0 +1,62 @@
+{
+ "site": "http://localhost:8001/",
+ "status": "ok",
+ "since": "2026-11-27T18:12:49+05:30",
+ "lastAlert": null,
+ "lastChange": null,
+ "issues": [],
+ "warnings": [],
+ "checks": [
+  {
+   "name": "Home page",
+   "ok": true,
+   "ms": 8,
+   "info": ""
+  },
+  {
+   "name": "Photo tools page",
+   "ok": true,
+   "ms": 1,
+   "info": ""
+  },
+  {
+   "name": "Settings file",
+   "ok": true,
+   "ms": 0,
+   "info": ""
+  },
+  {
+   "name": "Guides page",
+   "ok": true,
+   "ms": 0,
+   "info": ""
+  },
+  {
+   "name": "Background-remover AI file",
+   "ok": true,
+   "ms": 0,
+   "info": ""
+  },
+  {
+   "name": "Job list",
+   "ok": true,
+   "ms": 1,
+   "info": "304 jobs, updated 0.5 h ago, 8 sources working"
+  }
+ ],
+ "jobs": {
+  "count": 304,
+  "updatedAt": "2026-11-27T17:42:14+05:30",
+  "ageHours": 0.5,
+  "sources": [
+   "FreeJobAlert (100)",
+   "GovtJobsBlog (50)",
+   "AssamJobAlert (10)",
+   "IndGovtJobs (25)",
+   "NENow Assam Career (10)",
+   "DailyAssamJob (25)",
+   "GyaanJob (25)",
+   "Official websites (14 sites, 38 new)"
+  ]
+ }
+}
