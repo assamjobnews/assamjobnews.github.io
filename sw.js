@@ -4,7 +4,7 @@
    - job list (jobs.json / schemes.json) and web pages: always try the internet first (fresh, corrected news),
      falls back to the saved copy when the network is slow (4 s) or offline
    - never touches: admin.html, the owner's health checks, the 13 MB AI model, other websites */
-const VERSION = "jn-v30";
+const VERSION = "jn-v31";
 const MAX_ITEMS = 250;
 
 self.addEventListener("install", () => self.skipWaiting());
