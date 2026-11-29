@@ -390,6 +390,7 @@ def run(jobs, here, log=print):
             todo.append((j, urls[:6]))
 
     need = []
+    todo.sort(key=lambda x: is_direct(x[0].get("ap") or ""))      # posts with no direct link yet are read first
     for j, urls in todo:
         for u in urls:
             c = cache.get(u)
