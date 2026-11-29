@@ -3,6 +3,19 @@
 The robot (update_jobs.py and its helpers) and anyone who changes this website must follow these
 rules. They are permanent until the owner changes them. Newest first.
 
+## 🔎 00. FINAL CHECK on Google (29 Nov 2026)
+> "Google r search barot search korile xokolu details powa hay … etu final check t thoi diya"
+
+Every open post is also searched on Google (like a person in the search bar). Every result about the
+SAME recruitment is opened and read to the end (PDFs inside it too). A website found this way that shows
+**the same last date** counts as one more confirmation (it can bring a waiting post on to the site).
+A result with a **different** date is only shown to the owner (Dashboard → Dates) – it never changes or
+hides a post by itself (Google also finds older adverts of the same office). The post's own source never counts.
+File: `google_check.py` (called from `cross_check.py`). Dashboard → Dates shows "🔎 Google final check".
+Note: google.com itself shows robots a "not a robot" page and Google's search API is closed to new users
+(ends 1 Jan 2027), so the robot uses Google News search – the same Google index, free, no key.
+Gentle: max 45 searches per run, stops by itself if Google says "too many".
+
 ## 🚫 0. A job found on only ONE website is NOT shown (29 Nov 2026)
 > "Nelage dukhabo"
 

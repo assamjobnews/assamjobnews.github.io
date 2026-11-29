@@ -418,6 +418,8 @@ def check_one(j, today, prev=None, only_off=False):
     e = {"ts": datetime.now(D.IST).isoformat(timespec="seconds"), "w": [], "q": "", "wv": WV}
     if prev.get("pw"):
         e["pw"] = prev["pw"]
+    if prev.get("g"):
+        e["g"] = prev["g"]                                             # the Google final check result is kept
     # 1) the official notice
     off = str(j.get("off") or "")
     e["offUrl"] = off
@@ -847,6 +849,16 @@ def run(jobs, here, log=print):
                     cache[str(j.get("id"))] = e
     need = need[:i]
 
+    # 🔎 FINAL CHECK – search every open post on Google like a person does, open the results and read them inside
+    grep_ = {}
+    try:
+        import sys as _sys
+        import google_check as GC
+        grep_ = GC.run(_sys.modules[__name__], jobs, cache, now, log)
+    except Exception as ex:
+        GC = None
+        log("  ! Google final check:", ex)
+
     ja_all = []
     try:
         import jobassam
@@ -914,6 +926,8 @@ def run(jobs, here, log=print):
         e0 = dict(cache.get(str(j.get("id"))) or {})
         have = {w.get("s") for w in (e0.get("w") or [])}
         e0["w"] = list(e0.get("w") or []) + [w for w in j.pop("_pw", []) if w["s"] not in have]
+        if GC:
+            e0["w"] += GC.witnesses(cache.get(str(j.get("id"))), {w.get("s") for w in e0["w"]})
         msg = apply(j, e0 if (e0.get("w") or e0.get("off") or e0.get("ts")) else None, today, ja)
         if msg:
             changed.append({"id": j.get("id"), "title": j.get("title", "")[:120], "why": msg})
@@ -953,4 +967,4 @@ def run(jobs, here, log=print):
         f"{n_ja} posts compared with jobassam.in")
     return {"changed": changed, "deepDue": due_total, "deepDone": len(need), "deepBehind": len(behind), "deepOpen": len(open_jobs),
             "dateCross": checked, "dateOfficial": n_off, "dateMatched": n_match,
-            "startOfficial": n_soff, "startMatched": n_sm, "startBad": n_sbad, "jaCompared": n_ja}
+            "startOfficial": n_soff, "startMatched": n_sm, "startBad": n_sbad, "jaCompared": n_ja, **grep_}

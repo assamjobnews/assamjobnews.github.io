@@ -930,6 +930,8 @@ function renderDates(){
   $("dtWhen").innerHTML = ACC && ACC.dateAt ? "Last date check: " + esc(ago(ACC.dateAt)) + " · runs again with every update (every 30 min)." : "The date check runs with the next job update (every 30 min).";
   const dp = ACC && ACC.deep;
   if(dp && dp.deepOpen != null) $("dtWhen").innerHTML += `<br>🔬 Deep check (inside every post, PDFs to the last page): <b>${+dp.deepOpen - +(dp.deepBehind || 0)} of ${+dp.deepOpen}</b> open posts fully checked · this run ${+(dp.deepDone || 0)} searched, ${Math.max(0, +(dp.deepDue || 0) - +(dp.deepDone || 0))} left for the next runs` + (dp.deepBehind ? " ⏳" : " ✅");
+  const gg = ACC && ACC.google;
+  if(gg && gg.gOpen != null) $("dtWhen").innerHTML += `<br>🔎 Google final check (searched on Google, results opened and read inside): <b>${+(gg.gFresh || 0)} of ${+gg.gOpen}</b> open posts checked in the last 24 h · this run ${+(gg.gDone || 0)} searched, ${+(gg.gFound || 0)} found on other websites` + (gg.gStop ? ` · ⚠️ ${esc(gg.gStop)}` : "");
   $("dtList").innerHTML = issues.length ? issues.map(x => {
     const alt = (x.alt || []).filter(isoOk);
     const btns = alt.map(d => `<button class="btn alt sm" data-dtuse="${+x.id}" data-d="${esc(d)}">✔ Last date is ${esc(niceD(d))}</button>`).join(" ")

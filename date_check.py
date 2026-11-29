@@ -589,4 +589,5 @@ def run(auto_jobs, manual_jobs, here, settings, log=print):
             "dateNone": n_none, "dateAt": now.isoformat(timespec="seconds"),
             "dateCross": xrep.get("dateCross", 0), "dateOfficial": xrep.get("dateOfficial", 0), "dateMatched": xrep.get("dateMatched", 0),
             "startOfficial": xrep.get("startOfficial", 0), "startMatched": xrep.get("startMatched", 0), "startBad": xrep.get("startBad", 0),
-            "deep": {k: xrep.get(k) for k in ("deepDue", "deepDone", "deepBehind", "deepOpen")}}
+            "deep": {k: xrep.get(k) for k in ("deepDue", "deepDone", "deepBehind", "deepOpen")},
+            "google": {k: xrep.get(k) for k in ("gDone", "gFound", "gFresh", "gOpen", "gStop")}}
