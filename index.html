@@ -1809,6 +1809,29 @@ function renderAssamStatic(){
   };
 }
 
+/* opened with an address like …/#pdf-tools (from the Tools page menu): the boxes above fill in a moment later and
+   push the section down, so the page landed in the wrong place. Keep the section in view until the page settles
+   (stops at once when the visitor scrolls / taps). */
+(function(){
+  var h = location.hash ? location.hash.slice(1) : "";
+  if(!h || /^job-/.test(h) || !/^[\w-]+$/.test(h)) return;
+  var stop = false, t0 = Date.now();
+  var quit = function(){ stop = true; };
+  ["wheel","touchstart","keydown","mousedown"].forEach(function(ev){ window.addEventListener(ev, quit, {passive:true, once:true}); });
+  var fix = function(){
+    if(stop || Date.now() - t0 > 6000) return;
+    var el = document.getElementById(h);
+    if(el){
+      var m = parseInt(getComputedStyle(el).scrollMarginTop, 10) || 80;
+      var d = el.getBoundingClientRect().top - m;
+      if(Math.abs(d) > 6) window.scrollTo(0, window.pageYOffset + d);
+    }
+    setTimeout(fix, 200);
+  };
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(fix, 50); });
+  else setTimeout(fix, 50);
+})();
+
 function renderLatest(){
   renderBoard();
   renderAssam();
