@@ -33,6 +33,7 @@ jobs:
       name: github-pages
     env:
       HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+      HAS_VPN: ${{ secrets.INDIA_VPN != '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,10 +43,31 @@ jobs:
           python-version: "3.12"
       - name: Install Python packages (requirements.txt – only the PDF reader; everything else is built into Python)
         run: pip install -q -r requirements.txt || true
+      # ---- India VPN (only when the INDIA_VPN secret exists: a WireGuard .conf with an INDIA server) ----
+      # Only the blocked Indian government websites go through it (india_route.py); everything else stays direct.
+      - name: India VPN – open government websites that block computers outside India
+        if: env.HAS_VPN == 'true'
+        env:
+          INDIA_VPN: ${{ secrets.INDIA_VPN }}
+        run: |
+          set +e                                   # this step must never stop the robot
+          curl -sL -o /tmp/wp.tgz https://github.com/windtf/wireproxy/releases/download/v1.1.3/wireproxy_linux_amd64.tar.gz && tar xzf /tmp/wp.tgz -C /tmp
+          umask 077; printf '%s\n' "$INDIA_VPN" | tr -d '\r' > /tmp/wg.conf
+          printf 'WGConfig = /tmp/wg.conf\n\n[http]\nBindAddress = 127.0.0.1:25345\n' > /tmp/wp.conf
+          if /tmp/wireproxy -n -c /tmp/wp.conf >/dev/null 2>&1; then
+            nohup /tmp/wireproxy -s -c /tmp/wp.conf >/dev/null 2>&1 &
+            sleep 6
+            C=$(curl -s -m 25 -x http://127.0.0.1:25345 https://www.cloudflare.com/cdn-cgi/trace | grep '^loc=' | cut -d= -f2)
+            echo "India VPN: connected, country = ${C:-unknown}"
+            [ "$C" = "IN" ] || echo "::warning::India VPN is not giving an Indian address (country=${C:-none}) – check the INDIA_VPN secret"
+            if [ -n "$C" ]; then echo "VPN_PROXY=http://127.0.0.1:25345" >> "$GITHUB_ENV"; fi
+          else
+            echo "::warning::INDIA_VPN secret is not a valid WireGuard config – the robot runs without it"
+          fi
       - name: Fetch latest jobs and Assam schemes (🩺 Auto Doctor runs before and after; one retry if it fails)
         env:
           # optional – reading Indian government websites that block computers outside India (india_route.py):
-          INDIA_PROXY: ${{ secrets.INDIA_PROXY }}       # a proxy with an Indian address, e.g. http://user:pass@1.2.3.4:8080
+          INDIA_PROXY: ${{ secrets.INDIA_PROXY || env.VPN_PROXY }}       # a proxy with an Indian address, e.g. http://user:pass@1.2.3.4:8080
           PROXY_API_URL: ${{ secrets.PROXY_API_URL }}   # or a scraper-API link with {url} and country India
         run: python3 update_jobs.py || (echo "Update failed – 🩺 trying once more in 60 s"; sleep 60; python3 update_jobs.py) || echo "Update failed twice – the last good job list stays online"
       - name: Safety guard – never save a broken job list (puts the last good one back)
