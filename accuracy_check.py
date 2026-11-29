@@ -213,8 +213,36 @@ def nice(iso):
         return iso
 
 
+# job-website names that some posts put in front of the title ("Assam Career 2026: …", "Assam Jobs 2026: …").
+# Owner's rule: never show where a post came from → the name is taken out of the title.
+_SRC_PREFIX = re.compile(r"^\s*(?:assam\s*career|assam\s*jobs?(?:\s*(?:alert|zone|news|portal))?|job\s*assam|daily\s*assam\s*jobs?|"
+                         r"free\s*job\s*alert|sarkari\s*(?:result|exam|naukri|job)s?|rojgar\s*result|quick\s*sarkari)"
+                         r"\s*(?:\(?\s*(20\d\d)\s*\)?)?\s*[:|\-\u2013\u2014]\s*", re.I)
+
+
+def clean_source_title(t):
+    m = _SRC_PREFIX.match(t or "")
+    if not m:
+        return t
+    yr, rest = m.group(1), t[m.end():].strip()
+    if len(rest) < 12:
+        return t
+    a = re.match(r"(?i)^(apply(?:\s+online|\s+offline)?\s+for\s+.+?)\s+(?:in|at)\s+(.{4,80})$", rest)
+    if a and not re.search(r"(?i)recruitment", rest):            # "Apply for X in Y College" → "Y College Recruitment 2026: Apply for X"
+        return f"{a.group(2).strip()} Recruitment{' ' + yr if yr else ''}: {a.group(1).strip()}"
+    if yr and yr not in rest:                                     # "Pragjyotish College Guwahati Recruitment" → "… Recruitment 2026"
+        rest = re.sub(r"(?i)\b(recruitment|vacancy|notification)\b", lambda x: x.group(0) + " " + yr, rest, count=1) if re.search(r"(?i)\b(recruitment|vacancy|notification)\b", rest) else rest + " " + yr
+    return rest[0].upper() + rest[1:]
+
+
 def fix_facts(j, today, found, is_manual=False):
     cat = j.get("category", "govt")
+    if not is_manual:
+        t0 = j.get("title", "")
+        t1 = clean_source_title(t0)
+        if t1 != t0:
+            found.append(f"job-website name taken out of the title → “{t1}”")
+            j["title"] = t1
     posted = str(j.get("posted") or "")
     if not _ISO.match(posted) or not _valid(posted):
         found.append("posted date was not valid → set to today")
