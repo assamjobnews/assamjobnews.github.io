@@ -612,9 +612,13 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
   .hero2 .stats b{font-size:1.45rem;display:block;font-weight:800}
   .hero2 .stats small{color:#c7d2fe;font-size:.78rem}
   /* hero: newest posts visible on the first screen */
-  .h-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start}
-  .h-left,.h-live{min-width:0}
-  .h-live{background:#fff;color:var(--text);border-radius:18px;box-shadow:0 18px 40px rgba(2,6,23,.35);overflow:hidden}
+  .h-grid{display:block}
+  .h-left{min-width:0}
+  .newest{padding:26px 0 0}
+  .nw-box h3{background:linear-gradient(90deg,#ea580c,#f97316)}
+  .nw-box h3 a{color:#fff;font-size:.82rem;font-weight:700;background:rgba(255,255,255,.18);padding:3px 10px;border-radius:999px}
+  #heroLive{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:0}
+  #heroLive li:nth-child(odd){border-right:1px solid #f1f5f9}
   .hl-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#fff7ed;border-bottom:1px solid #fde4cc;font-size:.92rem}
   .hl-head a{color:#c2410c;font-weight:700;font-size:.85rem}
   #heroLive{list-style:none;margin:0;padding:0}
@@ -640,8 +644,7 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
   .as-grid .bcol .as-m{display:block;font-size:.76rem;color:#64748b;margin-top:3px;line-height:1.35}
   .as-grid .bcol .as-m b{color:#334155;font-weight:700}
   .as-grid .bcol .as-m .hl-soon{color:#b91c1c}
-  @media (max-width:1024px){.h-grid{grid-template-columns:minmax(0,1fr)}.h-live{max-width:720px}}
-  @media (max-width:720px){.hero2 .stats{display:none}#heroLive li:nth-child(n+6){display:none}#heroSoon a:nth-child(n+4){display:none}.hero2 h1{font-size:1.45rem}}
+  @media (max-width:720px){#heroLive{grid-template-columns:minmax(0,1fr)}#heroLive li:nth-child(odd){border-right:0}#heroLive li:nth-child(n+7){display:none}#heroSoon a:nth-child(n+4){display:none}.hero2 h1{font-size:1.45rem}}
 
 
   /* section boxes */
@@ -888,12 +891,7 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
       <div><b>100%</b><small>Free</small></div>
     </div>
     <div class="h-soon" id="heroSoonBox" style="display:none"><div class="hs-head">⏰ শেষ তাৰিখ ওচৰ · Last date soon</div><div id="heroSoon"></div></div>
-    </div>
-    <aside class="h-live" aria-label="Newest posts">
-      <div class="hl-head"><b>🔥 নতুন Update · Newest posts</b><a href="#board">All →</a></div>
-      <ul id="heroLive"><li class="hl-empty">Loading…</li></ul>
-    </aside>
-    </div>
+    </div></div>
   </div>
 </section>
 
@@ -917,6 +915,16 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
       <div class="tbl-wrap"><table id="asTrack"><thead><tr><th>Exam / Recruitment</th><th>Status</th><th>Details</th><th>Official site</th></tr></thead><tbody></tbody></table></div>
     </div>
     <div class="as-links" id="asLinks"></div>
+  </div>
+</section>
+
+<!-- Newest posts -->
+<section class="newest" id="newest">
+  <div class="wrap">
+    <div class="bcol nw-box">
+      <h3>🔥 নতুন Update · Newest posts <a href="#board">সকলো চাওক →</a></h3>
+      <ul id="heroLive"><li class="hl-empty">Loading…</li></ul>
+    </div>
   </div>
 </section>
 
@@ -1757,7 +1765,7 @@ function renderHeroLive(){
   const open = JOBS.filter(j => !j.news && j.category !== "scheme" && !isClosed(j));
   const per = {}, list = [];
   open.sort((a,b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || ts(b) - ts(a)).forEach(j => {     // at most 2 of one kind → a good mix
-    const k = j.category; if(list.length < 7 && (per[k] || 0) < 2){ per[k] = (per[k] || 0) + 1; list.push(j); }
+    const k = j.category; if(list.length < 8 && (per[k] || 0) < 2){ per[k] = (per[k] || 0) + 1; list.push(j); }
   });
   const soon = JOBS.filter(j => ["govt","private","admission","scholarship","entrance"].includes(j.category) && dateOk(j) && j.lastDate && j.lastDate !== "—")
     .map(j => [j, daysLeft(j.lastDate)]).filter(x => x[1] !== null && x[1] >= 0 && x[1] <= 7).sort((a,b) => a[1] - b[1]).slice(0, 5);
