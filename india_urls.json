@@ -1,45 +1,45 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-11-29T19:52:06+05:30",
+"updatedAt": "2026-11-29T19:55:31+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-29T19:52:06+05:30",
+"last": "2026-11-29T19:55:31+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-29T19:52:06+05:30",
+"last": "2026-11-29T19:55:31+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-29T19:52:06+05:30",
+"last": "2026-11-29T19:55:31+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-29T19:52:06+05:30",
+"last": "2026-11-29T19:55:31+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-29T19:52:06+05:30",
+"last": "2026-11-29T19:55:31+05:30",
 "why": "official"
 },
 "https://dee.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-29T19:52:06+05:30",
+"last": "2026-11-29T19:55:31+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-29T19:52:06+05:30",
+"last": "2026-11-29T19:55:31+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-29T19:52:06+05:30",
+"last": "2026-11-29T19:55:31+05:30",
 "why": "official"
 },
 "https://gauhati.ac.in/wp-json/wp/v2/gu_notice?per_page=40&_fields=date,title,link": {
@@ -76,6 +76,16 @@
 "since": "2026-11-29T11:46:54+05:30",
 "last": "2026-11-29T11:46:54+05:30",
 "why": "official"
+},
+"https://amscl.assam.gov.in/sites/default/files/public_utility/Sd_Advertisement.pdf": {
+"since": "2026-11-29T12:09:31+05:30",
+"last": "2026-11-29T19:55:31+05:30",
+"why": "page"
+},
+"https://www.rscguwahati.gov.in/public/storage/recruitments/tcAl8DgQnYqpE5YSMerfYP2Ly2kAzzfvqa7qJtuh.pdf": {
+"since": "2026-11-29T19:55:31+05:30",
+"last": "2026-11-29T19:55:31+05:30",
+"why": "page"
 },
 "https://nhmssd.assam.gov.in/eHRMIS_latest/uploadAdmin/uploads/job225-doc-1.pdf": {
 "since": "2026-11-29T15:52:56+05:30",
@@ -133,11 +143,6 @@
 "why": "page"
 },
 "https://webbackend.dispurcollege.ac.in/src/uploads/COLLEGE_ADMIN_NOTICE/ADVERTISEMENT%20&amp;%20GUIDLINES%20TEACHING%20AND%20NON-TEACHING_5ybDxTSvpR.pdf": {
-"since": "2026-11-29T12:09:31+05:30",
-"last": "2026-11-29T18:37:49+05:30",
-"why": "page"
-},
-"https://amscl.assam.gov.in/sites/default/files/public_utility/Sd_Advertisement.pdf": {
 "since": "2026-11-29T12:09:31+05:30",
 "last": "2026-11-29T18:37:49+05:30",
 "why": "page"
