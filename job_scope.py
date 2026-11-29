@@ -42,14 +42,14 @@ _C = r"""
  | andrew\ yule | bridge\ (&|and)\ roof | hpcl | mecon | kiocl | hindustan\ salts | nfl | national\ fertilizers | rcf | brahmaputra\ valley\ fertilizer | bvfcl
  | hindustan\ urvarak | nfdc | prasar\ bharati | doordarshan | all\ india\ radio | nhm\ central | supreme\ court | election\ commission | cag | comptroller
  | cbic | cbdt | income\ tax | customs | gst | cgst | central\ excise | dgft | dgqa | mha | nhrc | lok\ sabha | rajya\ sabha | parliament
- | nhsrcl | dfccil | nfr | northeast\ frontier\ railway | n\.?f\.?\ railway | nf\ railway | gate | cuet | jee | neet | ugc[-\ ]net | csir[-\ ]net | clat| cat\ 202\d
+ | delhi\ police | jncasr | cpcl | chennai\ petroleum | mahadayi | prawah | kv\ [a-z]+(?=\s+(?:recruitment|walk|teacher|vacanc|admission)) | nhsrcl | dfccil | nfr | northeast\ frontier\ railway | n\.?f\.?\ railway | nf\ railway | gate | cuet | jee | neet | ugc[-\ ]net | csir[-\ ]net | clat| cat\ 202\d
 """
 CENTRAL = re.compile(r"\b(?:" + re.sub(r"\s*\|\s*", "|", _C.strip().replace("\n", " ")) + r")\b", re.I)
 
 # ---------------------------------------------------------------- other states' own bodies (location says "All India" by mistake)
 OTHER_STATE = re.compile(r"""\b(?:
  hpsc|hssc|rpsc|rsmssb|rssb|uksssc|ukpsc|ossc|osssc|opsc|jpsc|jssc|cgpsc|vyapam|mppsc|mpesb|gpsc|gsssb|psssb|ppsc|hppsc|hprca|jkssb|jkpsc
- |appsc|tspsc|tgpsc|kea|kpsc|kerala\ psc|tnpsc|tnusrb|trb|wbssc|wbpsc|wbp|wbjee|bssc|bpssc|bpsc|csbc|uppsc|upprpb|upsssc|dsssb|tpsc|mpsc|bsem|mbose
+ |slsmpc|appsc|tspsc|tgpsc|kea|kpsc|kerala\ psc|tnpsc|tnusrb|trb|wbssc|wbpsc|wbp|wbjee|bssc|bpssc|bpsc|csbc|uppsc|upprpb|upsssc|dsssb|tpsc|mpsc|bsem|mbose
  |nbse|msbshse|wbbse|wbchse|pseb|hbse|jac|cgbse|mpbse|gseb|kseab|rbse|bseb|upmsp|bse\ odisha|mht\ cet|kcet|ap\ eamcet|ts\ eamcet|ojee|bcece|upcet
  |zila\ panchayat|gram\ panchayat|panchayat\ secretary|district\ court|family\ court|civil\ court|municipal\ corporation|nagar\ nigam|zilla\ parishad
  |state\ health\ society|govt\.?\ medical\ college|government\ medical\ college|medical\ college|govt\.?\ iti|government\ (?:industrial\ training|iti)
@@ -89,7 +89,14 @@ def classify(job):
     org = job.get("org") or ""
     loc = (job.get("location") or "").strip()
     text = f"{title} {org}"
-    if loc == "Assam" or ASSAM.search(text):
+    if ASSAM.search(title):
+        return "assam"
+    # another state named in the TITLE and no central body in it ("Manipur Board HSLC Syllabus") → other state,
+    # even when a wrong guess put an Assam office / location on it
+    st = STATE_TEXT.search(title)
+    if st and not CENTRAL.search(text):
+        return "other"
+    if loc == "Assam" or ASSAM.search(org):
         return "assam"
     # a state body named in the title wins over a central-looking word ("BPSC ... Railway Hospital")
     other = OTHER_STATE.search(title)
