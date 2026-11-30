@@ -1,40 +1,45 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-11-30T16:31:48+05:30",
+"updatedAt": "2026-11-30T17:32:28+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-30T16:31:48+05:30",
+"last": "2026-11-30T17:32:28+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-30T16:31:48+05:30",
+"last": "2026-11-30T17:32:28+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-30T16:31:48+05:30",
+"last": "2026-11-30T17:32:28+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-30T16:31:48+05:30",
+"last": "2026-11-30T17:32:28+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-30T16:31:48+05:30",
+"last": "2026-11-30T17:32:28+05:30",
 "why": "official"
 },
 "https://dee.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-30T16:31:48+05:30",
+"last": "2026-11-30T17:32:28+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-30T16:31:48+05:30",
+"last": "2026-11-30T17:32:28+05:30",
+"why": "official"
+},
+"https://assamrifles.gov.in/": {
+"since": "2026-11-29T11:18:00+05:30",
+"last": "2026-11-30T17:32:28+05:30",
 "why": "official"
 },
 "https://iitg.ac.in/iitg_reqr?ct=ZHBsTmd0Y0VWdkJTRzU0ZU92bHAwdz09": {
@@ -77,9 +82,49 @@
 "last": "2026-11-29T11:46:54+05:30",
 "why": "official"
 },
-"https://assamrifles.gov.in/": {
+"https://niamt.ac.in/WriteReadData/Advt-EE-Faculty-27112026.pdf": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-30T16:31:48+05:30",
+"last": "2026-11-30T17:32:28+05:30",
+"why": "page"
+},
+"https://iica.nic.in/Images/Vacancy-2026/Vacancy-Circular-Web-Application-Developer-26-27.pdf": {
+"since": "2026-11-29T15:06:05+05:30",
+"last": "2026-11-30T17:32:28+05:30",
+"why": "page"
+},
+"https://iica.nic.in/Images/Vacancy-2026/Vacancy-Circular-Consultant-Assistant-Hostel-Warden.pdf": {
+"since": "2026-11-29T15:06:05+05:30",
+"last": "2026-11-30T17:32:28+05:30",
+"why": "page"
+},
+"https://iasst.res.in/web/Selection list - JRF 2017-18.pdf": {
+"since": "2026-11-29T15:06:05+05:30",
+"last": "2026-11-30T17:32:28+05:30",
+"why": "page"
+},
+"https://iasst.res.in/web/Rolling_PhD_Advertisement_No 544_N.pdf": {
+"since": "2026-11-29T15:06:05+05:30",
+"last": "2026-11-30T17:32:28+05:30",
+"why": "page"
+},
+"http://iitmandi.ac.in/recruitment/Advertisement_Parimala_ANRF_2026.pdf": {
+"since": "2026-11-29T15:06:05+05:30",
+"last": "2026-11-30T17:32:28+05:30",
+"why": "page"
+},
+"https://www.apprenticeshipindia.gov.in/": {
+"since": "2026-11-29T15:06:05+05:30",
+"last": "2026-11-30T17:32:28+05:30",
+"why": "page"
+},
+"https://umkcollege.in/images/Situation_Vacant.pdf": {
+"since": "2026-11-29T15:06:05+05:30",
+"last": "2026-11-30T17:32:28+05:30",
+"why": "page"
+},
+"https://ghconline.gov.in/Recruitment/Notification-25-11-2026.pdf": {
+"since": "2026-11-30T17:32:28+05:30",
+"last": "2026-11-30T17:32:28+05:30",
 "why": "page"
 },
 "https://www.dvc.gov.in/storage/app/notice_qr/notice_5819639c38e595d23131b6afea0d29f2295.pdf": {
@@ -357,11 +402,6 @@
 "last": "2026-11-30T11:21:52+05:30",
 "why": "page"
 },
-"https://niamt.ac.in/WriteReadData/Advt-EE-Faculty-27112026.pdf": {
-"since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-30T11:21:52+05:30",
-"why": "page"
-},
 "https://iica.nic.in/Images/Vacancy-2026/Vacancy-Circular-Consultant-Assistant-Librarian-26-27.pdf": {
 "since": "2026-11-29T11:18:00+05:30",
 "last": "2026-11-30T11:21:52+05:30",
@@ -370,41 +410,6 @@
 "https://npcindia.gov.in/api/v1/careers/files/career_20261127172235_95722401f80343f69249971ab3ee7e85.pdf": {
 "since": "2026-11-29T11:18:00+05:30",
 "last": "2026-11-30T11:21:52+05:30",
-"why": "page"
-},
-"https://iica.nic.in/Images/Vacancy-2026/Vacancy-Circular-Web-Application-Developer-26-27.pdf": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-11-30T10:44:13+05:30",
-"why": "page"
-},
-"https://iica.nic.in/Images/Vacancy-2026/Vacancy-Circular-Consultant-Assistant-Hostel-Warden.pdf": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-11-30T10:44:13+05:30",
-"why": "page"
-},
-"https://iasst.res.in/web/Selection list - JRF 2017-18.pdf": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-11-30T10:44:13+05:30",
-"why": "page"
-},
-"https://iasst.res.in/web/Rolling_PhD_Advertisement_No 544_N.pdf": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-11-30T10:44:13+05:30",
-"why": "page"
-},
-"http://iitmandi.ac.in/recruitment/Advertisement_Parimala_ANRF_2026.pdf": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-11-30T10:44:13+05:30",
-"why": "page"
-},
-"https://www.apprenticeshipindia.gov.in/": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-11-30T10:44:13+05:30",
-"why": "page"
-},
-"https://umkcollege.in/images/Situation_Vacant.pdf": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-11-30T10:44:13+05:30",
 "why": "page"
 },
 "https://assamrifles.gov.in": {
