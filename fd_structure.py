@@ -55,6 +55,24 @@ def _is_link_table(x):
         and not any(re.search(r"whats\s*app|mobile\s*app", str(r[0]), re.I) for r in kv)
 
 
+SUM_LB = ["Organization", "Organisation", r"Name of Posts?", r"Post Names?", r"No\.? of Posts", "Total Posts", "Qualification", "Age Limit",
+          "Application Fee", "Salary", "Pay Scale", "Job Type", "Apply Mode", "Mode of Apply", "Job Location", "Last Date", "Selection Process"]
+
+
+def sum_rows(t):
+    """'Organization X Name of Post Y No of Posts 05 Qualification …' (a table squeezed into one line) → table rows"""
+    t = re.sub(r"\s+", " ", str(t or "")).strip()
+    at = [(m.start(2), m.group(2), m.end()) for m in re.finditer(r"(^|\s)(" + "|".join(SUM_LB) + r")\s", t, re.I)]
+    if len(at) < 3 or at[0][0] > 2:
+        return []
+    rows = []
+    for n, (i, k, e) in enumerate(at):
+        v = t[e:at[n + 1][0] if n + 1 < len(at) else len(t)].strip()
+        if v and not re.search(r"(…|\.\.\.)$", v):
+            rows.append([k, v])
+    return rows
+
+
 def structure(blocks, j):
     yr, name, det = _year(j), _name(j), (j.get("details") or {})
     T = {"over": "Notification Overview", "vacancy": f"Vacancy {yr} List", "elig": f"Eligibility Criteria {yr}", "select": f"Selection Process {yr}",
@@ -104,6 +122,7 @@ def structure(blocks, j):
     def has(k):
         return any("h" not in x for x in S[k])
 
+    srows = sum_rows(det.get("Summary"))
     posts = str(j["posts"]) if j.get("posts") not in (None, "", "—") else (det.get("Total Posts") or det.get("Total Vacancies") or "")
     if not any(x.get("kv") and x.get("tb") for x in S["over"]):
         rows, skip = [], re.compile(r"^(summary|last\s*date|application\s*start|official\s*website|apply\s*mode|total\s*(posts|vacancies))$", re.I)
@@ -117,21 +136,28 @@ def structure(blocks, j):
         for k, v in det.items():
             if not skip.match(k) and isinstance(v, str) and v and len(rows) < 12:
                 rows.append([k, v])
+        for k, v in srows:
+            if re.match(r"^(organi[sz]ation|no\.? of posts|total posts|qualification|age limit|job type|last date|apply mode|mode of apply|job location)$", k, re.I):
+                continue
+            if len(rows) < 12:
+                rows.append(["Post Name" if re.match(r"^(name of post|post name)", k, re.I) else k, v])
         mode = det.get("Apply Mode") or ("Walk-in Interview" if j.get("wk") else "Offline (Application Form)" if j.get("apk") == "form" else "Online" if j.get("ap") else "")
         if mode:
             rows.append(["Application Mode", mode])
         alone = not has("over")
         S["over"].insert(0, {"kv": rows, "tb": 1})
-        if alone and det.get("Summary"):
+        if alone and det.get("Summary") and not srows:
             S["over"].append({"p": det["Summary"]})
     if not has("vacancy"):
-        if posts:
-            S["vacancy"].append({"kv": [["Total Posts", posts]], "tb": 1})
+        pn = next((r for r in srows if re.match(r"^(name of post|post name)", r[0], re.I)), None)
+        if posts or pn:
+            S["vacancy"].append({"kv": ([["Post Name", pn[1]]] if pn else []) + ([["Total Posts", posts]] if posts else []), "tb": 1})
         in_elig = any(x.get("t") and re.search(r"vacanc|posts?\b|no\.?\s*of", " ".join(map(str, x["t"].get("head") or [])), re.I) for x in S["elig"])
         S["vacancy"].append({"p": "The post-wise vacancies are shown in the table under “Eligibility Criteria” below." if in_elig
                              else f"The post-wise / category-wise vacancy list is given in the official notification {SEE}."})
     if not has("elig"):
         rows = [[k, v] for k, v in det.items() if re.search(r"qualif|educat|age|eligib|experience", k, re.I)]
+        rows += [r for r in srows if re.match(r"^(qualification|age limit)$", r[0], re.I) and not any(x[0].lower() == r[0].lower() for x in rows)]
         if rows:
             S["elig"].append({"kv": rows, "tb": 1})
         S["elig"].append({"p": f"The full eligibility (educational qualification, age limit and age relaxation) is given in the official notification {SEE}. Please read it before you apply."})

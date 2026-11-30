@@ -542,6 +542,10 @@ def run(auto_jobs, manual_jobs, extra_items, raw_settings, here, log=print, chec
         if j.get("category") not in APPLY_CATS or not re.match(r"\d{4}-\d\d-\d\d$", ld) or not sd:
             continue
         words = {t for t in _tokens(j.get("title", "")) if not t.isdigit() and t not in _GENERIC and len(t) > 1}
+        org = re.sub(r"[^a-z]", "", str(j.get("org") or "").lower())
+        org = org if len(org) >= 6 else ""
+        posts = re.sub(r"\D", "", str(j.get("posts") or ""))
+        posts = posts if posts and int(posts) > 0 else ""
         dup = None
         for g in seen:
             if g["ld"] != ld or g["sd"] != sd or g["grp"] != (j.get("category") in ("govt", "private")):
@@ -550,11 +554,17 @@ def run(auto_jobs, manual_jobs, extra_items, raw_settings, here, log=print, chec
             if len(small) >= 2 and small <= big and len(big - small) <= 2:
                 dup = g
                 break
+            # same office + same number of posts + same start AND last date ("SIDBI Recruitment 2026: 68 Assistant Manager…" /
+            # "SIDBI Officers Recruitment 2026 – 68 Posts") = the same recruitment
+            if org and posts and g.get("org") == org and g.get("posts") == posts:
+                dup = g
+                break
         if dup and int(j.get("id", 0) or 0) not in allowed:
             note("hidden", j, f"same recruitment is already on the website (“{dup['title'][:70]}”)")
             j["_dup"] = True
         else:
-            seen.append({"ld": ld, "sd": sd, "w": words, "title": j.get("title", ""), "grp": j.get("category") in ("govt", "private")})
+            seen.append({"ld": ld, "sd": sd, "w": words, "title": j.get("title", ""), "grp": j.get("category") in ("govt", "private"),
+                         "org": org, "posts": posts})
     auto_jobs = [j for j in auto_jobs if not j.pop("_dup", False)]
 
     # 4) live link check (dead links on two checks in a row are hidden) ----------------

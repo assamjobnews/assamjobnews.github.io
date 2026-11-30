@@ -2128,6 +2128,22 @@ function fdYear(j){ const m = String(j.title || "").match(/20[2-3]\d/g); return 
 function fdName(j){ const t = String(j.title || "").split(/\s+[–—|-]\s+|:\s+|\s+\|\s*/)[0].trim(); return t.length > 90 ? t.slice(0, 90).replace(/\s+\S*$/, "") + "…" : t; }
 function fdDay(iso){ try{ return /^\d{4}-\d\d-\d\d$/.test(iso || "") ? new Date(iso + "T00:00:00").toLocaleDateString("en-IN", {day:"numeric", month:"long", year:"numeric"}) : ""; }catch(e){ return ""; } }
 function fdIsJob(j){ return !!j && /^(govt|private)$/.test(j.category || ""); }
+/* "Organization X Name of Post Y No of Posts 05 Qualification …" (a table squeezed into one line) → table rows */
+const FD_SUM_LB = ["Organization", "Organisation", "Name of Posts?", "Post Names?", "No\\.? of Posts", "Total Posts", "Qualification", "Age Limit",
+  "Application Fee", "Salary", "Pay Scale", "Job Type", "Apply Mode", "Mode of Apply", "Job Location", "Last Date", "Selection Process"];
+function fdSumRows(t){
+  t = String(t || "").replace(/\s+/g, " ").trim();
+  const re = new RegExp("(^|\\s)(" + FD_SUM_LB.join("|") + ")\\s", "gi"), at = [];
+  let m;
+  while((m = re.exec(t))) at.push({ i: m.index + m[1].length, k: m[2], e: m.index + m[0].length });
+  if(at.length < 3 || at[0].i > 2) return [];
+  const rows = [];
+  at.forEach((a, n) => {
+    const v = t.slice(a.e, n + 1 < at.length ? at[n + 1].i : t.length).trim();
+    if(v && !/[…]$|\.\.\.$/.test(v)) rows.push([a.k, v]);
+  });
+  return rows;
+}
 function fdStructure(b, j){
   const yr = fdYear(j), name = fdName(j), det = j.details || {};
   const T = { over: "Notification Overview", vacancy: `Vacancy ${yr} List`, elig: `Eligibility Criteria ${yr}`, select: `Selection Process ${yr}`,
@@ -2163,6 +2179,7 @@ function fdStructure(b, j){
   const posts = j.posts && j.posts !== "—" ? String(j.posts) : (det["Total Posts"] || det["Total Vacancies"] || "");
   const see = "(see “Important Links” below)";
   // Overview: a short table of what we know + the post's own overview text
+  const sumRows = fdSumRows(det.Summary);
   if(!S.over.some(x => x.kv && x.tb)){
     const rows = [], skip = /^(summary|last\s*date|application\s*start|official\s*website|apply\s*mode|total\s*(posts|vacancies))$/i;
     if(j.org) rows.push(["Organisation", j.org]);
@@ -2170,19 +2187,25 @@ function fdStructure(b, j){
     if(posts) rows.push(["Total Posts", posts]);
     if(j.location) rows.push(["Job Location", j.location]);
     Object.keys(det).forEach(k => { if(!skip.test(k) && det[k] && typeof det[k] === "string" && rows.length < 12) rows.push([k, det[k]]); });
+    sumRows.forEach(r => {
+      if(/^(organi[sz]ation|no\.? of posts|total posts|qualification|age limit|job type|last date|apply mode|mode of apply|job location)$/i.test(r[0])) return;
+      if(rows.length < 12) rows.push([/^name of post|^post name/i.test(r[0]) ? "Post Name" : r[0], r[1]]);
+    });
     const mode = det["Apply Mode"] || (j.wk ? "Walk-in Interview" : j.apk === "form" ? "Offline (Application Form)" : j.ap ? "Online" : "");
     if(mode) rows.push(["Application Mode", mode]);
     S.over.unshift({ kv: rows, tb: 1 });
-    if(!has("over") || S.over.length === 1){ if(det.Summary) S.over.push({ p: det.Summary }); }
+    if((!has("over") || S.over.length === 1) && det.Summary && !sumRows.length) S.over.push({ p: det.Summary });
   }
   if(!has("vacancy")){
-    if(posts) S.vacancy.push({ kv: [["Total Posts", posts]], tb: 1 });
+    const pn = sumRows.find(r => /^name of post|^post name/i.test(r[0]));
+    if(posts || pn) S.vacancy.push({ kv: [].concat(pn ? [["Post Name", pn[1]]] : [], posts ? [["Total Posts", posts]] : []), tb: 1 });
     const inElig = S.elig.some(x => x.t && /vacanc|posts?\b|no\.?\s*of/i.test((x.t.head || []).join(" ")));
     S.vacancy.push({ p: inElig ? "The post-wise vacancies are shown in the table under “Eligibility Criteria” below."
       : `The post-wise / category-wise vacancy list is given in the official notification ${see}.` });
   }
   if(!has("elig")){
     const rows = Object.keys(det).filter(k => /qualif|educat|age|eligib|experience/i.test(k)).map(k => [k, det[k]]);
+    sumRows.forEach(r => { if(/^(qualification|age limit)$/i.test(r[0]) && !rows.some(x => x[0].toLowerCase() === r[0].toLowerCase())) rows.push(r); });
     if(rows.length) S.elig.push({ kv: rows, tb: 1 });
     S.elig.push({ p: `The full eligibility (educational qualification, age limit and age relaxation) is given in the official notification ${see}. Please read it before you apply.` });
   }
