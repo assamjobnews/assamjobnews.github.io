@@ -132,6 +132,20 @@ def _patch_links(blocks, off, ap):
     return changed
 
 
+LOC_ROW = re.compile(r"(?i)^\s*((job|work)\s*location|location|place\s+of\s+posting|posting\s+place|job\s+place)\s*$")
+
+
+def _patch_loc(blocks, loc):
+    """Location rows of the full details page get the owner's place."""
+    changed = False
+    for b in blocks:
+        for row in b.get("kv") or []:
+            if len(row) >= 2 and LOC_ROW.match(str(row[0])) and row[1] != loc:
+                row[1] = loc
+                changed = True
+    return changed
+
+
 def apply(jobs, here, raw_settings=None, log=print):
     raw = raw_settings or {}
     edits = raw.get("postEdits") if isinstance(raw.get("postEdits"), dict) else {}
@@ -200,13 +214,17 @@ def apply(jobs, here, raw_settings=None, log=print):
                 if b:
                     os.makedirs(out_dir, exist_ok=True)
                     _patch_links(b, off if URL.match(off) else "", ap if URL.match(ap) else "")
+                    if loc:
+                        _patch_loc(b, loc[:80])
                     with open(fn, "w", encoding="utf-8") as f:
                         json.dump({"b": b}, f, ensure_ascii=False, separators=(",", ":"))
                     j["rx"] = len(b)
-            elif (URL.match(off) or URL.match(ap)) and os.path.isfile(fn):
+            elif (URL.match(off) or URL.match(ap) or loc) and os.path.isfile(fn):
                 with open(fn, encoding="utf-8") as f:
                     d = json.load(f)
-                if _patch_links(d.get("b") or [], off if URL.match(off) else "", ap if URL.match(ap) else ""):
+                c1 = _patch_links(d.get("b") or [], off if URL.match(off) else "", ap if URL.match(ap) else "")
+                c2 = _patch_loc(d.get("b") or [], loc[:80]) if loc else False
+                if c1 or c2:
                     with open(fn, "w", encoding="utf-8") as f:
                         json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
         except Exception as ex:
