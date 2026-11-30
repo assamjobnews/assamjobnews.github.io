@@ -347,6 +347,10 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
   .pdf-thumb{position:relative;width:130px}
   .pdf-thumb img{width:130px;height:170px;object-fit:cover;border-radius:10px;border:1px solid var(--border);background:#fff}
   .pdf-thumb .rm{position:absolute;top:-8px;right:-8px;background:var(--red);color:#fff;border:none;width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:.8rem;line-height:1}
+  .pdf-doc{width:130px;height:170px;border-radius:10px;border:1px solid var(--border);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;text-align:center;box-sizing:border-box}
+  .pdf-doc span{font-size:2.2rem;line-height:1}
+  .pdf-doc b{font-size:.78rem;line-height:1.3;word-break:break-all;max-height:4em;overflow:hidden}
+  .pdf-doc small{font-size:.68rem;color:var(--muted)}
   .pdf-thumb .pg{position:absolute;bottom:6px;left:6px;background:rgba(15,23,42,.75);color:#fff;font-size:.7rem;padding:2px 8px;border-radius:999px}
   .pdf-actions{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
   .pdf-note{font-size:.85rem;color:var(--muted)}
@@ -1208,15 +1212,15 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
 <section class="block alt" id="pdf-tools">
   <div class="wrap">
     <div class="block-head">
-      <h2><svg class="ico h-ico"><use href="#ic-pdf"/></svg>Document to PDF</h2>
-      <p>Upload photos of your documents (Aadhaar, certificates, mark sheets) and convert them into one clean PDF — ready to upload in your application.</p>
+      <h2><svg class="ico h-ico"><use href="#ic-pdf"/></svg>Document &amp; File to PDF</h2>
+      <p>Turn photos of your documents (Aadhaar, certificates, mark sheets) <b>and files</b> — Word (.docx), Text (.txt), Markdown (.md), CSV, JSON, HTML — into one clean PDF, ready to upload in your application. Your files stay on your own phone / computer; nothing is uploaded.</p>
     </div>
 
     <div class="dropzone" id="pdfDrop">
-      <strong>📤 Upload document photos</strong>
-      Click to browse or drag &amp; drop multiple images (JPG / PNG)
+      <strong>📤 Upload photos or files</strong>
+      Click to browse or drag &amp; drop — JPG / PNG photos, Word .docx, .txt, .md, .csv, .json, .html (many at once)
     </div>
-    <input type="file" id="pdfInput" accept="image/*" multiple hidden />
+    <input type="file" id="pdfInput" accept="image/*,.docx,.md,.markdown,.txt,.text,.log,.csv,.tsv,.json,.html,.htm,.xml,.yml,.yaml,.ini,.srt,text/plain,text/markdown" multiple hidden />
 
     <div class="pdf-thumbs" id="pdfThumbs"></div>
 
@@ -1228,7 +1232,7 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
       </select>
       <button class="btn btn-apply" id="makePdfBtn"><svg class="ico b-ico"><use href="#ic-pdf"/></svg>Create PDF &amp; Download</button>
       <button class="btn btn-light" id="clearPdfBtn">Clear All</button>
-      <span class="pdf-note">Pages will be A4 size, images auto-fitted. Order = upload order.</span>
+      <span class="pdf-note">Pages will be A4 size. Photos are auto-fitted; long files continue on as many pages as needed. Order = upload order.</span>
     </div>
   </div>
 </section>
@@ -1245,7 +1249,7 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
       <a class="tool-card" href="tools.html#resize"><span class="ti"><svg><use href="#ic-cam"/></svg></span><b>Resize Image</b><small>Pixel, cm, inch, %</small></a>
       <a class="tool-card" href="tools.html#reduce-kb"><span class="ti"><svg><use href="#ic-cam"/></svg></span><b>Reduce KB</b><small>20KB / 50KB / 100KB</small></a>
       <a class="tool-card" href="tools.html#exam-photo"><span class="ti"><svg><use href="#ic-doc"/></svg></span><b>Exam Photo &amp; Signature</b><small>SSC, IBPS, UPSC, NEET…</small></a>
-      <a class="tool-card" href="#pdf-tools"><span class="ti"><svg><use href="#ic-pdf"/></svg></span><b>Images to PDF</b><small>Certificates in one PDF</small></a>
+      <a class="tool-card" href="#pdf-tools"><span class="ti"><svg><use href="#ic-pdf"/></svg></span><b>Files &amp; Images to PDF</b><small>Word, text, photos · certificates in one PDF</small></a>
       <a class="tool-card" href="#ageCalc"><span class="ti"><svg><use href="#ic-cal"/></svg></span><b>Age Calculator</b><small>Check age limit eligibility</small></a>
       <a class="tool-card" href="#bioData"><span class="ti"><svg><use href="#ic-doc"/></svg></span><b>Bio-Data Maker</b><small>Print / save as PDF</small></a>
     </div>
@@ -2987,34 +2991,48 @@ $("resetPhotoBtn").onclick = () => {
 };
 
 /* ============================================================
-   PDF TOOLS
+   PDF TOOLS – photos AND files (Word .docx, Markdown .md, text .txt, .csv, .json, .html) → one PDF
+   Everything happens inside the visitor's own phone / computer: no file is uploaded anywhere.
    ============================================================ */
-let pdfImages = []; // {img, url}
+let pdfImages = []; // {kind:"img", img, url, name} or {kind:"doc", name, ext, file}
+const PDF_DOC_EXT = /\.(docx|md|markdown|txt|text|log|csv|tsv|json|html?|xml|yml|yaml|ini|srt)$/i;
 
+function pdfFileIcon(ext){ return /docx/.test(ext) ? "📝" : /md|markdown/.test(ext) ? "📘" : /csv|tsv/.test(ext) ? "📊" : /html?|xml/.test(ext) ? "🌐" : "📄"; }
 function renderPdfThumbs(){
   $("pdfThumbs").innerHTML = pdfImages.map((it, i) => `
     <div class="pdf-thumb">
-      <img src="${it.url}" alt="page ${i+1}" />
-      <button class="rm" onclick="removePdfImage(${i})" title="Remove">✕</button>
-      <span class="pg">Page ${i+1}</span>
+      ${it.kind === "img" ? `<img src="${it.url}" alt="page ${i+1}" />`
+        : `<div class="pdf-doc"><span>${pdfFileIcon(it.ext)}</span><b>${esc(it.name)}</b><small>${esc(it.ext.toUpperCase())} file</small></div>`}
+      <button class="rm" onclick="removePdfImage(${i})" title="Remove" aria-label="Remove">✕</button>
+      <span class="pg">${i+1}</span>
     </div>`).join("");
   $("pdfActions").style.display = pdfImages.length ? "flex" : "none";
 }
 function removePdfImage(i){
-  URL.revokeObjectURL(pdfImages[i].url);
+  if(pdfImages[i].url) URL.revokeObjectURL(pdfImages[i].url);
   pdfImages.splice(i, 1);
   renderPdfThumbs();
 }
 function addPdfImages(files){
-  const imgs = [...files].filter(f => f.type.startsWith("image/"));
-  if(!imgs.length){ alert("Please choose image files."); return; }
-  Promise.all(imgs.map(f => blobToImage(f).then(img => ({ img, url: URL.createObjectURL(f) })).catch(() => null)))
-    .then(list => {                                   // keeps the same order you selected
-      const ok = list.filter(Boolean);
-      if(ok.length < list.length) alert((list.length - ok.length) + " file(s) could not be read and were skipped.");
-      pdfImages.push(...ok);
-      renderPdfThumbs();
-    });
+  const list = [...files];
+  if(!list.length) return;
+  const skipped = [];
+  Promise.all(list.map(f => {
+    const ext = ((f.name || "").match(/\.([a-z0-9]+)$/i) || ["", ""])[1].toLowerCase();
+    if(f.type.startsWith("image/") && !/svg/.test(f.type))
+      return blobToImage(f).then(img => ({ kind: "img", img, url: URL.createObjectURL(f), name: f.name })).catch(() => { skipped.push(f.name); return null; });
+    if(PDF_DOC_EXT.test(f.name || "") || /^text\//.test(f.type)){
+      if(f.size > 15 * 1024 * 1024){ skipped.push(f.name + " (too big, max 15 MB)"); return null; }
+      return Promise.resolve({ kind: "doc", name: f.name, ext: ext || "txt", file: f });
+    }
+    skipped.push(f.name + (ext === "pdf" ? " (already a PDF)" : ""));
+    return Promise.resolve(null);
+  })).then(items => {                                   // keeps the same order you selected
+    pdfImages.push(...items.filter(Boolean));
+    renderPdfThumbs();
+    if(skipped.length) alert("These files could not be added:\n• " + skipped.join("\n• ") +
+      "\n\nSupported: photos (JPG / PNG / WEBP), Word (.docx), Markdown (.md), Text (.txt), CSV, JSON, HTML.");
+  });
 }
 $("pdfDrop").onclick = () => $("pdfInput").click();
 $("pdfInput").addEventListener("change", e => { addPdfImages(e.target.files); e.target.value = ""; });
@@ -3024,11 +3042,13 @@ $("pdfInput").addEventListener("change", e => { addPdfImages(e.target.files); e.
   if(ev === "drop") addPdfImages(e.dataTransfer.files);
 }));
 $("clearPdfBtn").onclick = () => {
-  pdfImages.forEach(it => URL.revokeObjectURL(it.url));
+  pdfImages.forEach(it => { if(it.url) URL.revokeObjectURL(it.url); });
   pdfImages = [];
   renderPdfThumbs();
 };
 const JSPDF_URL = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+const H2C_URL = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
+const MAMMOTH_URL = "https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js";
 function loadScriptOnce(src){
   loadScriptOnce.cache = loadScriptOnce.cache || {};
   if(!loadScriptOnce.cache[src]) loadScriptOnce.cache[src] = new Promise((ok, fail) => {
@@ -3040,32 +3060,228 @@ function loadScriptOnce(src){
   });
   return loadScriptOnce.cache[src];
 }
+
+/* ---------- file → safe HTML ---------- */
+function mdInline(s){
+  const codes = [];
+  s = esc(s).replace(/`([^`]+)`/g, (m, c) => { codes.push(c); return "\u0000" + (codes.length - 1) + "\u0000"; });
+  s = s.replace(/!\[([^\]]*)\]\([^)]*\)/g, (m, a) => a ? "[image: " + a + "]" : "")
+       .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<u class="lk">$1</u>')
+       .replace(/\*\*([^*]+)\*\*|__([^_]+)__/g, (m, a, b) => "<b>" + (a || b) + "</b>")
+       .replace(/(^|[\s(])\*([^*\s][^*]*)\*/g, "$1<i>$2</i>")
+       .replace(/(^|[\s(])_([^_\s][^_]*)_(?=[\s).,!?:;]|$)/g, "$1<i>$2</i>")
+       .replace(/~~([^~]+)~~/g, "<s>$1</s>");
+  return s.replace(/\u0000(\d+)\u0000/g, (m, i) => "<code>" + codes[+i] + "</code>");
+}
+function mdToHtml(src){
+  const L = String(src).replace(/\r\n?/g, "\n").split("\n"), out = [];
+  let i = 0;
+  const isTableSep = l => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(l);
+  const cells = l => l.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+  while(i < L.length){
+    const l = L[i];
+    if(/^\s*```/.test(l)){                                       // code block
+      const buf = []; i++;
+      while(i < L.length && !/^\s*```/.test(L[i])) buf.push(L[i++]);
+      i++; out.push("<pre>" + esc(buf.join("\n")) + "</pre>"); continue;
+    }
+    let m = l.match(/^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/);
+    if(m){ out.push(`<h${m[1].length}>${mdInline(m[2])}</h${m[1].length}>`); i++; continue; }
+    if(/^\s{0,3}([-*_])(\s*\1){2,}\s*$/.test(l)){ out.push("<hr>"); i++; continue; }
+    if(/\|/.test(l) && i + 1 < L.length && isTableSep(L[i + 1])){ // table
+      const head = cells(l); i += 2; const rows = [];
+      while(i < L.length && /\|/.test(L[i]) && L[i].trim()) rows.push(cells(L[i++]));
+      out.push("<table><thead><tr>" + head.map(c => "<th>" + mdInline(c) + "</th>").join("") + "</tr></thead><tbody>" +
+        rows.map(r => "<tr>" + r.map(c => "<td>" + mdInline(c) + "</td>").join("") + "</tr>").join("") + "</tbody></table>");
+      continue;
+    }
+    if(/^\s*>/.test(l)){
+      const buf = [];
+      while(i < L.length && /^\s*>/.test(L[i])) buf.push(L[i++].replace(/^\s*>\s?/, ""));
+      out.push("<blockquote>" + mdToHtml(buf.join("\n")) + "</blockquote>"); continue;
+    }
+    if(/^\s*([-*+]|\d+[.)])\s+/.test(l)){                          // lists (nested by indent)
+      const stack = [];
+      while(i < L.length && (/^\s*([-*+]|\d+[.)])\s+/.test(L[i]) || (/^\s{2,}\S/.test(L[i]) && stack.length))){
+        const lm = L[i].match(/^(\s*)([-*+]|\d+[.)])\s+(.*)$/);
+        if(!lm){ out.push(" " + mdInline(L[i].trim())); i++; continue; }
+        const ind = lm[1].replace(/\t/g, "    ").length, tag = /\d/.test(lm[2]) ? "ol" : "ul";
+        while(stack.length && ind < stack[stack.length - 1].ind){ out.push("</li></" + stack.pop().tag + ">"); }
+        if(!stack.length || ind > stack[stack.length - 1].ind){ stack.push({ ind, tag }); out.push("<" + tag + "><li>"); }
+        else out.push("</li><li>");
+        out.push(mdInline(lm[3].replace(/^\[( |x)\]\s*/i, (mm, x) => x.trim() ? "☑ " : "☐ "))); i++;
+      }
+      while(stack.length) out.push("</li></" + stack.pop().tag + ">");
+      continue;
+    }
+    if(!l.trim()){ i++; continue; }
+    const buf = [];
+    while(i < L.length && L[i].trim() && !/^\s*(```|#{1,6}\s|>|([-*+]|\d+[.)])\s+)/.test(L[i]) && !(/\|/.test(L[i]) && i + 1 < L.length && isTableSep(L[i + 1]))) buf.push(L[i++].trim());
+    out.push("<p>" + buf.map(mdInline).join("<br>") + "</p>");             // a new line in the file stays a new line
+  }
+  return out.join("");
+}
+function csvToHtml(t, sep){
+  const rows = [];
+  let row = [], cell = "", q = false;
+  for(let k = 0; k < t.length; k++){
+    const c = t[k];
+    if(q){ if(c === '"'){ if(t[k + 1] === '"'){ cell += '"'; k++; } else q = false; } else cell += c; }
+    else if(c === '"') q = true;
+    else if(c === sep){ row.push(cell); cell = ""; }
+    else if(c === "\n" || c === "\r"){ if(c === "\r" && t[k + 1] === "\n") k++; row.push(cell); rows.push(row); row = []; cell = ""; }
+    else cell += c;
+  }
+  if(cell || row.length){ row.push(cell); rows.push(row); }
+  const r = rows.filter(x => x.some(c => c.trim()));
+  if(!r.length) return "<p>(empty file)</p>";
+  return "<table><thead><tr>" + r[0].map(c => "<th>" + esc(c) + "</th>").join("") + "</tr></thead><tbody>" +
+    r.slice(1).map(x => "<tr>" + x.map(c => "<td>" + esc(c) + "</td>").join("") + "</tr>").join("") + "</tbody></table>";
+}
+const PDF_OK_TAGS = /^(P|BR|B|STRONG|I|EM|U|S|SUB|SUP|SMALL|MARK|SPAN|DIV|H[1-6]|UL|OL|LI|TABLE|THEAD|TBODY|TFOOT|TR|TH|TD|CAPTION|COLGROUP|COL|BLOCKQUOTE|PRE|CODE|HR|IMG|A|DL|DT|DD|FIGURE|FIGCAPTION|SECTION|ARTICLE|HEADER|FOOTER|MAIN)$/;
+function cleanHtml(html){                                        // keeps only plain formatting tags; no scripts, no outside pictures
+  const d = new DOMParser().parseFromString(String(html), "text/html");
+  const walk = el => {
+    [...el.children].forEach(c => {
+      if(!PDF_OK_TAGS.test(c.tagName)){
+        if(/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|LINK|META|NOSCRIPT|TEMPLATE|SVG|CANVAS|VIDEO|AUDIO|FORM|INPUT|BUTTON|SELECT|TEXTAREA|HEAD|TITLE)$/.test(c.tagName)) c.remove();
+        else { walk(c); c.replaceWith(...c.childNodes); }
+        return;
+      }
+      [...c.attributes].forEach(a => { if(!/^(colspan|rowspan|src|alt)$/i.test(a.name)) c.removeAttribute(a.name); });
+      if(c.tagName === "IMG" && !/^data:image\/(png|jpe?g|gif|webp|bmp);/i.test(c.getAttribute("src") || "")){
+        c.replaceWith(d.createTextNode(c.getAttribute("alt") ? "[image: " + c.getAttribute("alt") + "]" : "")); return;
+      }
+      walk(c);
+    });
+  };
+  walk(d.body);
+  return d.body.innerHTML;
+}
+async function docToHtml(it){
+  const ext = it.ext, name = esc(it.name);
+  if(ext === "docx"){
+    await loadScriptOnce(MAMMOTH_URL);
+    const r = await window.mammoth.convertToHtml({ arrayBuffer: await it.file.arrayBuffer() });
+    return cleanHtml(r.value) || "<p>(this Word file has no text)</p>";
+  }
+  const t = (await it.file.text()).replace(/^\uFEFF/, "");
+  if(/^(md|markdown)$/.test(ext)) return mdToHtml(t);
+  if(/^(csv|tsv)$/.test(ext)) return `<h2>${name}</h2>` + csvToHtml(t, ext === "tsv" || (t.split("\t").length > t.split(",").length) ? "\t" : ",");
+  if(ext === "json"){ let p = t; try{ p = JSON.stringify(JSON.parse(t), null, 2); }catch(e){} return `<h2>${name}</h2><pre>${esc(p)}</pre>`; }
+  if(/^html?$/.test(ext)) return cleanHtml(t);
+  if(/^(xml|yml|yaml|ini|log)$/.test(ext)) return `<h2>${name}</h2><pre>${esc(t)}</pre>`;
+  return t.split(/\n\s*\n/).map(p => "<p class=\"tx\">" + esc(p) + "</p>").join("");
+}
+
+/* ---------- HTML → A4 pages (each page cut between lines, never through a line of text) ---------- */
+const PDF_PAGE_CSS = `
+#pdfStage{position:fixed;left:0;top:0;width:0;height:0;overflow:hidden;z-index:-1}
+#pdfStage .pg-in{width:700px;background:#fff;color:#111827;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Bengali","Nirmala UI","Vrinda","Noto Sans Devanagari",Arial,sans-serif;padding:0;word-wrap:break-word;overflow-wrap:anywhere}
+#pdfStage h1{font-size:26px;line-height:1.3;margin:0 0 14px;padding-bottom:8px;border-bottom:3px solid #dc2626;color:#111827}
+#pdfStage h2{font-size:21px;line-height:1.3;margin:22px 0 10px;color:#991b1b}
+#pdfStage h3{font-size:18px;margin:18px 0 8px;color:#1f2937}
+#pdfStage h4,#pdfStage h5,#pdfStage h6{font-size:16px;margin:14px 0 6px}
+#pdfStage p{margin:0 0 10px}
+#pdfStage p.tx{white-space:pre-wrap}
+#pdfStage ul,#pdfStage ol{margin:0 0 10px;padding-left:26px}
+#pdfStage li{margin:3px 0}
+#pdfStage table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:13.5px}
+#pdfStage th,#pdfStage td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top}
+#pdfStage th{background:#f1f5f9;font-weight:700}
+#pdfStage pre{background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:10px 12px;white-space:pre-wrap;font:12.5px/1.5 ui-monospace,Consolas,"Courier New",monospace;margin:0 0 12px}
+#pdfStage code{background:#f1f5f9;border-radius:4px;padding:1px 4px;font:13px ui-monospace,Consolas,monospace}
+#pdfStage pre code{background:none;padding:0}
+#pdfStage blockquote{margin:0 0 12px;padding:6px 14px;border-left:4px solid #94a3b8;background:#f8fafc;color:#334155}
+#pdfStage hr{border:0;border-top:1px solid #cbd5e1;margin:16px 0}
+#pdfStage img{max-width:100%;height:auto}
+#pdfStage u.lk{color:#1d4ed8}`;
+function pdfBreaks(box, pageH){
+  const top = box.getBoundingClientRect().top, total = box.scrollHeight, lines = [], keep = [];
+  const tw = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), r = document.createRange();
+  let n;
+  while((n = tw.nextNode())){
+    if(!n.nodeValue.trim()) continue;
+    r.selectNodeContents(n);
+    [...r.getClientRects()].forEach(q => { if(q.height) lines.push(Math.ceil(q.bottom - top) + 2); });
+  }
+  box.querySelectorAll("tr,img,hr,h1,h2,h3,h4,h5,h6").forEach(e => {
+    const q = e.getBoundingClientRect(), a = q.top - top, b = q.bottom - top;
+    lines.push(Math.ceil(b) + 1);
+    if(b - a < pageH * 0.9) keep.push([a, b]);
+  });
+  const ok = [...new Set(lines)].filter(y => y > 0 && y < total && !keep.some(k => y > k[0] + 1 && y < k[1] - 1)).sort((a, b) => a - b);
+  const cuts = [0];
+  let at = 0;
+  while(total - at > pageH){
+    let best = 0;
+    for(const y of ok){ if(y <= at + pageH && y > at + pageH * 0.45) best = y; if(y > at + pageH) break; }
+    at = best || at + pageH;
+    cuts.push(at);
+  }
+  cuts.push(total);
+  return cuts;
+}
+async function addHtmlPages(doc, html, Q, first){
+  if(!document.getElementById("pdfStageCss")){ const st = document.createElement("style"); st.id = "pdfStageCss"; st.textContent = PDF_PAGE_CSS; document.head.appendChild(st); }
+  const stage = document.createElement("div"); stage.id = "pdfStage";
+  const box = document.createElement("div"); box.className = "pg-in"; box.innerHTML = html;
+  stage.appendChild(box); document.body.appendChild(stage);
+  try{
+    await Promise.all([...box.querySelectorAll("img")].map(im => im.complete ? 0 : new Promise(ok => { im.onload = im.onerror = ok; })));
+    if(document.fonts && document.fonts.ready) await document.fonts.ready;
+    const mL = 14, mT = 14, pw = 210 - mL * 2, ph = 297 - mT * 2;   // mm
+    const pageH = Math.floor(box.offsetWidth * ph / pw);              // px of content per A4 page
+    const cuts = pdfBreaks(box, pageH);
+    for(let k = 0; k + 1 < cuts.length; k++){
+      const h = cuts[k + 1] - cuts[k];
+      if(h < 2) continue;
+      const c = await window.html2canvas(box, { scale: Q.scale, backgroundColor: "#ffffff", logging: false, useCORS: false,
+        x: 0, y: cuts[k], width: box.offsetWidth, height: h, windowWidth: 1200 });
+      if(!first.v) doc.addPage();
+      first.v = false;
+      doc.addImage(c.toDataURL("image/jpeg", Q.q), "JPEG", mL, mT, pw, h * pw / box.offsetWidth, undefined, "FAST");
+      c.width = c.height = 0;
+    }
+  } finally { stage.remove(); }
+}
 $("makePdfBtn").onclick = async () => {
   if(!pdfImages.length) return;
-  if(!window.jspdf){
-    const b = $("makePdfBtn"), t = b.textContent;
-    b.disabled = true; b.textContent = "⏳ Loading PDF tool…";
-    try{ await loadScriptOnce(JSPDF_URL); }
+  const b = $("makePdfBtn"), t = b.innerHTML;
+  b.disabled = true; b.textContent = "⏳ Making PDF…";
+  try{
+    const hasDoc = pdfImages.some(it => it.kind === "doc");
+    try{ await loadScriptOnce(JSPDF_URL); if(hasDoc) await loadScriptOnce(H2C_URL); }
     catch(e){ alert("Could not load the PDF tool. Please check your internet and try again."); return; }
-    finally{ b.disabled = false; b.textContent = t; }
-  }
-  const { jsPDF } = window.jspdf;
-  const Q = { small:{ side:1240, q:0.6 }, medium:{ side:1754, q:0.78 }, high:{ side:2480, q:0.9 } }[$("pdfQuality").value] || { side:1754, q:0.78 };
-  const doc = new jsPDF({ unit: "mm", format: "a4" });
-  const pageW = 210, pageH = 297, margin = 10;
-  const maxW = pageW - margin * 2, maxH = pageH - margin * 2;
-  pdfImages.forEach((it, idx) => {
-    // convert to JPEG dataURL (white bg, smaller file)
-    const c = imageToCanvas(it.img, Q.side);        // scale big phone photos down
-    const dataUrl = flattenWhite(c).toDataURL("image/jpeg", Q.q);
-    let w = c.width, h = c.height;
-    const ratio = Math.min(maxW / w, maxH / h);
-    w *= ratio; h *= ratio;
-    const x = (pageW - w) / 2, y = (pageH - h) / 2;
-    if(idx > 0) doc.addPage();
-    doc.addImage(dataUrl, "JPEG", x, y, w, h, undefined, "FAST");
-  });
-  doc.save("documents.pdf");
+    const { jsPDF } = window.jspdf;
+    const lvl = $("pdfQuality").value;
+    const Q = { small:{ side:1240, q:0.6, scale:1.3 }, medium:{ side:1754, q:0.75, scale:1.6 }, high:{ side:2480, q:0.9, scale:2.4 } }[lvl] || { side:1754, q:0.75, scale:1.6 };
+    const doc = new jsPDF({ unit: "mm", format: "a4", compress: true });
+    const pageW = 210, pageH = 297, margin = 10;
+    const maxW = pageW - margin * 2, maxH = pageH - margin * 2;
+    const first = { v: true }, failed = [];
+    for(let idx = 0; idx < pdfImages.length; idx++){
+      const it = pdfImages[idx];
+      b.textContent = `⏳ Making PDF… ${idx + 1}/${pdfImages.length}`;
+      if(it.kind === "img"){
+        const c = imageToCanvas(it.img, Q.side);        // scale big phone photos down
+        const dataUrl = flattenWhite(c).toDataURL("image/jpeg", Q.q);
+        let w = c.width, h = c.height;
+        const ratio = Math.min(maxW / w, maxH / h);
+        w *= ratio; h *= ratio;
+        if(!first.v) doc.addPage();
+        first.v = false;
+        doc.addImage(dataUrl, "JPEG", (pageW - w) / 2, (pageH - h) / 2, w, h, undefined, "FAST");
+      } else {
+        try{ await addHtmlPages(doc, await docToHtml(it), Q, first); }
+        catch(e){ failed.push(it.name); }
+      }
+    }
+    if(first.v){ alert("Sorry, the PDF could not be made from these files."); return; }
+    const one = pdfImages.length === 1 ? pdfImages[0].name.replace(/\.[^.]+$/, "").replace(/[\\/:*?"<>|]+/g, "_").slice(0, 80) : "";
+    doc.save((one || "documents") + ".pdf");
+    if(failed.length) alert("PDF made, but these files could not be read and were left out:\n• " + failed.join("\n• "));
+  } finally { b.disabled = false; b.innerHTML = t; }
 };
 </script>
 <div class="toast" id="toast"></div>
