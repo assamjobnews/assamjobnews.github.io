@@ -1498,9 +1498,11 @@ function daysLeft(d){
 /* dates: an automatic post's date counts as checked only when date_check.py confirmed it (dv 1) or the owner set it (dv 2) */
 function dateOk(j){ return !j.auto || (j.dv || 0) >= 1; }
 const dl = (j, d) => { const v = daysLeft(j.lastDate); return v == null ? d : v; };   // days left, or d when unknown (works on older phones too)
-function isClosed(j){ return ["govt","private"].includes(j.category) && dateOk(j) && dl(j, 1) < 0; }
+/* "Recruitment 2026 (Cancelled) – Notification Withdrawn": the office cancelled it – never shown as an open job */
+function isCancelled(j){ return /\b(cancell?ed|withdrawn|scrapped)\b/i.test(j.title || "") && !/\b(re-?advertis\w*|re-?open\w*|fresh\s+notification)\b/i.test(j.title || ""); }
+function isClosed(j){ return ["govt","private"].includes(j.category) && (isCancelled(j) || (dateOk(j) && dl(j, 1) < 0)); }
 /* the last date (to apply) has passed – such posts are not shown in the home page boxes and go to the END of the list */
-function isOver(j){ return HAS_LASTDATE.includes(j.category) && dl(j, 1) < 0; }
+function isOver(j){ return HAS_LASTDATE.includes(j.category) && (dl(j, 1) < 0 || isCancelled(j)); }
 function lastTxt(j){
   if(j.dalt && j.dalt.length > 1) return j.dalt.map(fmtDate).join(" or ");
   return fmtDate(j.lastDate);
@@ -1524,6 +1526,7 @@ function datesHtml(j){
 }
 function jobDaysHtml(j){
   if(!["govt","private"].includes(j.category)) return "";
+  if(isCancelled(j)) return '<span class="days closed">❌ Cancelled by the office</span>';
   if(!dateOk(j) && j.lastDate && j.lastDate !== "—"){
     return dl(j, 0) < 0 ? '<span class="days soon" title="Could not be confirmed">⚠️ Date may be over – check notice</span>'
                                            : '<span class="days soon" title="The last date could not be confirmed">⚠️ Date not confirmed</span>';
@@ -1693,7 +1696,7 @@ function render(){
     const isJob = j.category === "govt" || j.category === "private";
     const closed = isClosed(j);
     const isNew = (Date.now() - ts(j)) / 86400000 <= 2;
-    const btnText = closed ? "Closed" : j.ap ? applyText(j) : isJob ? "Official Notice & Apply →" : (j.news || j.category === "scheme") ? "Official Website →" : "Official Link →";
+    const btnText = isCancelled(j) ? "❌ Cancelled" : closed ? "Closed" : j.ap ? applyText(j) : isJob ? "Official Notice & Apply →" : (j.news || j.category === "scheme") ? "Official Website →" : "Official Link →";
     return `
     <article class="job">
       <div class="job-top">
@@ -1771,7 +1774,8 @@ function metaLine(j){
   if(j.posts && j.posts !== "—" && String(j.posts).length < 30) bits.push(`👥 <b>${esc(j.posts)}</b> posts`);
   const has = j.lastDate && j.lastDate !== "—";
   if(HAS_LASTDATE.includes(j.category)){
-    if(has){ const n = daysLeft(j.lastDate);
+    if(isCancelled(j)) bits.push("❌ <b>Cancelled</b> by the office");
+    else if(has){ const n = daysLeft(j.lastDate);
       bits.push(`⏰ Last date <b>${esc(fmtDate(j.lastDate))}</b>` + (n !== null && n >= 0 ? (n <= 7 ? ` <span class="hl-soon">(${n === 0 ? "today!" : n + " days left"})</span>` : ` (${n} days left)`) : (n !== null && n < 0 ? " (closed)" : "")));
     } else if(j.wk) bits.push("🚶 Walk-in");
   } else if(has){ bits.push(`📅 <b>${esc(fmtDate(j.lastDate))}</b>`); }
@@ -1785,7 +1789,7 @@ function renderHeroLive(){
   open.sort((a,b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || ts(b) - ts(a)).forEach(j => {     // at most 2 of one kind → a good mix
     const k = j.category; if(list.length < 8 && (per[k] || 0) < 2){ per[k] = (per[k] || 0) + 1; list.push(j); }
   });
-  const soon = JOBS.filter(j => ["govt","private","admission","scholarship","entrance"].includes(j.category) && dateOk(j) && j.lastDate && j.lastDate !== "—")
+  const soon = JOBS.filter(j => ["govt","private","admission","scholarship","entrance"].includes(j.category) && dateOk(j) && !isCancelled(j) && j.lastDate && j.lastDate !== "—")
     .map(j => [j, daysLeft(j.lastDate)]).filter(x => x[1] !== null && x[1] >= 0 && x[1] <= 7).sort((a,b) => a[1] - b[1]).slice(0, 5);
   if($("heroSoonBox")){
     $("heroSoonBox").style.display = soon.length ? "" : "none";
@@ -2078,7 +2082,7 @@ function openModal(id){
   const mNote = !mClosed && j.ap && offUrl(j) && offUrl(j) !== j.ap;
   $("mNotice").style.display = mNote ? "" : "none";
   $("mNotice").href = mNote ? safeUrl(offUrl(j)) : "#";
-  $("mApply").textContent = mClosed ? "⛔ Last date is over – see the notice →" : j.ap ? applyText(j) : ["govt","private"].includes(j.category) ? "Official Notice & Apply →" : (j.news || j.category === "scheme") ? "Open Official Website →" : "Open Official Link →";
+  $("mApply").textContent = isCancelled(j) ? "❌ Cancelled – see the notice →" : mClosed ? "⛔ Last date is over – see the notice →" : j.ap ? applyText(j) : ["govt","private"].includes(j.category) ? "Official Notice & Apply →" : (j.news || j.category === "scheme") ? "Open Official Website →" : "Open Official Link →";
   $("mApply").classList.toggle("is-closed", mClosed);
   const box = $("modalBg").querySelector(".modal"); if(box) box.scrollTop = 0;
   if(!$("modalBg").classList.contains("open")){
@@ -2223,7 +2227,8 @@ function fdStructure(b, j){
     if(rows.length) S.dates.push({ kv: rows, tb: 1 });
     else S.dates.push({ p: `The dates are given in the official notification ${see}.` });
   }
-  if(!has("apply")){
+  if(isCancelled(j)) S.apply.unshift({ p: "❌ This recruitment has been CANCELLED / WITHDRAWN by the office. Do not apply and do not pay any fee. Read the official notice (see “Important Links” below)." });
+  else if(!has("apply")){
     const mode = String(det["Apply Mode"] || "").toLowerCase(), last = fdDay(j.lastDate);
     const walk = j.wk || /walk.?in/i.test(j.title || "") || /walk/.test(mode);
     const off = !walk && (j.apk === "form" || /offline/.test(mode) || /offline/i.test(j.title || ""));

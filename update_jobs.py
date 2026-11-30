@@ -743,6 +743,23 @@ def coverage_check(all_jobs, ja_items, log=print, days=21):
         + (": " + "; ".join(m["title"][:50] for m in missing[:5]) if missing else " – all there ✔"))
     return missing
 
+def _clean_org(org):
+    """'27 Apply Online for 20 Posts: State Bank of India (SBI)' → 'State Bank of India (SBI)';
+    'CSIR Recruitment 2026 for MTS (CSIR)' → 'CSIR'. A normal office name is returned unchanged."""
+    o = re.sub(r"\s+", " ", str(org or "")).strip()
+    if not o:
+        return o
+    m = re.match(r"^(?:\d+\s.*?|.*?\b(?:apply|posts?|vacanc\w*|notification|professionals?)\b[^:]*):\s*(.{4,})$", o, re.I)
+    if m and re.search(r"[A-Za-z]{3}", m.group(1)):
+        o = m.group(1).strip()
+    if re.search(r"\brecruitment\s+20\d\d\b|\bapply\s+online\b|\badmit\s+card\b|\bresult\s+20\d\d\b", o, re.I):
+        ab = re.findall(r"\(([A-Z][A-Za-z&.\- ]{1,15})\)\s*$", o)
+        head = re.split(r"\s+(?:recruitment|apply|admit|result)\b", o, 1, flags=re.I)[0].strip(" -–:|")
+        o = ab[0] if ab else (head if len(head) >= 2 else o)
+    o = re.sub(r"^\d+\s+", "", o).strip(" -–:|")
+    return o
+
+
 def drop_owner_duplicates(merged, manual, log=print):
     """Auto posts that are the same recruitment as an owner's post (manual_jobs.json) are left out."""
     if not manual:
@@ -1069,6 +1086,17 @@ def _update():
         apply_finder.run(merged, HERE, log)
     except Exception as e:
         log("  ! apply link finder failed:", e)
+    try:                                # 🏢 office name read wrongly from a title ("27 Apply Online for 20 Posts: State Bank of India (SBI)")
+        for _j in merged:
+            for _k in ("off", "offH", "ap", "applyLink"):     # "…?dir=Notice&amp;rid=…" (HTML text) → a link that opens
+                if isinstance(_j.get(_k), str) and "&amp;" in _j[_k]:
+                    _j[_k] = _j[_k].replace("&amp;", "&")
+            _o = _clean_org(_j.get("org"))
+            if _o and _o != _j.get("org"):
+                log(f"  🏢 office name fixed: “{str(_j.get('org'))[:50]}” → “{_o}”")
+                _j["org"] = _o
+    except Exception as e:
+        log("  ! office name check failed:", e)
     try:                                # ✍️ the owner's own corrections (Dashboard → All posts) – applied last, they always win
         import owner_edits
         owner_edits.apply(merged + scheme_items, HERE, ST["raw"], log)

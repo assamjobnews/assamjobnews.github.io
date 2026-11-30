@@ -174,7 +174,11 @@ def structure(blocks, j):
         if re.match(r"^\d{4}-", str(j.get("lastDate") or "")):
             rows.append(["Walk-in Interview Date" if j.get("wk") else "Last Date", _day(j["lastDate"])])
         S["dates"].append({"kv": rows, "tb": 1} if rows else {"p": f"The dates are given in the official notification {SEE}."})
-    if not has("apply"):
+    if re.search(r"\b(cancell?ed|withdrawn|scrapped)\b", str(j.get("title") or ""), re.I) and \
+            not re.search(r"\b(re-?advertis\w*|re-?open\w*|fresh\s+notification)\b", str(j.get("title") or ""), re.I):
+        S["apply"].insert(0, {"p": "❌ This recruitment has been CANCELLED / WITHDRAWN by the office. Do not apply and do not pay any fee. "
+                                   "Read the official notice (see “Important Links” below)."})
+    elif not has("apply"):
         mode, last = str(det.get("Apply Mode") or "").lower(), _day(j.get("lastDate"))
         walk = walk or "walk" in mode
         off = not walk and (j.get("apk") == "form" or "offline" in mode or bool(re.search(r"offline", str(j.get("title") or ""), re.I)))

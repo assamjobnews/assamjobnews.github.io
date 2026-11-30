@@ -100,6 +100,16 @@ def _safe_url(u):
     return u if re.match(r"^https?://", u, re.I) else "#"
 
 
+CANCEL_RX = re.compile(r"\b(cancell?ed|withdrawn|scrapped)\b", re.I)
+REOPEN_RX = re.compile(r"\b(re-?advertis\w*|re-?open\w*|fresh\s+notification)\b", re.I)
+
+
+def cancelled(j):
+    """'Recruitment 2026 (Cancelled) – Notification Withdrawn': the office cancelled it – never an open job"""
+    t = str(j.get("title") or "")
+    return bool(CANCEL_RX.search(t)) and not REOPEN_RX.search(t)
+
+
 def _summary(j, today):
     org = j.get("org") or "The organisation"
     cat = j.get("category", "govt")
@@ -112,7 +122,9 @@ def _summary(j, today):
          + (f" ({loc})" if loc and loc != "All India" else (" (all India)" if loc == "All India" else "")) + "."]
     if posted:
         pass                                    # owner: the date we posted it is not shown
-    if cat in ("govt", "private", "admission", "scholarship") and last and j.get("auto") and (j.get("dv") or 0) < 1:
+    if cat in ("govt", "private") and cancelled(j):
+        s.append("❌ The office has cancelled / withdrawn this recruitment notification – do not apply or pay any fee. Read the official notice for details.")
+    elif cat in ("govt", "private", "admission", "scholarship") and last and j.get("auto") and (j.get("dv") or 0) < 1:
         s.append(f"The last date we found is {_nice(last.isoformat())}, but it could not be confirmed – please check it in the official notice.")
     elif cat in ("govt", "private", "admission", "scholarship"):
         if last and last >= today:
@@ -321,7 +333,7 @@ def page_html(j, all_jobs, base, name, today):
     last = _d(j.get("lastDate"))
     is_job = cat in ("govt", "private")
     date_ok = not j.get("auto") or (j.get("dv") or 0) >= 1          # checked by date_check.py / set by the owner
-    closed = is_job and date_ok and last is not None and last < today
+    closed = is_job and ((date_ok and last is not None and last < today) or cancelled(j))
     start = _d(j.get("startDate"))
     alt = [x for x in (j.get("dalt") or []) if _d(x)]
     summary = _summary(j, today)
@@ -338,7 +350,7 @@ def page_html(j, all_jobs, base, name, today):
     elif trust.get("l") in ("check", "fake"):
         tags.append('<span class="warn">⚠️ Verify on official website</span>')
     if closed:
-        tags.append('<span class="closed">⛔ Applications closed</span>')
+        tags.append('<span class="closed">❌ Cancelled</span>' if cancelled(j) else '<span class="closed">⛔ Applications closed</span>')
     if cat in ("govt", "private", "admission", "scholarship", "entrance") and last:
         tags.append(('<span class="ok">📅 Last date matches the official notice</span>' if j.get("doff") else '<span class="ok">📅 Dates checked with the full notice</span>') if date_ok and j.get("auto")
                     else ('<span class="warn">⚠️ Last date not confirmed – check the official notice</span>' if not date_ok else ""))
@@ -443,7 +455,7 @@ def page_html(j, all_jobs, base, name, today):
 <meta property="og:type" content="article"><meta property="og:title" content="{e(j.get('title', ''))}">
 <meta property="og:description" content="{e(desc[:200])}">{f'<meta property="og:url" content="{e(url)}">' if url else ''}
 <meta property="og:site_name" content="{e(name)}"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="{e(base + 'og-image.png') if base else '../og-image.png'}">
-{'<meta name="robots" content="noindex,follow">' if closed and (today - last).days > 20 else ''}
+{'<meta name="robots" content="noindex,follow">' if closed and last is not None and (today - last).days > 20 else ''}
 <style>{CSS}{JD_CSS}{FD_CSS if fd else ""}</style>
 <style id="modern-ui">body{{font-family:"Inter","Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans","Noto Sans Bengali",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;background:radial-gradient(1000px 420px at 100% -10%,#eef2ff 0%,transparent 60%),#f5f7fb}}::selection{{background:#c7d2fe;color:#1e1b4b}}:focus-visible{{outline:3px solid #818cf8;outline-offset:2px;border-radius:10px}}h1,h2,h3{{letter-spacing:-.015em}}.logo em{{background:linear-gradient(135deg,#fb923c,#ea580c);-webkit-background-clip:text;background-clip:text;color:transparent}}@media (prefers-reduced-motion:reduce){{*{{transition:none!important;animation:none!important}}}}header{{position:sticky;top:0;z-index:50;color:#fff;background:linear-gradient(135deg,rgba(11,21,51,.94),rgba(30,58,138,.94) 60%,rgba(49,46,129,.94));-webkit-backdrop-filter:saturate(1.5) blur(12px);backdrop-filter:saturate(1.5) blur(12px);box-shadow:0 6px 20px rgba(15,23,42,.12)}}header .logo em{{background:linear-gradient(90deg,#fde68a,#fb923c);-webkit-background-clip:text;background-clip:text}}header nav a{{padding:6px 11px;border-radius:999px;margin-left:4px;opacity:.95;transition:background .15s}}header nav a:hover{{background:rgba(255,255,255,.14);text-decoration:none!important}}article,.card{{border-radius:20px;border:1px solid #e6e9f2;box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06)}}article .card,.cards .card{{box-shadow:0 1px 2px rgba(16,24,40,.04);transition:transform .18s,box-shadow .18s,border-color .18s}}.cards .card:hover,a.card:hover{{transform:translateY(-3px);box-shadow:0 10px 28px rgba(30,58,138,.14);border-color:#c7d2fe}}h1{{font-weight:800;color:#0b1533}}h2{{color:#1e3a8a}}.btn{{border-radius:12px;font-weight:700;background:linear-gradient(135deg,#4f46e5,#7c3aed);box-shadow:0 6px 16px rgba(79,70,229,.28);transition:transform .15s,filter .15s}}.btn:hover{{transform:translateY(-1px);filter:brightness(1.06)}}.b1{{background:linear-gradient(135deg,#fb923c,#ea580c)!important;box-shadow:0 6px 16px rgba(234,88,12,.3)}}.b2{{background:#eef2ff!important;color:#3730a3!important;box-shadow:none}}.dis{{background:#e5e7eb!important;color:#6b7280!important;box-shadow:none}}.note,.safe,.warnbox{{border-radius:14px}}th{{background:#eef2ff}}table{{border-radius:12px;overflow:hidden}}footer{{background:linear-gradient(180deg,#0b1533,#070d22)}}article{{border:none;box-shadow:none;border-radius:0;background:none;padding:0}}article .card{{box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06)}}.rel a:hover{{color:#4f46e5}}</style>
 <style id="device-fix">html{{-webkit-text-size-adjust:100%;text-size-adjust:100%}}@supports (-webkit-touch-callout:none){{input,select,textarea{{font-size:max(16px,1em)!important}}}}</style><style id="phone-fix">@media(max-width:760px){{header{{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#13245c!important}}header .wrap{{flex-direction:column;align-items:flex-start;gap:2px;padding:8px 12px 6px}}header nav{{display:flex;flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}}header nav::-webkit-scrollbar{{display:none}}header nav a{{flex:0 0 auto;margin:0 2px 0 0!important;padding:6px 10px;font-size:.88rem}}}}</style>

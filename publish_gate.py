@@ -199,7 +199,16 @@ def final_dupes(jobs, raw_settings=None, log=print):
         off = str(j.get("off") or "")
         deep = len(urlparse(off).path.strip("/")) > 3
         return (int(j.get("id") or 0) in allowed, bool(j.get("pinned")), j.get("source") == "JobAssam", deep,
-                (j.get("dv") or 0), len(j.get("title") or ""))
+                (j.get("dv") or 0), bool(j.get("startDate")), len(j.get("title") or ""))
+
+    def park(keep, j, why):
+        if int(j.get("id") or 0) in allowed or j.get("hold"):
+            return 0
+        j["offH"] = j.pop("off")
+        j["hold"] = 1
+        j.pop("page", None)
+        log(f"  🔁 {why} – kept “{keep.get('title', '')[:60]}”, parked “{j.get('title', '')[:60]}”")
+        return 1
 
     groups = {}
     for j in jobs:
@@ -213,11 +222,63 @@ def final_dupes(jobs, raw_settings=None, log=print):
             continue
         g.sort(key=score, reverse=True)
         for j in g[1:]:
-            if int(j.get("id") or 0) in allowed:
-                continue
-            j["offH"] = j.pop("off")
-            j["hold"] = 1
-            j.pop("page", None)
-            n += 1
-            log(f"  🔁 same recruitment shown twice – kept “{g[0].get('title', '')[:60]}”, parked “{j.get('title', '')[:60]}”")
+            n += park(g[0], j, "same recruitment shown twice")
+
+    live = [j for j in jobs if j.get("auto") and j.get("off") and not j.get("hold") and j.get("category") in JOB_CATS
+            and _re.match(r"\d{4}-\d\d-\d\d$", str(j.get("lastDate") or ""))]
+
+    # one post that adds up two others of the same office and dates ("BHEL 415 ET + ST" = "BHEL ET 200" + "BHEL ST 215"):
+    # the two separate posts (each with its own notice) stay, the combined copy is parked
+    by_od = {}
+    for j in live:
+        org = _re.sub(r"[^a-z]", "", str(j.get("org") or "").lower())
+        posts = _re.sub(r"\D", "", str(j.get("posts") or ""))
+        if len(org) >= 6 and posts and int(posts) and j.get("startDate"):
+            by_od.setdefault((org, str(j["startDate"])[:10], j["lastDate"]), []).append((int(posts), j))
+    for g in by_od.values():
+        if len(g) < 3:
+            continue
+        for p, j in g:
+            rest = [q for q, o in g if o is not j]
+            if any(a + b == p for i, a in enumerate(rest) for b in rest[i + 1:]):
+                parts = [o for q, o in g if o is not j]
+                n += park(parts[0], j, "post that only adds up two other posts of the same office")
+
+    # same office + same last date, and one title is the short form of the other ("WD posts" = "Web Developer")
+    def words(j):
+        org_w = set(_re.findall(r"[a-z]+", str(j.get("org") or "").lower()))
+        gen = {"recruitment", "apply", "online", "offline", "for", "posts", "post", "vacancy", "vacancies", "notification",
+               "out", "and", "the", "of", "in", "at", "to", "last", "date", "various", "other", "more", "walkin", "walk"}
+        return [w for w in _re.findall(r"[A-Za-z]+", str(j.get("title") or "")) if w.lower() not in org_w and w.lower() not in gen]
+    def short_of(a, b):
+        ab = [w for w in a if w.isupper() and 2 <= len(w) <= 5 and w.lower() not in {x.lower() for x in b}]
+        if not ab or len(a) > 2:
+            return False
+        bl = [w for w in b]
+        for w in ab:
+            ini = w.lower()
+            if not any("".join(x[0].lower() for x in bl[i:i + len(ini)]) == ini for i in range(len(bl) - len(ini) + 1)):
+                return False
+        return True
+    by_ol = {}
+    for j in live:
+        if j.get("hold"):
+            continue
+        org = _re.sub(r"[^a-z]", "", str(j.get("org") or "").lower())
+        if len(org) >= 6:
+            by_ol.setdefault((org, j["lastDate"]), []).append(j)
+    for g in by_ol.values():
+        for i, a in enumerate(g):
+            for b in g[i + 1:]:
+                if a.get("hold") or b.get("hold"):
+                    continue
+                if a.get("startDate") and b.get("startDate") and str(a["startDate"])[:10] != str(b["startDate"])[:10]:
+                    continue
+                pa, pb = _re.sub(r"\D", "", str(a.get("posts") or "")), _re.sub(r"\D", "", str(b.get("posts") or ""))
+                if pa and pb and pa != pb:
+                    continue
+                wa, wb = words(a), words(b)
+                if short_of(wa, wb) or short_of(wb, wa):
+                    keep, drop = sorted((a, b), key=score, reverse=True)
+                    n += park(keep, drop, "same job, one title uses a short form")
     return n
