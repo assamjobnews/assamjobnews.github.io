@@ -149,8 +149,14 @@ def apply(jobs, here, raw_settings=None, log=print):
         if isinstance(e.get("details"), dict) and e["details"]:
             det = {str(k)[:80]: str(v)[:600] for k, v in e["details"].items() if str(k).strip() and str(v).strip()}
         t = str(e.get("title") or "").strip()
-        if t:
+        if t and t[:220] != j.get("title"):
             j["title"] = t[:220]
+            if not j.get("news"):
+                try:
+                    import seo_pages
+                    j["page"] = seo_pages.slug(j)            # the job page file is named from the title – keep the link right
+                except Exception:
+                    pass
         s = str(e.get("start") or "")
         if ISO.match(s):
             j["startDate"] = s

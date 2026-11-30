@@ -20,6 +20,8 @@ The owner can still show a held post at once: ⚙️ Dashboard → Accuracy → 
 confirmation" → ✅ Show it (saved in settings.allowedJobs). The owner's own posts are never held.
 """
 import json
+import re
+from urllib.parse import urlparse
 import os
 from datetime import datetime, timedelta, timezone
 
@@ -74,6 +76,32 @@ def reason(j, today, allowed=()):
     return "not found on any other job website yet (searched again every 6 hours)"
 
 
+_GEN = set("""recruitment recruitments apply online offline posts post vacancy vacancies notification out for and the of in to
+2025 2026 2027 last date form various other more new job jobs walk walkin interview check details advt advertisement no""".split())
+
+
+def _host(u):
+    try:
+        return urlparse(str(u or "")).netloc.lower().removeprefix("www.")
+    except Exception:
+        return ""
+
+
+def _words(t):
+    return {w for w in re.findall(r"[a-z]+", str(t or "").lower()) if w not in _GEN and len(w) > 1}
+
+
+def same_recruitment(h, s):
+    """h (waiting post) and s (shown post) are most likely the SAME recruitment written by two websites."""
+    oh, os_ = h.get("off") or h.get("offH") or "", s.get("off") or s.get("offH") or ""
+    if not oh or not os_ or _host(oh) != _host(os_):
+        return False
+    same_notice = oh == os_ and len(urlparse(oh).path.strip("/")) > 3 and not oh.rstrip("/").endswith((".in", ".org", ".com"))
+    if not same_notice and not (h.get("startDate") and h.get("startDate") == s.get("startDate")):
+        return False
+    return len(_words(h.get("title")) & _words(s.get("title"))) >= 2
+
+
 def owner_checked(raw_settings):
     """Post ids whose dates the owner set himself in the Dashboard (dateFix, or a date in postEdits)."""
     raw = raw_settings or {}
@@ -111,6 +139,20 @@ def apply(jobs, here, raw_settings=None, log=print, other_state=None):
             j.pop("hold", None)
             if j.get("auto") and j.get("off") and j.get("category") in JOB_CATS and _open(j, today) and j.get("source") != OFFICIAL_SOURCE:
                 shown += 1
+    # a waiting post that is the SAME recruitment as a post already on the website (another website wrote it with other
+    # numbers / dates) never asks the owner for a date – fixing it would show the same job twice
+    live = [j for j in jobs if j.get("auto") and j.get("off") and not j.get("hold") and j.get("category") in JOB_CATS]
+    by_id = {j.get("id"): j for j in jobs}
+    dup_ids = set()
+    for h in held:
+        j = by_id.get(h.get("id"))
+        if not j or j.get("category") not in JOB_CATS:
+            continue
+        s = next((x for x in live if x is not j and same_recruitment(j, x)), None)
+        if s:
+            dup_ids.add(h["id"])
+            h["why"] = f"same recruitment is already on the website (“{str(s.get('title', ''))[:70]}”) – not shown twice"
+            h["dup"] = s.get("id")
     log(f"Publish gate (100% confirmed only): {shown} open job posts shown · {len(held)} waiting for confirmation")
     # owner's list in quality.json (⚙️ Dashboard → Accuracy)
     path = os.path.join(here, "quality.json")
@@ -126,7 +168,7 @@ def apply(jobs, here, raw_settings=None, log=print, other_state=None):
     # (other-state posts dropped by the 2nd Assam + Central check must not ask the owner for a date)
     ids = {j.get("id") for j in jobs}
     if isinstance(q.get("dateIssues"), list):
-        q["dateIssues"] = [x for x in q["dateIssues"] if isinstance(x, dict) and (x.get("own") or x.get("id") in ids)]
+        q["dateIssues"] = [x for x in q["dateIssues"] if isinstance(x, dict) and (x.get("own") or (x.get("id") in ids and x.get("id") not in dup_ids))]
         q["stats"]["dateIssues"] = len(q["dateIssues"])
     q["stats"]["confirmedShown"] = shown
     try:
