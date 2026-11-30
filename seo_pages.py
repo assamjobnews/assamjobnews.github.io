@@ -215,6 +215,7 @@ FD_CSS = (".fd{color:#4b5563;line-height:1.75;font-size:1rem;min-width:0;max-wid
           ".fd-tw th{background:#f3f4f6!important;color:#111827;font-weight:700;white-space:nowrap}.fd-tw tr.b td{background:#f3f4f6;color:#111827;font-weight:700}"
           ".fd-tw table.kv td:first-child{color:#111827;font-weight:700;width:36%;min-width:110px}"
           ".fd a{color:#dc2626;font-weight:600;text-decoration:none;overflow-wrap:anywhere}.fd a.s{white-space:nowrap}.fd-soon{color:#dc2626;font-weight:600}.fd-l{padding-left:22px}.fd-l li{margin:5px 0}"
+          "h3.fd-h{font-size:1rem;background:#fef2f2;color:#991b1b!important;border-left:5px solid #dc2626}"
           "@media(max-width:560px){.fd-h{font-size:1rem;padding:10px 12px}.fd-tw th,.fd-tw td{padding:9px 10px}}")
 
 
@@ -271,9 +272,16 @@ t.style.display="block";clearTimeout(t._h);t._h=setTimeout(function(){t.style.di
 def full_html(blocks, j=None):
     """the full details (d/<id>.json, made by rich_details.py) as plain HTML – same layout as the popup, Google can read it"""
     h, links = [], False
+    try:
+        import fd_structure                    # job posts: always the same 8 parts (Overview … Important Links)
+        if j and fd_structure.is_job(j):
+            blocks = fd_structure.structure(blocks or [], j)
+    except Exception:
+        pass
     for x in blocks or []:
         if "h" in x:
-            h.append(f'<h2 class="fd-h">{e(re.sub(r"^[^\w(₹]+\s*", "", x["h"]))}</h2>')
+            tag = "h3" if x.get("l") == 3 else "h2"
+            h.append(f'<{tag} class="fd-h">{e(re.sub(r"^[^\w(₹]+\s*", "", x["h"]))}</{tag}>')
         elif not links and _is_link_table(x):
             links = True
             h.append(_link_table(x["kv"]))
@@ -298,7 +306,8 @@ def full_html(blocks, j=None):
         root = m.group(1) + "/" if m else ""
         rows = ([["Official Notification", ["Click Here", off]]] if off and off.rstrip("/") != root.rstrip("/") else []) + \
                ([["Official Website", ["Click Here", root]]] if root else [])
-        h.append('<h2 class="fd-h">Important Links</h2>' + _link_table(rows))
+        has_head = any("h" in x and re.search(r"important\s*links", str(x["h"]), re.I) for x in blocks or [])
+        h.append(("" if has_head else '<h2 class="fd-h">Important Links</h2>') + _link_table(rows))
     return '<div class="fd">' + "".join(h) + "</div>" if h else ""
 
 
@@ -398,7 +407,7 @@ def page_html(j, all_jobs, base, name, today):
 
     try:
         import rich_details
-        fd = full_html(rich_details.load(HERE, j.get("id")), j) if j.get("rx") else ""
+        fd = full_html(rich_details.load(HERE, j.get("id")) if j.get("rx") else [], j) if (j.get("rx") or is_job) else ""
     except Exception:
         fd = ""
     fd_card = (f'<div class="card fd-wrap">{fd}<p style="font-size:.84rem;color:#64748b;margin:6px 0 0">'

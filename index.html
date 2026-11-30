@@ -519,7 +519,7 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
   .modal .fd-t td{max-width:420px}
   .fd-ex{margin:0 0 14px;text-align:justify}
   .fd-h{background:#dc2626;color:#fff!important;font-weight:800;font-size:1.06rem;line-height:1.35;padding:11px 14px;margin:22px 0 14px;border-radius:0;letter-spacing:0}
-  .fd-h.sub{font-size:1rem}
+  .fd-h.sub{font-size:1rem;background:#fef2f2;color:#991b1b!important;border-left:5px solid #dc2626}
   .fd-kvp{margin:0 0 12px;text-align:justify}
   .fd-kvp b{color:#111827;font-weight:700}
   .fd-tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 16px}
@@ -2107,7 +2107,136 @@ function linkTableHtml(rows){
   const at = i < 0 ? rows.length : i;
   return '<div class="fd-tw"><table class="fd-t kv"><tbody>' + rows.slice(0, at).map(tr).join("") + appRows() + rows.slice(at).map(tr).join("") + "</tbody></table></div>";
 }
+/* every JOB post's full details always show the same 8 parts (owner's rule):
+   Notification Overview · Vacancy List · Eligibility Criteria · Selection Process · Important Dates · How to Apply · Documents Required · Important Links.
+   The post's own text is sorted into these parts; a missing part is filled only with facts we have (never invented)
+   or with a clear "see the official notification" line. */
+const FD_SEC = [
+  ["links", /important\s*links|useful\s*links|official\s*source|notification\s*pdf|\bpdf\b|apply\s*link/i],
+  ["docs", /document|enclosure|what\s*to\s*bring|certificates?\s*required/i],
+  ["apply", /how\s*to\s*apply|where\s*and\s*how|application\s*(process|procedure)|instruction|steps\s*to/i],
+  ["dates", /important\s*dates|\bdates?\b|walk.?in.*(time|venue|details)|what\s*happens\s*on\s*the\s*day|schedule/i],
+  ["select", /selection|interview|exam\s*pattern|syllabus|merit|skill\s*test|physical|written\s*(test|exam)|\bcbt\b/i],
+  ["elig", /eligib|who\s*can\s*apply|qualification|age\s*(limit|relax)|desirable|nationality|experience|essential/i],
+  ["vacancy", /vacanc|post.?wise|discipline.?wise|category.?wise|department.?wise|trade.?wise|\blist\b|no\.?\s*of\s*posts|posts\s*(and|,|&)|post\s*details|seats?\b|reservation|name\s*of\s*(the\s*)?posts?|\d+\s*posts?\s*$/i],
+  ["over", /overview|at\s*a\s*glance|summary|highlights|key\s*points|about|short\s*details|^details$|notification$|recruitment\s*20\d\d(-\d\d)?\s*$|^20\d\d$/i]
+];
+const FD_SAME = { dates: /important\s*dates/i, links: /important\s*links/i, apply: /how\s*to\s*apply/i, docs: /documents?\s*required\s*$/i,
+  select: /selection\s*process(\s*20\d\d)?\s*$/i, elig: /eligibility\s*criteria(\s*20\d\d)?(\s*\(summary\))?\s*$/i,
+  over: /(overview|at\s*a\s*glance)\s*$|recruitment\s*20\d\d(-\d\d)?\s*$|^20\d\d$/i, vacancy: /vacancy\s*(20\d\d\s*)?(details|list)?\s*$/i };
+function fdYear(j){ const m = String(j.title || "").match(/20[2-3]\d/g); return m ? m[m.length - 1] : String(new Date().getFullYear()); }
+function fdName(j){ const t = String(j.title || "").split(/\s+[–—|-]\s+|:\s+|\s+\|\s*/)[0].trim(); return t.length > 90 ? t.slice(0, 90).replace(/\s+\S*$/, "") + "…" : t; }
+function fdDay(iso){ try{ return /^\d{4}-\d\d-\d\d$/.test(iso || "") ? new Date(iso + "T00:00:00").toLocaleDateString("en-IN", {day:"numeric", month:"long", year:"numeric"}) : ""; }catch(e){ return ""; } }
+function fdIsJob(j){ return !!j && /^(govt|private)$/.test(j.category || ""); }
+function fdStructure(b, j){
+  const yr = fdYear(j), name = fdName(j), det = j.details || {};
+  const T = { over: "Notification Overview", vacancy: `Vacancy ${yr} List`, elig: `Eligibility Criteria ${yr}`, select: `Selection Process ${yr}`,
+    dates: "Important Dates", apply: `How to Apply for ${name}`, docs: "Documents Required", links: "Important Links" };
+  const S = { over: [], vacancy: [], elig: [], extra: [], select: [], dates: [], apply: [], docs: [], faq: [], links: [] };
+  let cur = "over";
+  (b || []).forEach(x => {
+    if(x.h == null){ S[cur].push(x); return; }
+    const h = String(x.h).replace(/^[^\w(₹]+\s*/u, "").trim();
+    let k = null;
+    if(/\?\s*$|\bfaqs?\b|frequently/i.test(h)) k = "faq";
+    else for(const [key, re] of FD_SEC){ if(re.test(h)){ k = key; break; } }
+    const prev = cur;
+    if(!k) k = (x.l === 3 && cur !== "over") ? cur : "extra";
+    cur = k;
+    if(k === "extra"){ S.extra.push({ h, l: (x.l === 3 && prev === "extra") ? 3 : 2 }); return; }
+    if(k === "faq"){ S.faq.push({ h, l: 3 }); return; }
+    if(FD_SAME[k] && FD_SAME[k].test(h)) return;                       // same as the part's own title → not repeated
+    if(h.toLowerCase() === name.toLowerCase()) return;
+    S[k].push({ h, l: 3 });
+  });
+  if(!S.links.some(isLinkTable)){                                       // links sitting inside another table → moved to "Important Links"
+    ["over", "vacancy", "elig", "dates", "apply"].forEach(k => {
+      S[k] = S[k].map(x => {
+        if(!isLinkTable(x)) return x;
+        S.links.push({ kv: x.kv.filter(r => Array.isArray(r[1])), tb: 1 });
+        const rest = x.kv.filter(r => !Array.isArray(r[1]));
+        return rest.length ? { kv: rest, tb: 1 } : null;
+      }).filter(Boolean);
+    });
+  }
+  const has = k => S[k].some(x => x.h == null);
+  const posts = j.posts && j.posts !== "—" ? String(j.posts) : (det["Total Posts"] || det["Total Vacancies"] || "");
+  const see = "(see “Important Links” below)";
+  // Overview: a short table of what we know + the post's own overview text
+  if(!S.over.some(x => x.kv && x.tb)){
+    const rows = [], skip = /^(summary|last\s*date|application\s*start|official\s*website|apply\s*mode|total\s*(posts|vacancies))$/i;
+    if(j.org) rows.push(["Organisation", j.org]);
+    rows.push(["Recruitment", name]);
+    if(posts) rows.push(["Total Posts", posts]);
+    if(j.location) rows.push(["Job Location", j.location]);
+    Object.keys(det).forEach(k => { if(!skip.test(k) && det[k] && typeof det[k] === "string" && rows.length < 12) rows.push([k, det[k]]); });
+    const mode = det["Apply Mode"] || (j.wk ? "Walk-in Interview" : j.apk === "form" ? "Offline (Application Form)" : j.ap ? "Online" : "");
+    if(mode) rows.push(["Application Mode", mode]);
+    S.over.unshift({ kv: rows, tb: 1 });
+    if(!has("over") || S.over.length === 1){ if(det.Summary) S.over.push({ p: det.Summary }); }
+  }
+  if(!has("vacancy")){
+    if(posts) S.vacancy.push({ kv: [["Total Posts", posts]], tb: 1 });
+    const inElig = S.elig.some(x => x.t && /vacanc|posts?\b|no\.?\s*of/i.test((x.t.head || []).join(" ")));
+    S.vacancy.push({ p: inElig ? "The post-wise vacancies are shown in the table under “Eligibility Criteria” below."
+      : `The post-wise / category-wise vacancy list is given in the official notification ${see}.` });
+  }
+  if(!has("elig")){
+    const rows = Object.keys(det).filter(k => /qualif|educat|age|eligib|experience/i.test(k)).map(k => [k, det[k]]);
+    if(rows.length) S.elig.push({ kv: rows, tb: 1 });
+    S.elig.push({ p: `The full eligibility (educational qualification, age limit and age relaxation) is given in the official notification ${see}. Please read it before you apply.` });
+  }
+  if(!has("select")) S.select.push({ p: (j.wk || /walk.?in/i.test(j.title || "")) ? `Selection is through a walk-in interview, as given in the official notification ${see}.`
+    : `The selection process for this recruitment is given in the official notification ${see}.` });
+  if(!has("dates")){
+    const rows = [];
+    if(j.startDate) rows.push(["Application Start", fdDay(j.startDate)]);
+    else if(j.dnote) rows.push(["Notification Date", fdDay(j.dnote) || j.dnote]);
+    if(/^\d{4}-/.test(j.lastDate || "")) rows.push([j.wk ? "Walk-in Interview Date" : "Last Date", fdDay(j.lastDate)]);
+    if(rows.length) S.dates.push({ kv: rows, tb: 1 });
+    else S.dates.push({ p: `The dates are given in the official notification ${see}.` });
+  }
+  if(!has("apply")){
+    const mode = String(det["Apply Mode"] || "").toLowerCase(), last = fdDay(j.lastDate);
+    const walk = j.wk || /walk.?in/i.test(j.title || "") || /walk/.test(mode);
+    const off = !walk && (j.apk === "form" || /offline/.test(mode) || /offline/i.test(j.title || ""));
+    const steps = walk ? [
+      "Read the official notification carefully and check that you are eligible.",
+      "Prepare your application / bio-data in the format given in the notification and keep the original documents with self-attested copies.",
+      `Go to the interview venue on the date and time given${last ? " (" + last + ")" : ""}. Reach early for registration.`,
+      "Carry a photo ID proof and passport-size photographs." ] : off ? [
+      "Read the official notification carefully and check that you are eligible.",
+      `Download the Application Form ${see} or from the notification.`,
+      "Fill in the form neatly with correct details and paste a recent photograph.",
+      "Attach self-attested copies of the required documents.",
+      `Send / submit the form to the address given in the notification${last ? " on or before " + last : ""}.`,
+      "Keep a copy of the form and the postal receipt for future reference." ] : [
+      "Read the official notification carefully and check that you are eligible.",
+      `Open the “Apply Online” link ${see}.`,
+      "Register with your mobile number and email ID, then log in.",
+      "Fill in the application form with correct details.",
+      "Upload your photo, signature and the required documents.",
+      "Pay the application fee online (if any).",
+      `Submit the form${last ? " before the last date (" + last + ")" : ""} and take a printout for future reference.` ];
+    S.apply.push({ ol: steps });
+  }
+  if(!has("docs")){
+    S.docs.push({ p: "Keep these ready (the exact list is given in the official notification):" });
+    S.docs.push({ ul: ["Recent passport-size photograph and signature", "Age proof (HSLC / 10th admit card or certificate)", "Educational certificates and mark sheets",
+      "Caste / category certificate (if applicable)", "PwD / Ex-Servicemen certificate (if applicable)", "Experience certificate (if asked in the notification)",
+      "Photo ID proof (Aadhaar / PAN / Voter ID)", "Valid mobile number and email ID"] });
+  }
+  const out = [];
+  const part = k => { out.push({ h: T[k], l: 2 }); S[k].forEach(x => out.push(x)); };
+  part("over"); part("vacancy"); part("elig");
+  S.extra.forEach(x => out.push(x));
+  part("select"); part("dates"); part("apply"); part("docs");
+  if(S.faq.length){ out.push({ h: "Frequently Asked Questions", l: 2 }); S.faq.forEach(x => out.push(x)); }
+  if(S.links.some(isLinkTable) || S.links.some(x => x.h == null && JSON.stringify(x).indexOf("http") >= 0)) part("links");
+  return out;
+}
 function fullHtml(b, j){
+  if(fdIsJob(j)) b = fdStructure(b, j);
   let h = '<div class="fd">', links = false;
   const hasLinks = b.some(isLinkTable);
   /* an "Important Links" heading followed only by link NAMES (the links themselves were not official) is dropped –
@@ -2137,7 +2266,7 @@ function fullHtml(b, j){
     if(j.ap && /^https?:\/\//i.test(j.ap)) rows.push([j.apk === "form" ? "Application Form" : "Apply Online", ["Click Here", j.ap]]);
     if(off && off !== "#" && off !== root) rows.push(["Official Notification", ["Click Here", off]]);
     if(root) rows.push(["Official Website", ["Click Here", root]]);
-    h += `<h3 class="fd-h">Important Links</h3>` + linkTableHtml(rows);
+    h += (b.some(x => x.h && /important\s*links/i.test(x.h)) ? "" : `<h3 class="fd-h">Important Links</h3>`) + linkTableHtml(rows);
   }
   return h + '<p class="fd-note">ℹ️ Please confirm every detail in the official notification before you apply or pay any fee.</p></div>';
 }
@@ -2157,13 +2286,13 @@ document.addEventListener("click", async e => {
 function showFull(j){
   const box = $("mFull"); if(!box) return;
   fullFor = j.id; box.innerHTML = ""; $("mTable").style.display = "";
-  if(!j.rx) return;
+  if(!j.rx){ if(fdIsJob(j)){ box.innerHTML = fullHtml([], j); $("mTable").style.display = "none"; } return; }
   if(FULL[j.id]){ box.innerHTML = fullHtml(FULL[j.id], j); $("mTable").style.display = "none"; return; }
   box.innerHTML = '<div class="fd-load">⏳ Loading full details…</div>';
   fetch("d/" + encodeURIComponent(j.id) + ".json").then(r => r.ok ? r.json() : null).then(d => {
     if(d && Array.isArray(d.b) && d.b.length) FULL[j.id] = d.b;
-    if(fullFor === j.id){ box.innerHTML = FULL[j.id] ? fullHtml(FULL[j.id], j) : ""; $("mTable").style.display = FULL[j.id] ? "none" : ""; }
-  }).catch(() => { if(fullFor === j.id) box.innerHTML = ""; });
+    if(fullFor === j.id){ const ok = FULL[j.id] || fdIsJob(j); box.innerHTML = ok ? fullHtml(FULL[j.id] || [], j) : ""; $("mTable").style.display = ok ? "none" : ""; }
+  }).catch(() => { if(fullFor === j.id){ box.innerHTML = fdIsJob(j) ? fullHtml([], j) : ""; if(fdIsJob(j)) $("mTable").style.display = "none"; } });
 }
 function closeModal(fromBack){
   if(!$("modalBg").classList.contains("open")) return;
