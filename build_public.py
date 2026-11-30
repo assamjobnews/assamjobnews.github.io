@@ -56,6 +56,11 @@ def owner_layer(data):
         return
     ids = lambda k: {int(x) for x in (st.get(k) or []) if str(x).isdigit()}
     hid, ok = ids("hiddenJobs"), ids("allowedJobs")
+    try:
+        import publish_gate
+        ok |= publish_gate.owner_checked(st)                          # dates set by the owner = confirmed by the owner
+    except Exception:
+        pass
     jobs = [j for j in data.get("jobs", []) if not (isinstance(j, dict) and j.get("auto") and j.get("id") in hid)]
     for j in jobs:
         if isinstance(j, dict) and j.get("id") in ok and j.get("hold") and j.get("offH"):

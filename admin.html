@@ -226,7 +226,7 @@ th{color:#475569;font-size:.8rem;text-transform:uppercase}
     </div>
     <div class="card">
       <p><button class="btn" id="aSave">💾 Save ON/OFF settings</button></p>
-      <p class="help">After saving, GitHub runs the job update by itself. The website changes in about <b>3–5 minutes</b>. Turning a switch OFF removes those posts from the website; turning it ON brings the newest posts back.</p>
+      <p class="help">After saving, GitHub runs the job update by itself. The website changes in about <b>10–15 minutes</b>. Turning a switch OFF removes those posts from the website; turning it ON brings the newest posts back.</p>
     </div>
   </section>
 
@@ -271,7 +271,7 @@ th{color:#475569;font-size:.8rem;text-transform:uppercase}
       <label>Blocked websites <span class="as">(one per line – jobs from / linking to these are removed)</span></label>
       <textarea id="fkDomains" placeholder="fake-jobs-site.in"></textarea>
       <p><button class="btn" id="fkSave">💾 Save fake check settings</button></p>
-      <p class="help">Every change here starts a job update by itself; the website changes in about <b>3–5 minutes</b>.</p>
+      <p class="help">Every change here starts a job update by itself; the website changes in about <b>10–15 minutes</b>.</p>
     </div>
   </section>
 
@@ -282,7 +282,7 @@ th{color:#475569;font-size:.8rem;text-transform:uppercase}
       <div class="msg" id="alMsg"></div>
       <p class="help">Find any post, press <b>✏️ Edit</b> and correct the <b>title, start date, last date, official link, apply link, short details and the full details page</b> yourself.
       You can also choose <b>✅ Always show</b> or <b>🚫 Hide</b>. Your correction is saved in GitHub and is put on <b>after all the automatic checks, in every run</b> – the robot can never change it back.
-      Even if the robot fails, the website build still puts your corrections on. The website changes in about <b>3–5 minutes</b>.</p>
+      Even if the robot fails, the website build still puts your corrections on. The website changes in about <b>10–15 minutes</b>.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px">
         <input id="alQ" placeholder="🔎 Search: title, organisation or post number…" style="flex:1;min-width:200px">
         <select id="alF" style="width:auto">
@@ -364,7 +364,7 @@ Any other line = a normal paragraph.  Leave an EMPTY line between parts.</pre></
     </div>
     <div class="card">
       <h2>⚠️ Please check these dates <span class="as">এই তাৰিখবোৰ নিশ্চিত নহয় – official notice চাই ঠিক কৰক</span></h2>
-      <p class="help">Open the notice, see the right date, then press the right date button – or type the dates and press <b>Save</b>. Your date is used from the next update (about 3–5 minutes) and gets a ✔.</p>
+      <p class="help">Open the notice, see the right date, then press the right date button – or type the dates and press <b>Save</b>. Your date is used from the next update (about 10–15 minutes) and gets a ✔. Setting the date yourself also counts as <b>your confirmation</b>: the post is shown even if other websites have not confirmed it yet.</p>
       <div id="dtList" class="as">Loading…</div>
     </div>
     <div class="card">
@@ -854,7 +854,7 @@ $("aSave").onclick = async () => {
   $("aSave").disabled = true; msg("aMsg", "Saving…", "info");
   try{
     await saveSettings({ autoJobs: AST.autoJobs, schemeNews: AST.schemeNews, categories: AST.categories, sources: AST.sources, extraSources: AST.extraSources }, "Admin: auto-update ON/OFF settings");
-    msg("aMsg", "✅ Saved. GitHub is updating the website now — the change shows in about 3–5 minutes.", "ok");
+    msg("aMsg", "✅ Saved. GitHub is updating the website now — the change shows in about 10–15 minutes.", "ok");
   }catch(e){
     msg("aMsg", "❌ Could not save: " + esc(e.status === 409 ? "the file was changed somewhere else – reloading, please try again" : e.message), "err");
     if(e.status === 409) loadAuto();
@@ -939,7 +939,7 @@ async function fkChange(id, mode){
       st.hiddenJobs = [...h].slice(-500); st.allowedJobs = [...a].slice(-500);
     }, `Admin: ${mode === "hide" ? "remove" : mode === "ok" ? "mark genuine" : "bring back"} job ${id}`);
     renderFake();
-    msg("fkMsg", `✅ Done: “${esc(fkTitle(id))}” ${mode === "hide" ? "will disappear" : "will show normally"} on the website in about 3–5 minutes.`, "ok");
+    msg("fkMsg", `✅ Done: “${esc(fkTitle(id))}” ${mode === "hide" ? "will disappear" : "will show normally"} on the website in about 10–15 minutes.`, "ok");
   }catch(e){ msg("fkMsg", "❌ Could not save: " + esc(e.message), "err"); }
 }
 function fkHide(id, title){ if(confirm(`Remove this job from the website?\n\n${title || fkTitle(id)}`)) fkChange(id, "hide"); }
@@ -991,7 +991,7 @@ $("t-acc").addEventListener("click", async e => {
     await saveSettings(st => { const a = new Set(idList(st, "allowedJobs")), h = new Set(idList(st, "hiddenJobs")); a.add(id); h.delete(id); st.allowedJobs = [...a].slice(-500); st.hiddenJobs = [...h].slice(-500); }, `Admin: accuracy – post ${id} is correct`);
     FST.allowedJobs = [...new Set([...idList(FST, "allowedJobs"), id])];
     renderAcc();
-    msg("acMsg", "✅ Done: the post comes back on the website in about 3–5 minutes.", "ok");
+    msg("acMsg", "✅ Done: the post comes back on the website in about 10–15 minutes.", "ok");
   }catch(err){ msg("acMsg", "❌ Could not save: " + esc(err.message), "err"); }
 });
 /* ---------------- DATE CHECK ---------------- */
@@ -1040,7 +1040,7 @@ async function dtSave(id, start, last, title){
   try{
     await saveSettings(st => { const f = (st.dateFix && typeof st.dateFix === "object") ? st.dateFix : {}; f[String(id)] = { start: isoOk(start) ? start : "", last, title: (title || "").slice(0, 90), at: localDay() }; st.dateFix = f; }, `Admin: dates for post ${id}`);
     renderDates();
-    msg("dtMsg", "✅ Saved. The website shows the new date with ✔ in about 3–5 minutes.", "ok");
+    msg("dtMsg", "✅ Saved. The website shows the new date with ✔ in about 10–15 minutes.", "ok");
   }catch(e){ msg("dtMsg", "❌ Could not save: " + esc(e.message), "err"); }
 }
 $("t-dates").addEventListener("click", async e => {
@@ -1066,7 +1066,7 @@ $("fkSave").onclick = async () => {
   $("fkSave").disabled = true; msg("fkMsg", "Saving…", "info");
   try{
     await saveSettings({ autoDeleteFake: $("fkAuto").checked, strictFakeCheck: $("fkStrict").checked, blockWords: lines("fkWords"), blockDomains: [...new Set(doms)] }, "Admin: fake check settings");
-    renderFake(); msg("fkMsg", "✅ Saved. The website updates in about 3–5 minutes.", "ok");
+    renderFake(); msg("fkMsg", "✅ Saved. The website updates in about 10–15 minutes.", "ok");
   }catch(e){ msg("fkMsg", "❌ Could not save: " + esc(e.message), "err"); }
   finally{ $("fkSave").disabled = false; }
 };
@@ -1229,10 +1229,10 @@ $("edSave").onclick = async () => {
         h.delete(+id); a.delete(+id); if(ED.vis === "hide") h.add(+id); if(ED.vis === "show") a.add(+id);
         st.hiddenJobs = [...h].slice(-500); st.allowedJobs = [...a].slice(-500); }
     }, `Admin: owner correction of post ${id}`);
-    msg("edMsg", "✅ Saved in GitHub. The website shows your correction in about 3–5 minutes – and it stays, the robot cannot change it back.", "ok");
+    msg("edMsg", "✅ Saved in GitHub. The website shows your correction in about 10–15 minutes – and it stays, the robot cannot change it back.", "ok");
     ED.orig = Object.assign({}, v); ED.vis0 = ED.vis;
     renderAll(); if(ACC) renderDates(); renderFake();
-    msg("alMsg", `✅ Saved: “${esc(e.name)}” – live in about 3–5 minutes.`, "ok");
+    msg("alMsg", `✅ Saved: “${esc(e.name)}” – live in about 10–15 minutes.`, "ok");
   }catch(err){ msg("edMsg", "❌ Could not save: " + esc(err.message), "err"); }
   finally{ $("edSave").disabled = false; }
 };
@@ -1243,7 +1243,7 @@ $("edUndo").onclick = async () => {
   try{
     await saveSettings(st => { if(st.postEdits) delete st.postEdits[id]; if(st.dateFix) delete st.dateFix[id];
       st.hiddenJobs = idList(st, "hiddenJobs").filter(x => x !== +id); st.allowedJobs = idList(st, "allowedJobs").filter(x => x !== +id); }, `Admin: post ${id} back to automatic`);
-    msg("alMsg", "✅ Done – this post uses the automatic data again from the next update (3–5 minutes).", "ok");
+    msg("alMsg", "✅ Done – this post uses the automatic data again from the next update (10–15 minutes).", "ok");
     edClose(); renderAll(); if(ACC) renderDates(); renderFake();
   }catch(err){ msg("edMsg", "❌ Could not save: " + esc(err.message), "err"); }
   finally{ $("edUndo").disabled = false; }

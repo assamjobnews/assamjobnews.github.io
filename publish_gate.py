@@ -74,10 +74,23 @@ def reason(j, today, allowed=()):
     return "not found on any other job website yet (searched again every 6 hours)"
 
 
+def owner_checked(raw_settings):
+    """Post ids whose dates the owner set himself in the Dashboard (dateFix, or a date in postEdits)."""
+    raw = raw_settings or {}
+    ids = set()
+    fx = raw.get("dateFix") if isinstance(raw.get("dateFix"), dict) else {}
+    ids |= {int(k) for k, v in fx.items() if str(k).isdigit() and isinstance(v, dict) and v.get("last")}
+    pe = raw.get("postEdits") if isinstance(raw.get("postEdits"), dict) else {}
+    ids |= {int(k) for k, v in pe.items() if str(k).isdigit() and isinstance(v, dict) and (v.get("last") or v.get("start"))}
+    return ids
+
+
 def apply(jobs, here, raw_settings=None, log=print, other_state=None):
     """Marks / un-marks held posts in place. Returns (held_list, n_shown_jobs)."""
     today = datetime.now(IST).date().isoformat()
     allowed = {int(x) for x in (raw_settings or {}).get("allowedJobs", []) if str(x).isdigit()}
+    # the owner checked the notice and set the date himself (Dashboard → 📅 Dates / ✏️ Edit) = the owner confirmed the post
+    allowed |= owner_checked(raw_settings)
     held, shown = [], 0
     for j in jobs:
         why = reason(j, today, allowed)
