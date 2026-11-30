@@ -1,8 +1,16 @@
 {
-  "_note": "ON/OFF switches for automatic updates. Edit from admin.html → Auto-update. true = ON, false = OFF.",
+  "_note": "Website switches. Edit from admin.html (Auto-update / Fake check tabs). true = ON, false = OFF.",
   "autoJobs": true,
   "schemeNews": true,
   "categories": {},
   "sources": {},
-  "extraSources": []
+  "extraSources": [],
+  "dateFix": {
+    "1535988819": {
+      "start": "",
+      "last": "2026-12-14",
+      "title": "MMMUT Junior Research Assistant Recruitment 2026 – Apply Offline",
+      "at": "2026-11-30"
+    }
+  }
 }
