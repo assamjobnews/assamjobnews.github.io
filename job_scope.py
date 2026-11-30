@@ -119,13 +119,16 @@ def classify(job):
 
 
 LAST_LEFT_OUT = None
+LEFT_OUT_LIST = []          # the other-state posts of this run (Dashboard → All posts → "Other state")
 
 
-def apply(jobs, log=print, again=False):
-    """Drops automatic posts of other states (Assam + Central Government only). Marks central posts."""
+def apply(jobs, log=print, again=False, allowed=None):
+    """Drops automatic posts of other states (Assam + Central Government only). Marks central posts.
+    allowed = post ids the owner pressed ✅ Show for in the Dashboard – always kept."""
     keep, dropped = [], []
+    allowed = allowed or set()
     for j in jobs:
-        if not j.get("auto"):
+        if not j.get("auto") or j.get("id") in allowed:
             keep.append(j)
             continue
         s = classify(j)
@@ -139,6 +142,11 @@ def apply(jobs, log=print, again=False):
         keep.append(j)
     global LAST_LEFT_OUT
     LAST_LEFT_OUT = (LAST_LEFT_OUT or 0) + len(dropped) if again else len(dropped)
+    global LEFT_OUT_LIST
+    small = [{"id": j.get("id"), "title": str(j.get("title", ""))[:140], "link": j.get("off") or j.get("offH") or "",
+              "src": j.get("applyLink") or "", "last": j.get("lastDate") if j.get("lastDate") != "—" else "",
+              "start": j.get("startDate") or "", "cat": j.get("category"), "loc": j.get("location") or ""} for j in dropped]
+    LEFT_OUT_LIST = (LEFT_OUT_LIST + small) if again else small
     if again:
         if dropped and log:
             log(f"Assam + Central Govt only (2nd check after the location fix): {len(dropped)} more other-state posts left out")

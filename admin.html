@@ -73,6 +73,11 @@ th{color:#475569;font-size:.8rem;text-transform:uppercase}
 .job .t{font-weight:700;color:#0f2b5b}.job .m{font-size:.85rem;color:#6b7280}
 .login{max-width:520px;margin:30px auto}
 .hide{display:none!important}
+.edbg{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,23,42,.55);z-index:50;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 10px}
+.edin{max-width:820px;margin:0 auto}
+.lk{display:inline-block;margin:4px 6px 0 0;padding:3px 9px;border-radius:8px;background:#eef2ff;color:#1d4ed8;font-size:.8rem;font-weight:600;text-decoration:none}
+.dtx{margin-top:6px;font-size:.84rem}.dtx summary{cursor:pointer;color:#1d4ed8;font-weight:600}
+.dtx table{margin-top:6px;background:#fff}.dtx td{padding:5px 6px}
 @media(max-width:700px){.row,.grid2{grid-template-columns:1fr}.wrap{padding:10px}.card{padding:14px}}
 </style>
 <style id="device-fix">html{-webkit-text-size-adjust:100%;text-size-adjust:100%}@supports (-webkit-touch-callout:none){input,select,textarea{font-size:max(16px,1em)!important}}</style></head>
@@ -108,6 +113,7 @@ th{color:#475569;font-size:.8rem;text-transform:uppercase}
   <div class="tabs" id="tabs">
     <button data-t="visitors" class="on">📊 Visitors</button>
     <button data-t="health">🩺 Website health</button>
+    <button data-t="all">📋 All posts</button>
     <button data-t="jobs">📝 My jobs</button>
     <button data-t="auto">🔄 Auto-update ON/OFF</button>
     <button data-t="fake">🛡️ Fake check</button>
@@ -268,6 +274,73 @@ th{color:#475569;font-size:.8rem;text-transform:uppercase}
       <p class="help">Every change here starts a job update by itself; the website changes in about <b>3–5 minutes</b>.</p>
     </div>
   </section>
+
+  <!-- ALL POSTS – the owner can open and correct ANY post himself (settings.json → postEdits, owner_edits.py) -->
+  <section class="tab" id="t-all">
+    <div class="card">
+      <h2>📋 All posts <span class="as">সকলো post – ৱেবছাইটত থকা, ৰখা (held), লুকুওৱা, আন ৰাজ্যৰ – সকলো আপোনাৰ হাতত</span></h2>
+      <div class="msg" id="alMsg"></div>
+      <p class="help">Find any post, press <b>✏️ Edit</b> and correct the <b>title, start date, last date, official link, apply link, short details and the full details page</b> yourself.
+      You can also choose <b>✅ Always show</b> or <b>🚫 Hide</b>. Your correction is saved in GitHub and is put on <b>after all the automatic checks, in every run</b> – the robot can never change it back.
+      Even if the robot fails, the website build still puts your corrections on. The website changes in about <b>3–5 minutes</b>.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px">
+        <input id="alQ" placeholder="🔎 Search: title, organisation or post number…" style="flex:1;min-width:200px">
+        <select id="alF" style="width:auto">
+          <option value="all">All posts</option><option value="on">🟢 On the website</option><option value="wait">⏳ Waiting (held)</option>
+          <option value="nolink">🔒 Not on website (no official link)</option><option value="other">🚫 Other state (left out)</option>
+          <option value="gone">🗑️ Removed / taken off</option><option value="edited">✍️ Corrected by you</option><option value="own">📝 My own posts</option>
+        </select>
+        <button class="btn alt sm" id="alReload">🔄 Reload</button>
+      </div>
+      <p class="help" id="alCount"></p>
+      <div id="alList" class="as">Loading…</div>
+      <p><button class="btn alt sm hide" id="alMore">⬇️ Show more</button></p>
+    </div>
+  </section>
+
+  <!-- EDIT ONE POST (pop-up) -->
+  <div id="edBox" class="edbg hide" role="dialog" aria-modal="true" aria-labelledby="edHead">
+    <div class="card edin">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+        <h2 id="edHead" style="margin:0">✏️ Edit post <span class="as">নিজে ঠিক কৰক</span></h2>
+        <button class="btn alt sm" id="edX" aria-label="Close">✕ Close</button>
+      </div>
+      <div class="m" id="edInfo" style="font-size:.85rem;color:#6b7280;margin-top:6px"></div>
+      <label for="edTitle">Title <span class="as">(শিৰোনাম)</span></label><input id="edTitle">
+      <div class="row">
+        <div><label for="edStart">Start date <span class="as">(আৰম্ভণি)</span></label><input type="date" id="edStart"></div>
+        <div><label for="edLast">Last date <span class="as">(শেষ তাৰিখ)</span></label><input type="date" id="edLast"></div>
+      </div>
+      <label for="edOff">Official link <span class="as">(official notice / PDF / official website)</span></label><input id="edOff" type="url" placeholder="https://…">
+      <div class="row">
+        <div><label for="edAp">Apply link <span class="as">(direct Apply Online / Login / Form page)</span></label><input id="edAp" type="url" placeholder="https://…"></div>
+        <div><label for="edApk">Apply button name</label><select id="edApk"><option value="online">Apply Online</option><option value="form">Application Form</option></select></div>
+      </div>
+      <label>Show on the website? <span class="as">(ৱেবছাইটত দেখুৱাব নে?)</span></label>
+      <div class="seg" id="edVis"><button data-v="auto" class="on">🤖 Automatic</button><button data-v="show">✅ Always show</button><button data-v="hide">🚫 Hide</button></div>
+      <p class="help" id="edVisHelp"></p>
+      <label for="edDet">Short details <span class="as">(one per line → Name :: value)</span></label>
+      <textarea id="edDet" rows="6" placeholder="Organisation :: Assam Police&#10;Total Posts :: 120&#10;Qualification :: HSLC passed"></textarea>
+      <label for="edRich">Full details page <span class="as">(post খুলিলে যিখিনি দেখা যায়)</span></label>
+      <details style="margin-bottom:6px"><summary class="help" style="cursor:pointer">❓ How to write (simple rules)</summary>
+        <pre class="help" style="white-space:pre-wrap;background:#f8fafc;border-radius:8px;padding:8px;margin:6px 0">## Big heading            ### Small heading
+Name :: value               (a row of a table)
+Apply Online :: Click Here -> https://link   (a link)
+Name ::: value              (bold name + text, no table)
+- list item                 1. numbered item
+|| Post | Total              (table heading row)
+| Clerk | 10                 (table row)      |* Total | 10  (bold row)
+>> short summary text
+Any other line = a normal paragraph.  Leave an EMPTY line between parts.</pre></details>
+      <textarea id="edRich" rows="16" style="font-family:ui-monospace,Consolas,monospace;font-size:.85rem" placeholder="Loading the full details…"></textarea>
+      <p class="help">Changing the official / apply link also changes the matching rows of the “Important Links” table by itself.</p>
+      <div class="msg" id="edMsg"></div>
+      <p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn green" id="edSave">💾 Save</button>
+        <button class="btn alt" id="edUndo">↩️ Remove my corrections (back to automatic)</button>
+      </p>
+    </div>
+  </div>
 
   <!-- DATE CHECK (quality.json → dateIssues, made by date_check.py every 30 min) -->
   <section class="tab" id="t-dates">
@@ -454,7 +527,7 @@ async function login(saved){
     }
     $("loginBox").classList.add("hide"); $("panel").classList.remove("hide"); $("hdrRight").classList.remove("hide");
     $("hdrSite").textContent = `${CFG.name || "JobNews"} · Owner panel`;
-    loadVisitors(); loadHealth(); loadJobs(); loadSettings(); loadAuto(); loadFake(); loadAcc();
+    loadVisitors(); loadHealth(); loadJobs(); loadSettings(); loadAuto(); loadFake(); loadAcc(); loadAll();
   }catch(e){
     msg("lgMsg", "❌ Login failed: " + esc(e.status === 401 ? "key টো ভুল বা পুৰণি হ'ল (expired)। GitHub-ত নতুন key বনাই (➕ তলত নিয়ম আছে) ইয়াত paste কৰক।" : e.status === 404 ? "repository পোৱা নগ'ল — key টো jobnews repository-ৰ বাবে বনোৱা হৈছে নে চাওক" : e.message), "err");
     if(saved){ localStorage.removeItem("jn_admin"); sessionStorage.removeItem("jn_admin"); }
@@ -882,7 +955,7 @@ async function loadAcc(){
   try{
     const f = await readFile("quality.json");
     try{ ACC = f.text ? JSON.parse(f.text) : null; }catch(e){ ACC = null; }
-    renderAcc();
+    renderAcc(); if(ALLJ) renderAll();
   }catch(e){ msg("acMsg", "Could not load the accuracy check: " + esc(e.message), "err"); }
 }
 function renderAcc(){
@@ -945,11 +1018,13 @@ function renderDates(){
     const btns = alt.map(d => `<button class="btn alt sm" data-dtuse="${+x.id}" data-d="${esc(d)}">✔ Last date is ${esc(niceD(d))}</button>`).join(" ")
       + " " + (x.salt || []).filter(isoOk).map(d => `<button class="btn alt sm" data-dtstart="${+x.id}" data-d="${esc(d)}">🟢 Start is ${esc(niceD(d))}</button>`).join(" ");
     return `<div class="fk warn" data-dtrow="${+x.id}"><div><div class="t">${esc(x.title)}</div>
-      <div class="m">⚠️ ${esc(x.why)}${x.wit ? `<br>🔎 Second opinion: ${esc(x.wit)}` : ""}${x.own ? " · (your own post – fix it in “📝 My jobs”)" : ""}${fkLink(x.link)}${x.page && x.page !== x.link ? ` · <a href="${esc(x.page)}" target="_blank" rel="noopener">notice page ↗</a>` : ""}</div>
+      <div class="m">⚠️ ${esc(x.why)}${x.wit ? `<br>🔎 Second opinion: ${esc(x.wit)}` : ""}${x.own ? " · (your own post – fix it in “📝 My jobs”)" : ""}</div>
+      ${dtExtra(x)}
       ${x.own ? "" : `<div class="m" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">${btns}
         <label>Start <input type="date" data-dts value="${esc(isoOk(x.start) ? x.start : "")}"></label>
         <label>Last date <input type="date" data-dtl value="${esc(isoOk(x.last) ? x.last : "")}"></label>
-        <button class="btn sm" data-dtsave="${+x.id}">💾 Save</button></div>`}</div></div>`;
+        <button class="btn sm" data-dtsave="${+x.id}">💾 Save</button>
+        <button class="btn alt sm" data-aled="${esc(x.id)}">✏️ Edit everything (title, links, details)</button></div>`}</div></div>`;
   }).join("") : "🎉 All last dates are confirmed. Nothing to check.";
   const own = Object.entries(fixes);
   $("dtOwn").innerHTML = own.length ? own.map(([id, f]) => `<div class="fk"><div><div class="t">#${esc(id)}${f.title ? " – " + esc(f.title) : ""}</div>
@@ -995,6 +1070,198 @@ $("fkSave").onclick = async () => {
   }catch(e){ msg("fkMsg", "❌ Could not save: " + esc(e.message), "err"); }
   finally{ $("fkSave").disabled = false; }
 };
+/* ---------------- ALL POSTS + EDIT ANY POST (settings.json → postEdits, used by owner_edits.py) ---------------- */
+let ALLJ = null, ALLMAP = {}, AL_N = 40, ED = null;
+async function loadAll(){
+  try{
+    const j = await allJobs("al");
+    ALLJ = (j && j.jobs) || []; ALLMAP = {};
+    ALLJ.forEach(x => { ALLMAP[String(x.id)] = x; });
+    renderAll(); if(ACC) renderDates();
+  }catch(e){ msg("alMsg", "Could not load the posts: " + esc(e.message), "err"); }
+}
+const PE = () => (FST && typeof FST.postEdits === "object" && FST.postEdits) || {};
+const urlOk = u => /^https?:\/\/[^\s"'<>]+$/i.test(u || "");
+function stOf(j, heldWhy, hid){
+  if(hid.has(+j.id)) return { k: "gone", t: "🗑️ Removed by you" };
+  if(!j.auto && j.category !== "scheme") return { k: "own", t: "📝 Your own post" };
+  if(j.hold) return { k: "wait", t: "⏳ Waiting – " + (heldWhy[String(j.id)] || "not confirmed yet") };
+  if(!j.off) return { k: "nolink", t: "🔒 Not on the website – no official link yet" };
+  return { k: "on", t: "🟢 On the website" };
+}
+function alEntries(){
+  const out = [], seen = new Set(), hid = new Set(idList(FST, "hiddenJobs")), heldWhy = {};
+  ((ACC && ACC.held) || []).forEach(h => { heldWhy[String(h.id)] = h.why; });
+  (ALLJ || []).forEach(j => { seen.add(String(j.id)); out.push({ j, st: stOf(j, heldWhy, hid) }); });
+  const stub = (x, st) => { if(!x || x.id == null || seen.has(String(x.id))) return; seen.add(String(x.id));
+    out.push({ j: { id: x.id, title: x.title || ("Post #" + x.id), offH: x.link || "", applyLink: x.src || x.applyLink || "", lastDate: x.last || x.lastDate || "",
+      startDate: x.start || x.startDate || "", category: x.cat || x.category || "", location: x.loc || x.location || "", details: x.details || {}, auto: 1, _stub: 1 }, st }); };
+  ((ACC && ACC.otherState) || []).forEach(x => stub(x, { k: "other", t: "🚫 Other state – left out by the Assam + Central rule" }));
+  ((ACC && ACC.hidden) || []).forEach(x => stub(x, { k: "gone", t: "⚠️ Taken off by the accuracy check – " + (x.why || "") }));
+  ((FLAG && FLAG.removed) || []).forEach(r => r.job && stub(r.job, { k: "gone", t: r.by === "owner" ? "🗑️ Removed by you" : "🛡️ Removed by the fake check" }));
+  hid.forEach(id => stub({ id }, { k: "gone", t: "🗑️ Removed by you" }));
+  return out;
+}
+function alLinks(j){
+  const L = [], off = j.off || j.offH || "";
+  if(urlOk(off)) L.push(`<a class="lk" href="${esc(off)}" target="_blank" rel="noopener">🏛️ Official notice ↗</a>`);
+  if(urlOk(j.ap)) L.push(`<a class="lk" href="${esc(j.ap)}" target="_blank" rel="noopener">📝 Apply link ↗</a>`);
+  if(urlOk(j.applyLink) && j.applyLink !== off) L.push(`<a class="lk" href="${esc(j.applyLink)}" target="_blank" rel="noopener">📰 Job website post ↗</a>`);
+  if(j.page && j.off && !j.hold) L.push(`<a class="lk" href="${esc(j.page)}" target="_blank" rel="noopener">🌐 On our website ↗</a>`);
+  return L.join("");
+}
+function alRow(e){
+  const j = e.j, pe = PE()[String(j.id)], df = (FST.dateFix || {})[String(j.id)];
+  const sd = (pe && pe.start) || j.startDate, ld = (pe && pe.last) || j.lastDate;
+  const cls = e.st.k === "on" ? "" : (e.st.k === "wait" || e.st.k === "nolink") ? "warn" : "gone";
+  const btn = e.st.k === "own" ? `<button class="btn alt sm" data-gojobs="1">📝 Edit in “My jobs”</button>` : `<button class="btn sm" data-aled="${esc(j.id)}">✏️ Edit</button>`;
+  return `<div class="fk ${cls}"><div style="flex:1;min-width:0"><div class="t">${esc((pe && pe.title) || j.title)}</div>
+    <div class="m">${esc(e.st.t)} · #${esc(j.id)}${j.category ? " · " + esc(j.category) : ""}${isoOk(sd) ? " · Start " + esc(niceD(sd)) : ""}${isoOk(ld) ? " · Last date " + esc(niceD(ld)) : ""}${(pe || df) ? ' · <b style="color:#166534">✍️ corrected by you</b>' : ""}</div>
+    <div>${alLinks(j)}</div></div><div class="b">${btn}</div></div>`;
+}
+function renderAll(){
+  if(!ALLJ){ return; }
+  const q = $("alQ").value.trim().toLowerCase(), f = $("alF").value, pe = PE(), df = FST.dateFix || {};
+  const words = q.split(/\s+/).filter(Boolean);
+  const list = alEntries().filter(e => {
+    const j = e.j, id = String(j.id);
+    if(f === "edited"){ if(!pe[id] && !df[id]) return false; }
+    else if(f !== "all" && e.st.k !== f) return false;
+    if(!words.length) return true;
+    if(id === q) return true;
+    const hay = ((j.title || "") + " " + (j.org || "") + " " + (j.location || "") + " " + id).toLowerCase();
+    return words.every(w => hay.includes(w));
+  });
+  const cnt = {}; alEntries().forEach(e => { cnt[e.st.k] = (cnt[e.st.k] || 0) + 1; });
+  $("alCount").innerHTML = `Showing <b>${Math.min(AL_N, list.length)}</b> of <b>${list.length}</b> · 🟢 on website ${cnt.on || 0} · ⏳ waiting ${cnt.wait || 0} · 🔒 no link ${cnt.nolink || 0} · 🚫 other state ${cnt.other || 0} · 🗑️ removed ${cnt.gone || 0} · 📝 yours ${cnt.own || 0}`;
+  $("alList").innerHTML = list.length ? list.slice(0, AL_N).map(alRow).join("") : "<p class='help'>No post found.</p>";
+  $("alMore").classList.toggle("hide", list.length <= AL_N);
+}
+$("alQ").addEventListener("input", () => { AL_N = 40; renderAll(); });
+$("alF").addEventListener("change", () => { AL_N = 40; renderAll(); });
+$("alMore").onclick = () => { AL_N += 60; renderAll(); };
+$("alReload").onclick = () => { msg("alMsg", ""); $("alList").innerHTML = "Loading…"; loadFake(); loadAcc(); loadAll(); };
+
+/* full details blocks (d/<id>.json) ⇄ simple text */
+const cellTxt = c => Array.isArray(c) ? (c[0] || "Click Here") + (c[1] ? " -> " + c[1] : "") : String(c == null ? "" : c).replace(/\s*\n\s*/g, " ");
+function blocksToText(b){
+  const out = [];
+  (b || []).forEach(x => {
+    if(x.h != null) out.push((x.l === 3 ? "### " : "## ") + cellTxt(x.h));
+    else if(x.kv) out.push(x.kv.map(r => cellTxt(r[0]) + (x.tb ? " :: " : " ::: ") + cellTxt(r[1])).join("\n"));
+    else if(x.t){ const bs = new Set(x.t.b || []), L = [];
+      if(x.t.head && x.t.head.length) L.push("|| " + x.t.head.map(cellTxt).join(" | "));
+      (x.t.rows || []).forEach((r, i) => L.push((bs.has(i) ? "|* " : "| ") + r.map(cellTxt).join(" | ")));
+      out.push(L.join("\n")); }
+    else if(x.p != null) out.push((x.ex ? ">> " : "") + cellTxt(x.p));
+    else if(x.ul) out.push(x.ul.map(i => "- " + cellTxt(i)).join("\n"));
+    else if(x.ol) out.push(x.ol.map(i => "1. " + cellTxt(i)).join("\n"));
+  });
+  return out.join("\n\n");
+}
+const detToText = d => Object.keys(d || {}).map(k => k + " :: " + cellTxt(d[k])).join("\n");
+function textToDet(t){ const o = {}; String(t || "").split("\n").forEach(l => { const i = l.indexOf("::"); if(i > 0){ const k = l.slice(0, i).trim(), v = l.slice(i + 2).trim(); if(k && v) o[k] = v; } }); return o; }
+
+function edVis(v){ $("edVis").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === v)); if(ED) ED.vis = v;
+  const k = ED ? ED.st.k : "";
+  $("edVisHelp").innerHTML = v === "show" ? "✅ This post stays on the website even if the robot holds it, finds it in another state or thinks it is old/doubtful. (It needs an official link.)"
+    : v === "hide" ? "🚫 This post will be removed from the website and will not come back by itself."
+    : "🤖 The robot decides (normal rules)." + (k === "other" ? " <b>This post is from another state – choose ✅ Always show if you want it on the website.</b>" : k === "wait" ? " <b>It is waiting for confirmation – choose ✅ Always show to put it on now.</b>" : k === "gone" ? " <b>It is taken off now – choose ✅ Always show to bring it back.</b>" : ""); }
+$("edVis").addEventListener("click", e => { const b = e.target.closest("button"); if(b) edVis(b.dataset.v); });
+async function edOpen(id){
+  id = String(id);
+  const ent = alEntries().find(e => String(e.j.id) === id);
+  if(!ent){ alert("This post is not in the list any more – press 🔄 Reload."); return; }
+  const j = ent.j, pe = PE()[id] || {}, hid = idList(FST, "hiddenJobs"), ok = idList(FST, "allowedJobs");
+  const v = { title: pe.title || j.title || "", start: isoOk(pe.start) ? pe.start : (isoOk(j.startDate) ? j.startDate : ""), last: isoOk(pe.last) ? pe.last : (isoOk(j.lastDate) ? j.lastDate : ""),
+    off: pe.off || j.off || j.offH || "", ap: pe.ap || j.ap || "", apk: (pe.apk || j.apk) === "form" ? "form" : "online",
+    det: pe.details ? detToText(pe.details) : detToText(j.details), rich: pe.rich || "" };
+  ED = { id, j, st: ent.st, orig: v, vis0: hid.includes(+id) ? "hide" : ok.includes(+id) ? "show" : "auto", richLoaded: !!pe.rich };
+  $("edTitle").value = v.title; $("edStart").value = v.start; $("edLast").value = v.last; $("edOff").value = v.off; $("edAp").value = v.ap; $("edApk").value = v.apk;
+  $("edDet").value = v.det; $("edRich").value = v.rich; edVis(ED.vis0); msg("edMsg", "");
+  $("edInfo").innerHTML = `${esc(ent.st.t)} · post #${esc(id)}<br>${alLinks(j)}`;
+  $("edBox").classList.remove("hide"); document.body.style.overflow = "hidden"; $("edBox").scrollTop = 0;
+  if(!pe.rich){
+    $("edRich").placeholder = "Loading the full details…";
+    try{ const f = await readFile("d/" + id.replace(/[^0-9A-Za-z_-]/g, "") + ".json");
+      if(ED && ED.id === id){ const t = f.text ? blocksToText((JSON.parse(f.text) || {}).b) : "";
+        ED.orig.rich = t; if(!$("edRich").value) $("edRich").value = t; ED.richLoaded = true;
+        $("edRich").placeholder = t ? "" : "No full details page yet – you can write one here (see “How to write”)."; } }
+    catch(e){ if(ED && ED.id === id){ ED.richLoaded = true; $("edRich").placeholder = "Could not load the full details (" + e.message + ") – you can still write them here."; } }
+  }
+}
+function edClose(){ $("edBox").classList.add("hide"); document.body.style.overflow = ""; ED = null; }
+$("edX").onclick = edClose;
+$("edBox").addEventListener("click", e => { if(e.target === $("edBox")) edClose(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape" && ED) edClose(); });
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("[data-aled]"); if(a){ e.preventDefault(); edOpen(a.dataset.aled); return; }
+  const g = e.target.closest && e.target.closest("[data-gojobs]"); if(g){ document.querySelector('#tabs [data-t="jobs"]').click(); window.scrollTo(0, 0); }
+});
+$("edSave").onclick = async () => {
+  if(!ED) return;
+  const id = ED.id, o = ED.orig;
+  const v = { title: $("edTitle").value.trim(), start: $("edStart").value, last: $("edLast").value, off: $("edOff").value.trim(), ap: $("edAp").value.trim(),
+    apk: $("edApk").value, det: $("edDet").value.trim(), rich: $("edRich").value.replace(/\r/g, "").trim() };
+  if(v.off && !urlOk(v.off)){ msg("edMsg", "❌ The official link must start with https://", "err"); return; }
+  if(v.ap && !urlOk(v.ap)){ msg("edMsg", "❌ The apply link must start with https://", "err"); return; }
+  if(isoOk(v.start) && isoOk(v.last) && v.start > v.last){ msg("edMsg", "❌ The start date is after the last date – please check.", "err"); return; }
+  if(!ED.richLoaded){ msg("edMsg", "⏳ The full details are still loading – please wait a second and press Save again.", "info"); return; }
+  const pe0 = PE()[id] || {}, e = Object.assign({}, pe0);
+  ["title", "start", "last", "off", "ap"].forEach(k => { if(v[k] !== (o[k] || "") || k in pe0){ if(v[k]) e[k] = v[k]; else delete e[k]; } });
+  if(e.ap && (v.ap !== o.ap || v.apk !== o.apk || pe0.apk)) e.apk = v.apk; else if(!e.ap) delete e.apk;
+  if(v.det !== (o.det || "").trim() || pe0.details){ const d = textToDet(v.det); if(Object.keys(d).length) e.details = d; else delete e.details; }
+  if(v.rich !== (o.rich || "").trim() || pe0.rich){ if(v.rich) e.rich = v.rich.slice(0, 40000); else delete e.rich; }
+  const has = ["title", "start", "last", "off", "ap", "details", "rich"].some(k => k in e);
+  const datesChanged = v.start !== (o.start || "") || v.last !== (o.last || "");
+  const visChanged = ED.vis !== ED.vis0;
+  if(!has && !pe0.title && !datesChanged && !visChanged && !Object.keys(pe0).length){ msg("edMsg", "Nothing was changed.", "info"); return; }
+  e.name = (v.title || ED.j.title || "").slice(0, 90); e.at = localDay();
+  $("edSave").disabled = true; msg("edMsg", "Saving…", "info");
+  try{
+    await saveSettings(st => {
+      const m = (st.postEdits && typeof st.postEdits === "object") ? st.postEdits : {};
+      if(has) m[id] = e; else delete m[id];
+      st.postEdits = m;
+      if(datesChanged && isoOk(v.last)){ const f = (st.dateFix && typeof st.dateFix === "object") ? st.dateFix : {};
+        f[id] = { start: isoOk(v.start) ? v.start : "", last: v.last, title: e.name, at: localDay() }; st.dateFix = f; }
+      if(visChanged){ const h = new Set(idList(st, "hiddenJobs")), a = new Set(idList(st, "allowedJobs"));
+        h.delete(+id); a.delete(+id); if(ED.vis === "hide") h.add(+id); if(ED.vis === "show") a.add(+id);
+        st.hiddenJobs = [...h].slice(-500); st.allowedJobs = [...a].slice(-500); }
+    }, `Admin: owner correction of post ${id}`);
+    msg("edMsg", "✅ Saved in GitHub. The website shows your correction in about 3–5 minutes – and it stays, the robot cannot change it back.", "ok");
+    ED.orig = Object.assign({}, v); ED.vis0 = ED.vis;
+    renderAll(); if(ACC) renderDates(); renderFake();
+    msg("alMsg", `✅ Saved: “${esc(e.name)}” – live in about 3–5 minutes.`, "ok");
+  }catch(err){ msg("edMsg", "❌ Could not save: " + esc(err.message), "err"); }
+  finally{ $("edSave").disabled = false; }
+};
+$("edUndo").onclick = async () => {
+  if(!ED) return; const id = ED.id;
+  if(!confirm("Remove ALL your corrections of this post and use the automatic data again?")) return;
+  $("edUndo").disabled = true; msg("edMsg", "Saving…", "info");
+  try{
+    await saveSettings(st => { if(st.postEdits) delete st.postEdits[id]; if(st.dateFix) delete st.dateFix[id];
+      st.hiddenJobs = idList(st, "hiddenJobs").filter(x => x !== +id); st.allowedJobs = idList(st, "allowedJobs").filter(x => x !== +id); }, `Admin: post ${id} back to automatic`);
+    msg("alMsg", "✅ Done – this post uses the automatic data again from the next update (3–5 minutes).", "ok");
+    edClose(); renderAll(); if(ACC) renderDates(); renderFake();
+  }catch(err){ msg("edMsg", "❌ Could not save: " + esc(err.message), "err"); }
+  finally{ $("edUndo").disabled = false; }
+};
+/* "Please check these dates": links + full details + ✏️ Edit everything */
+function dtExtra(x){
+  const j = ALLMAP[String(x.id)] || {}, L = [];
+  if(urlOk(x.link || j.off || j.offH)) L.push(`<a class="lk" href="${esc(x.link || j.off || j.offH)}" target="_blank" rel="noopener">🏛️ Official notice ↗</a>`);
+  if(urlOk(x.page) && x.page !== x.link) L.push(`<a class="lk" href="${esc(x.page)}" target="_blank" rel="noopener">📰 Job website post ↗</a>`);
+  else if(urlOk(j.applyLink)) L.push(`<a class="lk" href="${esc(j.applyLink)}" target="_blank" rel="noopener">📰 Job website post ↗</a>`);
+  if(urlOk(j.ap)) L.push(`<a class="lk" href="${esc(j.ap)}" target="_blank" rel="noopener">📝 Apply link ↗</a>`);
+  if(j.page && j.off && !j.hold) L.push(`<a class="lk" href="${esc(j.page)}" target="_blank" rel="noopener">🌐 On our website ↗</a>`);
+  const d = j.details || {}, rows = Object.keys(d).map(k => `<tr><td><b>${esc(k)}</b></td><td>${esc(cellTxt(d[k]))}</td></tr>`).join("");
+  return `<div style="margin-top:4px">${L.join("")}</div>
+    <details class="dtx"><summary>📄 Show the details of this post</summary>${rows ? `<table>${rows}</table>` : "<p class='help'>No short details.</p>"}
+    <p class="help">To see / change the <b>full details page</b>, title or links press ✏️ Edit everything.</p></details>
+`;
+}
 </script>
 </body>
 </html>

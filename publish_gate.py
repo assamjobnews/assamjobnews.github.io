@@ -74,7 +74,7 @@ def reason(j, today, allowed=()):
     return "not found on any other job website yet (searched again every 6 hours)"
 
 
-def apply(jobs, here, raw_settings=None, log=print):
+def apply(jobs, here, raw_settings=None, log=print, other_state=None):
     """Marks / un-marks held posts in place. Returns (held_list, n_shown_jobs)."""
     today = datetime.now(IST).date().isoformat()
     allowed = {int(x) for x in (raw_settings or {}).get("allowedJobs", []) if str(x).isdigit()}
@@ -107,6 +107,8 @@ def apply(jobs, here, raw_settings=None, log=print):
         q = {}
     q["held"] = held[:400]
     q.setdefault("stats", {})["held"] = len(held)
+    if other_state is not None:                 # other-state posts left out this run – the owner can still ✅ Show one
+        q["otherState"] = [x for x in other_state if isinstance(x, dict)][:300]
     # the owner's "check these dates" list: only posts that can really appear on the website
     # (other-state posts dropped by the 2nd Assam + Central check must not ask the owner for a date)
     ids = {j.get("id") for j in jobs}

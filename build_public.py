@@ -24,7 +24,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILES = ["index.html", "robots.txt", "_headers", "schemes.json", "tools.html", "bg-engine.js", "config.js", "ads.txt",
          "sw.js", "favicon.svg", "404.html", "manifest.webmanifest", "og-image.png", "CNAME", "about.html",
-         "contact.html", "privacy.html", "disclaimer.html", "terms.html", "guides.html", "admin.html"]
+         "contact.html", "privacy.html", "disclaimer.html", "terms.html", "guides.html", "admin.html",
+         "promo.mp4", "promo.jpg"]
 DIRS = ["models", "icons"]
 # fields only the robots / the owner need – never online
 PRIVATE = {"applyLink", "source", "firstSeen", "dxw", "offH", "hold", "offPre", "lk", "dreg"}
@@ -45,6 +46,30 @@ def slim(j):
     return out
 
 
+def owner_layer(data):
+    """The owner's own decisions from the ⚙️ Dashboard are put on again while building the website –
+    so they go online even when the job robot (update_jobs.py) failed this time."""
+    try:
+        with open(os.path.join(HERE, "settings.json"), encoding="utf-8") as f:
+            st = json.load(f)
+    except Exception:
+        return
+    ids = lambda k: {int(x) for x in (st.get(k) or []) if str(x).isdigit()}
+    hid, ok = ids("hiddenJobs"), ids("allowedJobs")
+    jobs = [j for j in data.get("jobs", []) if not (isinstance(j, dict) and j.get("auto") and j.get("id") in hid)]
+    for j in jobs:
+        if isinstance(j, dict) and j.get("id") in ok and j.get("hold") and j.get("offH"):
+            j["off"] = j.pop("offH")                                   # ✅ Show pressed by the owner
+            j.pop("hold", None)
+    data["jobs"] = jobs
+    try:
+        sys.path.insert(0, HERE)
+        import owner_edits
+        owner_edits.apply(jobs, HERE, st, log=lambda *a: None)
+    except Exception as e:
+        print("owner corrections not added:", e)
+
+
 def main(out=None):
     out = os.path.abspath(out or os.path.join(HERE, "public"))
     if os.path.isdir(out):
@@ -60,6 +85,11 @@ def main(out=None):
 
     with open(os.path.join(HERE, "jobs.json"), encoding="utf-8") as f:
         data = json.load(f)
+    before = json.dumps(data, sort_keys=True)
+    owner_layer(data)
+    if json.dumps(data, sort_keys=True) != before:                     # job pages (seo_pages.py) read this file too
+        with open(os.path.join(HERE, "jobs.json"), "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
     jobs = [slim(j) for j in data.get("jobs", []) if shown(j)]
     pub = dict(data)
     pub["jobs"] = jobs

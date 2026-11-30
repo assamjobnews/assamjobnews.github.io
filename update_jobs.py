@@ -890,7 +890,8 @@ def _update():
     # owner's rule: Assam + Central Government (all India) only – other states' own jobs/exams are left out (job_scope.py)
     try:
         import job_scope
-        merged, _other = job_scope.apply(merged, log)
+        _ok_ids = {int(x) for x in ST["raw"].get("allowedJobs", []) if str(x).isdigit()}
+        merged, _other = job_scope.apply(merged, log, allowed=_ok_ids)
         quality_scope = {"otherStateLeftOut": len(_other)}
     except Exception as e:
         log("  ! Assam + Central filter failed:", e)
@@ -1035,12 +1036,18 @@ def _update():
         log("  ! auto doctor (posts) failed:", e)
     try:                                # 2nd Assam + Central check: the auto doctor may have found the real state just now
         import job_scope
-        merged, _other2 = job_scope.apply(merged, log, again=True)
+        _ok_ids = {int(x) for x in ST["raw"].get("allowedJobs", []) if str(x).isdigit()}
+        merged, _other2 = job_scope.apply(merged, log, again=True, allowed=_ok_ids)
     except Exception as e:
         log("  ! Assam + Central filter (2nd) failed:", e)
     try:                                # ✅ 100% confirmed only: jobs not yet found / confirmed on other websites wait (publish_gate.py)
         import publish_gate
-        _held, _shown = publish_gate.apply(merged, HERE, ST["raw"], log)
+        try:
+            import job_scope as _js
+            _other_list = list(_js.LEFT_OUT_LIST or [])
+        except Exception:
+            _other_list = None
+        _held, _shown = publish_gate.apply(merged, HERE, ST["raw"], log, other_state=_other_list)
         quality["held"] = len(_held)
         quality.update(locals().get("quality_scope") or {})
     except Exception as e:
@@ -1062,6 +1069,11 @@ def _update():
         apply_finder.run(merged, HERE, log)
     except Exception as e:
         log("  ! apply link finder failed:", e)
+    try:                                # ✍️ the owner's own corrections (Dashboard → All posts) – applied last, they always win
+        import owner_edits
+        owner_edits.apply(merged + scheme_items, HERE, ST["raw"], log)
+    except Exception as e:
+        log("  ! owner corrections failed:", e)
 
     new_count = len(set(j["id"] for j in merged) - before) if before else 0
     data = {
