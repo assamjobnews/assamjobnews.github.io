@@ -107,6 +107,12 @@ def apply(jobs, here, raw_settings=None, log=print):
         q = {}
     q["held"] = held[:400]
     q.setdefault("stats", {})["held"] = len(held)
+    # the owner's "check these dates" list: only posts that can really appear on the website
+    # (other-state posts dropped by the 2nd Assam + Central check must not ask the owner for a date)
+    ids = {j.get("id") for j in jobs}
+    if isinstance(q.get("dateIssues"), list):
+        q["dateIssues"] = [x for x in q["dateIssues"] if isinstance(x, dict) and (x.get("own") or x.get("id") in ids)]
+        q["stats"]["dateIssues"] = len(q["dateIssues"])
     q["stats"]["confirmedShown"] = shown
     try:
         with open(path, "w", encoding="utf-8") as f:
