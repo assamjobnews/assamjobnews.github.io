@@ -1074,6 +1074,11 @@ def _update():
         owner_edits.apply(merged + scheme_items, HERE, ST["raw"], log)
     except Exception as e:
         log("  ! owner corrections failed:", e)
+    try:                                # 🔁 the same job from two websites (other title) → shown only once
+        import publish_gate as _pg
+        _pg.final_dupes(merged, ST["raw"], log)
+    except Exception as e:
+        log("  ! final duplicate check failed:", e)
 
     new_count = len(set(j["id"] for j in merged) - before) if before else 0
     data = {

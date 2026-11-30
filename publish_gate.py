@@ -177,3 +177,47 @@ def apply(jobs, here, raw_settings=None, log=print, other_state=None):
     except OSError:
         pass
     return held, shown
+
+
+def final_dupes(jobs, raw_settings=None, log=print):
+    """Last check, after every other step has filled office name, posts and dates: two SHOWN job posts with the same
+    office + same number of posts + same start date + same last date are the same recruitment written by two websites
+    ("SIDBI Recruitment 2026: 68 Assistant Manager…" / "SIDBI Officers Recruitment 2026 – 68 Posts").
+    The better one stays; the other is parked (hold) so the website shows the job only once."""
+    import re as _re
+    allowed = {int(x) for x in (raw_settings or {}).get("allowedJobs", []) if str(x).isdigit()} | owner_checked(raw_settings)
+
+    def key(j):
+        org = _re.sub(r"[^a-z]", "", str(j.get("org") or "").lower())
+        posts = _re.sub(r"\D", "", str(j.get("posts") or ""))
+        ld, sd = str(j.get("lastDate") or ""), str(j.get("startDate") or "")
+        if len(org) < 6 or not posts or not int(posts) or not _re.match(r"\d{4}-\d\d-\d\d$", ld) or not _re.match(r"\d{4}-\d\d-\d\d", sd):
+            return None
+        return (org, int(posts), sd[:10], ld)
+
+    def score(j):
+        off = str(j.get("off") or "")
+        deep = len(urlparse(off).path.strip("/")) > 3
+        return (int(j.get("id") or 0) in allowed, bool(j.get("pinned")), j.get("source") == "JobAssam", deep,
+                (j.get("dv") or 0), len(j.get("title") or ""))
+
+    groups = {}
+    for j in jobs:
+        if j.get("auto") and j.get("off") and not j.get("hold") and j.get("category") in JOB_CATS:
+            k = key(j)
+            if k:
+                groups.setdefault(k, []).append(j)
+    n = 0
+    for k, g in groups.items():
+        if len(g) < 2:
+            continue
+        g.sort(key=score, reverse=True)
+        for j in g[1:]:
+            if int(j.get("id") or 0) in allowed:
+                continue
+            j["offH"] = j.pop("off")
+            j["hold"] = 1
+            j.pop("page", None)
+            n += 1
+            log(f"  🔁 same recruitment shown twice – kept “{g[0].get('title', '')[:60]}”, parked “{j.get('title', '')[:60]}”")
+    return n
