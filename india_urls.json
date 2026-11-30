@@ -1,45 +1,40 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-11-30T15:13:58+05:30",
+"updatedAt": "2026-11-30T16:31:48+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-30T15:13:58+05:30",
+"last": "2026-11-30T16:31:48+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-30T15:13:58+05:30",
+"last": "2026-11-30T16:31:48+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-30T15:13:58+05:30",
+"last": "2026-11-30T16:31:48+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-30T15:13:58+05:30",
+"last": "2026-11-30T16:31:48+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-30T15:13:58+05:30",
+"last": "2026-11-30T16:31:48+05:30",
 "why": "official"
 },
 "https://dee.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-30T15:13:58+05:30",
+"last": "2026-11-30T16:31:48+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-30T15:13:58+05:30",
-"why": "official"
-},
-"https://assamrifles.gov.in/": {
-"since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-30T15:13:58+05:30",
+"last": "2026-11-30T16:31:48+05:30",
 "why": "official"
 },
 "https://iitg.ac.in/iitg_reqr?ct=ZHBsTmd0Y0VWdkJTRzU0ZU92bHAwdz09": {
@@ -81,6 +76,96 @@
 "since": "2026-11-29T11:46:54+05:30",
 "last": "2026-11-29T11:46:54+05:30",
 "why": "official"
+},
+"https://assamrifles.gov.in/": {
+"since": "2026-11-29T11:18:00+05:30",
+"last": "2026-11-30T16:31:48+05:30",
+"why": "page"
+},
+"https://www.dvc.gov.in/storage/app/notice_qr/notice_5819639c38e595d23131b6afea0d29f2295.pdf": {
+"since": "2026-11-29T12:09:31+05:30",
+"last": "2026-11-30T16:31:48+05:30",
+"why": "page"
+},
+"https://pesb.gov.in/": {
+"since": "2026-11-29T12:22:18+05:30",
+"last": "2026-11-30T16:31:48+05:30",
+"why": "page"
+},
+"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtCABS_JRF27112026.pdf": {
+"since": "2026-11-29T15:34:11+05:30",
+"last": "2026-11-30T16:31:48+05:30",
+"why": "page"
+},
+"https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf": {
+"since": "2026-11-29T15:06:05+05:30",
+"last": "2026-11-30T16:31:48+05:30",
+"why": "page"
+},
+"https://careers.bhel.in/et_st_2027/ST%20Detailed%20AD%202026.pdf": {
+"since": "2026-11-29T15:06:05+05:30",
+"last": "2026-11-30T16:31:48+05:30",
+"why": "page"
+},
+"https://careers.bhel.in": {
+"since": "2026-11-29T15:34:11+05:30",
+"last": "2026-11-30T16:31:48+05:30",
+"why": "page"
+},
+"https://www.aiimsbhopal.edu.in/AIIMSFiles/career/jonUnderProject/Download/Advertisement_Form_28112026.pdf": {
+"since": "2026-11-29T15:34:11+05:30",
+"last": "2026-11-30T16:31:48+05:30",
+"why": "page"
+},
+"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtLRDE26112026.pdf": {
+"since": "2026-11-29T11:18:00+05:30",
+"last": "2026-11-30T16:31:48+05:30",
+"why": "page"
+},
+"https://www.apprenticeshipindia.gov.in": {
+"since": "2026-11-29T11:18:00+05:30",
+"last": "2026-11-30T16:31:48+05:30",
+"why": "page"
+},
+"https://www.drdo.gov.in/": {
+"since": "2026-11-29T15:06:05+05:30",
+"last": "2026-11-30T16:31:48+05:30",
+"why": "page"
+},
+"https://ghconline.gov.in": {
+"since": "2026-11-29T15:06:05+05:30",
+"last": "2026-11-30T16:31:48+05:30",
+"why": "page"
+},
+"https://assets-bg.gem.gov.in/resources/upload/shared_doc/jd-am-admin_1796022914.pdf": {
+"since": "2026-11-30T16:31:48+05:30",
+"last": "2026-11-30T16:31:48+05:30",
+"why": "page"
+},
+"https://assets-bg.gem.gov.in/resources/upload/shared_doc/jd-assistant-manager-contract-management-and-payme_1796022760.pdf": {
+"since": "2026-11-30T16:31:48+05:30",
+"last": "2026-11-30T16:31:48+05:30",
+"why": "page"
+},
+"https://assets-bg.gem.gov.in/resources/upload/shared_doc/jd-manager-rti_grievance-cell-updated_1796022738.pdf": {
+"since": "2026-11-30T16:31:48+05:30",
+"last": "2026-11-30T16:31:48+05:30",
+"why": "page"
+},
+"https://assets-bg.gem.gov.in/resources/upload/shared_doc/jd-assistant-manager-ai_ml_1796022800.pdf": {
+"since": "2026-11-30T16:31:48+05:30",
+"last": "2026-11-30T16:31:48+05:30",
+"why": "page"
+},
+"https://assets-bg.gem.gov.in/resources/upload/shared_doc/jd-assistant-manager-business-intelligence-bi_1796022781.pdf": {
+"since": "2026-11-30T16:31:48+05:30",
+"last": "2026-11-30T16:31:48+05:30",
+"why": "page"
+},
+"https://cseplus.dopt.gov.in/Home/DisplayPDF?streamId=PCsUnEplvZihdzEe8FEMfxrexXv/31kalOcg071sBb/BsPEgqsf/efb9VnFTJ0ARAsaqr2m7LW2bcYwokYgaga1IjfI6b7KxXm4YhrMHIiXIzWGUkO2+Epz4hXgPjct7": {
+"since": "2026-11-30T16:31:48+05:30",
+"last": "2026-11-30T16:31:48+05:30",
+"why": "page"
 },
 "https://gauhatint.samarth.edu.in/": {
 "since": "2026-11-29T12:22:18+05:30",
@@ -212,11 +297,6 @@
 "last": "2026-11-30T12:23:31+05:30",
 "why": "page"
 },
-"https://www.dvc.gov.in/storage/app/notice_qr/notice_5819639c38e595d23131b6afea0d29f2295.pdf": {
-"since": "2026-11-29T12:09:31+05:30",
-"last": "2026-11-30T12:19:14+05:30",
-"why": "page"
-},
 "https://www.nits.ac.in/storage/CareerDocument/Career_6af30ff8ab975.pdf": {
 "since": "2026-11-29T12:09:31+05:30",
 "last": "2026-11-30T12:19:14+05:30",
@@ -332,11 +412,6 @@
 "last": "2026-11-30T10:44:13+05:30",
 "why": "page"
 },
-"https://pesb.gov.in/": {
-"since": "2026-11-29T12:22:18+05:30",
-"last": "2026-11-30T08:31:09+05:30",
-"why": "page"
-},
 "https://ssa.assam.gov.in": {
 "since": "2026-11-29T18:50:01+05:30",
 "last": "2026-11-30T08:31:09+05:30",
@@ -367,11 +442,6 @@
 "last": "2026-11-29T19:52:06+05:30",
 "why": "page"
 },
-"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtCABS_JRF27112026.pdf": {
-"since": "2026-11-29T15:34:11+05:30",
-"last": "2026-11-29T19:52:06+05:30",
-"why": "page"
-},
 "https://nhmssd.assam.gov.in/eHRMIS_latest/uploadAdmin/uploads/job224-doc-1.pdf": {
 "since": "2026-11-29T15:34:11+05:30",
 "last": "2026-11-29T19:52:06+05:30",
@@ -380,16 +450,6 @@
 "https://www.careerpower.in/blog/exim-bank-recruitment-2026": {
 "since": "2026-11-29T18:37:49+05:30",
 "last": "2026-11-29T18:37:49+05:30",
-"why": "page"
-},
-"https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-11-29T17:20:59+05:30",
-"why": "page"
-},
-"https://careers.bhel.in/et_st_2027/ST%20Detailed%20AD%202026.pdf": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-11-29T17:20:59+05:30",
 "why": "page"
 },
 "https://www.careerpower.in/blog/bhel-recruitment-2026": {
@@ -412,42 +472,12 @@
 "last": "2026-11-29T15:52:56+05:30",
 "why": "page"
 },
-"https://careers.bhel.in": {
-"since": "2026-11-29T15:34:11+05:30",
-"last": "2026-11-29T15:34:11+05:30",
-"why": "page"
-},
-"https://www.aiimsbhopal.edu.in/AIIMSFiles/career/jonUnderProject/Download/Advertisement_Form_28112026.pdf": {
-"since": "2026-11-29T15:34:11+05:30",
-"last": "2026-11-29T15:34:11+05:30",
-"why": "page"
-},
 "https://www.cusb.ac.in/images/2026/recruitment/project/rp_125.pdf": {
 "since": "2026-11-29T15:34:11+05:30",
 "last": "2026-11-29T15:34:11+05:30",
 "why": "page"
 },
-"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtLRDE26112026.pdf": {
-"since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-29T15:06:05+05:30",
-"why": "page"
-},
-"https://www.apprenticeshipindia.gov.in": {
-"since": "2026-11-29T11:18:00+05:30",
-"last": "2026-11-29T15:06:05+05:30",
-"why": "page"
-},
 "https://www.nlcindia.in/website/en/": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-11-29T15:06:05+05:30",
-"why": "page"
-},
-"https://www.drdo.gov.in/": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-11-29T15:06:05+05:30",
-"why": "page"
-},
-"https://ghconline.gov.in": {
 "since": "2026-11-29T15:06:05+05:30",
 "last": "2026-11-29T15:06:05+05:30",
 "why": "page"
