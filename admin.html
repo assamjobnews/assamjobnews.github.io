@@ -308,6 +308,10 @@ th{color:#475569;font-size:.8rem;text-transform:uppercase}
       <div class="m" id="edInfo" style="font-size:.85rem;color:#6b7280;margin-top:6px"></div>
       <label for="edTitle">Title <span class="as">(শিৰোনাম)</span></label><input id="edTitle">
       <div class="row">
+        <div><label for="edLoc">📍 Location / place <span class="as">(ঠাই – card-ত দেখা যায়)</span></label><input id="edLoc" placeholder="e.g. Nangal, Punjab"></div>
+        <div><label for="edOrg">🏢 Organisation <span class="as">(কাৰ্যালয়)</span></label><input id="edOrg"></div>
+      </div>
+      <div class="row">
         <div><label for="edStart">Start date <span class="as">(আৰম্ভণি)</span></label><input type="date" id="edStart"></div>
         <div><label for="edLast">Last date <span class="as">(শেষ তাৰিখ)</span></label><input type="date" id="edLast"></div>
       </div>
@@ -1116,7 +1120,7 @@ function alRow(e){
   const cls = e.st.k === "on" ? "" : (e.st.k === "wait" || e.st.k === "nolink") ? "warn" : "gone";
   const btn = e.st.k === "own" ? `<button class="btn alt sm" data-gojobs="1">📝 Edit in “My jobs”</button>` : `<button class="btn sm" data-aled="${esc(j.id)}">✏️ Edit</button>`;
   return `<div class="fk ${cls}"><div style="flex:1;min-width:0"><div class="t">${esc((pe && pe.title) || j.title)}</div>
-    <div class="m">${esc(e.st.t)} · #${esc(j.id)}${j.category ? " · " + esc(j.category) : ""}${isoOk(sd) ? " · Start " + esc(niceD(sd)) : ""}${isoOk(ld) ? " · Last date " + esc(niceD(ld)) : ""}${(pe || df) ? ' · <b style="color:#166534">✍️ corrected by you</b>' : ""}</div>
+    <div class="m">${esc(e.st.t)} · #${esc(j.id)}${j.category ? " · " + esc(j.category) : ""}${((pe && pe.loc) || j.location) ? " · 📍 " + esc((pe && pe.loc) || j.location) : ""}${isoOk(sd) ? " · Start " + esc(niceD(sd)) : ""}${isoOk(ld) ? " · Last date " + esc(niceD(ld)) : ""}${(pe || df) ? ' · <b style="color:#166534">✍️ corrected by you</b>' : ""}</div>
     <div>${alLinks(j)}</div></div><div class="b">${btn}</div></div>`;
 }
 function renderAll(){
@@ -1173,11 +1177,11 @@ async function edOpen(id){
   const ent = alEntries().find(e => String(e.j.id) === id);
   if(!ent){ alert("This post is not in the list any more – press 🔄 Reload."); return; }
   const j = ent.j, pe = PE()[id] || {}, hid = idList(FST, "hiddenJobs"), ok = idList(FST, "allowedJobs");
-  const v = { title: pe.title || j.title || "", start: isoOk(pe.start) ? pe.start : (isoOk(j.startDate) ? j.startDate : ""), last: isoOk(pe.last) ? pe.last : (isoOk(j.lastDate) ? j.lastDate : ""),
+  const v = { title: pe.title || j.title || "", loc: pe.loc || j.location || "", org: pe.org || j.org || "", start: isoOk(pe.start) ? pe.start : (isoOk(j.startDate) ? j.startDate : ""), last: isoOk(pe.last) ? pe.last : (isoOk(j.lastDate) ? j.lastDate : ""),
     off: pe.off || j.off || j.offH || "", ap: pe.ap || j.ap || "", apk: (pe.apk || j.apk) === "form" ? "form" : "online",
     det: pe.details ? detToText(pe.details) : detToText(j.details), rich: pe.rich || "" };
   ED = { id, j, st: ent.st, orig: v, vis0: hid.includes(+id) ? "hide" : ok.includes(+id) ? "show" : "auto", richLoaded: !!pe.rich };
-  $("edTitle").value = v.title; $("edStart").value = v.start; $("edLast").value = v.last; $("edOff").value = v.off; $("edAp").value = v.ap; $("edApk").value = v.apk;
+  $("edTitle").value = v.title; $("edLoc").value = v.loc; $("edOrg").value = v.org; $("edStart").value = v.start; $("edLast").value = v.last; $("edOff").value = v.off; $("edAp").value = v.ap; $("edApk").value = v.apk;
   $("edDet").value = v.det; $("edRich").value = v.rich; edVis(ED.vis0); msg("edMsg", "");
   $("edInfo").innerHTML = `${esc(ent.st.t)} · post #${esc(id)}<br>${alLinks(j)}`;
   $("edBox").classList.remove("hide"); document.body.style.overflow = "hidden"; $("edBox").scrollTop = 0;
@@ -1201,21 +1205,21 @@ document.addEventListener("click", e => {
 $("edSave").onclick = async () => {
   if(!ED) return;
   const id = ED.id, o = ED.orig;
-  const v = { title: $("edTitle").value.trim(), start: $("edStart").value, last: $("edLast").value, off: $("edOff").value.trim(), ap: $("edAp").value.trim(),
+  const v = { title: $("edTitle").value.trim(), loc: $("edLoc").value.trim(), org: $("edOrg").value.trim(), start: $("edStart").value, last: $("edLast").value, off: $("edOff").value.trim(), ap: $("edAp").value.trim(),
     apk: $("edApk").value, det: $("edDet").value.trim(), rich: $("edRich").value.replace(/\r/g, "").trim() };
   if(v.off && !urlOk(v.off)){ msg("edMsg", "❌ The official link must start with https://", "err"); return; }
   if(v.ap && !urlOk(v.ap)){ msg("edMsg", "❌ The apply link must start with https://", "err"); return; }
   if(isoOk(v.start) && isoOk(v.last) && v.start > v.last){ msg("edMsg", "❌ The start date is after the last date – please check.", "err"); return; }
-  if(!ED.richLoaded){ msg("edMsg", "⏳ The full details are still loading – please wait a second and press Save again.", "info"); return; }
+  if(!ED.richLoaded){ msg("edMsg", "⏳ The full details are still loading – please wait a second and press Save again.", "info"); alert("⏳ Still loading – NOT saved yet.\nWait 2 seconds and press Save again."); return; }
   const pe0 = PE()[id] || {}, e = Object.assign({}, pe0);
-  ["title", "start", "last", "off", "ap"].forEach(k => { if(v[k] !== (o[k] || "") || k in pe0){ if(v[k]) e[k] = v[k]; else delete e[k]; } });
+  ["title", "loc", "org", "start", "last", "off", "ap"].forEach(k => { if(v[k] !== (o[k] || "") || k in pe0){ if(v[k]) e[k] = v[k]; else delete e[k]; } });
   if(e.ap && (v.ap !== o.ap || v.apk !== o.apk || pe0.apk)) e.apk = v.apk; else if(!e.ap) delete e.apk;
   if(v.det !== (o.det || "").trim() || pe0.details){ const d = textToDet(v.det); if(Object.keys(d).length) e.details = d; else delete e.details; }
   if(v.rich !== (o.rich || "").trim() || pe0.rich){ if(v.rich) e.rich = v.rich.slice(0, 40000); else delete e.rich; }
-  const has = ["title", "start", "last", "off", "ap", "details", "rich"].some(k => k in e);
+  const has = ["title", "loc", "org", "start", "last", "off", "ap", "details", "rich"].some(k => k in e);
   const datesChanged = v.start !== (o.start || "") || v.last !== (o.last || "");
   const visChanged = ED.vis !== ED.vis0;
-  if(!has && !pe0.title && !datesChanged && !visChanged && !Object.keys(pe0).length){ msg("edMsg", "Nothing was changed.", "info"); return; }
+  if(!has && !pe0.title && !datesChanged && !visChanged && !Object.keys(pe0).length){ msg("edMsg", "ℹ️ You did not change anything, so nothing was saved. Change a box first (e.g. 📍 Location), then press 💾 Save.", "info"); alert("Nothing was changed – nothing saved.\nChange a box first, then press Save."); return; }
   e.name = (v.title || ED.j.title || "").slice(0, 90); e.at = localDay();
   $("edSave").disabled = true; msg("edMsg", "Saving…", "info");
   try{
@@ -1230,10 +1234,11 @@ $("edSave").onclick = async () => {
         st.hiddenJobs = [...h].slice(-500); st.allowedJobs = [...a].slice(-500); }
     }, `Admin: owner correction of post ${id}`);
     msg("edMsg", "✅ Saved in GitHub. The website shows your correction in about 10–15 minutes – and it stays, the robot cannot change it back.", "ok");
+    alert("✅ Saved!\nThe website will show it in about 10–15 minutes.");
     ED.orig = Object.assign({}, v); ED.vis0 = ED.vis;
     renderAll(); if(ACC) renderDates(); renderFake();
     msg("alMsg", `✅ Saved: “${esc(e.name)}” – live in about 10–15 minutes.`, "ok");
-  }catch(err){ msg("edMsg", "❌ Could not save: " + esc(err.message), "err"); }
+  }catch(err){ msg("edMsg", "❌ Could not save: " + esc(err.message), "err"); alert("❌ NOT saved: " + err.message + "\nPlease try again."); }
   finally{ $("edSave").disabled = false; }
 };
 $("edUndo").onclick = async () => {

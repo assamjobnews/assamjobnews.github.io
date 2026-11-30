@@ -7,7 +7,7 @@ so the owner's correction always wins and is never overwritten by the automatic 
 
 settings.json:
   "postEdits": {
-     "<id>": {"title": "...", "start": "YYYY-MM-DD", "last": "YYYY-MM-DD",
+     "<id>": {"title": "...", "loc": "Nangal, Punjab", "org": "...", "start": "YYYY-MM-DD", "last": "YYYY-MM-DD",
               "off": "https://official notice", "ap": "https://apply page", "apk": "online" | "form",
               "details": {"Key": "Value", ...},          # replaces the short details table
               "rich": "text of the full details page",   # simple text format, see text_to_blocks()
@@ -157,6 +157,15 @@ def apply(jobs, here, raw_settings=None, log=print):
                     j["page"] = seo_pages.slug(j)            # the job page file is named from the title – keep the link right
                 except Exception:
                     pass
+        loc = str(e.get("loc") or "").strip()
+        if loc:
+            j["location"] = loc[:80]                      # the place shown on the card (📍)
+            for k in list(det):
+                if re.search(r"(?i)^(job\s*)?location$|place of posting", k):
+                    det[k] = loc[:80]
+        org = str(e.get("org") or "").strip()
+        if org:
+            j["org"] = org[:150]
         s = str(e.get("start") or "")
         if ISO.match(s):
             j["startDate"] = s
