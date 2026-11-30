@@ -91,7 +91,7 @@ th{color:#475569;font-size:.8rem;text-transform:uppercase}
     <div style="display:flex;gap:8px"><input id="lgToken" type="password" autocomplete="current-password" placeholder="github_pat_…" style="flex:1;min-width:0"><button type="button" class="btn" id="lgPaste" style="white-space:nowrap">📋 Paste</button></div>
     <p class="help as">Key টো copy কৰি <b>📋 Paste</b> টিপক, তাৰ পিছত <b>Log in</b> টিপক। এবাৰ login কৰিলে এই ফোন/computer-ত আকৌ সুধিব নালাগে।</p>
     <details style="margin-top:10px"><summary class="help" style="cursor:pointer">➕ Key কেনেকৈ বনাব / আন settings (সাধাৰণতে লাগে নালাগে)</summary>
-      <p class="help">How to make the key: GitHub → Settings → Developer settings → Fine-grained tokens → Generate. Repository access: <b>only jobnews</b>. Permissions: <b>Contents: Read and write</b>, <b>Actions: Read and write</b>.</p>
+      <p class="help">How to make the key: GitHub → Settings → Developer settings → Fine-grained tokens → Generate. Repository access: <b>only assamjobnews.github.io</b> (your website). Permissions: <b>Contents: Read and write</b>, <b>Actions: Read and write</b>.</p>
       <label>Repository name</label><input id="lgRepo" value="jobnews">
       <label>GoatCounter API key <span class="as">(optional – for visitor numbers)</span></label>
       <input id="lgGc" type="password" placeholder="from goatcounter.com → your name → API">
@@ -438,7 +438,7 @@ async function login(saved){
   const repo = (saved ? saved.repo : $("lgRepo").value).trim();
   const token = (saved ? saved.token : $("lgToken").value).trim(), gc = (saved ? saved.gc : $("lgGc").value).trim();
   if(!token){ msg("lgMsg", "অনুগ্ৰহ কৰি GitHub key টো দিয়ক।", "err"); return; }
-  if(!repo){ msg("lgMsg", "➕ খুলি repository নাম দিয়ক (jobnews)।", "err"); return; }
+  if(!repo){ msg("lgMsg", "➕ খুলি repository নাম দিয়ক (assamjobnews.github.io)।", "err"); return; }
   $("loginBtn").disabled = true; msg("lgMsg", "Checking…", "info");
   Object.assign(S, { owner, repo, token, gc });
   try{
