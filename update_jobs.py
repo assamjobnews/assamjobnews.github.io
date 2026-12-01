@@ -395,7 +395,9 @@ def find_category(title):
         return "scholarship"
     if re.search(r"counsell?ing|seat allotment|choice filling|\badmission|prospectus", t) and not rec and "admit card" not in t:
         return "admission"
-    if re.search(r"\bresult|merit list|rank list|cut ?off|selection list|final list|selected candidates|score ?card|marks? (list|obtained)", t):
+    if re.search(r"\bresult|merit list|rank list|cut ?off|selection list|final list|selected candidates|score ?card|marks? (list|obtained)|"
+                 r"(service|cadre|post|state|zone|department)[\s-]*(allocation|allotment)|allocation list|allotment list|"
+                 r"recommended candidates|reserve list|waiting list", t) and not re.search(r"apply online|applications are invited|walk[\s-]*in", t):
         return "result"
     if re.search(r"admit card|hall ticket|call letter|e-?admit", t):
         return "admit"
@@ -1091,6 +1093,9 @@ def _update():
             for _k in ("off", "offH", "ap", "applyLink"):     # "…?dir=Notice&amp;rid=…" (HTML text) → a link that opens
                 if isinstance(_j.get(_k), str) and "&amp;" in _j[_k]:
                     _j[_k] = _j[_k].replace("&amp;", "&")
+            if _j.get("auto") and _j.get("category") in ("govt", "private") and find_category(_j.get("title", "")) == "result":
+                log(f"  🗂️ not a job ad – moved to Results: “{str(_j.get('title'))[:60]}”")
+                _j["category"] = "result"           # "Service Allocation List Released" is a result, its date is not a last date
             _o = _clean_org(_j.get("org"))
             if _o and _o != _j.get("org"):
                 log(f"  🏢 office name fixed: “{str(_j.get('org'))[:50]}” → “{_o}”")
