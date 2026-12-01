@@ -207,6 +207,10 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
   .sch-hits a em{font-style:normal;font-size:.88rem;color:#475569}
   .sch-hits a.sch-all{color:#4338ca;font-weight:700;font-size:.9rem}
   .toast.show{transform:translateX(-50%) translateY(0)}
+  /* hidden toast: fully out of sight (on phones it sits above the bottom menu, so only moving it down left a strip showing) */
+  .toast:not(.show){opacity:0;visibility:hidden;pointer-events:none;transform:translateX(-50%) translateY(calc(100% + 140px));
+    transition:transform .35s,opacity .25s,visibility 0s linear .35s}
+  .toast.show{opacity:1;visibility:visible;transition:transform .35s,opacity .25s}
 
   /* Job cards */
   .job{content-visibility:auto;contain-intrinsic-size:auto 230px}
@@ -1918,9 +1922,10 @@ function showToast(msg){
   const t = $("toast");
   t.textContent = msg;
   t.classList.add("show");
-  t.onclick = () => { t.classList.remove("show"); document.getElementById("jobs").scrollIntoView({behavior:"smooth"}); };
+  const quiet = /up to date|could not|offline/i.test(msg);         // "no new jobs" message: tap only closes it
+  t.onclick = () => { t.classList.remove("show"); if(!quiet) document.getElementById("jobs").scrollIntoView({behavior:"smooth"}); };
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => t.classList.remove("show"), 7000);
+  showToast._t = setTimeout(() => t.classList.remove("show"), quiet ? 3500 : 7000);
 }
 function updateLiveBar(){
   if(liveInfo){
