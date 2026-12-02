@@ -207,6 +207,16 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
   .sch-hits a em{font-style:normal;font-size:.88rem;color:#475569}
   .sch-hits a.sch-all{color:#4338ca;font-weight:700;font-size:.9rem}
   .toast.show{transform:translateX(-50%) translateY(0)}
+  /* 📄 "View all" opens its own page: only the list is shown, Back / ← Home returns to the same place on the home page */
+  .lp-bar{display:none}
+  html.listpage #search,html.listpage #assam,html.listpage #newest,html.listpage #board,html.listpage #schemes,html.listpage #upcoming,
+  html.listpage #photo-tools,html.listpage #pdf-tools,html.listpage #tools,html.listpage #about{display:none!important}
+  html.listpage .lp-bar{display:block;padding:14px 0 0}
+  main.layout .lp-bar .wrap{display:flex!important;grid-template-columns:none!important;align-items:center;gap:12px;flex-wrap:wrap;padding:0 16px!important;min-height:0}
+  main.layout .lp-bar .wrap > *{flex:0 0 auto}
+  .lp-bar button{background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:12px;padding:9px 14px;font-weight:800;font-size:.92rem;cursor:pointer}
+  .lp-bar button:hover{background:#e0e7ff}
+  .lp-bar b{font-size:1.15rem;color:#0f172a}
   /* hidden toast: fully out of sight (on phones it sits above the bottom menu, so only moving it down left a strip showing) */
   .toast:not(.show){opacity:0;visibility:hidden;pointer-events:none;transform:translateX(-50%) translateY(calc(100% + 140px));
     transition:transform .35s,opacity .25s,visibility 0s linear .35s}
@@ -994,6 +1004,7 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
 
 <!-- Main -->
 <main class="layout" id="jobs">
+  <div class="lp-bar" id="lpBar"><div class="wrap"><button id="lpBack" type="button">← Home</button><b id="lpTitle"></b></div></div>
   <div class="wrap">
     <section>
       <div class="section-head">
@@ -1685,6 +1696,11 @@ function render(){
   $("listTitle").textContent = activeCat === "all" ? "Latest Jobs" : (CAT_MENU.find(x => x[0] === activeCat) || [0, "", CAT_LABEL[activeCat] || "Latest Jobs"])[2].replace(/\s*\(.*\)$/, "");
   const list = filteredJobs();
   $("resultCount").textContent = list.length + " post(s) found";
+  if(typeof LP !== "undefined" && LP.on){
+    $("lpTitle").textContent = lpTitleText();
+    try{ if(history.state && history.state.jnList && (history.state.jnList.cat !== activeCat || history.state.jnList.st !== activeState))
+      history.replaceState({jnList: {cat: activeCat, st: activeState}}, "", lpUrl(activeCat, activeState)); }catch(e){}
+  }
   $("statJobs").textContent = JOBS.filter(j => !j.news && !isOver(j)).length;
 
   if(list.length === 0){
@@ -1758,11 +1774,51 @@ const BOARD_CATS = [
 ];
 document.addEventListener("click", e => {
   const b = e.target.closest && e.target.closest(".bmore"); if(!b || !b.dataset.cat) return;
-  setCategory(b.dataset.cat); searchTerm = ""; $("searchInput").value = "";
-  if(typeof activeState !== "undefined"){ activeState = b.dataset.state || "all"; if(typeof renderStates === "function") renderStates(); }
-  showLimit = 30; render();
-  document.getElementById("jobs").scrollIntoView({behavior:"smooth"});
+  openListPage(b.dataset.cat, b.dataset.state || "all");
 });
+/* 📄 list page ("View all"): the home page sections are hidden, only the list shows, the address becomes ?view=admit
+   (can be shared), the phone's Back button / ← Home goes back to the exact place on the home page */
+const LP = {on: false, y: 0, pushed: false};
+function lpUrl(cat, st){ return "?view=" + encodeURIComponent(cat) + (st && st !== "all" ? "&state=" + encodeURIComponent(st) : ""); }
+function lpTitleText(){
+  const t = $("listTitle").textContent || "Latest Jobs";
+  return (activeCat === "all" && activeState === "Assam" ? "🟢 সকলো Assam Update" : "সকলো · " + t) + (activeCat !== "all" && activeState === "Assam" ? " · Assam" : "");
+}
+function openListPage(cat, st, push){
+  if(!LP.on) LP.y = window.pageYOffset || 0;
+  LP.on = true;
+  document.documentElement.classList.add("listpage");
+  setCategory(cat); searchTerm = ""; $("searchInput").value = "";
+  activeState = st || "all"; renderStates(); showLimit = 30; render();
+  if(push !== false){ try{ history.pushState({jnList: {cat: cat, st: activeState}}, "", lpUrl(cat, activeState)); LP.pushed = true; }catch(e){} }
+  window.scrollTo(0, 0);
+}
+function leaveListPage(keepScroll){
+  if(!LP.on) return;
+  LP.on = false;
+  document.documentElement.classList.remove("listpage");
+  setCategory("all"); activeState = "all"; renderStates(); showLimit = 30; render();
+  try{ if(/[?&]view=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash); }catch(e){}
+  if(!keepScroll){ const y = LP.y; requestAnimationFrame(() => window.scrollTo(0, y)); }
+}
+$("lpBack").onclick = () => {
+  if(LP.pushed && history.state && history.state.jnList) history.back();     // same as the phone's Back button
+  else leaveListPage();
+};
+window.addEventListener("popstate", () => {
+  const s = history.state;
+  if(s && s.jnList){ if(!LP.on || activeCat !== s.jnList.cat || activeState !== s.jnList.st) openListPage(s.jnList.cat, s.jnList.st, false); }
+  else if(LP.on && !(s && s.jnModal)) leaveListPage();
+});
+/* a menu link to a home-page section (Home, Assam, Schemes, Tools …) while the list page is open → back to the home page */
+document.addEventListener("click", e => {
+  if(!LP.on) return;
+  const a = e.target.closest && e.target.closest('a[href^="#"]'); if(!a) return;
+  const id = a.getAttribute("href").slice(1);
+  if(id === "jobs" || /^job-/.test(id) || a.closest("#jobList") || a.closest(".modal")) return;
+  leaveListPage(true);
+  if(!id || id === "search") requestAnimationFrame(() => window.scrollTo(0, 0));
+}, true);
 
 /* a long office name is cut at a whole word ("… Health Sciences" not "… Health Scienc", no lonely "(") */
 function shortOrg(o){
@@ -1867,11 +1923,7 @@ function renderAssamStatic(){
   renderTracker();
   $("asLinks").innerHTML = "<b>Official websites:</b>" + ASSAM_LINKS.map(([n,u]) =>
     `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${esc(n)}</a>`).join("");
-  $("asAll").onclick = () => {
-    setCategory("all"); searchTerm = ""; $("searchInput").value = "";
-    activeState = "Assam"; renderStates(); showLimit = 30; render();
-    document.getElementById("jobs").scrollIntoView({behavior:"smooth"});
-  };
+  $("asAll").onclick = () => openListPage("all", "Assam");
 }
 
 /* opened with an address like …/#pdf-tools (from the Tools page menu): the boxes above fill in a moment later and
@@ -2435,6 +2487,13 @@ $("todayDate").textContent = "📅 " + new Date().toLocaleDateString("en-IN",{we
 
 renderStates();
 render();
+(function(){
+  const m = location.search.match(/[?&]view=([a-z]+)/), st = location.search.match(/[?&]state=([A-Za-z ]+)/);
+  if(m && (m[1] === "all" || CAT_LABEL[m[1]] || document.querySelector('.pill[data-cat="' + m[1] + '"]'))){
+    openListPage(m[1], st ? decodeURIComponent(st[1]) : "all", false);
+    try{ history.replaceState({jnList: {cat: activeCat, st: activeState}}, "", location.href); }catch(e){}
+  }
+})();
 loadCachedJobs();
 updateLiveBar();
 loadLiveJobs(false);
