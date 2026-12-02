@@ -54,6 +54,11 @@ OTHER_STATE = re.compile(r"""\b(?:
  |zila\ panchayat|gram\ panchayat|panchayat\ secretary|district\ court|family\ court|civil\ court|municipal\ corporation|nagar\ nigam|zilla\ parishad
  |state\ health\ society|govt\.?\ medical\ college|government\ medical\ college|medical\ college|govt\.?\ iti|government\ (?:industrial\ training|iti)
  |directorate\ of|district|medical\ university|technological\ university|agricultural\ university|krishi\ vidyapeeth|vishwavidyalaya
+ |ts\ ssc|ap\ ssc|tn\ ssc|ts\ inter|ap\ inter|bie\ ap|bse\ ap|bse\ telangana|tbse|tripura\ board|apssb|arunachal\ pradesh\ staff|up\ sainik\ school
+ |pre[-\ ]?board|pspcl|pstcl|uppcl|tangedco|kseb|wbsedcl|mahadiscom|msedcl|mpez|bspcl|jbvnl|tgspdcl|apspdcl|hvpnl|dhbvn|uhbvn|rvunl|gsecl
+ |osmania|kakatiya|andhra\ university|anna\ university|university\ of\ (?:mumbai|calcutta|madras|kerala|calicut|rajasthan|lucknow|jammu|kashmir|mysore|pune)
+ |(?:mumbai|calcutta|madras|kerala|calicut|rajasthan|lucknow|patna|ranchi|gujarat|mysore|bangalore|pune)\ university|savitribai\ phule|utkal|sambalpur\ university
+ |berhampur\ university|ccs\ university|ccsu|csjmu|rtmnu|vtu|aktu|jntu[hka]?|mdu\ rohtak|kurukshetra\ university|punjabi\ university|gndu
  |nhm\ (?!assam)[a-z]+|(?<!gauhati\ )high\ court(?!.{0,20}gauhati)|state\ university|police\ (?:constable|si|sub[-\ ]inspector)(?!.{0,30}assam)
 )\b""".replace("\n", ""), re.I | re.X)
 

@@ -638,7 +638,7 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
   #heroLive .hl-t{display:block;font-weight:600;font-size:.88rem;line-height:1.35;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   #heroLive .hl-m{display:block;font-size:.75rem;color:#64748b;margin-top:2px}
   .hl-c{display:inline-block;font-size:.66rem;font-weight:800;padding:1px 6px;border-radius:5px;margin-right:5px;background:#eef2ff;color:#3730a3;vertical-align:1px}
-  .hl-c.c-admit{background:#f3e8ff;color:#6b21a8} .hl-c.c-result{background:#ffedd5;color:#9a3412} .hl-c.c-as{background:#dcfce7;color:#166534}
+  .hl-c.c-admit{background:#f3e8ff;color:#6b21a8} .hl-c.c-result{background:#ffedd5;color:#9a3412} .hl-c.c-as{background:#dcfce7;color:#166534} .hl-c.c-cen{background:#e0f2fe;color:#075985}
   .hl-soon{color:#b91c1c;font-weight:700}
   .hl-empty{padding:14px 16px;color:#64748b;font-size:.88rem}
   .h-soon{margin-top:18px;max-width:720px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 14px}
@@ -918,8 +918,8 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
     </div>
     <div class="as-grid">
       <div class="bcol bc-job"><h3>💼 Assam Jobs <small id="asJobN"></small></h3><ul id="asJob"></ul><button class="bmore" data-cat="govt" data-state="Assam">সকলো Assam চাকৰি · View all →</button></div>
-      <div class="bcol bc-adm"><h3>🎫 Admit Card / Exam <small id="asAdmN"></small></h3><ul id="asAdm"></ul><button class="bmore" data-cat="admit" data-state="Assam">সকলো Admit Card · View all →</button></div>
-      <div class="bcol bc-res"><h3>🏆 Assam Results <small id="asResN"></small></h3><ul id="asRes"></ul><button class="bmore" data-cat="result" data-state="Assam">সকলো Result · View all →</button></div>
+      <div class="bcol bc-adm"><h3>🎫 Admit Card / Exam <small id="asAdmN"></small></h3><ul id="asAdm"></ul><button class="bmore" data-cat="admit">সকলো Admit Card · View all →</button></div>
+      <div class="bcol bc-res"><h3>🏆 Result / Answer Key <small id="asResN"></small></h3><ul id="asRes"></ul><button class="bmore" data-cat="result">সকলো Result · View all →</button></div>
     </div>
     <div class="as-track">
       <h3>📋 Assam Exam &amp; Admit Card Tracker <small id="asTrackDate"></small></h3>
@@ -1807,17 +1807,24 @@ function renderHeroLive(){
 }
 function renderAssam(){
   const recent = JOBS.filter(isAssam).sort((a,b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || ts(b) - ts(a));
-  const fill = (ulId, nId, cats) => {
-    const all = recent.filter(j => cats.includes(j.category) && !isOver(j));
-    $(nId).textContent = all.length ? all.length + (all.length === 1 ? " post" : " posts") : "";
-    $(ulId).innerHTML = all.slice(0, 8).map(j => {
+  /* mix = Admit Card & Result boxes: Assam posts first, then the newest Central Govt (all India) ones, so the box
+     at the top of the page is never nearly empty (visitors judge the whole website by it) */
+  const fill = (ulId, nId, cats, mix) => {
+    const ok = j => cats.includes(j.category) && !isOver(j) && !j.news;
+    const all = recent.filter(ok);
+    const cen = mix ? JOBS.filter(j => ok(j) && !isAssam(j)).sort((a,b) => ts(b) - ts(a)) : [];
+    const show = all.slice(0, 8).concat(cen.slice(0, Math.max(mix ? 3 : 0, 8 - Math.min(all.length, 8)))).slice(0, mix ? 10 : 8);
+    $(nId).textContent = mix ? (all.length ? all.length + " Assam · " : "") + (cen.length ? cen.length + " Central" : "")
+                             : (all.length ? all.length + (all.length === 1 ? " post" : " posts") : "");
+    $(ulId).innerHTML = show.map(j => {
       const isNew = (Date.now() - ts(j)) / 86400000 <= 2;
-      return `<li><a class="hl" href="#" onclick="openModal(${Number(j.id)});return false;">${logoHtml(j,"sm")}<span class="t">${esc(shortT(j.title))}${isNew ? '<span class="nw">NEW</span>' : ''}<span class="as-m">${metaLine(j)}</span></span></a></li>`;
-    }).join("") || '<li><a>No Assam updates in this section right now — see the tracker below.</a></li>';
+      const tag = mix ? (isAssam(j) ? '<span class="hl-c c-as">ASSAM</span>' : '<span class="hl-c c-cen">CENTRAL</span>') : "";
+      return `<li><a class="hl" href="#" onclick="openModal(${Number(j.id)});return false;">${logoHtml(j,"sm")}<span class="t">${tag}${esc(shortT(j.title))}${isNew ? '<span class="nw">NEW</span>' : ''}<span class="as-m">${metaLine(j)}</span></span></a></li>`;
+    }).join("") || '<li><a>No updates in this section right now — see the tracker below.</a></li>';
   };
   fill("asJob", "asJobN", ["govt","private","admission","scholarship"]);
-  fill("asAdm", "asAdmN", ["admit","notify","examdate"]);
-  fill("asRes", "asResN", ["result"]);
+  fill("asAdm", "asAdmN", ["admit","notify","examdate"], true);
+  fill("asRes", "asResN", ["result","qpaper"], true);
 }
 /* Exam & Admit Card tracker – updates ITSELF from the live posts every time the robot refreshes the list:
    a row's status follows the newest matching post (admit card / result / exam date / apply open / closed),
