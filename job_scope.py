@@ -42,7 +42,11 @@ _C = r"""
  | andrew\ yule | bridge\ (&|and)\ roof | hpcl | mecon | kiocl | hindustan\ salts | nfl | national\ fertilizers | rcf | brahmaputra\ valley\ fertilizer | bvfcl
  | hindustan\ urvarak | nfdc | prasar\ bharati | doordarshan | all\ india\ radio | nhm\ central | supreme\ court | election\ commission | cag | comptroller
  | cbic | cbdt | income\ tax | customs | gst | cgst | central\ excise | dgft | dgqa | mha | nhrc | lok\ sabha | rajya\ sabha | parliament
- | delhi\ police | jncasr | cpcl | chennai\ petroleum | mahadayi | prawah | kv\ [a-z]+(?=\s+(?:recruitment|walk|teacher|vacanc|admission)) | nhsrcl | dfccil | nfr | northeast\ frontier\ railway | n\.?f\.?\ railway | nf\ railway | gate | cuet | jee | neet | ugc[-\ ]net | csir[-\ ]net | clat| cat\ 202\d
+ | delhi\ police | jncasr | tribal\ university | igntu | garhwal\ university | hnbgu | harisingh\ gour | hindi\ vishwavidyalaya
+ | guru\ ghasidas | babasaheb\ bhimrao\ ambedkar | bbau | maritime\ university | sanskrit\ university | mahatma\ gandhi\ central
+ | central\ agricultural | south\ asian\ university | forensic\ sciences?\ university | nfsu | rashtriya\ raksha | gati\ shakti
+ | national\ sports\ university | lnipe | gandhigram\ rural | university\ of\ hyderabad | hyderabad\ university | dic | digital\ india
+ | edcil | bric | thsti | balmer\ lawrie | sports\ authority\ of\ india | rimc | icmai | icai | icsi | rcfl | cpcl | chennai\ petroleum | mahadayi | prawah | kv\ [a-z]+(?=\s+(?:recruitment|walk|teacher|vacanc|admission)) | nhsrcl | dfccil | nfr | northeast\ frontier\ railway | n\.?f\.?\ railway | nf\ railway | gate | cuet | jee | neet | ugc[-\ ]net | csir[-\ ]net | clat| cat\ 202\d
 """
 CENTRAL = re.compile(r"\b(?:" + re.sub(r"\s*\|\s*", "|", _C.strip().replace("\n", " ")) + r")\b", re.I)
 
@@ -109,6 +113,12 @@ def classify(job):
     if central and not (other and other.start() < central.start()):
         return "central"
     if other:
+        return "other"
+    # a university / college / school with no central word and not in Assam = another state's (or a private) institute
+    det0 = job.get("details") if isinstance(job.get("details"), dict) else {}
+    hosts0 = " ".join(h for h in (_host(job.get("off")), _host(job.get("offH")), _host(det0.get("Official Website"))) if h)
+    if job.get("category") != "scholarship" and (re.search(r"universit|vishwa\s?vidyala|vidyapee?th|mahavidyala|\bcollege\b|\bschool\b", text, re.I)
+                                                 or re.search(r"univ", hosts0, re.I)):
         return "other"
     if loc in NOT_STATES:
         # nothing in the title says central or state: look at the official web address and the summary

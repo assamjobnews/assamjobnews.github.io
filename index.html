@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
+<script>/* list page (?view=…): hide the home-page boxes before anything is drawn – the page opens as its own page */
+if(/[?&]view=[a-z]/.test(location.search)) document.documentElement.classList.add("listpage");</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <script>/* opened straight from the folder / zip (file://): browsers block reading jobs.json there,
    so use the copy in offline-data.js (made automatically after every update) */
@@ -1779,8 +1781,14 @@ const BOARD_CATS = [
 ];
 document.addEventListener("click", e => {
   const b = e.target.closest && e.target.closest(".bmore"); if(!b || !b.dataset.cat) return;
-  openListPage(b.dataset.cat, b.dataset.state || "all");
+  goListPage(b.dataset.cat, b.dataset.state || "all");
 });
+/* "View all" = a REAL new page (the browser opens ?view=admit fresh, at the top). Back / ← Home = the browser's own
+   back, which brings the home page back exactly where the visitor was (the place is also saved as a fallback). */
+function goListPage(cat, st){
+  try{ sessionStorage.setItem("jnHomeY", String(Math.round(window.pageYOffset || 0))); }catch(e){}
+  location.href = location.pathname + lpUrl(cat, st);
+}
 /* 📄 list page ("View all"): the home page sections are hidden, only the list shows, the address becomes ?view=admit
    (can be shared), the phone's Back button / ← Home goes back to the exact place on the home page */
 const LP = {on: false, y: 0, pushed: false};
@@ -1814,9 +1822,22 @@ function leaveListPage(keepScroll){
   if(!keepScroll){ const y = LP.y; jumpTo(y); requestAnimationFrame(() => jumpTo(y)); }
 }
 $("lpBack").onclick = () => {
-  if(LP.pushed && history.state && history.state.jnList) history.back();     // same as the phone's Back button
-  else leaveListPage();
+  if(LP.pushed && history.state && history.state.jnList){ history.back(); return; }
+  let fromHome = false;
+  try{ const r = new URL(document.referrer); fromHome = r.origin === location.origin && !/[?&]view=/.test(r.search) && r.pathname === location.pathname; }catch(e){}
+  if(fromHome && history.length > 1) history.back();                        // same as the phone's Back button
+  else location.href = location.pathname;                                    // opened from a shared link → home page
 };
+/* home page opened again with Back (and the browser did not keep the old place): go to the saved place */
+(function(){
+  if(/[?&]view=/.test(location.search)) return;
+  let y = null; try{ y = sessionStorage.getItem("jnHomeY"); sessionStorage.removeItem("jnHomeY"); }catch(e){}
+  let back = false;
+  try{ const n = performance.getEntriesByType("navigation")[0]; back = n ? n.type === "back_forward" : performance.navigation.type === 2; }catch(e){}
+  if(y === null || !back) return;
+  const go = () => { if((window.pageYOffset || 0) < 50 && +y > 50) jumpTo(+y); };
+  setTimeout(go, 60); setTimeout(go, 400);
+})();
 window.addEventListener("popstate", () => {
   const s = history.state;
   if(s && s.jnList){ if(!LP.on || activeCat !== s.jnList.cat || activeState !== s.jnList.st) openListPage(s.jnList.cat, s.jnList.st, false); }
@@ -1935,7 +1956,7 @@ function renderAssamStatic(){
   renderTracker();
   $("asLinks").innerHTML = "<b>Official websites:</b>" + ASSAM_LINKS.map(([n,u]) =>
     `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${esc(n)}</a>`).join("");
-  $("asAll").onclick = () => openListPage("all", "Assam");
+  $("asAll").onclick = () => goListPage("all", "Assam");
 }
 
 /* opened with an address like …/#pdf-tools (from the Tools page menu): the boxes above fill in a moment later and
