@@ -1,40 +1,35 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-02T09:43:30+05:30",
+"updatedAt": "2026-12-02T09:56:30+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-02T09:43:30+05:30",
+"last": "2026-12-02T09:56:30+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-02T09:43:30+05:30",
+"last": "2026-12-02T09:56:30+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-02T09:43:30+05:30",
+"last": "2026-12-02T09:56:30+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-02T09:43:30+05:30",
+"last": "2026-12-02T09:56:30+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-02T09:43:30+05:30",
+"last": "2026-12-02T09:56:30+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-02T09:43:30+05:30",
-"why": "official"
-},
-"https://assamrifles.gov.in/": {
-"since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-02T09:43:30+05:30",
+"last": "2026-12-02T09:56:30+05:30",
 "why": "official"
 },
 "https://dee.assam.gov.in/": {
@@ -81,6 +76,106 @@
 "since": "2026-11-29T11:46:54+05:30",
 "last": "2026-11-29T11:46:54+05:30",
 "why": "official"
+},
+"https://assamrifles.gov.in/": {
+"since": "2026-11-29T11:18:00+05:30",
+"last": "2026-12-02T09:56:30+05:30",
+"why": "page"
+},
+"https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf": {
+"since": "2026-11-29T15:06:05+05:30",
+"last": "2026-12-02T09:56:30+05:30",
+"why": "page"
+},
+"https://careers.bhel.in/et_st_2027/ST%20Detailed%20AD%202026.pdf": {
+"since": "2026-11-29T15:06:05+05:30",
+"last": "2026-12-02T09:56:30+05:30",
+"why": "page"
+},
+"https://career.nsic.co.in/": {
+"since": "2026-11-29T11:44:02+05:30",
+"last": "2026-12-02T09:56:30+05:30",
+"why": "page"
+},
+"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtCABS27112026.pdf": {
+"since": "2026-11-29T11:41:06+05:30",
+"last": "2026-12-02T09:56:30+05:30",
+"why": "page"
+},
+"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtDEAL27112026.pdf": {
+"since": "2026-11-29T11:41:06+05:30",
+"last": "2026-12-02T09:56:30+05:30",
+"why": "page"
+},
+"https://dhubri.assam.gov.in/sites/default/files/public_utility/Advertisement%20for%20Revenue%20Sheristedar.pdf": {
+"since": "2026-11-29T11:41:06+05:30",
+"last": "2026-12-02T09:56:30+05:30",
+"why": "page"
+},
+"https://iica.nic.in/Images/Vacancy-2026/Vacancy-Circular-Consultant-Assistant-Librarian-26-27.pdf": {
+"since": "2026-11-29T11:18:00+05:30",
+"last": "2026-12-02T09:56:30+05:30",
+"why": "page"
+},
+"https://npcindia.gov.in/api/v1/careers/files/career_20261127172235_95722401f80343f69249971ab3ee7e85.pdf": {
+"since": "2026-11-29T11:18:00+05:30",
+"last": "2026-12-02T09:56:30+05:30",
+"why": "page"
+},
+"https://webbackend.krbgirlscollege.ac.in/src/uploads/notice/Advt_L7MFGUxbpW.pdf": {
+"since": "2026-11-30T18:32:35+05:30",
+"last": "2026-12-02T09:56:30+05:30",
+"why": "page"
+},
+"https://webbackend.pragjyotishcollege.ac.in/src/uploads/COLLEGE_ADMIN_NOTICE/1_2_3_4_5_merged_sfy1KkhqaJ.pdf": {
+"since": "2026-11-30T18:32:35+05:30",
+"last": "2026-12-02T09:56:30+05:30",
+"why": "page"
+},
+"https://iica.nic.in/Images/Vacancy-2026/Vacancy-Circular-Web-Application-Developer-26-27.pdf": {
+"since": "2026-11-29T15:06:05+05:30",
+"last": "2026-12-02T09:56:30+05:30",
+"why": "page"
+},
+"https://iica.nic.in/Images/Vacancy-2026/Vacancy-Circular-Consultant-Assistant-Hostel-Warden.pdf": {
+"since": "2026-11-29T15:06:05+05:30",
+"last": "2026-12-02T09:56:30+05:30",
+"why": "page"
+},
+"https://nhmssd.assam.gov.in/eHRMIS_latest/uploadAdmin/uploads/job224-doc-1.pdf": {
+"since": "2026-11-29T15:34:11+05:30",
+"last": "2026-12-02T09:56:30+05:30",
+"why": "page"
+},
+"https://coconutboard.gov.in/docs/cdbrecruitment.pdf": {
+"since": "2026-11-29T15:52:56+05:30",
+"last": "2026-12-02T09:56:30+05:30",
+"why": "page"
+},
+"https://www.cusb.ac.in/images/2026/recruitment/project/rp_125.pdf": {
+"since": "2026-11-29T15:34:11+05:30",
+"last": "2026-12-02T09:56:30+05:30",
+"why": "page"
+},
+"https://www.nlcindia.in/website/en/": {
+"since": "2026-11-29T15:06:05+05:30",
+"last": "2026-12-02T09:56:30+05:30",
+"why": "page"
+},
+"https://www.rmlh.nic.in": {
+"since": "2026-11-30T18:32:35+05:30",
+"last": "2026-12-02T09:56:30+05:30",
+"why": "page"
+},
+"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtCABS_JRF27112026.pdf": {
+"since": "2026-11-29T15:34:11+05:30",
+"last": "2026-12-02T09:56:30+05:30",
+"why": "page"
+},
+"https://careers.bhel.in": {
+"since": "2026-11-29T15:34:11+05:30",
+"last": "2026-12-02T09:56:30+05:30",
+"why": "page"
 },
 "https://aiimsjodhpur.edu.in/recruitment/Research/2026/1796123171_1984.pdf": {
 "since": "2026-12-02T01:06:31+05:30",
@@ -272,16 +367,6 @@
 "last": "2026-12-02T05:01:33+05:30",
 "why": "page"
 },
-"https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-12-02T05:01:33+05:30",
-"why": "page"
-},
-"https://careers.bhel.in/et_st_2027/ST%20Detailed%20AD%202026.pdf": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-12-02T05:01:33+05:30",
-"why": "page"
-},
 "https://www.drdo.gov.in/": {
 "since": "2026-11-29T15:06:05+05:30",
 "last": "2026-12-02T05:01:33+05:30",
@@ -412,46 +497,6 @@
 "last": "2026-12-01T11:40:35+05:30",
 "why": "page"
 },
-"https://career.nsic.co.in/": {
-"since": "2026-11-29T11:44:02+05:30",
-"last": "2026-12-01T11:40:35+05:30",
-"why": "page"
-},
-"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtCABS27112026.pdf": {
-"since": "2026-11-29T11:41:06+05:30",
-"last": "2026-12-01T11:40:35+05:30",
-"why": "page"
-},
-"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtDEAL27112026.pdf": {
-"since": "2026-11-29T11:41:06+05:30",
-"last": "2026-12-01T11:40:35+05:30",
-"why": "page"
-},
-"https://dhubri.assam.gov.in/sites/default/files/public_utility/Advertisement%20for%20Revenue%20Sheristedar.pdf": {
-"since": "2026-11-29T11:41:06+05:30",
-"last": "2026-12-01T11:40:35+05:30",
-"why": "page"
-},
-"https://iica.nic.in/Images/Vacancy-2026/Vacancy-Circular-Consultant-Assistant-Librarian-26-27.pdf": {
-"since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-01T11:40:35+05:30",
-"why": "page"
-},
-"https://npcindia.gov.in/api/v1/careers/files/career_20261127172235_95722401f80343f69249971ab3ee7e85.pdf": {
-"since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-01T11:40:35+05:30",
-"why": "page"
-},
-"https://webbackend.krbgirlscollege.ac.in/src/uploads/notice/Advt_L7MFGUxbpW.pdf": {
-"since": "2026-11-30T18:32:35+05:30",
-"last": "2026-12-01T11:40:35+05:30",
-"why": "page"
-},
-"https://webbackend.pragjyotishcollege.ac.in/src/uploads/COLLEGE_ADMIN_NOTICE/1_2_3_4_5_merged_sfy1KkhqaJ.pdf": {
-"since": "2026-11-30T18:32:35+05:30",
-"last": "2026-12-01T11:40:35+05:30",
-"why": "page"
-},
 "https://ghconline.gov.in/Recruitment/Notification-25-11-2026.pdf": {
 "since": "2026-11-30T17:32:28+05:30",
 "last": "2026-12-01T11:40:35+05:30",
@@ -485,16 +530,6 @@
 "https://www.careerpower.in/blog/rbi-grade-a-recruitment-2026": {
 "since": "2026-12-01T10:42:08+05:30",
 "last": "2026-12-01T10:42:08+05:30",
-"why": "page"
-},
-"https://iica.nic.in/Images/Vacancy-2026/Vacancy-Circular-Web-Application-Developer-26-27.pdf": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-12-01T07:26:13+05:30",
-"why": "page"
-},
-"https://iica.nic.in/Images/Vacancy-2026/Vacancy-Circular-Consultant-Assistant-Hostel-Warden.pdf": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-12-01T07:26:13+05:30",
 "why": "page"
 },
 "https://www.careerpower.in/blog/exim-bank-recruitment-2026": {
@@ -622,26 +657,6 @@
 "last": "2026-11-30T19:54:42+05:30",
 "why": "page"
 },
-"https://nhmssd.assam.gov.in/eHRMIS_latest/uploadAdmin/uploads/job224-doc-1.pdf": {
-"since": "2026-11-29T15:34:11+05:30",
-"last": "2026-11-30T18:32:35+05:30",
-"why": "page"
-},
-"https://coconutboard.gov.in/docs/cdbrecruitment.pdf": {
-"since": "2026-11-29T15:52:56+05:30",
-"last": "2026-11-30T18:32:35+05:30",
-"why": "page"
-},
-"https://www.cusb.ac.in/images/2026/recruitment/project/rp_125.pdf": {
-"since": "2026-11-29T15:34:11+05:30",
-"last": "2026-11-30T18:32:35+05:30",
-"why": "page"
-},
-"https://www.nlcindia.in/website/en/": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-11-30T18:32:35+05:30",
-"why": "page"
-},
 "https://www.du.ac.in/uploads/new-web/17112026-date-extension-sr-and-Assistant%20Advt.%20323%20&amp;%20325.pdf": {
 "since": "2026-11-30T18:32:35+05:30",
 "last": "2026-11-30T18:32:35+05:30",
@@ -650,21 +665,6 @@
 "https://www.urducouncil.nic.in/": {
 "since": "2026-11-30T18:32:35+05:30",
 "last": "2026-11-30T18:32:35+05:30",
-"why": "page"
-},
-"https://www.rmlh.nic.in": {
-"since": "2026-11-30T18:32:35+05:30",
-"last": "2026-11-30T18:32:35+05:30",
-"why": "page"
-},
-"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtCABS_JRF27112026.pdf": {
-"since": "2026-11-29T15:34:11+05:30",
-"last": "2026-11-30T16:31:48+05:30",
-"why": "page"
-},
-"https://careers.bhel.in": {
-"since": "2026-11-29T15:34:11+05:30",
-"last": "2026-11-30T16:31:48+05:30",
 "why": "page"
 },
 "https://www.aiimsbhopal.edu.in/AIIMSFiles/career/jonUnderProject/Download/Advertisement_Form_28112026.pdf": {
