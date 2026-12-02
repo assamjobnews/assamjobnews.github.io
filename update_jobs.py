@@ -1137,6 +1137,12 @@ def _update():
         _pg.final_dupes(merged, ST["raw"], log)
     except Exception as e:
         log("  ! final duplicate check failed:", e)
+    try:                                # 🔗 page address follows the FINAL title (tidied / owner-edited) – else the link opens "not found"
+        for _j in (manual if isinstance(manual, list) else []) + merged + scheme_items:
+            if _j.get("page") and not _j.get("news"):
+                _j["page"] = seo_pages.slug(_j)
+    except Exception as e:
+        log("  ! page address check failed:", e)
 
     new_count = len(set(j["id"] for j in merged) - before) if before else 0
     data = {

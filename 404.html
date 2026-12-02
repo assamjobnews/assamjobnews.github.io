@@ -22,5 +22,8 @@ a.btn{display:inline-block;margin:6px 4px;padding:10px 18px;border-radius:10px;b
 <script>/* a job page whose address changed (title tidied) → open its new address instead of "not found" */
 (function(){var m=location.pathname.match(/\/job\/[^\/]*?-(\d{4,})\.html$/);if(!m||!window.fetch)return;
 fetch("/jobs.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){var id=+m[1];
-(d.jobs||[]).forEach(function(j){if(+j.id===id&&j.page&&location.pathname!=="/"+j.page)location.replace("/"+j.page);});}).catch(function(){});})();</script>
+(d.jobs||[]).forEach(function(j){if(+j.id!==id||!(j.page||j.title))return;
+var s=String(j.title||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,70).replace(/-+$/,"")||"job";
+var c=["/"+j.page,"/job/"+s+"-"+id+".html"].filter(function(u){return u!=="/undefined"&&u!==location.pathname;});
+if(c.length)location.replace(c[c.length-1]);});}).catch(function(){});})();</script>
 </body></html>
