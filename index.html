@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <script>/* list page (?view=…): hide the home-page boxes before anything is drawn – the page opens as its own page */
-if(/[?&]view=[a-z]/.test(location.search)) document.documentElement.classList.add("listpage");</script>
+if(/[?&]view=[a-z]/.test(location.search)){ document.documentElement.classList.add("listpage"); try{ history.scrollRestoration = "manual"; }catch(e){} }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <script>/* opened straight from the folder / zip (file://): browsers block reading jobs.json there,
    so use the copy in offline-data.js (made automatically after every update) */
@@ -217,6 +217,8 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
   /* only the chosen category on its page: no category buttons, no side boxes with other posts */
   html.listpage .cats,html.listpage main.layout aside,html.listpage #listTitle{display:none!important}
   html.listpage .section-head{justify-content:flex-end}
+  html.listpage,html.listpage body{scroll-behavior:auto!important}
+  html.listpage .job{animation:none!important}          /* list page: cards are simply there – nothing slides up */
   html.listpage main.layout > .wrap,html.listpage main.layout .lp-bar .wrap{grid-template-columns:minmax(0,1fr)!important;max-width:900px}
   main.layout .lp-bar .wrap{display:flex!important;grid-template-columns:none!important;align-items:center;gap:12px;flex-wrap:wrap;padding:0 16px!important;min-height:0}
   main.layout .lp-bar .wrap > *{flex:0 0 auto}
