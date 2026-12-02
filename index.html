@@ -212,6 +212,9 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
   html.listpage #search,html.listpage #assam,html.listpage #newest,html.listpage #board,html.listpage #schemes,html.listpage #upcoming,
   html.listpage #photo-tools,html.listpage #pdf-tools,html.listpage #tools,html.listpage #about{display:none!important}
   html.listpage .lp-bar{display:block;padding:14px 0 0}
+  /* only the chosen category on its page: no category buttons, no side boxes with other posts */
+  html.listpage .cats,html.listpage main.layout aside{display:none!important}
+  html.listpage main.layout > .wrap,html.listpage main.layout .lp-bar .wrap{grid-template-columns:minmax(0,1fr)!important;max-width:900px}
   main.layout .lp-bar .wrap{display:flex!important;grid-template-columns:none!important;align-items:center;gap:12px;flex-wrap:wrap;padding:0 16px!important;min-height:0}
   main.layout .lp-bar .wrap > *{flex:0 0 auto}
   .lp-bar button{background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:12px;padding:9px 14px;font-weight:800;font-size:.92rem;cursor:pointer}
@@ -1693,6 +1696,7 @@ function renderCats(){
 }
 function render(){
   renderCats();
+  try{ renderStates(); }catch(e){}            // the Assam / Central numbers follow the chosen category
   $("listTitle").textContent = activeCat === "all" ? "Latest Jobs" : (CAT_MENU.find(x => x[0] === activeCat) || [0, "", CAT_LABEL[activeCat] || "Latest Jobs"])[2].replace(/\s*\(.*\)$/, "");
   const list = filteredJobs();
   $("resultCount").textContent = list.length + " post(s) found";
@@ -1782,7 +1786,7 @@ const LP = {on: false, y: 0, pushed: false};
 function lpUrl(cat, st){ return "?view=" + encodeURIComponent(cat) + (st && st !== "all" ? "&state=" + encodeURIComponent(st) : ""); }
 function lpTitleText(){
   const t = $("listTitle").textContent || "Latest Jobs";
-  return (activeCat === "all" && activeState === "Assam" ? "🟢 সকলো Assam Update" : "সকলো · " + t) + (activeCat !== "all" && activeState === "Assam" ? " · Assam" : "");
+  return activeCat === "all" && activeState === "Assam" ? "🟢 সকলো Assam Update" : (activeState === "Assam" ? "🟢 সকলো Assam " : "সকলো ") + t;
 }
 function openListPage(cat, st, push){
   if(!LP.on) LP.y = window.pageYOffset || 0;
@@ -1961,7 +1965,7 @@ function renderLatest(){
 }
 
 function renderStates(){
-  const list = JOBS.filter(j => !j.news), nA = list.filter(isAssam).length, nC = list.length - nA;
+  const list = JOBS.filter(j => activeCat === "all" ? !j.news : j.category === activeCat), nA = list.filter(isAssam).length, nC = list.length - nA;
   const names = ["Assam", "central"];
   $("stateFilter").innerHTML = `<option value="all">📍 Assam + Central Govt (${list.length})</option>` +
     `<option value="Assam">🏠 Assam Jobs (${nA})</option><option value="central">🏛️ Central Govt – All India (${nC})</option>`;
