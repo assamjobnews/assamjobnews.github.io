@@ -1,35 +1,40 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-02T09:56:30+05:30",
+"updatedAt": "2026-12-02T11:28:10+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-02T09:56:30+05:30",
+"last": "2026-12-02T11:28:10+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-02T09:56:30+05:30",
+"last": "2026-12-02T11:28:10+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-02T09:56:30+05:30",
+"last": "2026-12-02T11:28:10+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-02T09:56:30+05:30",
+"last": "2026-12-02T11:28:10+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-02T09:56:30+05:30",
+"last": "2026-12-02T11:28:10+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-02T09:56:30+05:30",
+"last": "2026-12-02T11:28:10+05:30",
+"why": "official"
+},
+"https://assamrifles.gov.in/": {
+"since": "2026-11-29T11:18:00+05:30",
+"last": "2026-12-02T11:28:10+05:30",
 "why": "official"
 },
 "https://dee.assam.gov.in/": {
@@ -77,9 +82,54 @@
 "last": "2026-11-29T11:46:54+05:30",
 "why": "official"
 },
-"https://assamrifles.gov.in/": {
-"since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-02T09:56:30+05:30",
+"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtCABS_JRF27112026.pdf": {
+"since": "2026-11-29T15:34:11+05:30",
+"last": "2026-12-02T11:28:10+05:30",
+"why": "page"
+},
+"https://gauhatint.samarth.edu.in/": {
+"since": "2026-11-29T12:22:18+05:30",
+"last": "2026-12-02T11:28:10+05:30",
+"why": "page"
+},
+"https://apsc.nic.in/status_app_2026/list_of_candidates_04-2026_signed.pdf": {
+"since": "2026-11-30T20:43:27+05:30",
+"last": "2026-12-02T11:28:10+05:30",
+"why": "page"
+},
+"https://apsc.nic.in/status_app_2026/list_of_candidates_05-2026_signed.pdf": {
+"since": "2026-11-30T20:43:27+05:30",
+"last": "2026-12-02T11:28:10+05:30",
+"why": "page"
+},
+"https://iasst.res.in/web/Selection list - JRF 2017-18.pdf": {
+"since": "2026-11-29T15:06:05+05:30",
+"last": "2026-12-02T11:28:10+05:30",
+"why": "page"
+},
+"https://iasst.res.in/web/Rolling_PhD_Advertisement_No 544_N.pdf": {
+"since": "2026-11-29T15:06:05+05:30",
+"last": "2026-12-02T11:28:10+05:30",
+"why": "page"
+},
+"https://www.apprenticeshipindia.gov.in/": {
+"since": "2026-11-29T15:06:05+05:30",
+"last": "2026-12-02T11:28:10+05:30",
+"why": "page"
+},
+"https://aiimsjodhpur.edu.in/recruitment/Research/2026/1796015622_PRR_RES_Adv.46.pdf": {
+"since": "2026-11-30T12:23:31+05:30",
+"last": "2026-12-02T11:28:10+05:30",
+"why": "page"
+},
+"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtIRDE30112026.pdf": {
+"since": "2026-11-30T12:19:14+05:30",
+"last": "2026-12-02T11:28:10+05:30",
+"why": "page"
+},
+"https://ctcri.icar.gov.in": {
+"since": "2026-11-30T12:23:31+05:30",
+"last": "2026-12-02T11:28:10+05:30",
 "why": "page"
 },
 "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf": {
@@ -164,11 +214,6 @@
 },
 "https://www.rmlh.nic.in": {
 "since": "2026-11-30T18:32:35+05:30",
-"last": "2026-12-02T09:56:30+05:30",
-"why": "page"
-},
-"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtCABS_JRF27112026.pdf": {
-"since": "2026-11-29T15:34:11+05:30",
 "last": "2026-12-02T09:56:30+05:30",
 "why": "page"
 },
@@ -267,11 +312,6 @@
 "last": "2026-12-02T09:43:30+05:30",
 "why": "page"
 },
-"https://gauhatint.samarth.edu.in/": {
-"since": "2026-11-29T12:22:18+05:30",
-"last": "2026-12-02T09:07:37+05:30",
-"why": "page"
-},
 "https://nims.edu.in/NIMSWP/upload/recruitment_uploads/2026-11-28/HR5PROfficer.pdf": {
 "since": "2026-11-30T12:23:31+05:30",
 "last": "2026-12-02T09:07:37+05:30",
@@ -340,31 +380,6 @@
 "https://dme.assam.gov.in/sites/default/files/swf_utility_folder/departments/dme_lipl_in_oid_8/latest/notice_1st_pg_counselling_provisional_merit_list_of_neet-pg-2026.pdf": {
 "since": "2026-12-01T00:32:21+05:30",
 "last": "2026-12-02T06:47:01+05:30",
-"why": "page"
-},
-"https://apsc.nic.in/status_app_2026/list_of_candidates_04-2026_signed.pdf": {
-"since": "2026-11-30T20:43:27+05:30",
-"last": "2026-12-02T05:01:33+05:30",
-"why": "page"
-},
-"https://apsc.nic.in/status_app_2026/list_of_candidates_05-2026_signed.pdf": {
-"since": "2026-11-30T20:43:27+05:30",
-"last": "2026-12-02T05:01:33+05:30",
-"why": "page"
-},
-"https://iasst.res.in/web/Selection list - JRF 2017-18.pdf": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-12-02T05:01:33+05:30",
-"why": "page"
-},
-"https://iasst.res.in/web/Rolling_PhD_Advertisement_No 544_N.pdf": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-12-02T05:01:33+05:30",
-"why": "page"
-},
-"https://www.apprenticeshipindia.gov.in/": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-12-02T05:01:33+05:30",
 "why": "page"
 },
 "https://www.drdo.gov.in/": {
@@ -577,11 +592,6 @@
 "last": "2026-12-01T03:22:25+05:30",
 "why": "page"
 },
-"https://aiimsjodhpur.edu.in/recruitment/Research/2026/1796015622_PRR_RES_Adv.46.pdf": {
-"since": "2026-11-30T12:23:31+05:30",
-"last": "2026-12-01T03:22:25+05:30",
-"why": "page"
-},
 "https://buodisha.edu.in/wp-content/uploads/2026/11/COENSTdS_Winter_Internship_Notice.pdf": {
 "since": "2026-11-29T11:41:06+05:30",
 "last": "2026-12-01T03:22:25+05:30",
@@ -647,11 +657,6 @@
 "last": "2026-11-30T20:43:27+05:30",
 "why": "page"
 },
-"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtIRDE30112026.pdf": {
-"since": "2026-11-30T12:19:14+05:30",
-"last": "2026-11-30T20:43:27+05:30",
-"why": "page"
-},
 "https://amscl.assam.gov.in/sites/default/files/public_utility/Sd_Advertisement.pdf": {
 "since": "2026-11-29T12:09:31+05:30",
 "last": "2026-11-30T19:54:42+05:30",
@@ -680,11 +685,6 @@
 "https://www.iitg.ac.in/pdf/75d6c68ba1c1420ce3eb16cd8d73136b.pdf": {
 "since": "2026-11-30T13:39:52+05:30",
 "last": "2026-11-30T13:39:52+05:30",
-"why": "page"
-},
-"https://ctcri.icar.gov.in": {
-"since": "2026-11-30T12:23:31+05:30",
-"last": "2026-11-30T12:23:31+05:30",
 "why": "page"
 },
 "https://www.nits.ac.in/storage/CareerDocument/Career_6af30ff8ab975.pdf": {
