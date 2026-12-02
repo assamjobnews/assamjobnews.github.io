@@ -281,4 +281,53 @@ def final_dupes(jobs, raw_settings=None, log=print):
                 if short_of(wa, wb) or short_of(wb, wa):
                     keep, drop = sorted((a, b), key=score, reverse=True)
                     n += park(keep, drop, "same job, one title uses a short form")
+
+    # one post of a bigger notice shown again on its own ("DIC UX Designer" when "DIC … 9 posts" lists
+    # Senior Developer, UX Designer, Head - A&C …): the full notice stays, the single-post copy is parked
+    import json as _json, os as _os
+    here = _os.path.dirname(_os.path.abspath(__file__))
+    def post_names(j):
+        """names of posts in the vacancy table / 'Post Name(s)' line of the full details"""
+        out = []
+        try:
+            with open(_os.path.join(here, "d", f"{int(j.get('id') or 0)}.json"), encoding="utf-8") as f:
+                blocks = _json.load(f).get("b") or []
+        except Exception:
+            return out
+        for bl in blocks:
+            t = bl.get("t") if isinstance(bl, dict) else None
+            if t and t.get("head") and any(_re.search(r"post|position|designation", str(h), _re.I) for h in t["head"]):
+                ci = [i for i, h in enumerate(t["head"]) if _re.search(r"post|position|designation", str(h), _re.I)][0]
+                ni = [i for i, h in enumerate(t["head"]) if _re.search(r"no\.?|number|vacanc|total|positions", str(h), _re.I) and i != ci]
+                for r in t.get("rows") or []:
+                    if len(r) > ci:
+                        num = _re.sub(r"\D", "", str(r[ni[-1]])) if ni and len(r) > ni[-1] else ""
+                        out.append((str(r[ci]), num))
+            for k, v in (bl.get("kv") or []) if isinstance(bl, dict) else []:
+                if isinstance(v, str) and _re.search(r"post name|name of (the )?posts?", str(k), _re.I):
+                    out += [(x, "") for x in _re.split(r",|;| and ", v)]
+        return out
+    def norm(x):
+        return " " + " ".join(_re.findall(r"[a-z0-9]+", str(x).lower())) + " "
+    for g in by_ol.values():
+        big = [j for j in g if not j.get("hold") and int(_re.sub(r"\D", "", str(j.get("posts") or "")) or 0) >= 2]
+        for a in big:
+            names = post_names(a)
+            if len(names) < 2:
+                continue
+            pa = int(_re.sub(r"\D", "", str(a.get("posts"))))
+            for b in g:
+                if b is a or b.get("hold") or a.get("hold"):
+                    continue
+                if a.get("startDate") and b.get("startDate") and str(a["startDate"])[:10] != str(b["startDate"])[:10]:
+                    continue
+                pb = _re.sub(r"\D", "", str(b.get("posts") or ""))
+                if pb and int(pb) >= pa:
+                    continue
+                role = norm(" ".join(words(b)))
+                if len(role.strip()) < 2:
+                    continue
+                hit = [num for nm, num in names if role in norm(nm)]
+                if hit and (not pb or pb in hit or str(int(pb)) in [h.lstrip("0") for h in hit]):
+                    n += park(a, b, "single post that is already inside a bigger notice")
     return n

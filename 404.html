@@ -19,4 +19,8 @@ a.btn{display:inline-block;margin:6px 4px;padding:10px 18px;border-radius:10px;b
 </div>
 <script>/* GitHub Pages project sites live under /<repo>/ – fix the links */
 (function(){var p=location.pathname.split("/").filter(Boolean);if(location.hostname.endsWith("github.io")&&p.length&&p[0]==="jobnews"){var b="/"+p[0]+"/";document.querySelectorAll("a.btn,link[rel=icon]").forEach(function(a){var h=a.getAttribute("href");a.setAttribute("href",b+h.replace(/^\//,""));});}})();</script>
+<script>/* a job page whose address changed (title tidied) → open its new address instead of "not found" */
+(function(){var m=location.pathname.match(/\/job\/[^\/]*?-(\d{4,})\.html$/);if(!m||!window.fetch)return;
+fetch("/jobs.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){var id=+m[1];
+(d.jobs||[]).forEach(function(j){if(+j.id===id&&j.page&&location.pathname!=="/"+j.page)location.replace("/"+j.page);});}).catch(function(){});})();</script>
 </body></html>

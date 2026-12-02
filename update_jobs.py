@@ -745,11 +745,32 @@ def coverage_check(all_jobs, ja_items, log=print, days=21):
         + (": " + "; ".join(m["title"][:50] for m in missing[:5]) if missing else " – all there ✔"))
     return missing
 
-def _clean_org(org):
+def _clean_title(t):
+    """'Coal India … 50 Posts | Last Date 02-12-2026' → 'Coal India … 50 Posts' (the date is shown in its own box)."""
+    t = re.sub(r"\s+", " ", str(t or "")).strip()
+    t2 = re.sub(r"\s*\|\s*(?:last date|closing date|apply (?:before|by|till)|apply now)\b[^|]*", "", t, flags=re.I)
+    t2 = t2.strip(" |-–")
+    return t2 if len(t2) >= 15 else t
+
+
+_ORG_END = (r"Limited|Ltd\.?|Corporation|Bank(?: of [A-Z][a-z]+)?|University|Institute(?: of [A-Z][\w&]*(?: [A-Z][\w&]*)*)?|"
+            r"Board|Commission|Authority|Council|Department|Society|Hospital|College|Mission|Directorate|Court")
+
+
+def _clean_org(org, title=""):
     """'27 Apply Online for 20 Posts: State Bank of India (SBI)' → 'State Bank of India (SBI)';
     'CSIR Recruitment 2026 for MTS (CSIR)' → 'CSIR'. A normal office name is returned unchanged."""
     o = re.sub(r"\s+", " ", str(org or "")).strip()
     if not o:
+        return o
+    if re.search(r"^(?:apply|online|offline|posts?|vacanc|last date|\d+ posts?)\b|\blast date\b|\|", o, re.I) and title:
+        t = _clean_title(title)                       # office name taken from a broken bit of the title → read it again
+        m = re.match(r"^(.{3,90}?\b(?:" + _ORG_END + r"))\b", t)
+        if not m:
+            m = re.match(r"^(.{2,90}?)\s+(?:Recruitment|Vacancy|Vacancies|Jobs?|Notification|Result|Admit Card|Answer Key|Exam|"
+                         r"Office Intern|Internship|Apprentice)\b", t, re.I)
+        if m and not re.search(r"apply|posts?\b|last date", m.group(1), re.I):
+            return m.group(1).strip(" -–:|")
         return o
     m = re.match(r"^(?:\d+\s.*?|.*?\b(?:apply|posts?|vacanc\w*|notification|professionals?)\b[^:]*):\s*(.{4,})$", o, re.I)
     if m and re.search(r"[A-Za-z]{3}", m.group(1)):
@@ -1096,7 +1117,11 @@ def _update():
             if _j.get("auto") and _j.get("category") in ("govt", "private") and find_category(_j.get("title", "")) == "result":
                 log(f"  🗂️ not a job ad – moved to Results: “{str(_j.get('title'))[:60]}”")
                 _j["category"] = "result"           # "Service Allocation List Released" is a result, its date is not a last date
-            _o = _clean_org(_j.get("org"))
+            _t = _clean_title(_j.get("title"))
+            if _t and _t != _j.get("title"):
+                log(f"  ✂️ title tidied: “{str(_j.get('title'))[:70]}” → “{_t[:70]}”")
+                _j["title"] = _t
+            _o = _clean_org(_j.get("org"), _j.get("title"))
             if _o and _o != _j.get("org"):
                 log(f"  🏢 office name fixed: “{str(_j.get('org'))[:50]}” → “{_o}”")
                 _j["org"] = _o
