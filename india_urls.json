@@ -1,40 +1,40 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-02T11:28:10+05:30",
+"updatedAt": "2026-12-02T13:36:52+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-02T11:28:10+05:30",
+"last": "2026-12-02T13:36:52+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-02T11:28:10+05:30",
+"last": "2026-12-02T13:36:52+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-02T11:28:10+05:30",
+"last": "2026-12-02T13:36:52+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-02T11:28:10+05:30",
+"last": "2026-12-02T13:36:52+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-02T11:28:10+05:30",
+"last": "2026-12-02T13:36:52+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-02T11:28:10+05:30",
+"last": "2026-12-02T13:36:52+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-02T11:28:10+05:30",
+"last": "2026-12-02T13:36:52+05:30",
 "why": "official"
 },
 "https://dee.assam.gov.in/": {
@@ -77,10 +77,40 @@
 "last": "2026-11-29T19:33:58+05:30",
 "why": "official"
 },
-"https://aau.ac.in/recruitments": {
-"since": "2026-11-29T11:46:54+05:30",
-"last": "2026-11-29T11:46:54+05:30",
-"why": "official"
+"https://www.dic.gov.in": {
+"since": "2026-12-01T20:28:54+05:30",
+"last": "2026-12-02T13:36:52+05:30",
+"why": "page"
+},
+"https://avs.assam.gov.in/uploads/notification/76/1794984470.pdf": {
+"since": "2026-11-29T12:09:31+05:30",
+"last": "2026-12-02T13:36:52+05:30",
+"why": "page"
+},
+"https://www.ltkcollege.ac.in/upload/notice/1794996503.pdf": {
+"since": "2026-11-29T12:09:31+05:30",
+"last": "2026-12-02T13:36:52+05:30",
+"why": "page"
+},
+"https://careers.ntpc.co.in/recruitment/login.php": {
+"since": "2026-11-29T12:09:31+05:30",
+"last": "2026-12-02T13:36:52+05:30",
+"why": "page"
+},
+"http://bbci.in/Content/uploads/advertisement/Advertisement%20for%20the%20post%20of%20Medical%20and%20Technical%20Category%20(Adv.%2062).pdf": {
+"since": "2026-11-29T12:09:31+05:30",
+"last": "2026-12-02T13:36:52+05:30",
+"why": "page"
+},
+"https://aiimsjodhpur.edu.in/recruitment/Research/2026/1795851234_RESEARCH%20PROJECT%20RECRUITMENT%20NOTICE%20LT_NACP.pdf": {
+"since": "2026-11-29T12:09:31+05:30",
+"last": "2026-12-02T13:36:52+05:30",
+"why": "page"
+},
+"https://birjhoramahavidyalaya.edu.in/viewNotice?id=124": {
+"since": "2026-12-02T13:36:52+05:30",
+"last": "2026-12-02T13:36:52+05:30",
+"why": "page"
 },
 "https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtCABS_JRF27112026.pdf": {
 "since": "2026-11-29T15:34:11+05:30",
@@ -340,36 +370,6 @@
 "https://www.careerpower.in/blog/punjab-and-sind-bank-so-recruitment": {
 "since": "2026-12-02T09:07:37+05:30",
 "last": "2026-12-02T09:07:37+05:30",
-"why": "page"
-},
-"https://www.dic.gov.in": {
-"since": "2026-12-01T20:28:54+05:30",
-"last": "2026-12-02T06:47:01+05:30",
-"why": "page"
-},
-"https://avs.assam.gov.in/uploads/notification/76/1794984470.pdf": {
-"since": "2026-11-29T12:09:31+05:30",
-"last": "2026-12-02T06:47:01+05:30",
-"why": "page"
-},
-"https://www.ltkcollege.ac.in/upload/notice/1794996503.pdf": {
-"since": "2026-11-29T12:09:31+05:30",
-"last": "2026-12-02T06:47:01+05:30",
-"why": "page"
-},
-"https://careers.ntpc.co.in/recruitment/login.php": {
-"since": "2026-11-29T12:09:31+05:30",
-"last": "2026-12-02T06:47:01+05:30",
-"why": "page"
-},
-"http://bbci.in/Content/uploads/advertisement/Advertisement%20for%20the%20post%20of%20Medical%20and%20Technical%20Category%20(Adv.%2062).pdf": {
-"since": "2026-11-29T12:09:31+05:30",
-"last": "2026-12-02T06:47:01+05:30",
-"why": "page"
-},
-"https://aiimsjodhpur.edu.in/recruitment/Research/2026/1795851234_RESEARCH%20PROJECT%20RECRUITMENT%20NOTICE%20LT_NACP.pdf": {
-"since": "2026-11-29T12:09:31+05:30",
-"last": "2026-12-02T06:47:01+05:30",
 "why": "page"
 },
 "https://yet.nta.ac.in": {
@@ -710,46 +710,6 @@
 "https://iitg.ac.in/iitg_reqr_details.php?p=4473/advertisement-for-positions-of-manager": {
 "since": "2026-11-29T21:03:07+05:30",
 "last": "2026-11-29T21:03:07+05:30",
-"why": "page"
-},
-"https://online-inspire.gov.in": {
-"since": "2026-11-29T12:22:18+05:30",
-"last": "2026-11-29T12:22:18+05:30",
-"why": "page"
-},
-"https://www.tezu.ernet.in/Admin/Advt_No_28_2026_IPR_Chair_Professor_Merged.pdf": {
-"since": "2026-11-29T12:22:18+05:30",
-"last": "2026-11-29T12:22:18+05:30",
-"why": "page"
-},
-"https://www.tezu.ernet.in/Admin/Advt_No_17_2026_Clinical_Psychologist_Contractual.pdf": {
-"since": "2026-11-29T12:22:18+05:30",
-"last": "2026-11-29T12:22:18+05:30",
-"why": "page"
-},
-"https://www.tezu.ernet.in/ProjectWalkin/20-583-Hin-Eng.pdf": {
-"since": "2026-11-29T12:09:31+05:30",
-"last": "2026-11-29T12:09:31+05:30",
-"why": "page"
-},
-"https://www.tezu.ernet.in/Admin/Advt_No_31_2026_Medical_Officers_Contractual.pdf": {
-"since": "2026-11-29T12:09:31+05:30",
-"last": "2026-11-29T12:09:31+05:30",
-"why": "page"
-},
-"https://www.bharatpetroleum.in/images/files/bpcl-srd-entry-level-advertisement.pdf": {
-"since": "2026-11-29T12:09:31+05:30",
-"last": "2026-11-29T12:09:31+05:30",
-"why": "page"
-},
-"https://www.bemlindia.in": {
-"since": "2026-11-29T12:09:31+05:30",
-"last": "2026-11-29T12:09:31+05:30",
-"why": "page"
-},
-"https://cujammu.ac.in/media/homepage/jobs/UNIV/271126_Guest_Faculty_Advt_Nov_26_2130_1795780238.pdf": {
-"since": "2026-11-29T12:09:31+05:30",
-"last": "2026-11-29T12:09:31+05:30",
 "why": "page"
 }
 }
