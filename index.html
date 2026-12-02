@@ -213,7 +213,8 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
   html.listpage #photo-tools,html.listpage #pdf-tools,html.listpage #tools,html.listpage #about{display:none!important}
   html.listpage .lp-bar{display:block;padding:14px 0 0}
   /* only the chosen category on its page: no category buttons, no side boxes with other posts */
-  html.listpage .cats,html.listpage main.layout aside{display:none!important}
+  html.listpage .cats,html.listpage main.layout aside,html.listpage #listTitle{display:none!important}
+  html.listpage .section-head{justify-content:flex-end}
   html.listpage main.layout > .wrap,html.listpage main.layout .lp-bar .wrap{grid-template-columns:minmax(0,1fr)!important;max-width:900px}
   main.layout .lp-bar .wrap{display:flex!important;grid-template-columns:none!important;align-items:center;gap:12px;flex-wrap:wrap;padding:0 16px!important;min-height:0}
   main.layout .lp-bar .wrap > *{flex:0 0 auto}
@@ -1819,7 +1820,7 @@ document.addEventListener("click", e => {
   if(!LP.on) return;
   const a = e.target.closest && e.target.closest('a[href^="#"]'); if(!a) return;
   const id = a.getAttribute("href").slice(1);
-  if(id === "jobs" || /^job-/.test(id) || a.closest("#jobList") || a.closest(".modal")) return;
+  if(a.hasAttribute("onclick") || a.target === "_blank" || id === "jobs" || /^job-/.test(id) || a.closest(".modal") || a.closest("#modalBg")) return;   // post links open the popup
   leaveListPage(true);
   if(!id || id === "search") requestAnimationFrame(() => window.scrollTo(0, 0));
 }, true);
