@@ -1789,6 +1789,13 @@ function lpTitleText(){
   const t = $("listTitle").textContent || "Latest Jobs";
   return activeCat === "all" && activeState === "Assam" ? "🟢 সকলো Assam Update" : (activeState === "Assam" ? "🟢 সকলো Assam " : "সকলো ") + t;
 }
+/* jump straight to the place – no slide from the bottom of the page (html has smooth scrolling for menu links) */
+function jumpTo(y){
+  const h = document.documentElement, old = h.style.scrollBehavior;
+  h.style.scrollBehavior = "auto";
+  window.scrollTo(0, y);
+  setTimeout(() => { h.style.scrollBehavior = old; }, 60);
+}
 function openListPage(cat, st, push){
   if(!LP.on) LP.y = window.pageYOffset || 0;
   LP.on = true;
@@ -1796,7 +1803,7 @@ function openListPage(cat, st, push){
   setCategory(cat); searchTerm = ""; $("searchInput").value = "";
   activeState = st || "all"; renderStates(); showLimit = 30; render();
   if(push !== false){ try{ history.pushState({jnList: {cat: cat, st: activeState}}, "", lpUrl(cat, activeState)); LP.pushed = true; }catch(e){} }
-  window.scrollTo(0, 0);
+  jumpTo(0);
 }
 function leaveListPage(keepScroll){
   if(!LP.on) return;
@@ -1804,7 +1811,7 @@ function leaveListPage(keepScroll){
   document.documentElement.classList.remove("listpage");
   setCategory("all"); activeState = "all"; renderStates(); showLimit = 30; render();
   try{ if(/[?&]view=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash); }catch(e){}
-  if(!keepScroll){ const y = LP.y; requestAnimationFrame(() => window.scrollTo(0, y)); }
+  if(!keepScroll){ const y = LP.y; jumpTo(y); requestAnimationFrame(() => jumpTo(y)); }
 }
 $("lpBack").onclick = () => {
   if(LP.pushed && history.state && history.state.jnList) history.back();     // same as the phone's Back button
@@ -1822,7 +1829,7 @@ document.addEventListener("click", e => {
   const id = a.getAttribute("href").slice(1);
   if(a.hasAttribute("onclick") || a.target === "_blank" || id === "jobs" || /^job-/.test(id) || a.closest(".modal") || a.closest("#modalBg")) return;   // post links open the popup
   leaveListPage(true);
-  if(!id || id === "search") requestAnimationFrame(() => window.scrollTo(0, 0));
+  if(!id || id === "search") requestAnimationFrame(() => jumpTo(0));
 }, true);
 
 /* a long office name is cut at a whole word ("… Health Sciences" not "… Health Scienc", no lonely "(") */
