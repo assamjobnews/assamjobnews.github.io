@@ -10,6 +10,7 @@ Run once:      python3 update_jobs.py
 Run by server: server.py calls update() every N minutes.
 Only uses the Python standard library (no pip install needed).
 """
+import net_guard  # noqa: F401  – blocks links to internal addresses (SSRF)
 import html
 import json
 import os

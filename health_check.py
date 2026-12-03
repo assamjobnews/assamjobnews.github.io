@@ -17,6 +17,7 @@ Optional: add repository secrets GMAIL_USER and GMAIL_APP_PASSWORD (a Gmail
 
 The result is saved in health.json so the owner panel (admin.html) can show it.
 """
+import net_guard  # noqa: F401  – blocks links to internal addresses (SSRF)
 import json, os, re, socket, ssl, smtplib, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta, timezone
 from email.mime.text import MIMEText

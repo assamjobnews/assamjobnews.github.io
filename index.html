@@ -3157,13 +3157,20 @@ $("clearPdfBtn").onclick = () => {
   pdfImages = [];
   renderPdfThumbs();
 };
-const JSPDF_URL = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+const JSPDF_URL = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js";          // 4.2.1: all known jsPDF security holes fixed
 const H2C_URL = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
-const MAMMOTH_URL = "https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js";
+const MAMMOTH_URL = "https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.13.0/mammoth.browser.min.js";
+/* integrity (SRI): the browser refuses a library file that was changed on the CDN */
+const LIB_SRI = {
+  [JSPDF_URL]: "sha512-plOdviVmws4Y3JAvbnpfKb2hVxKM1lCwsi3vmElYRj+tiDLffZ4FVUj5a8vyKJ9pIgl8JCAHEJ4D1iUKBecswg==",
+  [H2C_URL]: "sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA==",
+  [MAMMOTH_URL]: "sha512-5hAL8cCOeSztnaZ+3xjLAflXeSwJpGrdrH6McLq2Dtl0vfvCQw+jO9q652eMASTNAU8anRvrXnlW9QqzlfN2HA=="
+};
 function loadScriptOnce(src){
   loadScriptOnce.cache = loadScriptOnce.cache || {};
   if(!loadScriptOnce.cache[src]) loadScriptOnce.cache[src] = new Promise((ok, fail) => {
     const s = document.createElement("script");
+    if(LIB_SRI[src]){ s.integrity = LIB_SRI[src]; s.crossOrigin = "anonymous"; s.referrerPolicy = "no-referrer"; }
     s.src = src; s.async = true;
     s.onload = ok;
     s.onerror = () => { delete loadScriptOnce.cache[src]; s.remove(); fail(new Error("load failed")); };
