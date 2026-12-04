@@ -1,40 +1,40 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-04T21:13:32+05:30",
+"updatedAt": "2026-12-04T22:17:05+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-04T21:13:32+05:30",
+"last": "2026-12-04T22:17:05+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-04T21:13:32+05:30",
+"last": "2026-12-04T22:17:05+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-04T21:13:32+05:30",
+"last": "2026-12-04T22:17:05+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-04T21:13:32+05:30",
+"last": "2026-12-04T22:17:05+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-04T21:13:32+05:30",
+"last": "2026-12-04T22:17:05+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-04T21:13:32+05:30",
+"last": "2026-12-04T22:17:05+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-04T21:13:32+05:30",
+"last": "2026-12-04T22:17:05+05:30",
 "why": "official"
 },
 "https://www.tezu.ernet.in/other/jobs.htm": {
@@ -46,6 +46,26 @@
 "since": "2026-11-30T10:44:13+05:30",
 "last": "2026-12-03T21:48:59+05:30",
 "why": "official"
+},
+"https://www.dic.gov.in": {
+"since": "2026-12-01T20:28:54+05:30",
+"last": "2026-12-04T22:17:05+05:30",
+"why": "page"
+},
+"https://avs.assam.gov.in/uploads/notification/76/1794984470.pdf": {
+"since": "2026-11-29T12:09:31+05:30",
+"last": "2026-12-04T22:17:05+05:30",
+"why": "page"
+},
+"https://www.ltkcollege.ac.in/upload/notice/1794996503.pdf": {
+"since": "2026-11-29T12:09:31+05:30",
+"last": "2026-12-04T22:17:05+05:30",
+"why": "page"
+},
+"https://webbackend.pragjyotishcollege.ac.in/src/uploads/COLLEGE_ADMIN_NOTICE/1_2_3_4_5_merged_sfy1KkhqaJ.pdf": {
+"since": "2026-11-30T18:32:35+05:30",
+"last": "2026-12-04T22:17:05+05:30",
+"why": "page"
 },
 "https://assets-bg.gem.gov.in/resources/upload/shared_doc/jd-senior-assistant-director_ass_1796022885.pdf": {
 "since": "2026-12-03T00:42:45+05:30",
@@ -217,11 +237,6 @@
 "last": "2026-12-04T17:29:35+05:30",
 "why": "page"
 },
-"https://www.dic.gov.in": {
-"since": "2026-12-01T20:28:54+05:30",
-"last": "2026-12-04T17:29:35+05:30",
-"why": "page"
-},
 "https://dic.gov.in/jobs/senior-developer-team-lead-2/": {
 "since": "2026-12-01T14:16:20+05:30",
 "last": "2026-12-04T17:29:35+05:30",
@@ -362,16 +377,6 @@
 "last": "2026-12-04T16:26:36+05:30",
 "why": "page"
 },
-"https://avs.assam.gov.in/uploads/notification/76/1794984470.pdf": {
-"since": "2026-11-29T12:09:31+05:30",
-"last": "2026-12-04T15:22:33+05:30",
-"why": "page"
-},
-"https://www.ltkcollege.ac.in/upload/notice/1794996503.pdf": {
-"since": "2026-11-29T12:09:31+05:30",
-"last": "2026-12-04T15:22:33+05:30",
-"why": "page"
-},
 "https://nims.edu.in/NIMSWP/upload/recruitment_uploads/2026-12-01/SRCAC36512024.pdf": {
 "since": "2026-12-03T02:49:14+05:30",
 "last": "2026-12-04T15:22:33+05:30",
@@ -379,11 +384,6 @@
 },
 "http://nitrkl.ac.in/docs/Career/MRR.pdf": {
 "since": "2026-12-03T02:49:14+05:30",
-"last": "2026-12-04T15:22:33+05:30",
-"why": "page"
-},
-"https://webbackend.pragjyotishcollege.ac.in/src/uploads/COLLEGE_ADMIN_NOTICE/1_2_3_4_5_merged_sfy1KkhqaJ.pdf": {
-"since": "2026-11-30T18:32:35+05:30",
 "last": "2026-12-04T15:22:33+05:30",
 "why": "page"
 },
@@ -620,26 +620,6 @@
 "https://www.careerpower.in/blog/punjab-and-sind-bank-so-recruitment": {
 "since": "2026-12-02T09:07:37+05:30",
 "last": "2026-12-02T09:07:37+05:30",
-"why": "page"
-},
-"https://www.careerpower.in/blog/sbi-rajbhasha-adhikari-recruitment-2026": {
-"since": "2026-11-30T14:24:23+05:30",
-"last": "2026-12-01T21:17:18+05:30",
-"why": "page"
-},
-"https://fremaa.assam.gov.in/sites/default/files/public_utility/Detailed advertisement with ToR of DFO August 2026.pdf": {
-"since": "2026-12-01T21:17:18+05:30",
-"last": "2026-12-01T21:17:18+05:30",
-"why": "page"
-},
-"https://indiaeducationdiary.in/punjab-sind-bank-hosts-vigilance-awareness-week-2026-event/": {
-"since": "2026-12-01T21:17:18+05:30",
-"last": "2026-12-01T21:17:18+05:30",
-"why": "page"
-},
-"https://indiaeducationdiary.in/punjab-sind-bank-commences-vigilance-awareness-week-2026-with-nationwide-integrity-pledge/": {
-"since": "2026-12-01T21:17:18+05:30",
-"last": "2026-12-01T21:17:18+05:30",
 "why": "page"
 }
 }
