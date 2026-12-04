@@ -1,40 +1,45 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-04T14:01:47+05:30",
+"updatedAt": "2026-12-04T15:22:33+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-04T14:01:47+05:30",
+"last": "2026-12-04T15:22:33+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-04T14:01:47+05:30",
+"last": "2026-12-04T15:22:33+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-04T14:01:47+05:30",
+"last": "2026-12-04T15:22:33+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-04T14:01:47+05:30",
+"last": "2026-12-04T15:22:33+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-04T14:01:47+05:30",
+"last": "2026-12-04T15:22:33+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-04T14:01:47+05:30",
+"last": "2026-12-04T15:22:33+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-04T14:01:47+05:30",
+"last": "2026-12-04T15:22:33+05:30",
+"why": "official"
+},
+"https://www.tezu.ernet.in/other/jobs.htm": {
+"since": "2026-12-04T15:22:33+05:30",
+"last": "2026-12-04T15:22:33+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/": {
@@ -46,6 +51,61 @@
 "since": "2026-11-29T11:18:00+05:30",
 "last": "2026-12-01T18:53:43+05:30",
 "why": "official"
+},
+"https://yet.nta.ac.in": {
+"since": "2026-11-29T12:22:18+05:30",
+"last": "2026-12-04T15:22:33+05:30",
+"why": "page"
+},
+"https://avs.assam.gov.in/uploads/notification/76/1794984470.pdf": {
+"since": "2026-11-29T12:09:31+05:30",
+"last": "2026-12-04T15:22:33+05:30",
+"why": "page"
+},
+"https://www.ltkcollege.ac.in/upload/notice/1794996503.pdf": {
+"since": "2026-11-29T12:09:31+05:30",
+"last": "2026-12-04T15:22:33+05:30",
+"why": "page"
+},
+"https://nims.edu.in/NIMSWP/upload/recruitment_uploads/2026-12-01/SRCAC36512024.pdf": {
+"since": "2026-12-03T02:49:14+05:30",
+"last": "2026-12-04T15:22:33+05:30",
+"why": "page"
+},
+"http://nitrkl.ac.in/docs/Career/MRR.pdf": {
+"since": "2026-12-03T02:49:14+05:30",
+"last": "2026-12-04T15:22:33+05:30",
+"why": "page"
+},
+"https://webbackend.pragjyotishcollege.ac.in/src/uploads/COLLEGE_ADMIN_NOTICE/1_2_3_4_5_merged_sfy1KkhqaJ.pdf": {
+"since": "2026-11-30T18:32:35+05:30",
+"last": "2026-12-04T15:22:33+05:30",
+"why": "page"
+},
+"https://assets-bg.gem.gov.in/resources/upload/shared_doc/jd-senior-assistant-director-states-union-territor_1796191552.pdf": {
+"since": "2026-12-02T16:18:01+05:30",
+"last": "2026-12-04T15:22:33+05:30",
+"why": "page"
+},
+"https://dme.assam.gov.in/sites/default/files/swf_utility_folder/departments/dme_lipl_in_oid_8/latest/notice_1st_pg_counselling_provisional_merit_list_of_neet-pg-2026.pdf": {
+"since": "2026-12-01T00:32:21+05:30",
+"last": "2026-12-04T15:22:33+05:30",
+"why": "page"
+},
+"https://esic.gov.in/attachments/recruitmentfile/Recruitment_process_of_Senior_Residents_1796031598.pdf": {
+"since": "2026-12-01T14:16:20+05:30",
+"last": "2026-12-04T15:22:33+05:30",
+"why": "page"
+},
+"https://www.iitjammu.ac.in/Advertisements/Contract/2026/IITJMURCRP-100352A-61.pdf": {
+"since": "2026-12-04T15:22:33+05:30",
+"last": "2026-12-04T15:22:33+05:30",
+"why": "page"
+},
+"https://rrpdocuments.aiimsexams.ac.in/1796211252075-258943283.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAVRUVRLXWMSLVSAP7%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261202T113629Z&amp;X-Amz-Expires=604800&amp;X-Amz-Signature=0b98a0f85e605e0ae6556dfc976177433856a7e364ea13c0acbd9c09528cb99e&amp;X-Amz-SignedHeaders=host&amp;response-content-type=application%2Fpdf": {
+"since": "2026-12-04T15:22:33+05:30",
+"last": "2026-12-04T15:22:33+05:30",
+"why": "page"
 },
 "https://gauhatint.samarth.edu.in/": {
 "since": "2026-11-29T12:22:18+05:30",
@@ -162,11 +222,6 @@
 "last": "2026-12-04T14:01:47+05:30",
 "why": "page"
 },
-"https://yet.nta.ac.in": {
-"since": "2026-11-29T12:22:18+05:30",
-"last": "2026-12-04T12:33:12+05:30",
-"why": "page"
-},
 "https://esic.gov.in/attachments/recruitmentfile/WALK_IN_INTERVIEW_FOR_THE_POST_OF_FULL_TIME_PART_TIME_SPECIALISTS_amp_SENIOR_RESIDENTS_ON_CONTRACT_FOR_3_YEARS_SCHEDULED_ON_1796277355.pdf": {
 "since": "2026-12-04T03:38:49+05:30",
 "last": "2026-12-04T12:33:12+05:30",
@@ -250,36 +305,6 @@
 "https://www.dic.gov.in": {
 "since": "2026-12-01T20:28:54+05:30",
 "last": "2026-12-04T09:12:15+05:30",
-"why": "page"
-},
-"https://avs.assam.gov.in/uploads/notification/76/1794984470.pdf": {
-"since": "2026-11-29T12:09:31+05:30",
-"last": "2026-12-04T09:12:15+05:30",
-"why": "page"
-},
-"https://www.ltkcollege.ac.in/upload/notice/1794996503.pdf": {
-"since": "2026-11-29T12:09:31+05:30",
-"last": "2026-12-04T09:12:15+05:30",
-"why": "page"
-},
-"https://nims.edu.in/NIMSWP/upload/recruitment_uploads/2026-12-01/SRCAC36512024.pdf": {
-"since": "2026-12-03T02:49:14+05:30",
-"last": "2026-12-04T09:12:15+05:30",
-"why": "page"
-},
-"http://nitrkl.ac.in/docs/Career/MRR.pdf": {
-"since": "2026-12-03T02:49:14+05:30",
-"last": "2026-12-04T09:12:15+05:30",
-"why": "page"
-},
-"https://webbackend.pragjyotishcollege.ac.in/src/uploads/COLLEGE_ADMIN_NOTICE/1_2_3_4_5_merged_sfy1KkhqaJ.pdf": {
-"since": "2026-11-30T18:32:35+05:30",
-"last": "2026-12-04T09:12:15+05:30",
-"why": "page"
-},
-"https://assets-bg.gem.gov.in/resources/upload/shared_doc/jd-senior-assistant-director-states-union-territor_1796191552.pdf": {
-"since": "2026-12-02T16:18:01+05:30",
-"last": "2026-12-04T07:32:57+05:30",
 "why": "page"
 },
 "https://www.careerpower.in/blog/iocl-apprentice-recruitment-2026": {
@@ -577,11 +602,6 @@
 "last": "2026-12-02T09:07:37+05:30",
 "why": "page"
 },
-"https://dme.assam.gov.in/sites/default/files/swf_utility_folder/departments/dme_lipl_in_oid_8/latest/notice_1st_pg_counselling_provisional_merit_list_of_neet-pg-2026.pdf": {
-"since": "2026-12-01T00:32:21+05:30",
-"last": "2026-12-02T06:47:01+05:30",
-"why": "page"
-},
 "https://www.drdo.gov.in/": {
 "since": "2026-11-29T15:06:05+05:30",
 "last": "2026-12-02T05:01:33+05:30",
@@ -620,31 +640,6 @@
 "https://webbackend.dispurcollege.ac.in/src/uploads/COLLEGE_ADMIN_NOTICE/ADVERTISEMENT%20&%20GUIDLINES%20TEACHING%20AND%20NON-TEACHING_5ybDxTSvpR.pdf": {
 "since": "2026-12-01T16:48:40+05:30",
 "last": "2026-12-01T16:48:40+05:30",
-"why": "page"
-},
-"https://fremaa.assam.gov.in/sites/default/files/public_utility/Detailed%20Advt%20AFO%20and%20AA%20under%20AIRBMP.pdf": {
-"since": "2026-11-29T12:09:31+05:30",
-"last": "2026-12-01T14:16:20+05:30",
-"why": "page"
-},
-"https://indiaeducationdiary.in/pgp-fabm-summer-placements-2026-27-iim-ahmedabad/": {
-"since": "2026-12-01T14:16:20+05:30",
-"last": "2026-12-01T14:16:20+05:30",
-"why": "page"
-},
-"https://indiaeducationdiary.in/iim-ahmedabad-opens-admissions-for-25th-cohort-of-its-flagship-general-management-programme/": {
-"since": "2026-12-01T14:16:20+05:30",
-"last": "2026-12-01T14:16:20+05:30",
-"why": "page"
-},
-"https://indiaeducationdiary.in/aries-agro-champions-lifelong-learning-as-eight-professionals-complete-executive-education-programme-at-iim-ahmedabad/": {
-"since": "2026-12-01T14:16:20+05:30",
-"last": "2026-12-01T14:16:20+05:30",
-"why": "page"
-},
-"https://esic.gov.in/attachments/recruitmentfile/Recruitment_process_of_Senior_Residents_1796031598.pdf": {
-"since": "2026-12-01T14:16:20+05:30",
-"last": "2026-12-01T14:16:20+05:30",
 "why": "page"
 }
 }
