@@ -1,40 +1,40 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-05T15:14:22+05:30",
+"updatedAt": "2026-12-05T16:13:41+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-05T15:14:22+05:30",
+"last": "2026-12-05T16:13:41+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-05T15:14:22+05:30",
+"last": "2026-12-05T16:13:41+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-05T15:14:22+05:30",
+"last": "2026-12-05T16:13:41+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-05T15:14:22+05:30",
+"last": "2026-12-05T16:13:41+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-05T15:14:22+05:30",
+"last": "2026-12-05T16:13:41+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-05T15:14:22+05:30",
+"last": "2026-12-05T16:13:41+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-05T15:14:22+05:30",
+"last": "2026-12-05T16:13:41+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/": {
@@ -46,6 +46,31 @@
 "since": "2026-12-04T15:22:33+05:30",
 "last": "2026-12-04T15:22:33+05:30",
 "why": "official"
+},
+"https://yet.nta.ac.in": {
+"since": "2026-11-29T12:22:18+05:30",
+"last": "2026-12-05T16:13:41+05:30",
+"why": "page"
+},
+"https://pesb.gov.in/": {
+"since": "2026-11-29T12:22:18+05:30",
+"last": "2026-12-05T16:13:41+05:30",
+"why": "page"
+},
+"https://apsc.nic.in/status_app_2026/list_of_candidates_04-2026_signed.pdf": {
+"since": "2026-11-30T20:43:27+05:30",
+"last": "2026-12-05T16:13:41+05:30",
+"why": "page"
+},
+"https://apsc.nic.in/status_app_2026/list_of_candidates_05-2026_signed.pdf": {
+"since": "2026-11-30T20:43:27+05:30",
+"last": "2026-12-05T16:13:41+05:30",
+"why": "page"
+},
+"http://www.cewacor.nic.in/": {
+"since": "2026-12-04T16:26:36+05:30",
+"last": "2026-12-05T16:13:41+05:30",
+"why": "page"
 },
 "https://gauhatint.samarth.edu.in/": {
 "since": "2026-11-29T12:22:18+05:30",
@@ -170,11 +195,6 @@
 "https://nhmssd.assam.gov.in/eHRMIS_latest/uploadAdmin/uploads/job229-doc-1.pdf": {
 "since": "2026-12-05T14:12:33+05:30",
 "last": "2026-12-05T14:12:33+05:30",
-"why": "page"
-},
-"https://yet.nta.ac.in": {
-"since": "2026-11-29T12:22:18+05:30",
-"last": "2026-12-05T12:57:51+05:30",
 "why": "page"
 },
 "https://vit.edu.in/wp-content/uploads/2026/12/VIT-Faculty-Opportunities-Poster-6.pdf": {
@@ -337,11 +357,6 @@
 "last": "2026-12-05T10:48:24+05:30",
 "why": "page"
 },
-"https://pesb.gov.in/": {
-"since": "2026-11-29T12:22:18+05:30",
-"last": "2026-12-05T09:46:16+05:30",
-"why": "page"
-},
 "https://iasst.res.in/web/Selection list - JRF 2017-18.pdf": {
 "since": "2026-11-29T15:06:05+05:30",
 "last": "2026-12-05T09:46:16+05:30",
@@ -394,16 +409,6 @@
 },
 "https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtCABS27112026.pdf": {
 "since": "2026-11-29T11:41:06+05:30",
-"last": "2026-12-05T09:46:16+05:30",
-"why": "page"
-},
-"https://apsc.nic.in/status_app_2026/list_of_candidates_04-2026_signed.pdf": {
-"since": "2026-11-30T20:43:27+05:30",
-"last": "2026-12-05T09:46:16+05:30",
-"why": "page"
-},
-"https://apsc.nic.in/status_app_2026/list_of_candidates_05-2026_signed.pdf": {
-"since": "2026-11-30T20:43:27+05:30",
 "last": "2026-12-05T09:46:16+05:30",
 "why": "page"
 },
@@ -604,11 +609,6 @@
 },
 "https://www.drdo.gov.in/": {
 "since": "2026-11-29T15:06:05+05:30",
-"last": "2026-12-04T16:26:36+05:30",
-"why": "page"
-},
-"http://www.cewacor.nic.in/": {
-"since": "2026-12-04T16:26:36+05:30",
 "last": "2026-12-04T16:26:36+05:30",
 "why": "page"
 },
