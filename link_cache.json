@@ -792,10 +792,10 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1kczZtTWhpTW9aWEdTcENBUE5pdExjX21nYjhxQldWXzlHUWFXbkU3UUtjRm9UQnJOOGxmQnYwWUpwYVVWWE1SZ1lOa0t4a0FhY0tTR1FBRHRYYzdXZ2tFWXRYbDJBalc5?oc=5": {
-"at": "2026-12-07T05:02:49+05:30",
-"code": 200,
+"at": "2026-12-07T17:38:01+05:30",
+"code": 429,
 "fails": 0,
-"state": "ok"
+"state": "unknown"
 },
 "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9UVFRnOWNZb2V4b0ZfQU1RSVJzWU1Jai1hOWFiNWtLWEMtdjdiZFFlZFhjNHlOQWtkLThYV0VlVWJhdzZ6STJmTE41ZldiME9SMDFMTFA4bjJRaEE0S0FkYkRxV1NTOXNt?oc=5": {
 "at": "2026-12-07T10:38:55+05:30",
@@ -1104,10 +1104,10 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMijgFBVV95cUxOZ0lWNW5PVGZqRHZWOHpmaVNxTEhpcVduN1NyZUwtZVBqd0pjTlZWSEZaWjQxV0JzcGoyUzNwYU9NcFltOE5Wd2hlYzJrM2NyS1lRYmNxQXpvREU1YklLeWZ0NTdEQTRVZk9FckY3N05WX3hTTEJLVGZZdWgtVUIyZVpSMGtwMmRIYjJzSk5B?oc=5": {
-"at": "2026-12-07T05:02:49+05:30",
-"code": 200,
+"at": "2026-12-07T17:38:01+05:30",
+"code": 429,
 "fails": 0,
-"state": "ok"
+"state": "unknown"
 },
 "https://news.google.com/rss/articles/CBMijgFBVV95cUxQZXlaTjZsNnhGYmZLelFINGs1ZkluREtGbzlyWW81Rm01emdDZlkxWmdwalR3aEFBb204ZU1EVkx6RktodzRNTHZkT2V2SFVTbkdPYURzVDZNZ0xpRXEtdFA4MGZBT0hpTHM4QlVteWprMEUyWV82YjgwWDZpVk9mSjhRRjdCaXhxZllsSzVR?oc=5": {
 "at": "2026-12-07T08:13:27+05:30",
@@ -1674,7 +1674,7 @@
 "state": "ok"
 },
 "https://www.dailyassamjob.in/2026/11/coconut-development-board-recruitment.html": {
-"at": "2026-12-07T05:02:49+05:30",
+"at": "2026-12-07T17:38:01+05:30",
 "code": 204,
 "fails": 0,
 "state": "ok"
@@ -1734,7 +1734,7 @@
 "state": "ok"
 },
 "https://www.dailyassamjob.in/2026/11/karmashree-hiteswar-saikia-college.html": {
-"at": "2026-12-07T05:02:49+05:30",
+"at": "2026-12-07T17:38:01+05:30",
 "code": 204,
 "fails": 0,
 "state": "ok"
@@ -1800,7 +1800,7 @@
 "state": "ok"
 },
 "https://www.dailyassamjob.in/2026/11/rabindrasadan-girls-college-recruitment.html": {
-"at": "2026-12-07T05:02:49+05:30",
+"at": "2026-12-07T17:38:01+05:30",
 "code": 204,
 "fails": 0,
 "state": "ok"
@@ -1824,7 +1824,7 @@
 "state": "ok"
 },
 "https://www.dailyassamjob.in/2026/11/ujani-majuli-kherkatia-college.html": {
-"at": "2026-12-07T05:02:49+05:30",
+"at": "2026-12-07T17:38:01+05:30",
 "code": 204,
 "fails": 0,
 "state": "ok"
@@ -6624,7 +6624,7 @@
 "state": "ok"
 },
 "https://www.indgovtjobs.in/2014/04/it-fresher-jobs.html": {
-"at": "2026-12-07T05:02:49+05:30",
+"at": "2026-12-07T17:38:01+05:30",
 "code": 204,
 "fails": 0,
 "state": "ok"
@@ -6642,7 +6642,7 @@
 "state": "ok"
 },
 "https://www.indgovtjobs.in/2015/01/fresher-jobs.html": {
-"at": "2026-12-07T05:02:49+05:30",
+"at": "2026-12-07T17:38:01+05:30",
 "code": 204,
 "fails": 0,
 "state": "ok"
