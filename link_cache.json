@@ -984,10 +984,10 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMigwFBVV95cUxPalZMNkQ2NUtvdFlRWDVITzZESUU2b25PUHhXUXZuWl9ILTVFYlZmSlVNbVM5cjJyYlNUVjBhLTNETmtLNkwzZDNyRTRNeUVFX3ByY2VBV0k5bVR3MTE3NzF4VHF4ejhqMlR6YVd3eWN2VWF5UXNCYmdMbHZsd1JIZndUcw?oc=5": {
-"at": "2026-12-07T13:57:21+05:30",
-"code": 200,
+"at": "2026-12-08T03:07:06+05:30",
+"code": 429,
 "fails": 0,
-"state": "ok"
+"state": "unknown"
 },
 "https://news.google.com/rss/articles/CBMigwJBVV95cUxQc1N4d0JYbGt0aDFHZ05wbzJibWFIOEtvM1VLejhWdktIWTlZb21LLUkyNE5zdkJlZ2Y0VF80WkRMUkhqVXFCUUlsaldSaGN6TWJLREpLVGNHWkZreDBOTjV2QmRxSUpkdzBkd2xCZzJyYmFBYVZZTjl0NHp6RmduUk9ZX0FUR01aMGlJWGRmRkxVTEtIYXVkWW4yY2l6d01kbm5ibU1pNEU4T0EzN2I3V0ZsQW5OR1pDQTBsRTRISUdJSGpRd01ySE1sUXZ2SnVzMGdzOVJNbDI2bk4weVNaNUlORExuOEdWdUdCTTRzZGVFU0ltLW1YaXpFRXh3THVNSnB3?oc=5": {
 "at": "2026-12-08T00:30:37+05:30",
@@ -2507,6 +2507,18 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/bob-recruitment-2026-ai-engineer-company-secretariat-officer-3088530": {
+"at": "2026-12-08T03:07:06+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/bob-recruitment-2026-deputy-manager-assistant-vice-president-3088536": {
+"at": "2026-12-08T03:07:06+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/bopt-er-officer-on-special-duty-osd-recruitment-2026-3085961": {
 "at": "2026-12-07T16:31:16+05:30",
 "code": 200,
@@ -3617,6 +3629,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/icar-iari-young-professional-i-yp-i-recruitment-2027-3088526": {
+"at": "2026-12-08T03:07:06+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/icar-iari-young-professional-ii-ypii-recruitment-2027-3088303": {
 "at": "2026-12-07T16:31:16+05:30",
 "code": 200,
@@ -3709,6 +3727,12 @@
 },
 "https://www.freejobalert.com/articles/igntu-junior-research-fellow-jrf-recruitment-2026-3086278": {
 "at": "2026-12-07T23:21:29+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/igntu-project-assistant-chemistry-recruitment-2026-3088532": {
+"at": "2026-12-08T03:07:06+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -4703,6 +4727,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/jamia-hamdard-project-research-scientist-ii-recruitment-2026-3088534": {
+"at": "2026-12-08T03:07:06+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/jamia-hamdard-recruitment-2026-lab-assistant-conservation-expert-3088323": {
 "at": "2026-12-07T17:23:30+05:30",
 "code": 200,
@@ -5581,6 +5611,12 @@
 },
 "https://www.freejobalert.com/articles/nit-goa-student-activity-sports-sas-officer-recruitment-2026-3085541": {
 "at": "2026-12-07T17:23:30+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/nit-jamshedpur-project-intern-electronics-recruitment-2026-3088528": {
+"at": "2026-12-08T03:07:06+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
