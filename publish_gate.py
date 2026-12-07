@@ -57,6 +57,15 @@ def reason(j, today, allowed=()):
             return None                                                # owner said: it is correct
     except (TypeError, ValueError):
         pass
+    # a post that was ALREADY closed when it appeared, with an unconfirmed date, is almost always a wrong / old date
+    # (e.g. a corrigendum date read as the last date, or an interview that was postponed) → wait for the owner / a check
+    try:
+        ld, pdt = str(j.get("lastDate") or "")[:10], str(j.get("posted") or "")[:10]
+        if not j.get("dv") and len(ld) == 10 and len(pdt) == 10 and \
+                datetime.fromisoformat(ld) < datetime.fromisoformat(pdt) - timedelta(days=3):
+            return "last date is before the post appeared – probably a wrong / old date (owner can ✅ it)"
+    except ValueError:
+        pass
     if not _open(j, today):
         if any(str(d)[:10] >= today for d in (j.get("dalt") or []) if str(d)[:4].isdigit()):
             return "last date differs between websites – one says it is still open"   # never shown as "closed" by mistake
