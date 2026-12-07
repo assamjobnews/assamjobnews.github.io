@@ -1,40 +1,40 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-07T18:30:17+05:30",
+"updatedAt": "2026-12-07T19:53:26+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-07T18:30:17+05:30",
+"last": "2026-12-07T19:53:26+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-07T18:30:17+05:30",
+"last": "2026-12-07T19:53:26+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-07T18:30:17+05:30",
+"last": "2026-12-07T19:53:26+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-07T18:30:17+05:30",
+"last": "2026-12-07T19:53:26+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-07T18:30:17+05:30",
+"last": "2026-12-07T19:53:26+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-07T18:30:17+05:30",
+"last": "2026-12-07T19:53:26+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-07T18:30:17+05:30",
+"last": "2026-12-07T19:53:26+05:30",
 "why": "official"
 },
 "https://aau.ac.in/recruitments": {
@@ -71,6 +71,61 @@
 "since": "2026-12-05T17:13:02+05:30",
 "last": "2026-12-05T17:13:02+05:30",
 "why": "official"
+},
+"https://www.dic.gov.in": {
+"since": "2026-12-01T20:28:54+05:30",
+"last": "2026-12-07T19:53:26+05:30",
+"why": "page"
+},
+"https://dibrugarh.assam.gov.in/sites/default/files/public_utility/Upload%2004-12-2026.pdf": {
+"since": "2026-12-05T17:13:02+05:30",
+"last": "2026-12-07T19:53:26+05:30",
+"why": "page"
+},
+"https://apsc.nic.in/status_app_2026/list_of_candidates_05-2026_signed.pdf": {
+"since": "2026-11-30T20:43:27+05:30",
+"last": "2026-12-07T19:53:26+05:30",
+"why": "page"
+},
+"https://natboard.edu.in": {
+"since": "2026-11-29T12:22:18+05:30",
+"last": "2026-12-07T19:53:26+05:30",
+"why": "page"
+},
+"https://dme.assam.gov.in": {
+"since": "2026-11-29T12:22:18+05:30",
+"last": "2026-12-07T19:53:26+05:30",
+"why": "page"
+},
+"https://www.aicte.gov.in": {
+"since": "2026-11-29T12:22:18+05:30",
+"last": "2026-12-07T19:53:26+05:30",
+"why": "page"
+},
+"https://www.du.ac.in/uploads/new-web/04122026-Advt-Project%20Associate-I-Geology%20Department-DU.pdf": {
+"since": "2026-12-05T12:57:51+05:30",
+"last": "2026-12-07T19:53:26+05:30",
+"why": "page"
+},
+"https://aiimsbibinagar.edu.in/pdf/Research/Requirement%20for%20PTS%20-III%20for%20one%20post_30112026.pdf": {
+"since": "2026-12-01T20:28:54+05:30",
+"last": "2026-12-07T19:53:26+05:30",
+"why": "page"
+},
+"https://assamrifles.gov.in": {
+"since": "2026-11-30T10:44:13+05:30",
+"last": "2026-12-07T19:53:26+05:30",
+"why": "page"
+},
+"https://dic.gov.in/jobs/senior-developer-team-lead-2/": {
+"since": "2026-12-01T14:16:20+05:30",
+"last": "2026-12-07T19:53:26+05:30",
+"why": "page"
+},
+"https://dic.gov.in/jobs/ux-designer-4/": {
+"since": "2026-12-01T14:16:20+05:30",
+"last": "2026-12-07T19:53:26+05:30",
+"why": "page"
 },
 "https://gauhatint.samarth.edu.in/": {
 "since": "2026-11-29T12:22:18+05:30",
@@ -287,11 +342,6 @@
 "last": "2026-12-07T16:31:59+05:30",
 "why": "page"
 },
-"https://www.dic.gov.in": {
-"since": "2026-12-01T20:28:54+05:30",
-"last": "2026-12-07T16:31:59+05:30",
-"why": "page"
-},
 "https://webbackend.pragjyotishcollege.ac.in/src/uploads/COLLEGE_ADMIN_NOTICE/1_2_3_4_5_merged_sfy1KkhqaJ.pdf": {
 "since": "2026-11-30T18:32:35+05:30",
 "last": "2026-12-07T16:31:59+05:30",
@@ -372,38 +422,8 @@
 "last": "2026-12-07T13:58:04+05:30",
 "why": "page"
 },
-"https://dibrugarh.assam.gov.in/sites/default/files/public_utility/Upload%2004-12-2026.pdf": {
-"since": "2026-12-05T17:13:02+05:30",
-"last": "2026-12-07T13:45:03+05:30",
-"why": "page"
-},
-"https://apsc.nic.in/status_app_2026/list_of_candidates_05-2026_signed.pdf": {
-"since": "2026-11-30T20:43:27+05:30",
-"last": "2026-12-07T13:45:03+05:30",
-"why": "page"
-},
-"https://natboard.edu.in": {
-"since": "2026-11-29T12:22:18+05:30",
-"last": "2026-12-07T13:45:03+05:30",
-"why": "page"
-},
-"https://dme.assam.gov.in": {
-"since": "2026-11-29T12:22:18+05:30",
-"last": "2026-12-07T13:45:03+05:30",
-"why": "page"
-},
-"https://www.aicte.gov.in": {
-"since": "2026-11-29T12:22:18+05:30",
-"last": "2026-12-07T13:45:03+05:30",
-"why": "page"
-},
 "https://ghconline.gov.in/Recruitment/Notification-25-11-2026.pdf": {
 "since": "2026-11-30T17:32:28+05:30",
-"last": "2026-12-07T13:45:03+05:30",
-"why": "page"
-},
-"https://www.du.ac.in/uploads/new-web/04122026-Advt-Project%20Associate-I-Geology%20Department-DU.pdf": {
-"since": "2026-12-05T12:57:51+05:30",
 "last": "2026-12-07T13:45:03+05:30",
 "why": "page"
 },
@@ -689,26 +709,6 @@
 },
 "https://www.dvc.gov.in/storage/app/notice_qr/notice_5819639c38e595d23131b6afea0d29f2295.pdf": {
 "since": "2026-11-29T12:09:31+05:30",
-"last": "2026-12-06T19:23:34+05:30",
-"why": "page"
-},
-"https://aiimsbibinagar.edu.in/pdf/Research/Requirement%20for%20PTS%20-III%20for%20one%20post_30112026.pdf": {
-"since": "2026-12-01T20:28:54+05:30",
-"last": "2026-12-06T19:23:34+05:30",
-"why": "page"
-},
-"https://assamrifles.gov.in": {
-"since": "2026-11-30T10:44:13+05:30",
-"last": "2026-12-06T19:23:34+05:30",
-"why": "page"
-},
-"https://dic.gov.in/jobs/senior-developer-team-lead-2/": {
-"since": "2026-12-01T14:16:20+05:30",
-"last": "2026-12-06T19:23:34+05:30",
-"why": "page"
-},
-"https://dic.gov.in/jobs/ux-designer-4/": {
-"since": "2026-12-01T14:16:20+05:30",
 "last": "2026-12-06T19:23:34+05:30",
 "why": "page"
 },
