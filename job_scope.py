@@ -69,7 +69,7 @@ OTHER_STATE = re.compile(r"""\b(?:
 ASSAM = re.compile(r"\b(assam|guwahati|gauhati|dispur|dibrugarh|silchar|jorhat|tezpur|nagaon|kokrajhar|bodoland|btc|btr|dima hasao|haflong|karbi|"
                    r"diphu|tinsukia|sivasagar|golaghat|barpeta|nalbari|bongaigaon|dhubri|goalpara|karimganj|sribhumi|hailakandi|cachar|dhemaji|"
                    r"majuli|morigaon|hojai|kamrup|darrang|udalguri|baksa|chirang|biswanath|sonitpur|charaideo|digboi|duliajan|numaligarh|apsc|"
-                   r"slprb|slrc|adre|seba|asseb|ahsec|ssuhs|apdcl|aegcl|apgcl|kkhsou|astu|nlujaa|lakhimpur)\b", re.I)
+                   r"slprb(?![\s-]*(?:ap|ts|tn|andhra|telangana)\b)|slrc|adre|seba|asseb|ahsec|ssuhs|apdcl|aegcl|apgcl|kkhsou|astu|nlujaa|lakhimpur)\b", re.I)
 
 # state names (any "location" that is one of these, except Assam, is another state)
 NOT_STATES = {"", "All India", "India", "Assam", "Online", "See notification"}
@@ -98,6 +98,13 @@ def classify(job):
     org = job.get("org") or ""
     loc = (job.get("location") or "").strip()
     text = f"{title} {org}"
+    # the OFFICIAL website is another state's government site (slprb.ap.gov.in …) → that state's post,
+    # even if a short name (SLPRB, PSC, TET …) looks like an Assam body
+    _d = job.get("details") if isinstance(job.get("details"), dict) else {}
+    _hosts = [h for h in (_host(job.get("off")), _host(job.get("offH")), _host(_d.get("Official Website"))) if h]
+    if any(STATE_HOST.search(h) for h in _hosts) and not any(h.endswith("assam.gov.in") or "assam" in h for h in _hosts) \
+            and not CENTRAL.search(text):
+        return "other"
     if ASSAM.search(title):
         return "assam"
     # another state named in the TITLE and no central body in it ("Manipur Board HSLC Syllabus") → other state,

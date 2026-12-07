@@ -226,6 +226,8 @@ STATES = [
 ]
 # common organisations / cities -> state
 STATE_HINTS = {
+    "SLPRB AP": "Andhra Pradesh", "AP SLPRB": "Andhra Pradesh", "APSLPRB": "Andhra Pradesh", "AP Police": "Andhra Pradesh",
+    "TSLPRB": "Telangana", "TGLPRB": "Telangana", "TS Police": "Telangana",
     "APSC": "Assam", "SEBA": "Assam", "AHSEC": "Assam", "SLPRB": "Assam", "Guwahati": "Assam", "Dibrugarh": "Assam",
     "Silchar": "Assam", "Jorhat": "Assam", "Tezpur": "Assam", "Numaligarh": "Assam", "NRL": "Assam", "Gauhati": "Assam",
     "SLRC": "Assam", "ADRE": "Assam", "ASSEB": "Assam", "SSUHS": "Assam", "APDCL": "Assam", "AEGCL": "Assam", "APGCL": "Assam", "KKHSOU": "Assam", "ASTU": "Assam", "NLUJAA": "Assam", "Bodoland": "Assam", "BTC": "Assam", "BTR": "Assam", "Kokrajhar": "Assam", "Dima Hasao": "Assam", "Haflong": "Assam", "Karbi": "Assam", "Diphu": "Assam", "Nagaon": "Assam", "Tinsukia": "Assam", "Sivasagar": "Assam", "Golaghat": "Assam", "Barpeta": "Assam", "Nalbari": "Assam", "Bongaigaon": "Assam", "Dhubri": "Assam", "Goalpara": "Assam", "Karimganj": "Assam", "Sribhumi": "Assam", "Hailakandi": "Assam", "Cachar": "Assam", "North Lakhimpur": "Assam", "Dhemaji": "Assam", "Majuli": "Assam", "Morigaon": "Assam", "Hojai": "Assam", "Kamrup": "Assam", "Darrang": "Assam", "Udalguri": "Assam", "Baksa": "Assam", "Chirang": "Assam", "Biswanath": "Assam", "Sonitpur": "Assam", "Charaideo": "Assam", "Digboi": "Assam", "Duliajan": "Assam", "Dhakuakhana": "Assam", "Purabi": "Assam", "Dispur": "Assam", "GHC": "Assam", "Mangaldoi": "Assam", "Dergaon": "Assam", "Sonari": "Assam", "Bokakhat": "Assam", "Gohpur": "Assam", "Margherita": "Assam",

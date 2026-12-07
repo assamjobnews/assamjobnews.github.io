@@ -808,8 +808,19 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
   .olg-i{white-space:nowrap;overflow:hidden;letter-spacing:0}
   .olg.sm.olg-i{font-size:.5rem}
 </style>
-<style id="device-fix">html{-webkit-text-size-adjust:100%;text-size-adjust:100%}@supports (-webkit-touch-callout:none){input,select,textarea{font-size:max(16px,1em)!important}}</style></head>
+<style id="device-fix">html{-webkit-text-size-adjust:100%;text-size-adjust:100%}@supports (-webkit-touch-callout:none){input,select,textarea{font-size:max(16px,1em)!important}}
+  /* design check 7 Dec: readable buttons (white on orange was 2.8:1, now 5:1+), no empty categories, skip link */
+  :root{--btn:linear-gradient(135deg,#c2410c 0%,#b93c0b 60%,#9a3412 100%)}
+  .searchbar button,.news-box button,.btn-apply,.hero2 .searchbar button{background:var(--btn)}
+  .searchbar button:hover,.news-box button:hover,.btn-apply:hover,.hero2 .searchbar button:hover{background:var(--btn);filter:brightness(1.08)}
+  .btn-apply.is-closed{background:#64748b}
+  .btn-apply.disabled{background:#9ca3af}
+  .pill.zero:not(.active),#catList li.zero{display:none}
+  .skip{position:absolute;left:12px;top:-60px;z-index:9999;background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+  .skip:focus{top:12px}
+</style></head>
 <body>
+<a class="skip" href="#jobs">Skip to job list</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="gPdfPage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9edf3"/></linearGradient>
@@ -915,7 +926,7 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
       <a href="tools.html">📷 Photo Tools</a>
     </div>
     <div class="stats">
-      <div><b id="statJobs">0</b><small>Active posts</small></div>
+      <div><b id="statJobs">0</b><small>Live posts</small></div>
       <div><b>13</b><small>Categories</small></div>
       <div><b>100%</b><small>Free</small></div>
     </div>
@@ -1346,8 +1357,8 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
 
 <!-- Job Details Modal -->
 <div class="modal-bg" id="modalBg">
-  <div class="modal">
-    <button class="close-x" id="modalClose">✕</button>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="close-x" id="modalClose" aria-label="Close" title="Close">✕</button>
     <div class="m-head"><span id="mLogo"></span><h2 id="mTitle"></h2></div>
     <div class="org" id="mOrg"></div>
     <div id="mTrust"></div>
@@ -1433,7 +1444,7 @@ const UPCOMING = [
 const ASSAM_TRACKER_DATE = "26 Nov 2026";
 const ASSAM_TRACKER = [
   { k:/\basi\b.*(dpe|departmental)/i, exam:"Assam Police ASI (UB) Departmental Exam DPE-2026", status:"out", label:"Admit Card Out", info:"Released 13 Nov 2026. Login with Roll No + Year of Birth. Serving personnel only.", site:"https://slprbassam.in" },
-  { k:/(slprb|assam police).*(constable|\bsi\b|sub.?inspector|5,?734|forest guard|fireman)/i, exam:"Assam Police 5,734 posts (Constable, SI, Forest Guard, Fireman, Jail Warder, APRO…)", status:"wait", label:"PET/PST Admit Awaited", info:"Physical test & written exam admit cards not released yet.", site:"https://slprbassam.in" },
+  { k:/^(?!.*\b(ap|ts|tn|andhra|telangana|tamil|karnataka|kerala|bihar|up)\b)(?=.*(slprb|assam police)).*(constable|\bsi\b|sub.?inspector|5,?734|forest guard|fireman)/i, exam:"Assam Police 5,734 posts (Constable, SI, Forest Guard, Fireman, Jail Warder, APRO…)", status:"wait", label:"PET/PST Admit Awaited", info:"Physical test & written exam admit cards not released yet.", site:"https://slprbassam.in" },
   { k:/\badre\b/i, exam:"ADRE 3.0 – Grade III & IV (SLRC)", status:"soon", label:"Notification Expected", info:"Expected Nov–Dec 2026. Exam likely early 2027.", site:"https://sebaonline.org" },
   { k:/hslc.*2027|2027.*hslc/i, exam:"Assam HSLC 2027 (Class 10)", status:"out", label:"Routine Out", info:"Theory 25 Feb – 16 Mar 2027 · Practical 27 Jan – 2 Feb 2027.", site:"https://site.sebaonline.org" },
   { k:/(\bhs\b|ahsec|higher secondary).*2027/i, exam:"Assam HS Final 2027 (Class 12)", status:"out", label:"Routine Out", info:"Theory 12 Mar – 5 Apr 2027.", site:"https://ahsec.assam.gov.in" },
@@ -1697,7 +1708,7 @@ function catCount(c){ return c === "all" ? JOBS.filter(j => !j.news).length : JO
 function renderCats(){
   document.querySelectorAll("#catPills .pill").forEach(p => { const n = catCount(p.dataset.cat); const e = p.querySelector(".pc"); if(e) e.textContent = JOBS.length ? n : ""; p.classList.toggle("zero", JOBS.length > 0 && n === 0 && p.dataset.cat !== "all"); });
   const box = $("catList"); if(!box) return;
-  box.innerHTML = CAT_MENU.map(([c, ic, name]) => `<li><a data-c="${c}" class="${activeCat === c ? "on" : ""}">${ic} ${esc(name)}<b>${JOBS.length ? catCount(c) : "…"}</b></a></li>`).join("");
+  box.innerHTML = CAT_MENU.map(([c, ic, name]) => `<li${JOBS.length && c !== "all" && c !== activeCat && !catCount(c) ? ' class="zero"' : ""}><a data-c="${c}" class="${activeCat === c ? "on" : ""}">${ic} ${esc(name)}<b>${JOBS.length ? catCount(c) : "…"}</b></a></li>`).join("");
 }
 function render(){
   renderCats();
@@ -1710,7 +1721,7 @@ function render(){
     try{ if(history.state && history.state.jnList && (history.state.jnList.cat !== activeCat || history.state.jnList.st !== activeState))
       history.replaceState({jnList: {cat: activeCat, st: activeState}}, "", lpUrl(activeCat, activeState)); }catch(e){}
   }
-  $("statJobs").textContent = JOBS.filter(j => !j.news && !isOver(j)).length;
+  $("statJobs").textContent = catCount("all");
 
   if(list.length === 0){
     if(!liveInfo){ $("jobList").innerHTML = failCount ? '<div class="empty">⚠️ Could not load the job list right now (internet problem?). Trying again automatically…<br><br><button class="btn btn-details" onclick="loadLiveJobs(true)">🔄 Try again</button></div>' : '<div class="empty">⏳ Loading the latest jobs…</div>'; $("moreBtn").style.display = "none"; return; }
@@ -2185,8 +2196,10 @@ function openModal(id){
   $("mApply").classList.toggle("is-closed", mClosed);
   const box = $("modalBg").querySelector(".modal"); if(box) box.scrollTop = 0;
   if(!$("modalBg").classList.contains("open")){
+    modalBack = document.activeElement;                        // keyboard users come back to the same button
     $("modalBg").classList.add("open");
     document.documentElement.classList.add("modal-open");
+    setTimeout(() => { try{ $("modalClose").focus({preventScroll: true}); }catch(e){} }, 30);
     // phone "Back" button should close the popup, not leave the website
     try{ history.pushState({jnModal: 1}, ""); }catch(e){}
   }
@@ -2425,15 +2438,29 @@ function showFull(j){
     if(fullFor === j.id){ const ok = FULL[j.id] || fdIsJob(j); box.innerHTML = ok ? fullHtml(FULL[j.id] || [], j) : ""; $("mTable").style.display = ok ? "none" : ""; }
   }).catch(() => { if(fullFor === j.id){ box.innerHTML = fdIsJob(j) ? fullHtml([], j) : ""; if(fdIsJob(j)) $("mTable").style.display = "none"; } });
 }
+let modalBack = null;
 function closeModal(fromBack){
   if(!$("modalBg").classList.contains("open")) return;
   $("modalBg").classList.remove("open");
   document.documentElement.classList.remove("modal-open");
+  try{ if(modalBack && modalBack.focus && document.contains(modalBack)) modalBack.focus({preventScroll: true}); }catch(e){}
+  modalBack = null;
   if(!fromBack && history.state && history.state.jnModal){ try{ history.back(); }catch(e){} }
 }
 window.addEventListener("popstate", () => closeModal(true));
 $("modalClose").onclick = () => closeModal();
-document.addEventListener("keydown", e => { if(e.key === "Escape") closeModal(); });
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape") closeModal();
+  /* Tab stays inside the open popup (it used to wander to the page behind) */
+  if(e.key === "Tab" && $("modalBg").classList.contains("open")){
+    const f = [...$("modalBg").querySelectorAll('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x => x.offsetParent !== null);
+    if(!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if(!$("modalBg").contains(document.activeElement)){ e.preventDefault(); first.focus(); }
+    else if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  }
+});
 $("modalBg").addEventListener("click", e => { if(e.target === $("modalBg")) closeModal(); });
 
 $("catPills").addEventListener("click", e => {
@@ -3402,7 +3429,7 @@ $("makePdfBtn").onclick = async () => {
   } finally { b.disabled = false; b.innerHTML = t; }
 };
 </script>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="bioSheet"></div>
 <script>
 /* ---------- Assam Govt Schemes ----------
