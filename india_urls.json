@@ -1,40 +1,55 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-09T02:42:53+05:30",
+"updatedAt": "2026-12-09T03:42:52+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-09T02:42:53+05:30",
+"last": "2026-12-09T03:42:52+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-09T02:42:53+05:30",
+"last": "2026-12-09T03:42:52+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-09T02:42:53+05:30",
+"last": "2026-12-09T03:42:52+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-09T02:42:53+05:30",
+"last": "2026-12-09T03:42:52+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-09T02:42:53+05:30",
+"last": "2026-12-09T03:42:52+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-09T02:42:53+05:30",
+"last": "2026-12-09T03:42:52+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-09T02:42:53+05:30",
+"last": "2026-12-09T03:42:52+05:30",
+"why": "official"
+},
+"https://iitg.ac.in/iitg_reqr?ct=YjY3OFRpbEJoZmZtYjdiaW5Hdjd4dz09": {
+"since": "2026-12-06T15:12:59+05:30",
+"last": "2026-12-09T03:42:52+05:30",
+"why": "official"
+},
+"https://iitg.ac.in/iitg_reqr?ct=RzNJNURKa005enFYa3RJWWtvM2cvQT09": {
+"since": "2026-12-06T15:12:59+05:30",
+"last": "2026-12-09T03:42:52+05:30",
+"why": "official"
+},
+"https://iitg.ac.in/iitg_reqr?ct=ZHBsTmd0Y0VWdkJTRzU0ZU92bHAwdz09": {
+"since": "2026-12-06T15:12:59+05:30",
+"last": "2026-12-09T03:42:52+05:30",
 "why": "official"
 },
 "https://aau.ac.in/recruitments": {
@@ -57,20 +72,50 @@
 "last": "2026-12-06T17:09:20+05:30",
 "why": "official"
 },
-"https://iitg.ac.in/iitg_reqr?ct=YjY3OFRpbEJoZmZtYjdiaW5Hdjd4dz09": {
-"since": "2026-12-06T15:12:59+05:30",
-"last": "2026-12-06T15:12:59+05:30",
-"why": "official"
+"https://yet.nta.ac.in": {
+"since": "2026-11-29T12:22:18+05:30",
+"last": "2026-12-09T03:42:52+05:30",
+"why": "page"
 },
-"https://iitg.ac.in/iitg_reqr?ct=RzNJNURKa005enFYa3RJWWtvM2cvQT09": {
-"since": "2026-12-06T15:12:59+05:30",
-"last": "2026-12-06T15:12:59+05:30",
-"why": "official"
+"https://webbackend.krbgirlscollege.ac.in/src/uploads/notice/Advt_L7MFGUxbpW.pdf": {
+"since": "2026-11-30T18:32:35+05:30",
+"last": "2026-12-09T03:42:52+05:30",
+"why": "page"
 },
-"https://iitg.ac.in/iitg_reqr?ct=ZHBsTmd0Y0VWdkJTRzU0ZU92bHAwdz09": {
-"since": "2026-12-06T15:12:59+05:30",
-"last": "2026-12-06T15:12:59+05:30",
-"why": "official"
+"http://iitmandi.ac.in/recruitment/ITMANDI_ANRF_IJ_594_2026.pdf": {
+"since": "2026-12-04T16:26:36+05:30",
+"last": "2026-12-09T03:42:52+05:30",
+"why": "page"
+},
+"https://aiimsjodhpur.edu.in/recruitment/Research/2026/1796123171_1984.pdf": {
+"since": "2026-12-02T01:06:31+05:30",
+"last": "2026-12-09T03:42:52+05:30",
+"why": "page"
+},
+"https://www.apprenticeshipindia.gov.in/": {
+"since": "2026-11-29T15:06:05+05:30",
+"last": "2026-12-09T03:42:52+05:30",
+"why": "page"
+},
+"https://www.ils.res.in/wp-content/uploads/2026/11/Advt-42-2026.pdf": {
+"since": "2026-12-05T05:14:44+05:30",
+"last": "2026-12-09T03:42:52+05:30",
+"why": "page"
+},
+"https://www.aiimsbhopal.edu.in/AIIMSFiles/career/jonUnderProject/Download/Advertisement_Form_28112026.pdf": {
+"since": "2026-12-05T01:28:03+05:30",
+"last": "2026-12-09T03:42:52+05:30",
+"why": "page"
+},
+"https://www.cpcl.co.in/wp-content/uploads/2026/12/CORRIGENDUM-%E2%80%93-Extension-of-Application-Submission-Deadline.pdf": {
+"since": "2026-12-04T03:38:49+05:30",
+"last": "2026-12-09T03:42:52+05:30",
+"why": "page"
+},
+"https://iitg.ac.in/iitg_reqr_details.php?p=4473/advertisement-for-positions-of-manager": {
+"since": "2026-12-09T03:42:52+05:30",
+"last": "2026-12-09T03:42:52+05:30",
+"why": "page"
 },
 "https://esic.gov.in/attachments/recruitmentfile/WALK_IN_INTERVIEW_ON_16TH_DECEMBER_2026_FOR_THE_POST_OF_FULL_TIME_PART_TIME_CONTRACTUAL_SPECIALISTSAT_AND_CONTRACTUAL_SENIOR_RESIDENT_3_YEARS_1_YEAR_TENURE_ESIC_HOSPITAL_MAHARASHTRA_416003_1796617968.pdf": {
 "since": "2026-12-07T13:45:03+05:30",
@@ -222,11 +267,6 @@
 "last": "2026-12-08T23:28:49+05:30",
 "why": "page"
 },
-"https://yet.nta.ac.in": {
-"since": "2026-11-29T12:22:18+05:30",
-"last": "2026-12-08T23:28:49+05:30",
-"why": "page"
-},
 "https://esic.gov.in/attachments/recruitmentfile/Advertisement_for_Recruitment_of_Insurance_Medical_Officers_Grade_II_IMO_Gr_II_in_ESI_Corporation_quot_and_quot_Details_of_candidates_of_Combined_Medical_Services_Examination_2025_on_the_PRATIBHA_Setu_portal_of_UPSC_1796709134.pdf": {
 "since": "2026-12-08T23:28:49+05:30",
 "last": "2026-12-08T23:28:49+05:30",
@@ -302,33 +342,8 @@
 "last": "2026-12-08T22:33:36+05:30",
 "why": "page"
 },
-"https://webbackend.krbgirlscollege.ac.in/src/uploads/notice/Advt_L7MFGUxbpW.pdf": {
-"since": "2026-11-30T18:32:35+05:30",
-"last": "2026-12-08T21:32:30+05:30",
-"why": "page"
-},
-"http://iitmandi.ac.in/recruitment/ITMANDI_ANRF_IJ_594_2026.pdf": {
-"since": "2026-12-04T16:26:36+05:30",
-"last": "2026-12-08T21:32:30+05:30",
-"why": "page"
-},
-"https://aiimsjodhpur.edu.in/recruitment/Research/2026/1796123171_1984.pdf": {
-"since": "2026-12-02T01:06:31+05:30",
-"last": "2026-12-08T21:32:30+05:30",
-"why": "page"
-},
 "https://umkcollege.in/images/Situation_Vacant.pdf": {
 "since": "2026-11-29T15:06:05+05:30",
-"last": "2026-12-08T21:32:30+05:30",
-"why": "page"
-},
-"https://www.apprenticeshipindia.gov.in/": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-12-08T21:32:30+05:30",
-"why": "page"
-},
-"https://www.ils.res.in/wp-content/uploads/2026/11/Advt-42-2026.pdf": {
-"since": "2026-12-05T05:14:44+05:30",
 "last": "2026-12-08T21:32:30+05:30",
 "why": "page"
 },
@@ -512,18 +527,8 @@
 "last": "2026-12-08T04:13:07+05:30",
 "why": "page"
 },
-"https://www.aiimsbhopal.edu.in/AIIMSFiles/career/jonUnderProject/Download/Advertisement_Form_28112026.pdf": {
-"since": "2026-12-05T01:28:03+05:30",
-"last": "2026-12-08T03:08:15+05:30",
-"why": "page"
-},
 "https://www.du.ac.in/uploads/new-web/03122026_DDU.pdf": {
 "since": "2026-12-04T21:13:32+05:30",
-"last": "2026-12-08T03:08:15+05:30",
-"why": "page"
-},
-"https://www.cpcl.co.in/wp-content/uploads/2026/12/CORRIGENDUM-%E2%80%93-Extension-of-Application-Submission-Deadline.pdf": {
-"since": "2026-12-04T03:38:49+05:30",
 "last": "2026-12-08T03:08:15+05:30",
 "why": "page"
 },
@@ -745,11 +750,6 @@
 "https://www.visvabharati.ac.in/home/wp-content/uploads/2026/12/BioTechAdv.pdf": {
 "since": "2026-12-07T01:38:51+05:30",
 "last": "2026-12-07T01:38:51+05:30",
-"why": "page"
-},
-"https://punjabandsind.bank.in/system/uploads/recruitment/7932_2026113023010497554.pdf": {
-"since": "2026-12-06T06:17:22+05:30",
-"last": "2026-12-06T23:48:22+05:30",
 "why": "page"
 }
 }
