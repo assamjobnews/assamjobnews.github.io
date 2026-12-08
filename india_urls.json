@@ -1,50 +1,50 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-08T06:06:39+05:30",
+"updatedAt": "2026-12-08T07:45:07+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-08T06:06:39+05:30",
+"last": "2026-12-08T07:45:07+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-08T06:06:39+05:30",
+"last": "2026-12-08T07:45:07+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-08T06:06:39+05:30",
+"last": "2026-12-08T07:45:07+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-08T06:06:39+05:30",
+"last": "2026-12-08T07:45:07+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-08T06:06:39+05:30",
+"last": "2026-12-08T07:45:07+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-08T06:06:39+05:30",
+"last": "2026-12-08T07:45:07+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-08T06:06:39+05:30",
+"last": "2026-12-08T07:45:07+05:30",
+"why": "official"
+},
+"https://ghconline.gov.in/": {
+"since": "2026-11-30T10:44:13+05:30",
+"last": "2026-12-08T07:45:07+05:30",
 "why": "official"
 },
 "https://aau.ac.in/recruitments": {
 "since": "2026-12-07T03:18:28+05:30",
 "last": "2026-12-07T07:03:33+05:30",
-"why": "official"
-},
-"https://ghconline.gov.in/": {
-"since": "2026-11-30T10:44:13+05:30",
-"last": "2026-12-07T04:13:10+05:30",
 "why": "official"
 },
 "https://www.tezu.ernet.in/other/jobs.htm": {
@@ -71,6 +71,51 @@
 "since": "2026-12-05T17:13:02+05:30",
 "last": "2026-12-05T17:13:02+05:30",
 "why": "official"
+},
+"https://gauhatint.samarth.edu.in/": {
+"since": "2026-11-29T12:22:18+05:30",
+"last": "2026-12-08T07:45:07+05:30",
+"why": "page"
+},
+"https://webbackend.krbgirlscollege.ac.in/src/uploads/notice/Advt_L7MFGUxbpW.pdf": {
+"since": "2026-11-30T18:32:35+05:30",
+"last": "2026-12-08T07:45:07+05:30",
+"why": "page"
+},
+"http://iitmandi.ac.in/recruitment/ITMANDI_ANRF_IJ_594_2026.pdf": {
+"since": "2026-12-04T16:26:36+05:30",
+"last": "2026-12-08T07:45:07+05:30",
+"why": "page"
+},
+"https://aiimsjodhpur.edu.in/recruitment/Research/2026/1796123171_1984.pdf": {
+"since": "2026-12-02T01:06:31+05:30",
+"last": "2026-12-08T07:45:07+05:30",
+"why": "page"
+},
+"https://umkcollege.in/images/Situation_Vacant.pdf": {
+"since": "2026-11-29T15:06:05+05:30",
+"last": "2026-12-08T07:45:07+05:30",
+"why": "page"
+},
+"https://www.apprenticeshipindia.gov.in/": {
+"since": "2026-11-29T15:06:05+05:30",
+"last": "2026-12-08T07:45:07+05:30",
+"why": "page"
+},
+"https://www.ils.res.in/wp-content/uploads/2026/11/Advt-42-2026.pdf": {
+"since": "2026-12-05T05:14:44+05:30",
+"last": "2026-12-08T07:45:07+05:30",
+"why": "page"
+},
+"https://diccdnmedia.digitalindiacorporation.in/wp-content/uploads/2026/12/Announcement-of-Internship-DIBDDecember-2026.pdf": {
+"since": "2026-12-08T00:31:13+05:30",
+"last": "2026-12-08T07:45:07+05:30",
+"why": "page"
+},
+"https://www.nlcindia.in/nlcilapi/cmp/static/downloadfile/97260": {
+"since": "2026-11-29T12:22:18+05:30",
+"last": "2026-12-08T07:45:07+05:30",
+"why": "page"
 },
 "https://www.dic.gov.in": {
 "since": "2026-12-01T20:28:54+05:30",
@@ -292,41 +337,6 @@
 "last": "2026-12-08T02:03:04+05:30",
 "why": "page"
 },
-"https://gauhatint.samarth.edu.in/": {
-"since": "2026-11-29T12:22:18+05:30",
-"last": "2026-12-08T00:31:13+05:30",
-"why": "page"
-},
-"https://webbackend.krbgirlscollege.ac.in/src/uploads/notice/Advt_L7MFGUxbpW.pdf": {
-"since": "2026-11-30T18:32:35+05:30",
-"last": "2026-12-08T00:31:13+05:30",
-"why": "page"
-},
-"http://iitmandi.ac.in/recruitment/ITMANDI_ANRF_IJ_594_2026.pdf": {
-"since": "2026-12-04T16:26:36+05:30",
-"last": "2026-12-08T00:31:13+05:30",
-"why": "page"
-},
-"https://aiimsjodhpur.edu.in/recruitment/Research/2026/1796123171_1984.pdf": {
-"since": "2026-12-02T01:06:31+05:30",
-"last": "2026-12-08T00:31:13+05:30",
-"why": "page"
-},
-"https://umkcollege.in/images/Situation_Vacant.pdf": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-12-08T00:31:13+05:30",
-"why": "page"
-},
-"https://www.apprenticeshipindia.gov.in/": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-12-08T00:31:13+05:30",
-"why": "page"
-},
-"https://www.ils.res.in/wp-content/uploads/2026/11/Advt-42-2026.pdf": {
-"since": "2026-12-05T05:14:44+05:30",
-"last": "2026-12-08T00:31:13+05:30",
-"why": "page"
-},
 "https://www.aiimsrajkot.edu.in/api/files/VRDL_Syndromic%20Surveillance%20Recruitments.pdf": {
 "since": "2026-12-06T04:49:15+05:30",
 "last": "2026-12-08T00:31:13+05:30",
@@ -334,11 +344,6 @@
 },
 "https://www.careerpower.in/blog/punjab-and-sind-bank-so-recruitment": {
 "since": "2026-12-06T06:17:22+05:30",
-"last": "2026-12-08T00:31:13+05:30",
-"why": "page"
-},
-"https://diccdnmedia.digitalindiacorporation.in/wp-content/uploads/2026/12/Announcement-of-Internship-DIBDDecember-2026.pdf": {
-"since": "2026-12-08T00:31:13+05:30",
 "last": "2026-12-08T00:31:13+05:30",
 "why": "page"
 },
@@ -564,11 +569,6 @@
 },
 "https://nmri.res.in/uploads/1796126461.pdf": {
 "since": "2026-12-06T23:48:22+05:30",
-"last": "2026-12-07T07:03:33+05:30",
-"why": "page"
-},
-"https://www.nlcindia.in/nlcilapi/cmp/static/downloadfile/97260": {
-"since": "2026-11-29T12:22:18+05:30",
 "last": "2026-12-07T07:03:33+05:30",
 "why": "page"
 },
