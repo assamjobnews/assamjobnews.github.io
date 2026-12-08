@@ -11,8 +11,8 @@
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261208/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261208T184018Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=1ddeb33f259a0be014f49945e497883f8de3e93857f7ee204b7085158f7fa042": {
-"at": "2026-12-09T00:22:32+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261208/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261208T195251Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=67e18319bdbe33e8c445b4906460d8420e76455f34b3449828b2a72cdbf6dc48": {
+"at": "2026-12-09T01:33:11+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
@@ -4241,6 +4241,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/iiser-kolkata-project-associate-i-recruitment-2026-3088860": {
+"at": "2026-12-09T01:33:11+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/iiser-mohali-junior-research-fellow-jrf-recruitment-2026-3088484": {
 "at": "2026-12-08T23:28:07+05:30",
 "code": 200,
@@ -7328,6 +7334,12 @@
 "https://www.indgovtjobs.in/2026/12/northern-railway-sports-quota.html": {
 "at": "2026-12-08T22:33:00+05:30",
 "code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.indgovtjobs.in/2026/12/punjab-and-sind-bank-so-recruitment.html": {
+"at": "2026-12-09T01:33:11+05:30",
+"code": 204,
 "fails": 0,
 "state": "ok"
 },
