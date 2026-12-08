@@ -48,7 +48,7 @@ _C = r"""
  | national\ sports\ university | lnipe | gandhigram\ rural | university\ of\ hyderabad | hyderabad\ university | dic | digital\ india
  | edcil | bric | thsti | balmer\ lawrie | sports\ authority\ of\ india | rimc | icmai | icai | icsi | rcfl | cpcl | chennai\ petroleum | mahadayi | prawah | kv\ [a-z]+(?=\s+(?:recruitment|walk|teacher|vacanc|admission)) | nhsrcl | dfccil | nfr | northeast\ frontier\ railway | n\.?f\.?\ railway | nf\ railway | gate | cuet | jee | neet | ugc[-\ ]net | csir[-\ ]net | clat| cat\ 202\d
 """
-CENTRAL = re.compile(r"\b(?:" + re.sub(r"\s*\|\s*", "|", _C.strip().replace("\n", " ")) + r")\b", re.I)
+CENTRAL = re.compile(r"(?<!-)\b(?:" + re.sub(r"\s*\|\s*", "|", _C.strip().replace("\n", " ")) + r")\b", re.I)
 
 # ---------------------------------------------------------------- other states' own bodies (location says "All India" by mistake)
 OTHER_STATE = re.compile(r"""\b(?:
@@ -63,6 +63,9 @@ OTHER_STATE = re.compile(r"""\b(?:
  |osmania|kakatiya|andhra\ university|anna\ university|university\ of\ (?:mumbai|calcutta|madras|kerala|calicut|rajasthan|lucknow|jammu|kashmir|mysore|pune)
  |(?:mumbai|calcutta|madras|kerala|calicut|rajasthan|lucknow|patna|ranchi|gujarat|mysore|bangalore|pune)\ university|savitribai\ phule|utkal|sambalpur\ university
  |berhampur\ university|ccs\ university|ccsu|csjmu|rtmnu|vtu|aktu|jntu[hka]?|mdu\ rohtak|kurukshetra\ university|punjabi\ university|gndu
+ |nssb|nagaland\ staff\ selection|staff\ selection\ board|kgbv|kasturba\ gandhi|vnsgu|veer\ narmad|mkbu|maharaja\ krishnakumarsinhji
+ |cdpo|child\ development\ project\ officer|anganwadi|sahayika|icds|poshan\ project|u-?sac|mseb|msebhcl|mahagenco|mahatransco|mahavitaran
+ |rmlims|ram\ manohar\ lohia\ institute|kgmu|king\ george'?s\ medical|sgpgi|ilbs|institute\ of\ liver
  |nhm\ (?!assam)[a-z]+|(?<!gauhati\ )high\ court(?!.{0,20}gauhati)|state\ university|police\ (?:constable|si|sub[-\ ]inspector)(?!.{0,30}assam)
 )\b""".replace("\n", ""), re.I | re.X)
 
@@ -114,6 +117,9 @@ def classify(job):
         return "other"
     if loc == "Assam" or ASSAM.search(org):
         return "assam"
+    if job.get("category") in ("result", "qpaper", "admit") and not CENTRAL.search(text) and \
+            re.search(r"\b(b\.?\s?com|b\.?\s?sc|b\.?\s?a|m\.?\s?a|m\.?\s?com|m\.?\s?sc|b\.?\s?ed|bca|mca|ug|pg|\d(?:st|nd|rd|th)\s+sem|semester|nep)\b", title, re.I):
+        return "other"
     # a state body named in the title wins over a central-looking word ("BPSC ... Railway Hospital")
     other = OTHER_STATE.search(title)
     central = CENTRAL.search(text)

@@ -219,6 +219,13 @@ def final_dupes(jobs, raw_settings=None, log=print):
         log(f"  🔁 {why} – kept “{keep.get('title', '')[:60]}”, parked “{j.get('title', '')[:60]}”")
         return 1
 
+    # "posts" that is only the year ("… Recruitment 2026" read as 2026 posts) is not a number of posts
+    for j in jobs:
+        if _re.fullmatch(r"(19|20)\d\d", str(j.get("posts") or "").strip()):
+            j["posts"] = "—"
+            if isinstance(j.get("details"), dict) and _re.fullmatch(r"(19|20)\d\d", str(j["details"].get("Total Posts") or "").strip()):
+                j["details"]["Total Posts"] = "—"
+
     groups = {}
     for j in jobs:
         if j.get("auto") and j.get("off") and not j.get("hold") and j.get("category") in JOB_CATS:
@@ -235,6 +242,51 @@ def final_dupes(jobs, raw_settings=None, log=print):
 
     live = [j for j in jobs if j.get("auto") and j.get("off") and not j.get("hold") and j.get("category") in JOB_CATS
             and _re.match(r"\d{4}-\d\d-\d\d$", str(j.get("lastDate") or ""))]
+
+    # same recruitment written by two websites with a different office spelling (8 Dec check):
+    #  "Central Coalfields Limited (CCL), Ranchi" / "Central Coalfields Limited (CCL)" – 1181 posts, same last date
+    #  "India Seeds … 177" / "National Seeds Corporation … 177" – same official site, same posts, same last date
+    #  two posts pointing to the very same notice page (nitm.ac.in/news_details.php?p=1851), same last date
+    #  "Heavy Water Board … GDMO, Nurse" (notice PDF) / "HWB … Scientific Officer, Nurse" (home page) – same site + date + a post name
+    def core_org(j):
+        o = _re.sub(r"\(.*?\)|,.*$", "", str(j.get("org") or "").lower())
+        return _re.sub(r"[^a-z]", "", o)
+    def host(j):
+        return urlparse(str(j.get("off") or "")).netloc.lower().removeprefix("www.")
+    def deep_url(j):
+        u = urlparse(str(j.get("off") or ""))
+        return (u.netloc.lower().removeprefix("www.") + u.path.rstrip("/") + ("?" + u.query if u.query else "")) if len(u.path.strip("/")) > 3 or u.query else ""
+    def is_home(j):
+        return not deep_url(j)
+    GEN2 = {"recruitment", "apply", "online", "offline", "for", "posts", "post", "vacancy", "vacancies", "notification", "out", "and",
+            "the", "of", "in", "at", "to", "last", "date", "various", "other", "more", "walkin", "walk", "interview", "job", "jobs",
+            "trainee", "project", "senior", "junior", "assistant", "officer", "grade", "faculty", "guest", "temporary", "recruit"}
+    PORTALS = {"apprenticeshipindia.gov.in", "ncs.gov.in", "upsconline.nic.in", "ssc.gov.in"}
+    def pwords(j):
+        org_w = set(_re.findall(r"[a-z]+", str(j.get("org") or "").lower()))
+        return {w for w in _re.findall(r"[a-z]{3,}", str(j.get("title") or "").lower()) if w not in org_w and w not in GEN2}
+    by_ld = {}
+    for j in live:
+        by_ld.setdefault(j["lastDate"], []).append(j)
+    for g in by_ld.values():
+        for i, a in enumerate(g):
+            for b in g[i + 1:]:
+                if a.get("hold") or b.get("hold"):
+                    continue
+                pa, pb = _re.sub(r"\D", "", str(a.get("posts") or "")), _re.sub(r"\D", "", str(b.get("posts") or ""))
+                same_posts = pa and pb and pa == pb and int(pa) >= 2
+                same_host = host(a) and host(a) == host(b) and host(a) not in PORTALS
+                same_org = len(core_org(a)) >= 8 and core_org(a) == core_org(b)
+                why = ""
+                if deep_url(a) and deep_url(a) == deep_url(b):
+                    why = "two posts for the very same official notice"
+                elif same_posts and (same_org or same_host):
+                    why = "same recruitment (same posts + last date), office written differently"
+                elif same_host and (is_home(a) != is_home(b)) and (pwords(a) & pwords(b)):
+                    why = "same office site + last date + same post name"
+                if why:
+                    keep, drop = sorted((a, b), key=score, reverse=True)
+                    n += park(keep, drop, why)
 
     # one post that adds up two others of the same office and dates ("BHEL 415 ET + ST" = "BHEL ET 200" + "BHEL ST 215"):
     # the two separate posts (each with its own notice) stay, the combined copy is parked

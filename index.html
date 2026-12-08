@@ -1707,6 +1707,8 @@ function logoHtml(j, size){
 function catCount(c){ return c === "all" ? JOBS.filter(j => !j.news).length : JOBS.filter(j => j.category === c).length; }
 function renderCats(){
   document.querySelectorAll("#catPills .pill").forEach(p => { const n = catCount(p.dataset.cat); const e = p.querySelector(".pc"); if(e) e.textContent = JOBS.length ? n : ""; p.classList.toggle("zero", JOBS.length > 0 && n === 0 && p.dataset.cat !== "all"); });
+  /* hero quick links (Entrance, Scholarship …) hide while that category has no posts, so nobody lands on an empty page */
+  document.querySelectorAll("[data-goto-cat]").forEach(a => { a.style.display = JOBS.length && !catCount(a.dataset.gotoCat) ? "none" : ""; });
   const box = $("catList"); if(!box) return;
   box.innerHTML = CAT_MENU.map(([c, ic, name]) => `<li${JOBS.length && c !== "all" && c !== activeCat && !catCount(c) ? ' class="zero"' : ""}><a data-c="${c}" class="${activeCat === c ? "on" : ""}">${ic} ${esc(name)}<b>${JOBS.length ? catCount(c) : "…"}</b></a></li>`).join("");
 }
