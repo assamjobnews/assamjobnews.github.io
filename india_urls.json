@@ -1,45 +1,50 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-08T15:38:18+05:30",
+"updatedAt": "2026-12-08T16:44:31+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-08T15:38:18+05:30",
+"last": "2026-12-08T16:44:31+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-08T15:38:18+05:30",
+"last": "2026-12-08T16:44:31+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-08T15:38:18+05:30",
+"last": "2026-12-08T16:44:31+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-08T15:38:18+05:30",
+"last": "2026-12-08T16:44:31+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-08T15:38:18+05:30",
+"last": "2026-12-08T16:44:31+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-08T15:38:18+05:30",
+"last": "2026-12-08T16:44:31+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-08T15:38:18+05:30",
+"last": "2026-12-08T16:44:31+05:30",
 "why": "official"
 },
 "https://aau.ac.in/recruitments": {
 "since": "2026-12-07T03:18:28+05:30",
-"last": "2026-12-08T15:38:18+05:30",
+"last": "2026-12-08T16:44:31+05:30",
+"why": "official"
+},
+"https://aau.ac.in/": {
+"since": "2026-12-08T16:44:31+05:30",
+"last": "2026-12-08T16:44:31+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/": {
@@ -71,6 +76,21 @@
 "since": "2026-12-05T17:13:02+05:30",
 "last": "2026-12-05T17:13:02+05:30",
 "why": "official"
+},
+"https://www.sambalpur.nic.in": {
+"since": "2026-12-08T02:03:04+05:30",
+"last": "2026-12-08T16:44:31+05:30",
+"why": "page"
+},
+"https://trti.maharashtra.gov.in/assets/uploads/home_page/news_pdf/1796207832_AdiVaani_Language_Interns_Advertisement_(2).pdf": {
+"since": "2026-12-08T02:03:04+05:30",
+"last": "2026-12-08T16:44:31+05:30",
+"why": "page"
+},
+"https://www.drrmlims.ac.in/Assets/pages/recruitment/Dr_Ram_Manohar_Lohia_Institute_of_Medical_Sciences_Walkin_Interview_Notice_AE_JE_Contractual_Posts_02122026.pdf": {
+"since": "2026-12-08T16:44:31+05:30",
+"last": "2026-12-08T16:44:31+05:30",
+"why": "page"
 },
 "https://gauhatint.samarth.edu.in/": {
 "since": "2026-11-29T12:22:18+05:30",
@@ -335,16 +355,6 @@
 "https://www.assamrifles.gov.in/": {
 "since": "2026-12-08T10:56:13+05:30",
 "last": "2026-12-08T10:56:13+05:30",
-"why": "page"
-},
-"https://www.sambalpur.nic.in": {
-"since": "2026-12-08T02:03:04+05:30",
-"last": "2026-12-08T09:51:24+05:30",
-"why": "page"
-},
-"https://trti.maharashtra.gov.in/assets/uploads/home_page/news_pdf/1796207832_AdiVaani_Language_Interns_Advertisement_(2).pdf": {
-"since": "2026-12-08T02:03:04+05:30",
-"last": "2026-12-08T09:51:24+05:30",
 "why": "page"
 },
 "https://yet.nta.ac.in": {
@@ -739,16 +749,6 @@
 },
 "https://main.icmr.nic.in": {
 "since": "2026-12-05T12:57:51+05:30",
-"last": "2026-12-06T21:02:52+05:30",
-"why": "page"
-},
-"https://careers.bhel.in": {
-"since": "2026-11-29T15:34:11+05:30",
-"last": "2026-12-06T21:02:52+05:30",
-"why": "page"
-},
-"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtLRDE26112026.pdf": {
-"since": "2026-11-29T11:18:00+05:30",
 "last": "2026-12-06T21:02:52+05:30",
 "why": "page"
 }
