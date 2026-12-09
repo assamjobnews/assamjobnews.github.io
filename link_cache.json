@@ -11,8 +11,8 @@
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261209/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261209T215303Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=a61dec9ef863d59359d5a4027d786c1171796575c7778a5649e546858dae72d6": {
-"at": "2026-12-10T03:37:49+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261209/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261209T225441Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=1eefc711ed7e8e0a3862f84d0be22702060a8f4c7c2f780f9038f8ecf768f163": {
+"at": "2026-12-10T04:36:54+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
@@ -1123,6 +1123,12 @@
 },
 "https://news.google.com/rss/articles/CBMijAJBVV95cUxPRFhOYnZCNVIzWGJwTU9LVUsxX1hpMmdNeHpOc2YzZUQ2OW5NaGo3X1RwR2xaLXJpZlEtSW5CVmxzck9sYXdsUVhvLUVrVURIeHZ0VlM5cWYtYkxBOXZYQkRzcW56QUtrczYwc0hobXFpNXJVSktIWE1iTW1tU0p0VUg1aEV4OHQ2U3ZJQnVSZ0tJMGgtVlR6bEp6eWREVUlqZi1EQ3pyTnRVWGJOMXNFem1uUU1LMUl3a216RTNrRVZFNDZHbEdZcF95RWZkUHFwQkZ4TGw1WklHN21JMkhYMk5MTllXdkVtcDJOQlRrZUtDUDEweGwwcl9QSkloa05ZMzM2S21aUW9wWFRY?oc=5": {
 "at": "2026-12-10T00:26:28+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://news.google.com/rss/articles/CBMijgFBVV95cUxNX3p3M1F2UmJQQW12S0FuMElMdHVFbnhLelBtaGZPTU9oLWRJUmE2WTJKRENLcDZvc1pZcjYwS1ZzVU1rcFN0b3VNdnVUUFBydHZzZ2lSaG85S01nRlFWUFZKQ3JrRjUteUUzZEdQcGg5LWI1QTlYeDhSajd1N2xSNDZXNDNlYVBSUzBYNGRR?oc=5": {
+"at": "2026-12-10T04:36:54+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
