@@ -63,6 +63,7 @@ OTHER_STATE = re.compile(r"""\b(?:
  |osmania|kakatiya|andhra\ university|anna\ university|university\ of\ (?:mumbai|calcutta|madras|kerala|calicut|rajasthan|lucknow|jammu|kashmir|mysore|pune)
  |(?:mumbai|calcutta|madras|kerala|calicut|rajasthan|lucknow|patna|ranchi|gujarat|mysore|bangalore|pune)\ university|savitribai\ phule|utkal|sambalpur\ university
  |berhampur\ university|ccs\ university|ccsu|csjmu|rtmnu|vtu|aktu|jntu[hka]?|mdu\ rohtak|kurukshetra\ university|punjabi\ university|gndu
+ |ssb\ odisha|odisha\ ssb|state\ selection\ board|upsmfac|up\ state\ medical|\bup\ state\b|\bmp\ state\b|\bap\ state\b
  |nssb|nagaland\ staff\ selection|staff\ selection\ board|kgbv|kasturba\ gandhi|vnsgu|veer\ narmad|mkbu|maharaja\ krishnakumarsinhji
  |cdpo|child\ development\ project\ officer|anganwadi|sahayika|icds|poshan\ project|u-?sac|mseb|msebhcl|mahagenco|mahatransco|mahavitaran
  |rmlims|ram\ manohar\ lohia\ institute|kgmu|king\ george'?s\ medical|sgpgi|ilbs|institute\ of\ liver
@@ -123,7 +124,7 @@ def classify(job):
     # a state body named in the title wins over a central-looking word ("BPSC ... Railway Hospital")
     other = OTHER_STATE.search(title)
     central = CENTRAL.search(text)
-    if central and not (other and other.start() < central.start()):
+    if central and not (other and other.start() <= central.start()):
         return "central"
     if other:
         return "other"
