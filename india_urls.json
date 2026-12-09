@@ -1,40 +1,50 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-10T02:23:21+05:30",
+"updatedAt": "2026-12-10T03:40:18+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-10T02:23:21+05:30",
+"last": "2026-12-10T03:40:18+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-10T02:23:21+05:30",
+"last": "2026-12-10T03:40:18+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-10T02:23:21+05:30",
+"last": "2026-12-10T03:40:18+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-10T02:23:21+05:30",
+"last": "2026-12-10T03:40:18+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-10T02:23:21+05:30",
+"last": "2026-12-10T03:40:18+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-10T02:23:21+05:30",
+"last": "2026-12-10T03:40:18+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-10T02:23:21+05:30",
+"last": "2026-12-10T03:40:18+05:30",
+"why": "official"
+},
+"https://www.aegcl.co.in/career-recruitment/": {
+"since": "2026-12-10T03:40:18+05:30",
+"last": "2026-12-10T03:40:18+05:30",
+"why": "official"
+},
+"https://www.aegcl.co.in/career-notices/": {
+"since": "2026-12-10T03:40:18+05:30",
+"last": "2026-12-10T03:40:18+05:30",
 "why": "official"
 },
 "https://www.tezu.ernet.in/ProjectWalkin/project_jobs.htm": {
@@ -71,6 +81,21 @@
 "since": "2026-12-08T16:44:31+05:30",
 "last": "2026-12-08T16:44:31+05:30",
 "why": "official"
+},
+"https://www.cciltd.in/UserFiles/files/Adv_-04%20updated%20(1)(1).pdf": {
+"since": "2026-12-06T00:37:46+05:30",
+"last": "2026-12-10T03:40:18+05:30",
+"why": "page"
+},
+"https://www.aiimsrajkot.edu.in/api/files/VRDL_Syndromic%20Surveillance%20Recruitments.pdf": {
+"since": "2026-12-06T04:49:15+05:30",
+"last": "2026-12-10T03:40:18+05:30",
+"why": "page"
+},
+"https://www.svnit.ac.in/Data/jobs/2026/December/Recruitment%20of%20Teaching%20Assistant_DoAI_15%20December%202026.pdf": {
+"since": "2026-12-10T03:40:18+05:30",
+"last": "2026-12-10T03:40:18+05:30",
+"why": "page"
 },
 "https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtSAG08122026HI.pdf": {
 "since": "2026-12-09T23:52:03+05:30",
@@ -392,11 +417,6 @@
 "last": "2026-12-09T20:39:39+05:30",
 "why": "page"
 },
-"https://www.cciltd.in/UserFiles/files/Adv_-04%20updated%20(1)(1).pdf": {
-"since": "2026-12-06T00:37:46+05:30",
-"last": "2026-12-09T20:39:39+05:30",
-"why": "page"
-},
 "https://nims.edu.in/NIMSWP/upload/recruitment_uploads/2026-12-01/SRCAC36512024.pdf": {
 "since": "2026-12-03T02:49:14+05:30",
 "last": "2026-12-09T20:39:39+05:30",
@@ -409,11 +429,6 @@
 },
 "https://iifm.ac.in/uploads/files/ADVTAN.pdf": {
 "since": "2026-12-03T02:49:14+05:30",
-"last": "2026-12-09T20:39:39+05:30",
-"why": "page"
-},
-"https://www.aiimsrajkot.edu.in/api/files/VRDL_Syndromic%20Surveillance%20Recruitments.pdf": {
-"since": "2026-12-06T04:49:15+05:30",
 "last": "2026-12-09T20:39:39+05:30",
 "why": "page"
 },
@@ -734,21 +749,6 @@
 },
 "https://iica.nic.in/Images/Vacancy-2026/Vacancy-Circular-Consultant-Assistant-Librarian-26-27.pdf": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-07T17:39:27+05:30",
-"why": "page"
-},
-"https://npcindia.gov.in/api/v1/careers/files/career_20261127172235_95722401f80343f69249971ab3ee7e85.pdf": {
-"since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-07T17:39:27+05:30",
-"why": "page"
-},
-"https://iica.nic.in/Images/Vacancy-2026/Vacancy-Circular-Web-Application-Developer-26-27.pdf": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-12-07T17:39:27+05:30",
-"why": "page"
-},
-"https://iica.nic.in/Images/Vacancy-2026/Vacancy-Circular-Consultant-Assistant-Hostel-Warden.pdf": {
-"since": "2026-11-29T15:06:05+05:30",
 "last": "2026-12-07T17:39:27+05:30",
 "why": "page"
 }
