@@ -11,8 +11,8 @@
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261209/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261209T184146Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=f9ad104610df40cc9fb71dad67d371b2deedd2a6de46bda8f32a44a88c9cab29": {
-"at": "2026-12-10T00:26:28+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261209/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261209T190757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=854d420bf4b8ec1ad3ba55e990004ae3fe61a446199bff72c00709d690aa2d44": {
+"at": "2026-12-10T00:52:49+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
@@ -1518,19 +1518,19 @@
 "state": "ok"
 },
 "https://sarkariyojana.com/apun-bahan-scheme-assam/": {
-"at": "2026-12-09T04:42:43+05:30",
+"at": "2026-12-10T00:52:49+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://sarkariyojana.com/apun-ghar-loan-scheme/": {
-"at": "2026-12-09T04:42:43+05:30",
+"at": "2026-12-10T00:52:49+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://sarkariyojana.com/assam-job-card-list/": {
-"at": "2026-12-09T04:42:43+05:30",
+"at": "2026-12-10T00:52:49+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1584,13 +1584,13 @@
 "state": "ok"
 },
 "https://sarkariyojana.com/chief-minister-jibon-prerana-scheme/": {
-"at": "2026-12-09T04:42:43+05:30",
+"at": "2026-12-10T00:52:49+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://sarkariyojana.com/lakhpati-baideo-list-assam/": {
-"at": "2026-12-09T04:42:43+05:30",
+"at": "2026-12-10T00:52:49+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1608,7 +1608,7 @@
 "state": "ok"
 },
 "https://sarkariyojana.com/nijut-moina-colleges-list/": {
-"at": "2026-12-09T04:42:43+05:30",
+"at": "2026-12-10T00:52:49+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
