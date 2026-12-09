@@ -425,7 +425,7 @@ def page_html(j, all_jobs, base, name, today):
     fd_card = (f'<div class="card fd-wrap">{fd}<p style="font-size:.84rem;color:#64748b;margin:6px 0 0">'
                "Please confirm every detail in the official notification before you apply or pay any fee.</p></div>") if fd else ""
     has_last = cat in ("govt", "private", "admission", "scholarship", "entrance")
-    if not j.get("startDate") and re.search(r"(?i)walk\s*-?\s*in", j.get("title") or ""):
+    if not j.get("startDate") and not j.get("wl") and re.search(r"(?i)walk\s*-?\s*in", j.get("title") or ""):
         j = dict(j, wk=1)
     def _row(k, v, cls=""):
         return f'<div class="jd-r{cls}"><span class="jd-k">{k}</span><b>{v}</b></div>'
@@ -436,6 +436,8 @@ def page_html(j, all_jobs, base, name, today):
                                              else ("No form – walk-in interview" if j.get("wk") else (f"From {_nice(j['dnote'])} (notice date)" if _d(j.get("dnote")) else "See official notice")))
         dates_box += _row("🔴 Walk-in Date" if j.get("wk") else "🔴 Last Date", e(((" or ".join(_nice(x) for x in alt) if len(alt) > 1 else _nice(last.isoformat()))
                                               + ("" if date_ok else " (not confirmed – check the official notice)") + (" (extended)" if j.get("dext") and date_ok else "")) if last else "See official notice"), " jd-last")
+        if _d(j.get("wl")):
+            dates_box += _row("🚶 Walk-in Date", e(_nice(j["wl"]) + (" onwards" if j.get("wlm") else "")))
     elif last:
         dates_box += _row("📅 Date", e(_nice(last.isoformat())))
     dates_box = f'<div class="jd">{dates_box}</div>' if dates_box else ""

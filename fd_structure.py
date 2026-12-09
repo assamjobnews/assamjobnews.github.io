@@ -173,6 +173,8 @@ def structure(blocks, j):
             rows.append(["Notification Date", _day(j["dnote"]) or j["dnote"]])
         if re.match(r"^\d{4}-", str(j.get("lastDate") or "")):
             rows.append(["Walk-in Interview Date" if j.get("wk") else "Last Date", _day(j["lastDate"])])
+        if re.match(r"^\d{4}-", str(j.get("wl") or "")):
+            rows.append(["Walk-in Interview Date", _day(j["wl"]) + (" onwards" if j.get("wlm") else "")])      # interview AFTER the last date to apply / email
         S["dates"].append({"kv": rows, "tb": 1} if rows else {"p": f"The dates are given in the official notification {SEE}."})
     if re.search(r"\b(cancell?ed|withdrawn|scrapped)\b", str(j.get("title") or ""), re.I) and \
             not re.search(r"\b(re-?advertis\w*|re-?open\w*|fresh\s+notification)\b", str(j.get("title") or ""), re.I):

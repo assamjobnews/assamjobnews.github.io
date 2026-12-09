@@ -76,7 +76,7 @@ ICONS = ((r"official\s+source", "📄"),
 DATE_RX = re.compile(r"(\d{1,2})(?:st|nd|rd|th)?[\s./-]*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?[\s,./-]*(\d{4})|"
                      r"(\d{1,2})[./-](\d{1,2})[./-](\d{4})", re.I)
 MON = {m: i + 1 for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split())}
-LAST_LABEL = re.compile(r"^(online\s+)?(application\s+)?(last|closing|end)\s+date(\s+(to|for|of)\s+(apply|online\s+application|application|registration|submission|online\s+registration|receipt)[\w\s]*)?$|"
+LAST_LABEL = re.compile(r"^(online\s+)?(application\s+)?(last|closing|end)\s+date(\s+date)?(\s+(to|for|of)\s+(apply|online\s+application|application|registration|submission|online\s+registration|receipt)[\w\s]*)?$|"
                         r"^(apply|application|registration)\s+(end|close|last)\s*(date|s)?$|^last\s+date$", re.I)
 START_LABEL = re.compile(r"^(online\s+)?(application|registration|apply)\s+(start|begin|open)s?(\s+date)?(\s+from)?$|^start\s+date(\s+(to|for|of)\s+(apply|online\s+application|application|registration))?$|"
                          r"^(starting|opening)\s+date(\s+(to|for|of)\s+(apply|online\s+application|application|registration))?$", re.I)

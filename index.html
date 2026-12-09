@@ -1544,7 +1544,7 @@ function lastTxt(j){
 /* card dates: Start Date on top, Last Date below – each on its own labelled line (owner: "posted on" is not needed) */
 function datesHtml(j){
   const dl = HAS_LASTDATE.includes(j.category), hasLast = j.lastDate && j.lastDate !== "—";
-  if(!j.startDate && !j.wk && /walk\s*-?\s*in/i.test(j.title || "")) j.wk = 1;
+  if(!j.startDate && !j.wk && !j.wl && /walk\s*-?\s*in/i.test(j.title || "")) j.wk = 1;
   let h = "";
   if(dl){
     h += `<div class="jd-r"><span class="jd-k">🟢 Start Date</span>` + (j.startDate
@@ -1553,6 +1553,7 @@ function datesHtml(j){
     h += `<div class="jd-r jd-last"><span class="jd-k">🔴 ${j.wk ? "Walk-in Date" : "Last Date"}</span>` + (hasLast
       ? `<b>${lastTxt(j)}</b>${j.auto && dateOk(j) ? (j.doff ? ' <span class="d-ok" title="Matches the official notice">✔ Official</span>' : ' <span class="d-ok" title="Checked with the full notice">✔</span>') : ""} ${jobDaysHtml(j)}`
       : '<b class="jd-na">See official notice</b>') + "</div>";
+    if(j.wl) h += `<div class="jd-r"><span class="jd-k">🚶 Walk-in Date</span><b>${fmtDate(j.wl)}${j.wlm ? " onwards" : ""}</b></div>`;
   } else if(hasLast){
     h += `<div class="jd-r"><span class="jd-k">📅 Date</span><b>${lastTxt(j)}</b></div>`;
   }
@@ -2178,7 +2179,7 @@ function openModal(id){
   const body = encodeURIComponent(`Something is wrong in this post (date / link / details / fake):\n\n${j.title}\nPost id: ${j.id}\nLink: ${offUrl(j)}\n\nWhat is wrong: `);
   $("mExtra").innerHTML = (j.page ? `<a class="own" href="${esc(j.page)}">📄 Full details page</a>` : "") + (SITE.email && !/example\./i.test(SITE.email) ? `<a href="mailto:${esc(SITE.email)}?subject=${subj}&body=${body}">🚩 Report a mistake</a>` : "")
     + (isOwner() ? `<a class="own" href="admin.html#hide=${Number(j.id)}">🗑️ Remove this job (owner)</a>` : "");
-  if(!j.startDate && !j.wk && /walk\s*-?\s*in/i.test(j.title || "")) j.wk = 1;
+  if(!j.startDate && !j.wk && !j.wl && /walk\s*-?\s*in/i.test(j.title || "")) j.wk = 1;
   $("mTable").innerHTML = (j.startDate ? `<tr><td>Start Date</td><td><b>${startTxt(j)}</b>${j.dschk ? " ⚠️ not confirmed" : (j.dsoff ? " ✔ official notice" : (j.dsm ? " ✔" : ""))}</td></tr>` : "")
     + (!j.startDate && HAS_LASTDATE.includes(j.category) ? `<tr><td>Start Date</td><td><b>${j.wk ? "No form – walk-in interview" : (j.dnote ? "From " + fmtDate(j.dnote) + " (notice date)" : "See the official notice")}</b></td></tr>` : "")
     + (HAS_LASTDATE.includes(j.category) || (j.lastDate && j.lastDate !== "—") ? `<tr><td>${j.wk ? "Walk-in Date" : "Last Date"}</td><td><b>${j.lastDate && j.lastDate !== "—" ? lastTxt(j) : "See the official notice"}</b>${j.dext ? " (extended)" : ""}${j.dreg ? " (registration)" : ""}${HAS_LASTDATE.includes(j.category) && j.lastDate !== "—" ? (dateOk(j) ? " ✔" : " ⚠️ not confirmed") : ""}</td></tr>` : "")
@@ -2338,6 +2339,7 @@ function fdStructure(b, j){
     if(j.startDate) rows.push(["Application Start", fdDay(j.startDate)]);
     else if(j.dnote) rows.push(["Notification Date", fdDay(j.dnote) || j.dnote]);
     if(/^\d{4}-/.test(j.lastDate || "")) rows.push([j.wk ? "Walk-in Interview Date" : "Last Date", fdDay(j.lastDate)]);
+    if(j.wl) rows.push(["Walk-in Interview Date", fdDay(j.wl) + (j.wlm ? " onwards" : "")]);
     if(rows.length) S.dates.push({ kv: rows, tb: 1 });
     else S.dates.push({ p: `The dates are given in the official notification ${see}.` });
   }

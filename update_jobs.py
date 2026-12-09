@@ -105,6 +105,14 @@ SCHEME_TAGS = [
 ]
 
 
+
+def _walk_iso(x):
+    """'11 Dec 2026' → '2026-12-11' (walk-in dates in the details table)"""
+    try:
+        return datetime.strptime(str(x).strip(), "%d %b %Y").strftime("%Y-%m-%d")
+    except Exception:
+        return None
+
 def scheme_tags(text):
     return [t for t, rx in SCHEME_TAGS if re.search(rx, text, re.I)] or ["general"]
 
@@ -1130,6 +1138,21 @@ def _update():
                 _j["org"] = _o
     except Exception as e:
         log("  ! office name check failed:", e)
+    try:                                # 🚶 walk-in held AFTER the last date (apply / email first) → the last date is NOT the walk-in date
+        for _j in merged:
+            _j.pop("wl", None)
+            _j.pop("wlm", None)
+            _w = str((_j.get("details") or {}).get("Walk-in / Interview Date") or "")
+            _ds = sorted(d for d in (_walk_iso(x) for x in _w.split(",")) if d)
+            _l = str(_j.get("lastDate") or "")
+            if _ds and re.match(r"^\d{4}-\d\d-\d\d$", _l) and _ds[0] > _l:
+                _j["wl"] = _ds[0]
+                if len(_ds) > 1:
+                    _j["wlm"] = 1                     # more dates (post-wise) – "onwards", the full list is in the details table
+                _j.pop("wk", None)
+                log(f"  🚶 walk-in on {_j['wl']} – after the last date {_l}: “{str(_j.get('title'))[:60]}”")
+    except Exception as e:
+        log("  ! walk-in date check failed:", e)
     try:                                # ✍️ the owner's own corrections (Dashboard → All posts) – applied last, they always win
         import owner_edits
         owner_edits.apply(merged + scheme_items, HERE, ST["raw"], log)
