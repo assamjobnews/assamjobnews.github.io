@@ -1,40 +1,40 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-10T13:00:14+05:30",
+"updatedAt": "2026-12-10T13:14:15+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-10T13:00:14+05:30",
+"last": "2026-12-10T13:14:15+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-10T13:00:14+05:30",
+"last": "2026-12-10T13:14:15+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-10T13:00:14+05:30",
+"last": "2026-12-10T13:14:15+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-10T13:00:14+05:30",
+"last": "2026-12-10T13:14:15+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-10T13:00:14+05:30",
+"last": "2026-12-10T13:14:15+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-10T13:00:14+05:30",
+"last": "2026-12-10T13:14:15+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-10T13:00:14+05:30",
+"last": "2026-12-10T13:14:15+05:30",
 "why": "official"
 },
 "https://www.aegcl.co.in/career-recruitment/": {
@@ -81,6 +81,86 @@
 "since": "2026-12-08T16:44:31+05:30",
 "last": "2026-12-08T16:44:31+05:30",
 "why": "official"
+},
+"https://natboard.edu.in": {
+"since": "2026-11-29T12:22:18+05:30",
+"last": "2026-12-10T13:14:15+05:30",
+"why": "page"
+},
+"https://pesb.gov.in/": {
+"since": "2026-11-29T12:22:18+05:30",
+"last": "2026-12-10T13:14:15+05:30",
+"why": "page"
+},
+"https://ghconline.gov.in/Recruitment/Notification-25-11-2026.pdf": {
+"since": "2026-11-30T17:32:28+05:30",
+"last": "2026-12-10T13:14:15+05:30",
+"why": "page"
+},
+"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtCABS_JRF27112026.pdf": {
+"since": "2026-11-29T15:34:11+05:30",
+"last": "2026-12-10T13:14:15+05:30",
+"why": "page"
+},
+"https://nbfgr.res.in/site/writereaddata/siteContent/202interview%20to%20the%20post%20of%20Research%20Assistant.pdf": {
+"since": "2026-12-10T13:14:15+05:30",
+"last": "2026-12-10T13:14:15+05:30",
+"why": "page"
+},
+"https://nwda.gov.in/upload/VacancyConsultation04122026.pdf": {
+"since": "2026-12-10T13:14:15+05:30",
+"last": "2026-12-10T13:14:15+05:30",
+"why": "page"
+},
+"https://careers.bhel.in/static/Extension%20for%20Last%20Date%20for%20Application%20Submission.pdf": {
+"since": "2026-12-10T13:14:15+05:30",
+"last": "2026-12-10T13:14:15+05:30",
+"why": "page"
+},
+"https://www.ndma.gov.in": {
+"since": "2026-12-10T13:14:15+05:30",
+"last": "2026-12-10T13:14:15+05:30",
+"why": "page"
+},
+"https://esic.gov.in/attachments/recruitmentfile/RESULT_OF_WALK_IN_INTERVIEWS_FOR_RECRUITMENT_OF_PROFESSOR_ASSOCIATE_PROFESSOR_ASST_PROFESSOR_SENIOR_RESIDENT_AND_JUNIOR_RESIDENT_ON_CONTRACT_BASIS_1796788030.pdf": {
+"since": "2026-12-10T13:14:15+05:30",
+"last": "2026-12-10T13:14:15+05:30",
+"why": "page"
+},
+"http://onlinevacancy.shipmin.nic.in": {
+"since": "2026-12-10T13:14:15+05:30",
+"last": "2026-12-10T13:14:15+05:30",
+"why": "page"
+},
+"https://www.apprenticeshipindia.gov.in": {
+"since": "2026-12-10T13:14:15+05:30",
+"last": "2026-12-10T13:14:15+05:30",
+"why": "page"
+},
+"https://careers.bhel.in": {
+"since": "2026-12-10T13:14:15+05:30",
+"last": "2026-12-10T13:14:15+05:30",
+"why": "page"
+},
+"https://cochinport.gov.in/uploads/tenders_attachments/career_1216_1795671825_268.pdf": {
+"since": "2026-12-10T13:14:15+05:30",
+"last": "2026-12-10T13:14:15+05:30",
+"why": "page"
+},
+"https://iica.nic.in/Images/Vacancy-2026/Vacancy-Circular-Consultant-Assistant-Librarian-26-27.pdf": {
+"since": "2026-12-10T13:14:15+05:30",
+"last": "2026-12-10T13:14:15+05:30",
+"why": "page"
+},
+"https://npcindia.gov.in/api/v1/careers/files/career_20261127172235_95722401f80343f69249971ab3ee7e85.pdf": {
+"since": "2026-12-10T13:14:15+05:30",
+"last": "2026-12-10T13:14:15+05:30",
+"why": "page"
+},
+"https://dhubri.assam.gov.in/sites/default/files/public_utility/Advertisement%20for%20Revenue%20Sheristedar.pdf": {
+"since": "2026-12-10T13:14:15+05:30",
+"last": "2026-12-10T13:14:15+05:30",
+"why": "page"
 },
 "https://yet.nta.ac.in": {
 "since": "2026-11-29T12:22:18+05:30",
@@ -134,11 +214,6 @@
 },
 "https://gmch.assam.gov.in/sites/default/files/public_utility/Advt%20for%20PRS%20I%20%28NM%29_RA_MTS.pdf": {
 "since": "2026-12-08T03:08:15+05:30",
-"last": "2026-12-10T12:34:14+05:30",
-"why": "page"
-},
-"https://natboard.edu.in": {
-"since": "2026-11-29T12:22:18+05:30",
 "last": "2026-12-10T12:34:14+05:30",
 "why": "page"
 },
@@ -362,11 +437,6 @@
 "last": "2026-12-10T07:29:06+05:30",
 "why": "page"
 },
-"https://pesb.gov.in/": {
-"since": "2026-11-29T12:22:18+05:30",
-"last": "2026-12-10T07:29:06+05:30",
-"why": "page"
-},
 "https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtCABS27112026.pdf": {
 "since": "2026-11-29T11:41:06+05:30",
 "last": "2026-12-10T07:29:06+05:30",
@@ -567,11 +637,6 @@
 "last": "2026-12-09T20:39:39+05:30",
 "why": "page"
 },
-"https://ghconline.gov.in/Recruitment/Notification-25-11-2026.pdf": {
-"since": "2026-11-30T17:32:28+05:30",
-"last": "2026-12-09T12:58:35+05:30",
-"why": "page"
-},
 "https://baramulla.nic.in/": {
 "since": "2026-12-09T12:58:35+05:30",
 "last": "2026-12-09T12:58:35+05:30",
@@ -682,74 +747,9 @@
 "last": "2026-12-08T12:03:53+05:30",
 "why": "page"
 },
-"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtCABS_JRF27112026.pdf": {
-"since": "2026-11-29T15:34:11+05:30",
-"last": "2026-12-08T12:03:53+05:30",
-"why": "page"
-},
 "https://www.du.ac.in/uploads/new-web/04122026-Advt-Project%20Associate-I-Geology%20Department-DU.pdf": {
 "since": "2026-12-05T12:57:51+05:30",
 "last": "2026-12-08T10:56:13+05:30",
-"why": "page"
-},
-"https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-12-08T09:51:24+05:30",
-"why": "page"
-},
-"https://careers.bhel.in/et_st_2027/ST%20Detailed%20AD%202026.pdf": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-12-08T09:51:24+05:30",
-"why": "page"
-},
-"https://www.careerpower.in/blog/bhel-recruitment-2026": {
-"since": "2026-12-07T05:03:23+05:30",
-"last": "2026-12-08T09:51:24+05:30",
-"why": "page"
-},
-"https://www.careerpower.in/blog/bhel-engineer-trainee-syllabus": {
-"since": "2026-12-07T05:03:23+05:30",
-"last": "2026-12-08T09:51:24+05:30",
-"why": "page"
-},
-"https://ncert.nic.in/pdf/announcement/vacancies/projectstaffvacancy/DEPFE-4545_cONSULTANT.pdf": {
-"since": "2026-12-07T16:31:59+05:30",
-"last": "2026-12-08T06:06:39+05:30",
-"why": "page"
-},
-"https://www.du.ac.in/uploads/new-web/03122026_DDU.pdf": {
-"since": "2026-12-04T21:13:32+05:30",
-"last": "2026-12-08T03:08:15+05:30",
-"why": "page"
-},
-"https://dic.gov.in/jobs/head-ac-2/": {
-"since": "2026-12-01T14:16:20+05:30",
-"last": "2026-12-07T23:21:51+05:30",
-"why": "page"
-},
-"https://www.aiimsbhopal.edu.in/AIIMSFiles/career/Download/Advertisement_9881.pdf": {
-"since": "2026-11-30T20:43:27+05:30",
-"last": "2026-12-07T22:21:58+05:30",
-"why": "page"
-},
-"https://aiimsbibinagar.edu.in/pdf/Research/Requirement%20for%20PTS%20-III%20for%20one%20post_30112026.pdf": {
-"since": "2026-12-01T20:28:54+05:30",
-"last": "2026-12-07T19:53:26+05:30",
-"why": "page"
-},
-"https://assamrifles.gov.in": {
-"since": "2026-11-30T10:44:13+05:30",
-"last": "2026-12-07T19:53:26+05:30",
-"why": "page"
-},
-"https://dic.gov.in/jobs/senior-developer-team-lead-2/": {
-"since": "2026-12-01T14:16:20+05:30",
-"last": "2026-12-07T19:53:26+05:30",
-"why": "page"
-},
-"https://dic.gov.in/jobs/ux-designer-4/": {
-"since": "2026-12-01T14:16:20+05:30",
-"last": "2026-12-07T19:53:26+05:30",
 "why": "page"
 }
 }

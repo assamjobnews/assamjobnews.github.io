@@ -11,8 +11,8 @@
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261210/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261210T071804Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=f9d638123155293b275dee58e8de7d7b0d3e3703728ecd136360df664348eff2": {
-"at": "2026-12-10T12:59:55+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261210/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261210T073027Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=ffd2efa967a8b718c42f8c0103a73a74a96791485f3be59743425dd50d6a55a2": {
+"at": "2026-12-10T13:13:19+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
@@ -1554,13 +1554,13 @@
 "state": "ok"
 },
 "https://sarkariyojana.com/apun-bahan-scheme-assam/": {
-"at": "2026-12-10T00:52:49+05:30",
+"at": "2026-12-10T13:13:19+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://sarkariyojana.com/apun-ghar-loan-scheme/": {
-"at": "2026-12-10T00:52:49+05:30",
+"at": "2026-12-10T13:13:19+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
