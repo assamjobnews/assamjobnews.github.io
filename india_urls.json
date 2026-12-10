@@ -1,35 +1,40 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-11T00:00:55+05:30",
+"updatedAt": "2026-12-11T01:48:12+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T00:00:55+05:30",
+"last": "2026-12-11T01:48:12+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T00:00:55+05:30",
+"last": "2026-12-11T01:48:12+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T00:00:55+05:30",
+"last": "2026-12-11T01:48:12+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T00:00:55+05:30",
+"last": "2026-12-11T01:48:12+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T00:00:55+05:30",
+"last": "2026-12-11T01:48:12+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T00:00:55+05:30",
+"last": "2026-12-11T01:48:12+05:30",
+"why": "official"
+},
+"https://assamrifles.gov.in/": {
+"since": "2026-11-29T11:18:00+05:30",
+"last": "2026-12-11T01:48:12+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/": {
@@ -77,9 +82,29 @@
 "last": "2026-12-08T16:44:31+05:30",
 "why": "official"
 },
-"https://assamrifles.gov.in/": {
-"since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T00:00:55+05:30",
+"https://www.ils.res.in/wp-content/uploads/2026/11/Advt-42-2026.pdf": {
+"since": "2026-12-05T05:14:44+05:30",
+"last": "2026-12-11T01:48:12+05:30",
+"why": "page"
+},
+"https://iica.nic.in/Images/Vacancy-2026/Vacancy-Circular-Consultant-Assistant-Librarian-26-27.pdf": {
+"since": "2026-12-10T13:14:15+05:30",
+"last": "2026-12-11T01:48:12+05:30",
+"why": "page"
+},
+"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtLRDE26112026.pdf": {
+"since": "2026-12-11T01:48:12+05:30",
+"last": "2026-12-11T01:48:12+05:30",
+"why": "page"
+},
+"https://nhmssd.assam.gov.in/eHRMIS_latest/uploadAdmin/uploads/job224-doc-1.pdf": {
+"since": "2026-12-11T01:48:12+05:30",
+"last": "2026-12-11T01:48:12+05:30",
+"why": "page"
+},
+"https://www.aiims.edu/images/pdf/recruitment/advertisement/pulmed-30-11-26.pdf": {
+"since": "2026-12-11T01:48:12+05:30",
+"last": "2026-12-11T01:48:12+05:30",
 "why": "page"
 },
 "https://www.apprenticeshipindia.gov.in/": {
@@ -487,11 +512,6 @@
 "last": "2026-12-10T15:28:56+05:30",
 "why": "page"
 },
-"https://www.ils.res.in/wp-content/uploads/2026/11/Advt-42-2026.pdf": {
-"since": "2026-12-05T05:14:44+05:30",
-"last": "2026-12-10T15:28:56+05:30",
-"why": "page"
-},
 "https://diccdnmedia.digitalindiacorporation.in/wp-content/uploads/2026/12/Announcement-of-Internship-DIBDDecember-2026.pdf": {
 "since": "2026-12-08T00:31:13+05:30",
 "last": "2026-12-10T15:28:56+05:30",
@@ -593,11 +613,6 @@
 "why": "page"
 },
 "https://cochinport.gov.in/uploads/tenders_attachments/career_1216_1795671825_268.pdf": {
-"since": "2026-12-10T13:14:15+05:30",
-"last": "2026-12-10T13:14:15+05:30",
-"why": "page"
-},
-"https://iica.nic.in/Images/Vacancy-2026/Vacancy-Circular-Consultant-Assistant-Librarian-26-27.pdf": {
 "since": "2026-12-10T13:14:15+05:30",
 "last": "2026-12-10T13:14:15+05:30",
 "why": "page"
@@ -735,21 +750,6 @@
 "https://www.aiimsbhopal.edu.in/AIIMSFiles/career/jonUnderProject/Download/Advertisement_Form_28112026.pdf": {
 "since": "2026-12-05T01:28:03+05:30",
 "last": "2026-12-10T04:39:07+05:30",
-"why": "page"
-},
-"https://www.cpcl.co.in/wp-content/uploads/2026/12/CORRIGENDUM-%E2%80%93-Extension-of-Application-Submission-Deadline.pdf": {
-"since": "2026-12-04T03:38:49+05:30",
-"last": "2026-12-10T04:39:07+05:30",
-"why": "page"
-},
-"https://www.careerpower.in/blog/punjab-and-sind-bank-so-recruitment": {
-"since": "2026-12-06T06:17:22+05:30",
-"last": "2026-12-10T04:39:07+05:30",
-"why": "page"
-},
-"https://www.svnit.ac.in/Data/jobs/2026/December/Recruitment%20of%20Teaching%20Assistant_DoAI_15%20December%202026.pdf": {
-"since": "2026-12-10T03:40:18+05:30",
-"last": "2026-12-10T03:40:18+05:30",
 "why": "page"
 }
 }
