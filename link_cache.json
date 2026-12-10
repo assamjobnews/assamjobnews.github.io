@@ -11,8 +11,8 @@
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261210/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261210T052052Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=16206a84c9d5049455e576a8fee4e9a186d9bbf56f67becf8ead3ffd8bbb0b25": {
-"at": "2026-12-10T11:03:13+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261210/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261210T053308Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=9d447122fd5dde510373ad05ac9f1e6428108a1a3615bb627468ed5743a6f26b": {
+"at": "2026-12-10T11:17:44+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
@@ -245,6 +245,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://jobassam.in/lakhimpur-recruitment/": {
+"at": "2026-12-10T11:17:44+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://jobassam.in/mission-basundhara/": {
 "at": "2026-12-10T00:26:28+05:30",
 "code": 200,
@@ -316,6 +322,12 @@
 "code": 403,
 "fails": 0,
 "state": "unknown"
+},
+"https://neigrihms.gov.in/Latest%20News/estt-2/2026/Important%20Notice%20for%20Faculty%20interviews.pdf": {
+"at": "2026-12-10T11:17:44+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
 },
 "https://nenow.in/assam-career/assam-career-2026-accountant-jobs-in-food-craft-institute.html": {
 "at": "2026-12-10T03:37:49+05:30",
