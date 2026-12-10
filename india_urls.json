@@ -1,40 +1,40 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-11T03:01:46+05:30",
+"updatedAt": "2026-12-11T04:22:36+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T03:01:46+05:30",
+"last": "2026-12-11T04:22:36+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T03:01:46+05:30",
+"last": "2026-12-11T04:22:36+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T03:01:46+05:30",
+"last": "2026-12-11T04:22:36+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T03:01:46+05:30",
+"last": "2026-12-11T04:22:36+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T03:01:46+05:30",
+"last": "2026-12-11T04:22:36+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T03:01:46+05:30",
+"last": "2026-12-11T04:22:36+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T03:01:46+05:30",
+"last": "2026-12-11T04:22:36+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/": {
@@ -81,6 +81,36 @@
 "since": "2026-12-08T16:44:31+05:30",
 "last": "2026-12-08T16:44:31+05:30",
 "why": "official"
+},
+"https://trti.maharashtra.gov.in/assets/uploads/home_page/news_pdf/1796207832_AdiVaani_Language_Interns_Advertisement_(2).pdf": {
+"since": "2026-12-08T02:03:04+05:30",
+"last": "2026-12-11T04:22:36+05:30",
+"why": "page"
+},
+"https://web.ncte.gov.in/": {
+"since": "2026-12-07T00:34:14+05:30",
+"last": "2026-12-11T04:22:36+05:30",
+"why": "page"
+},
+"https://www.isical.ac.in/isical_web/admin/uploads/jobs/20261204_135045_cff8c8_Advertisement.pdf": {
+"since": "2026-12-10T00:26:53+05:30",
+"last": "2026-12-11T04:22:36+05:30",
+"why": "page"
+},
+"https://esic.gov.in/attachments/recruitmentfile/WALK_IN_INTERVIEW_FOR_THE_POST_OF_FULL_TIME_PART_TIME_SPECIALISTS_amp_SENIOR_RESIDENTS_ON_CONTRACT_FOR_3_YEARS_SCHEDULED_ON_1796277355.pdf": {
+"since": "2026-12-04T03:38:49+05:30",
+"last": "2026-12-11T04:22:36+05:30",
+"why": "page"
+},
+"https://www.dic.gov.in": {
+"since": "2026-12-01T20:28:54+05:30",
+"last": "2026-12-11T04:22:36+05:30",
+"why": "page"
+},
+"https://dic.gov.in/jobs/database-admin-4/": {
+"since": "2026-12-10T00:26:53+05:30",
+"last": "2026-12-11T04:22:36+05:30",
+"why": "page"
 },
 "https://esic.gov.in/attachments/recruitmentfile/Recruitment_process_of_Senior_Residents_1796031598.pdf": {
 "since": "2026-12-01T14:16:20+05:30",
@@ -292,21 +322,6 @@
 "last": "2026-12-10T20:39:12+05:30",
 "why": "page"
 },
-"https://trti.maharashtra.gov.in/assets/uploads/home_page/news_pdf/1796207832_AdiVaani_Language_Interns_Advertisement_(2).pdf": {
-"since": "2026-12-08T02:03:04+05:30",
-"last": "2026-12-10T18:39:57+05:30",
-"why": "page"
-},
-"https://web.ncte.gov.in/": {
-"since": "2026-12-07T00:34:14+05:30",
-"last": "2026-12-10T18:39:57+05:30",
-"why": "page"
-},
-"https://www.isical.ac.in/isical_web/admin/uploads/jobs/20261204_135045_cff8c8_Advertisement.pdf": {
-"since": "2026-12-10T00:26:53+05:30",
-"last": "2026-12-10T18:39:57+05:30",
-"why": "page"
-},
 "https://dibrugarh.assam.gov.in/sites/default/files/public_utility/Upload%2004-12-2026.pdf": {
 "since": "2026-12-05T17:13:02+05:30",
 "last": "2026-12-10T18:39:57+05:30",
@@ -315,11 +330,6 @@
 "https://apwd.assam.gov.in/home-notifications": {
 "since": "2026-12-10T18:39:57+05:30",
 "last": "2026-12-10T18:39:57+05:30",
-"why": "page"
-},
-"https://esic.gov.in/attachments/recruitmentfile/WALK_IN_INTERVIEW_FOR_THE_POST_OF_FULL_TIME_PART_TIME_SPECIALISTS_amp_SENIOR_RESIDENTS_ON_CONTRACT_FOR_3_YEARS_SCHEDULED_ON_1796277355.pdf": {
-"since": "2026-12-04T03:38:49+05:30",
-"last": "2026-12-10T17:25:07+05:30",
 "why": "page"
 },
 "http://nitrkl.ac.in/docs/Career/MRR.pdf": {
@@ -524,16 +534,6 @@
 },
 "https://esic.gov.in/attachments/recruitmentfile/RESULT_OF_WALK_IN_INTERVIEWS_FOR_RECRUITMENT_OF_PROFESSOR_ASSOCIATE_PROFESSOR_ASST_PROFESSOR_SENIOR_RESIDENT_AND_JUNIOR_RESIDENT_ON_CONTRACT_BASIS_1796788030.pdf": {
 "since": "2026-12-10T13:14:15+05:30",
-"last": "2026-12-10T15:28:56+05:30",
-"why": "page"
-},
-"https://www.dic.gov.in": {
-"since": "2026-12-01T20:28:54+05:30",
-"last": "2026-12-10T15:28:56+05:30",
-"why": "page"
-},
-"https://dic.gov.in/jobs/database-admin-4/": {
-"since": "2026-12-10T00:26:53+05:30",
 "last": "2026-12-10T15:28:56+05:30",
 "why": "page"
 },
