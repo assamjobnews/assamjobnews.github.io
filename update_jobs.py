@@ -790,6 +790,9 @@ def _clean_org(org, title=""):
         ab = re.findall(r"\(([A-Z][A-Za-z&.\- ]{1,15})\)\s*$", o)
         head = re.split(r"\s+(?:recruitment|apply|admit|result)\b", o, 1, flags=re.I)[0].strip(" -–:|")
         o = ab[0] if ab else (head if len(head) >= 2 else o)
+    m = re.match(r"^.{2,60}?\bjobs?\s+(?:in|at)\s+(.{4,})$", o, re.I)      # "Asst Prof jobs in Women's College Silchar" → "Women's College Silchar"
+    if m:
+        o = m.group(1)
     o = re.sub(r"^\d+\s+", "", o).strip(" -–:|")
     return o
 

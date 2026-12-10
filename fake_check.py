@@ -32,6 +32,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 
 GOV_SUFFIXES = (".gov.in", ".nic.in", ".gov", ".ac.in", ".edu.in", ".res.in", ".mil.in", ".gov.in.", ".ernet.in")
 KNOWN_OFFICIAL = {
+    "iffco.in", "iffco-recruitments.in",          # IFFCO careers portal (linked from IFFCO's own advertisement PDF, checked 10 Dec 2026)
     "sbi.co.in", "bank.sbi", "ibps.in", "bankofbaroda.in", "pnbindia.in", "canarabank.com", "unionbankofindia.co.in",
     "bankofindia.co.in", "indianbank.in", "iob.in", "centralbankofindia.co.in", "ucobank.com", "idbibank.in",
     "licindia.in", "newindia.co.in", "nationalinsurance.nic.co.in", "ongcindia.com", "iocl.com", "ntpc.co.in",

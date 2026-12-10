@@ -1573,7 +1573,7 @@ function daysHtml(d){
   if(n === null) return "";
   if(n < 0) return '<span class="days closed">⛔ Closed</span>';
   if(n === 0) return '<span class="days soon">⏰ Last day today!</span>';
-  if(n <= 7) return `<span class="days soon">⏰ ${n} days left</span>`;
+  if(n <= 7) return `<span class="days soon">⏰ ${n} day${n === 1 ? "" : "s"} left</span>`;
   return `<span class="days ok">✅ ${n} days left</span>`;
 }
 
@@ -1885,7 +1885,7 @@ function metaLine(j){
   if(HAS_LASTDATE.includes(j.category)){
     if(isCancelled(j)) bits.push("❌ <b>Cancelled</b> by the office");
     else if(has){ const n = daysLeft(j.lastDate);
-      bits.push(`⏰ Last date <b>${esc(fmtDate(j.lastDate))}</b>` + (n !== null && n >= 0 ? (n <= 7 ? ` <span class="hl-soon">(${n === 0 ? "today!" : n + " days left"})</span>` : ` (${n} days left)`) : (n !== null && n < 0 ? " (closed)" : "")));
+      bits.push(`⏰ Last date <b>${esc(fmtDate(j.lastDate))}</b>` + (n !== null && n >= 0 ? (n <= 7 ? ` <span class="hl-soon">(${n === 0 ? "today!" : n === 1 ? "1 day left" : n + " days left"})</span>` : ` (${n} days left)`) : (n !== null && n < 0 ? " (closed)" : "")));
     } else if(j.wk) bits.push("🚶 Walk-in");
   } else if(has){ bits.push(`📅 <b>${esc(fmtDate(j.lastDate))}</b>`); }
   if(bits.length < 2 && j.org && !/^(assam|india|all india|govt\.?|government|central govt)$/i.test(String(j.org).trim())) bits.push("🏢 " + esc(shortOrg(j.org)));

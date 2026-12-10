@@ -445,7 +445,7 @@ Any other line = a normal paragraph.  Leave an EMPTY line between parts.</pre></
         <div><label>GoatCounter code (visitor counter)</label><input id="sGoatcounter" placeholder="e.g. rahuljobs"><p class="help">From https://<b>CODE</b>.goatcounter.com</p></div>
       </div>
       <p><button class="btn" id="sSave">💾 Save settings</button></p>
-      <p class="help">After saving, the website updates by itself in about 2 minutes.</p>
+      <p class="help">After saving, the website updates by itself in about 10–15 minutes.</p>
     </div>
   </section>
 </div>
@@ -787,7 +787,7 @@ $("sSave").onclick = async () => {
   if(text === CTEXT){ msg("sMsg", "Nothing changed.", "info"); return; }
   $("sSave").disabled = true; msg("sMsg", "Saving…", "info");
   try{ const r = await writeFile("config.js", text, CSHA, "Admin: update settings"); CSHA = r.content.sha; CTEXT = text;
-    Object.assign(CFG, v); msg("sMsg", "✅ Saved. The website updates in about 2 minutes." + (v.goatcounter ? " Visitor counting starts after that." : ""), "ok"); }
+    Object.assign(CFG, v); msg("sMsg", "✅ Saved. The website updates in about 10–15 minutes." + (v.goatcounter ? " Visitor counting starts after that." : ""), "ok"); }
   catch(e){ msg("sMsg", "❌ Could not save: " + esc(e.message), "err"); if(e.status === 409) loadSettings(); }
   finally{ $("sSave").disabled = false; }
 };
@@ -825,7 +825,10 @@ async function loadAuto(){
       extraSources: Array.isArray(st.extraSources) ? st.extraSources.filter(x => x && x.name && /^https:\/\//.test(x.url || "")) : [] };
     try{ const j = await allJobs("admin"); if(j){
       (j.sources || []).forEach(x => { const m = String(x).match(/^(.*) \((\d+)\)$/); if(m) ACOUNT[m[1]] = +m[2]; });
-      ACAT = {}; (j.jobs || []).forEach(x => { if(x.auto) ACAT[x.category] = (ACAT[x.category] || 0) + 1; }); } }catch(e){}
+      } }catch(e){}
+    try{ const r = await fetch("jobs.json?acat=" + Date.now(), { cache: "no-store" });      /* counts = what the PUBLIC website really shows (not the waiting / hidden posts) */
+      const pj = r.ok ? await r.json() : null;
+      if(pj){ ACAT = {}; (pj.jobs || []).forEach(x => { if(x.auto && !x.news) ACAT[x.category] = (ACAT[x.category] || 0) + 1; }); } }catch(e){}
     renderAuto();
   }catch(e){ msg("aMsg", "Could not load the ON/OFF settings: " + esc(e.message), "err"); }
 }
