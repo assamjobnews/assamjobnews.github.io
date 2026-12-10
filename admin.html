@@ -21,6 +21,10 @@ label{display:block;font-size:.85rem;font-weight:600;margin:10px 0 4px;color:#37
 input,select,textarea{width:100%;padding:10px 11px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:#fff}
 textarea{min-height:90px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.keybox{position:relative;flex:1;min-width:0}.keybox input{padding-right:48px}
+#lgEye{position:absolute;top:50%;right:2px;transform:translateY(-50%);width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:transparent;color:#64748b;cursor:pointer;padding:0}
+#lgEye:hover{color:#1d4ed8;background:#eff6ff}#lgEye:focus-visible{outline:2px solid #1d4ed8;outline-offset:-2px}
+#lgEye .i-hide{display:none}#lgEye[aria-pressed="true"] .i-show{display:none}#lgEye[aria-pressed="true"] .i-hide{display:block}#lgEye[aria-pressed="true"]{color:#1d4ed8}
 .btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:9px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;background:#1d4ed8;color:#fff;text-decoration:none}
 .btn:disabled{opacity:.6;cursor:wait}.btn.alt{background:#e2e8f0;color:#0f2b5b}.btn.red{background:#dc2626}.btn.green{background:#16a34a}.btn.sm{padding:6px 10px;font-size:.85rem}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
@@ -90,10 +94,10 @@ th{color:#475569;font-size:.8rem;text-transform:uppercase}
 <!-- ================= LOGIN ================= -->
 <div class="wrap login" id="loginBox">
   <div class="card">
-    <h2>Owner login <span class="as" style="font-size:.75rem;font-weight:400">· Dashboard version 53</span></h2>
+    <h2>Owner login <span class="as" style="font-size:.75rem;font-weight:400">· Dashboard version 54</span></h2>
     <p class="as">এই page কেৱল website-ৰ মালিকৰ বাবে। আপোনাৰ নিজৰ "key" নহ'লে কোনেও একো চাব বা সলনি কৰিব নোৱাৰে।</p>
     <label>🔑 আপোনাৰ GitHub key</label>
-    <div style="display:flex;gap:8px"><input id="lgToken" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…" style="flex:1;min-width:0;font-family:ui-monospace,Menlo,Consolas,'Courier New',monospace"><button type="button" class="btn" id="lgEye" title="Show / hide the key" aria-label="Show or hide the key" style="white-space:nowrap">👁</button><button type="button" class="btn" id="lgPaste" style="white-space:nowrap">📋 Paste</button></div>
+    <div style="display:flex;gap:8px"><div class="keybox"><input id="lgToken" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…" style="font-family:ui-monospace,Menlo,Consolas,'Courier New',monospace"><button type="button" id="lgEye" title="Key দেখুৱাওক" aria-label="Show the key" aria-pressed="false"><svg class="i-show" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="i-hide" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.9 9.9 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div><button type="button" class="btn" id="lgPaste" style="white-space:nowrap">📋 Paste</button></div>
     <p class="help as">Key টো copy কৰি <b>📋 Paste</b> টিপক, তাৰ পিছত <b>Log in</b> টিপক। 🔒 নিৰাপত্তাৰ বাবে key টো ফোনত জমা নাথাকে — app / browser বন্ধ কৰিলে আকৌ key দিব লাগিব।</p>
     <details style="margin-top:10px"><summary class="help" style="cursor:pointer">➕ Key কেনেকৈ বনাব / আন settings (সাধাৰণতে লাগে নালাগে)</summary>
       <p class="help">How to make the key: GitHub → Settings → Developer settings → Fine-grained tokens → Generate. Repository access: <b>only assamjobnews.github.io</b> (your website). Permissions: <b>Contents: Read and write</b>, <b>Actions: Read and write</b>.</p>
@@ -601,13 +605,13 @@ async function login(saved){
     $("hdrSite").textContent = `${CFG.name || "JobNews"} · Owner panel`;
     loadVisitors(); loadHealth(); loadJobs(); loadSettings(); loadAuto(); loadFake(); loadAcc(); loadAll();
   }catch(e){
-    const info = e.status === 401 ? ` [দিয়া key: ${token.length} আখৰ, শেষৰ ৪টা “${token.slice(-4)}”, version 53]` : "";
+    const info = e.status === 401 ? ` [দিয়া key: ${token.length} আখৰ, শেষৰ ৪টা “${token.slice(-4)}”, version 54]` : "";
     msg("lgMsg", "❌ Login failed: " + esc((e.status === 401 ? "key টো মিলা নাই। হাতেৰে type নকৰিব — I (ডাঙৰ আই), l (সৰু এল), 1 (এক) আৰু O / 0 একে যেন দেখি, এটা আখৰ ভুল হ'লেও নচলে। GitHub-ত key বনোৱাৰ সময়ত 📋 Copy button টিপি, ইয়াত 📋 Paste টিপক। key পুৰণি (expired) হ'লে নতুন বনাওক (➕ তলত নিয়ম আছে)।" : e.status === 404 ? "repository পোৱা নগ'ল — key টো jobnews repository-ৰ বাবে বনোৱা হৈছে নে চাওক" : e.message) + info), "err");
     if(saved){ localStorage.removeItem("jn_admin"); sessionStorage.removeItem("jn_admin"); }
   }finally{ $("loginBtn").disabled = false; }
 }
 $("loginBtn").onclick = () => login(null);
-$("lgEye").onclick = () => { const i = $("lgToken"); i.type = i.type === "password" ? "text" : "password"; };
+$("lgEye").onclick = () => { const i = $("lgToken"), b = $("lgEye"), show = i.type === "password"; i.type = show ? "text" : "password"; b.setAttribute("aria-pressed", show ? "true" : "false"); b.title = show ? "Key লুকুৱাওক" : "Key দেখুৱাওক"; b.setAttribute("aria-label", show ? "Hide the key" : "Show the key"); };
 $("lgToken").addEventListener("keydown", e => { if(e.key === "Enter") login(null); });
 $("lgPaste").onclick = async () => {
   try{ const t = (await navigator.clipboard.readText() || "").trim(); if(t){ $("lgToken").value = t; login(null); } else msg("lgMsg", "Clipboard খালী। প্ৰথমে key টো copy কৰক।", "err"); }
