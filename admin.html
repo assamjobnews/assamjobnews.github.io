@@ -515,6 +515,34 @@ function cleanKey(v){
   const m = t.match(/github_pat_[A-Za-z0-9_]{82}/) || t.match(/github_pat_[A-Za-z0-9_]+/) || t.match(/ghp_[A-Za-z0-9]{36}/);
   return m ? m[0] : t;
 }
+/* Owner's key typed / copied with look-alike letters (I ↔ l ↔ 1, O ↔ 0): the page tries those letters itself and
+   compares with a short fingerprint of the right key (only 16 letters of a SHA-256 – the key itself cannot be read from it). */
+const KEY_FP = "083cea443b07a26d";
+async function sha16(t){ const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return Array.from(new Uint8Array(b).slice(0, 8)).map(x => x.toString(16).padStart(2, "0")).join(""); }
+async function fixKey(t){
+  try{
+    if(!KEY_FP || !window.crypto || !crypto.subtle || !/^github_pat_/.test(t) || t.length !== 93) return null;
+    if(await sha16(t) === KEY_FP) return t;
+    const G = [["I", "l", "1"], ["O", "0"]], head = "github_pat_", body = t.slice(head.length).split("");
+    const pos = [], opts = [];
+    body.forEach((c, i) => { const g = G.find(x => x.includes(c)); if(g){ pos.push(i); opts.push(g); } });
+    const total = opts.reduce((n, g) => n * g.length, 1);
+    if(!pos.length || total > 300000) return null;
+    const idx = new Array(pos.length).fill(0);
+    let batch = [];
+    for(let n = 0; n < total; n++){
+      const b = body.slice(); pos.forEach((p, k) => { b[p] = opts[k][idx[k]]; });
+      batch.push(head + b.join(""));
+      for(let k = 0; k < idx.length; k++){ if(++idx[k] < opts[k].length) break; idx[k] = 0; }
+      if(batch.length === 2000 || n === total - 1){
+        const hs = await Promise.all(batch.map(sha16));
+        const hit = hs.indexOf(KEY_FP); if(hit >= 0) return batch[hit];
+        batch = [];
+      }
+    }
+  }catch(e){}
+  return null;
+}
 async function login(saved){
   /* the username is NOT typed or shown anywhere — GitHub tells it from the key itself */
   let owner = saved && saved.owner ? String(saved.owner).trim() : "";
@@ -523,7 +551,16 @@ async function login(saved){
   if(!token){ msg("lgMsg", "অনুগ্ৰহ কৰি GitHub key টো দিয়ক।", "err"); return; }
   if(!saved && /^github_pat_/.test(token) && token.length !== 93){ msg("lgMsg", `❌ Key টো সম্পূৰ্ণ নহয়: ইয়াত ${token.length} টা আখৰ আছে, GitHub key-ত 93 টা আখৰ থাকে। আকৌ সম্পূৰ্ণকৈ copy কৰি Paste কৰক।`, "err"); return; }
   if(!saved && !/^(github_pat_|ghp_)/.test(token)){ msg("lgMsg", "❌ এইটো GitHub key নহয় — key সদায় <b>github_pat_</b> ৰে আৰম্ভ হয়।", "err"); return; }
-  if(!saved) $("lgToken").value = token;
+  if(!saved){
+    msg("lgMsg", "Checking…", "info");
+    const fixed = await fixKey(token);
+    if(fixed && fixed !== token){
+      const n = fixed.split("").filter((c, i) => c !== token[i]).length;
+      msg("lgMsg", `🔧 Key-ত ${n} টা আখৰ একে যেন দেখা আখৰেৰে ভুল আছিল (I / l / 1, O / 0) — নিজে শুধৰাই দিলোঁ।`, "info");
+      return login({ owner: "", repo: $("lgRepo").value.trim(), token: fixed, gc: $("lgGc").value.trim(), fixed: 1 });
+    }
+    $("lgToken").value = token;
+  }
   if(!repo){ msg("lgMsg", "➕ খুলি repository নাম দিয়ক (assamjobnews.github.io)।", "err"); return; }
   $("loginBtn").disabled = true; msg("lgMsg", "Checking…", "info");
   Object.assign(S, { owner, repo, token, gc });
@@ -532,7 +569,7 @@ async function login(saved){
     const r = await gh(repoPath(""));
     if(!r.permissions || !r.permissions.push) throw new Error("This key cannot change this repository. Give it 'Contents: Read and write'.");
     S.branch = r.default_branch || "main";
-    if(!saved){
+    if(!saved || saved.fixed){
       const data = JSON.stringify({ owner, repo, token, gc });
       localStorage.removeItem("jn_admin"); sessionStorage.removeItem("jn_admin");
       sessionStorage.setItem("jn_admin", data);
