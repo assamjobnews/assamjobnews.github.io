@@ -693,6 +693,8 @@ def update(jobs, here, log=print, extra=()):
             continue
         old = cache.get(jid)
         fresh_post = (j.get("posted") or "") >= (today - timedelta(days=10)).isoformat()
+        if old and "protected]" in json.dumps(old.get("b") or [], ensure_ascii=False):
+            old = None                                                    # read once more: the e-mail address can now be decoded
         if old and old.get("u") == u and old.get("v") == FORMAT and (old.get("ts", "") >= (now - timedelta(days=2)).isoformat() or not fresh_post) and not (old.get("err") and old.get("ts", "") < (now - timedelta(hours=12)).isoformat()):
             if old.get("b"):
                 plan[jid] = old["b"]
