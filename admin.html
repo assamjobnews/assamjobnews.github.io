@@ -90,7 +90,7 @@ th{color:#475569;font-size:.8rem;text-transform:uppercase}
 <!-- ================= LOGIN ================= -->
 <div class="wrap login" id="loginBox">
   <div class="card">
-    <h2>Owner login</h2>
+    <h2>Owner login <span class="as" style="font-size:.75rem;font-weight:400">· Dashboard version 53</span></h2>
     <p class="as">এই page কেৱল website-ৰ মালিকৰ বাবে। আপোনাৰ নিজৰ "key" নহ'লে কোনেও একো চাব বা সলনি কৰিব নোৱাৰে।</p>
     <label>🔑 আপোনাৰ GitHub key</label>
     <div style="display:flex;gap:8px"><input id="lgToken" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…" style="flex:1;min-width:0;font-family:ui-monospace,Menlo,Consolas,'Courier New',monospace"><button type="button" class="btn" id="lgEye" title="Show / hide the key" aria-label="Show or hide the key" style="white-space:nowrap">👁</button><button type="button" class="btn" id="lgPaste" style="white-space:nowrap">📋 Paste</button></div>
@@ -511,17 +511,39 @@ async function writeFile(path, text, sha, message){
 })();
 /* the key out of whatever was pasted: a whole chat message, spaces / new lines inside it, quotes … */
 function cleanKey(v){
-  const t = String(v || "").replace(/[\s\u200b-\u200d\ufeff`'"]+/g, "");
+  let t0 = String(v || "");
+  try{ t0 = t0.normalize("NFKC"); }catch(e){}
+  const LOOK = {"О":"O","о":"o","Ο":"O","ο":"o","І":"I","і":"i","Ι":"I","ӏ":"l","А":"A","а":"a","В":"B","Е":"E","е":"e","К":"K","М":"M","Н":"H","Р":"P","р":"p","С":"C","с":"c","Т":"T","Х":"X","х":"x","у":"y","ѕ":"s","Ѕ":"S","ј":"j","Ј":"J","ԁ":"d","ɡ":"g","‐":"_","‑":"_","–":"_","—":"_","＿":"_"};
+  t0 = t0.replace(/[^\x00-\x7f]/g, c => LOOK[c] || c);
+  const t = t0.replace(/[\s\u200b-\u200d\ufeff`'"]+/g, "");
   const m = t.match(/github_pat_[A-Za-z0-9_]{82}/) || t.match(/github_pat_[A-Za-z0-9_]+/) || t.match(/ghp_[A-Za-z0-9]{36}/);
   return m ? m[0] : t;
 }
 /* Owner's key typed / copied with look-alike letters (I ↔ l ↔ 1, O ↔ 0): the page tries those letters itself and
    compares with a short fingerprint of the right key (only 16 letters of a SHA-256 – the key itself cannot be read from it). */
 const KEY_FP = "083cea443b07a26d";
-async function sha16(t){ const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return Array.from(new Uint8Array(b).slice(0, 8)).map(x => x.toString(16).padStart(2, "0")).join(""); }
+function sha256js(str){            /* for old phones without crypto.subtle */
+  const K = [], H = [], isP = n => { for(let f = 2; f * f <= n; f++) if(n % f === 0) return false; return true; };
+  for(let n = 2, c = 0; c < 64; n++) if(isP(n)){ if(c < 8) H[c] = (Math.pow(n, 1 / 2) * 4294967296) | 0; K[c++] = (Math.pow(n, 1 / 3) * 4294967296) | 0; }
+  const b = Array.from(new TextEncoder().encode(str)), l = b.length * 8; b.push(0x80); while(b.length % 64 !== 56) b.push(0);
+  for(let i = 7; i >= 0; i--) b.push(i > 3 ? 0 : (l >>> (i * 8)) & 255);
+  const r = (x, n) => (x >>> n) | (x << (32 - n)), h = H.slice(), w = new Array(64);
+  for(let o = 0; o < b.length; o += 64){
+    for(let i = 0; i < 16; i++) w[i] = (b[o + 4 * i] << 24) | (b[o + 4 * i + 1] << 16) | (b[o + 4 * i + 2] << 8) | b[o + 4 * i + 3];
+    for(let i = 16; i < 64; i++){ const s0 = r(w[i - 15], 7) ^ r(w[i - 15], 18) ^ (w[i - 15] >>> 3), s1 = r(w[i - 2], 17) ^ r(w[i - 2], 19) ^ (w[i - 2] >>> 10); w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0; }
+    let [a, bb, c, d, e, f, g, hh] = h;
+    for(let i = 0; i < 64; i++){
+      const t1 = (hh + (r(e, 6) ^ r(e, 11) ^ r(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0, t2 = ((r(a, 2) ^ r(a, 13) ^ r(a, 22)) + ((a & bb) ^ (a & c) ^ (bb & c))) | 0;
+      hh = g; g = f; f = e; e = (d + t1) | 0; d = c; c = bb; bb = a; a = (t1 + t2) | 0;
+    }
+    [a, bb, c, d, e, f, g, hh].forEach((x, i) => { h[i] = (h[i] + x) | 0; });
+  }
+  return h.map(x => (x >>> 0).toString(16).padStart(8, "0")).join("");
+}
+async function sha16(t){ if(!(window.crypto && crypto.subtle)) return sha256js(t).slice(0, 16); const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return Array.from(new Uint8Array(b).slice(0, 8)).map(x => x.toString(16).padStart(2, "0")).join(""); }
 async function fixKey(t){
   try{
-    if(!KEY_FP || !window.crypto || !crypto.subtle || !/^github_pat_/.test(t) || t.length !== 93) return null;
+    if(!KEY_FP || !/^github_pat_/.test(t) || t.length !== 93) return null;
     if(await sha16(t) === KEY_FP) return t;
     const G = [["I", "l", "1"], ["O", "0"]], head = "github_pat_", body = t.slice(head.length).split("");
     const pos = [], opts = [];
@@ -579,7 +601,8 @@ async function login(saved){
     $("hdrSite").textContent = `${CFG.name || "JobNews"} · Owner panel`;
     loadVisitors(); loadHealth(); loadJobs(); loadSettings(); loadAuto(); loadFake(); loadAcc(); loadAll();
   }catch(e){
-    msg("lgMsg", "❌ Login failed: " + esc(e.status === 401 ? "key টো মিলা নাই। হাতেৰে type নকৰিব — I (ডাঙৰ আই), l (সৰু এল), 1 (এক) আৰু O / 0 একে যেন দেখি, এটা আখৰ ভুল হ'লেও নচলে। GitHub-ত key বনোৱাৰ সময়ত 📋 Copy button টিপি, ইয়াত 📋 Paste টিপক। key পুৰণি (expired) হ'লে নতুন বনাওক (➕ তলত নিয়ম আছে)।" : e.status === 404 ? "repository পোৱা নগ'ল — key টো jobnews repository-ৰ বাবে বনোৱা হৈছে নে চাওক" : e.message), "err");
+    const info = e.status === 401 ? ` [দিয়া key: ${token.length} আখৰ, শেষৰ ৪টা “${token.slice(-4)}”, version 53]` : "";
+    msg("lgMsg", "❌ Login failed: " + esc((e.status === 401 ? "key টো মিলা নাই। হাতেৰে type নকৰিব — I (ডাঙৰ আই), l (সৰু এল), 1 (এক) আৰু O / 0 একে যেন দেখি, এটা আখৰ ভুল হ'লেও নচলে। GitHub-ত key বনোৱাৰ সময়ত 📋 Copy button টিপি, ইয়াত 📋 Paste টিপক। key পুৰণি (expired) হ'লে নতুন বনাওক (➕ তলত নিয়ম আছে)।" : e.status === 404 ? "repository পোৱা নগ'ল — key টো jobnews repository-ৰ বাবে বনোৱা হৈছে নে চাওক" : e.message) + info), "err");
     if(saved){ localStorage.removeItem("jn_admin"); sessionStorage.removeItem("jn_admin"); }
   }finally{ $("loginBtn").disabled = false; }
 }
