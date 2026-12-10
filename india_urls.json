@@ -1,40 +1,45 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-10T13:14:15+05:30",
+"updatedAt": "2026-12-10T15:12:52+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-10T13:14:15+05:30",
+"last": "2026-12-10T15:12:52+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-10T13:14:15+05:30",
+"last": "2026-12-10T15:12:52+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-10T13:14:15+05:30",
+"last": "2026-12-10T15:12:52+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-10T13:14:15+05:30",
+"last": "2026-12-10T15:12:52+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-10T13:14:15+05:30",
+"last": "2026-12-10T15:12:52+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-10T13:14:15+05:30",
+"last": "2026-12-10T15:12:52+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-10T13:14:15+05:30",
+"last": "2026-12-10T15:12:52+05:30",
+"why": "official"
+},
+"https://ghconline.gov.in/": {
+"since": "2026-11-30T10:44:13+05:30",
+"last": "2026-12-10T15:12:52+05:30",
 "why": "official"
 },
 "https://www.aegcl.co.in/career-recruitment/": {
@@ -50,11 +55,6 @@
 "https://www.tezu.ernet.in/ProjectWalkin/project_jobs.htm": {
 "since": "2026-12-09T15:05:30+05:30",
 "last": "2026-12-09T15:05:30+05:30",
-"why": "official"
-},
-"https://ghconline.gov.in/": {
-"since": "2026-11-30T10:44:13+05:30",
-"last": "2026-12-09T09:44:38+05:30",
 "why": "official"
 },
 "https://iitg.ac.in/iitg_reqr?ct=YjY3OFRpbEJoZmZtYjdiaW5Hdjd4dz09": {
@@ -84,17 +84,107 @@
 },
 "https://natboard.edu.in": {
 "since": "2026-11-29T12:22:18+05:30",
-"last": "2026-12-10T13:14:15+05:30",
+"last": "2026-12-10T15:12:52+05:30",
 "why": "page"
 },
 "https://pesb.gov.in/": {
 "since": "2026-11-29T12:22:18+05:30",
-"last": "2026-12-10T13:14:15+05:30",
+"last": "2026-12-10T15:12:52+05:30",
 "why": "page"
 },
 "https://ghconline.gov.in/Recruitment/Notification-25-11-2026.pdf": {
 "since": "2026-11-30T17:32:28+05:30",
-"last": "2026-12-10T13:14:15+05:30",
+"last": "2026-12-10T15:12:52+05:30",
+"why": "page"
+},
+"https://careers.bhel.in/static/Extension%20for%20Last%20Date%20for%20Application%20Submission.pdf": {
+"since": "2026-12-10T13:14:15+05:30",
+"last": "2026-12-10T15:12:52+05:30",
+"why": "page"
+},
+"https://apsc.nic.in/status_app_2026/list_of_candidates_05-2026_signed.pdf": {
+"since": "2026-11-30T20:43:27+05:30",
+"last": "2026-12-10T15:12:52+05:30",
+"why": "page"
+},
+"https://assets-bg.gem.gov.in/resources/upload/shared_doc/jd-asst_1796022827.pdf": {
+"since": "2026-11-30T20:49:52+05:30",
+"last": "2026-12-10T15:12:52+05:30",
+"why": "page"
+},
+"https://assets-bg.gem.gov.in/resources/upload/shared_doc/jd-assistant-manager-services_1796022984.pdf": {
+"since": "2026-11-30T20:49:52+05:30",
+"last": "2026-12-10T15:12:52+05:30",
+"why": "page"
+},
+"https://assets-bg.gem.gov.in/resources/upload/shared_doc/jd-manager_senior-manager-seller-team_1796023099.pdf": {
+"since": "2026-11-30T20:49:52+05:30",
+"last": "2026-12-10T15:12:52+05:30",
+"why": "page"
+},
+"https://webbackend.krbgirlscollege.ac.in/src/uploads/notice/Advt_L7MFGUxbpW.pdf": {
+"since": "2026-11-30T18:32:35+05:30",
+"last": "2026-12-10T15:12:52+05:30",
+"why": "page"
+},
+"https://www.apprenticeshipindia.gov.in/": {
+"since": "2026-11-29T15:06:05+05:30",
+"last": "2026-12-10T15:12:52+05:30",
+"why": "page"
+},
+"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtCABS27112026.pdf": {
+"since": "2026-11-29T11:41:06+05:30",
+"last": "2026-12-10T15:12:52+05:30",
+"why": "page"
+},
+"https://iasst.res.in/web/Selection list - JRF 2017-18.pdf": {
+"since": "2026-11-29T15:06:05+05:30",
+"last": "2026-12-10T15:12:52+05:30",
+"why": "page"
+},
+"https://iasst.res.in/web/Rolling_PhD_Advertisement_No 544_N.pdf": {
+"since": "2026-11-29T15:06:05+05:30",
+"last": "2026-12-10T15:12:52+05:30",
+"why": "page"
+},
+"http://iitmandi.ac.in/recruitment/ITMANDI_ANRF_IJ_594_2026.pdf": {
+"since": "2026-12-04T16:26:36+05:30",
+"last": "2026-12-10T15:12:52+05:30",
+"why": "page"
+},
+"https://aiimsjodhpur.edu.in/recruitment/Research/2026/1796015622_PRR_RES_Adv.46.pdf": {
+"since": "2026-11-30T12:23:31+05:30",
+"last": "2026-12-10T15:12:52+05:30",
+"why": "page"
+},
+"https://career.nsic.co.in/": {
+"since": "2026-11-29T11:44:02+05:30",
+"last": "2026-12-10T15:12:52+05:30",
+"why": "page"
+},
+"https://webbackend.pragjyotishcollege.ac.in/src/uploads/COLLEGE_ADMIN_NOTICE/1_2_3_4_5_merged_sfy1KkhqaJ.pdf": {
+"since": "2026-11-30T18:32:35+05:30",
+"last": "2026-12-10T15:12:52+05:30",
+"why": "page"
+},
+"https://gauhatint.samarth.edu.in/": {
+"since": "2026-11-29T12:22:18+05:30",
+"last": "2026-12-10T15:12:52+05:30",
+"why": "page"
+},
+"https://ckbcc.ac.in/index.php/notification/appointment-advertisement-november-2026/": {
+"since": "2026-12-10T15:12:52+05:30",
+"last": "2026-12-10T15:12:52+05:30",
+"why": "page"
+},
+"https://iith.ac.in/assets/files/careers/staff/G795K_ProjectAssistant_Advt_CCUS.pdf": {
+"since": "2026-12-10T15:12:52+05:30",
+"last": "2026-12-10T15:12:52+05:30",
+"why": "page"
+},
+"https://coconutboard.gov.in/docs/cdbrecruitment.pdf": {
+"since": "2026-12-10T15:12:52+05:30",
+"last": "2026-12-10T15:12:52+05:30",
 "why": "page"
 },
 "https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtCABS_JRF27112026.pdf": {
@@ -108,11 +198,6 @@
 "why": "page"
 },
 "https://nwda.gov.in/upload/VacancyConsultation04122026.pdf": {
-"since": "2026-12-10T13:14:15+05:30",
-"last": "2026-12-10T13:14:15+05:30",
-"why": "page"
-},
-"https://careers.bhel.in/static/Extension%20for%20Last%20Date%20for%20Application%20Submission.pdf": {
 "since": "2026-12-10T13:14:15+05:30",
 "last": "2026-12-10T13:14:15+05:30",
 "why": "page"
@@ -402,78 +487,8 @@
 "last": "2026-12-10T09:09:40+05:30",
 "why": "page"
 },
-"https://apsc.nic.in/status_app_2026/list_of_candidates_05-2026_signed.pdf": {
-"since": "2026-11-30T20:43:27+05:30",
-"last": "2026-12-10T07:29:06+05:30",
-"why": "page"
-},
-"https://assets-bg.gem.gov.in/resources/upload/shared_doc/jd-asst_1796022827.pdf": {
-"since": "2026-11-30T20:49:52+05:30",
-"last": "2026-12-10T07:29:06+05:30",
-"why": "page"
-},
 "https://assets-bg.gem.gov.in/resources/upload/shared_doc/jd-assistant-manager-techno-functional-services_1796023332.pdf": {
 "since": "2026-11-30T20:49:52+05:30",
-"last": "2026-12-10T07:29:06+05:30",
-"why": "page"
-},
-"https://assets-bg.gem.gov.in/resources/upload/shared_doc/jd-assistant-manager-services_1796022984.pdf": {
-"since": "2026-11-30T20:49:52+05:30",
-"last": "2026-12-10T07:29:06+05:30",
-"why": "page"
-},
-"https://assets-bg.gem.gov.in/resources/upload/shared_doc/jd-manager_senior-manager-seller-team_1796023099.pdf": {
-"since": "2026-11-30T20:49:52+05:30",
-"last": "2026-12-10T07:29:06+05:30",
-"why": "page"
-},
-"https://webbackend.krbgirlscollege.ac.in/src/uploads/notice/Advt_L7MFGUxbpW.pdf": {
-"since": "2026-11-30T18:32:35+05:30",
-"last": "2026-12-10T07:29:06+05:30",
-"why": "page"
-},
-"https://www.apprenticeshipindia.gov.in/": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-12-10T07:29:06+05:30",
-"why": "page"
-},
-"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtCABS27112026.pdf": {
-"since": "2026-11-29T11:41:06+05:30",
-"last": "2026-12-10T07:29:06+05:30",
-"why": "page"
-},
-"https://iasst.res.in/web/Selection list - JRF 2017-18.pdf": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-12-10T07:29:06+05:30",
-"why": "page"
-},
-"https://iasst.res.in/web/Rolling_PhD_Advertisement_No 544_N.pdf": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-12-10T07:29:06+05:30",
-"why": "page"
-},
-"http://iitmandi.ac.in/recruitment/ITMANDI_ANRF_IJ_594_2026.pdf": {
-"since": "2026-12-04T16:26:36+05:30",
-"last": "2026-12-10T07:29:06+05:30",
-"why": "page"
-},
-"https://aiimsjodhpur.edu.in/recruitment/Research/2026/1796015622_PRR_RES_Adv.46.pdf": {
-"since": "2026-11-30T12:23:31+05:30",
-"last": "2026-12-10T07:29:06+05:30",
-"why": "page"
-},
-"https://career.nsic.co.in/": {
-"since": "2026-11-29T11:44:02+05:30",
-"last": "2026-12-10T07:29:06+05:30",
-"why": "page"
-},
-"https://webbackend.pragjyotishcollege.ac.in/src/uploads/COLLEGE_ADMIN_NOTICE/1_2_3_4_5_merged_sfy1KkhqaJ.pdf": {
-"since": "2026-11-30T18:32:35+05:30",
-"last": "2026-12-10T07:29:06+05:30",
-"why": "page"
-},
-"https://gauhatint.samarth.edu.in/": {
-"since": "2026-11-29T12:22:18+05:30",
 "last": "2026-12-10T07:29:06+05:30",
 "why": "page"
 },
@@ -735,21 +750,6 @@
 "https://nhmssd.assam.gov.in/eHRMIS_latest/uploadAdmin/uploads/job229-doc-1.pdf": {
 "since": "2026-12-08T14:38:07+05:30",
 "last": "2026-12-08T14:38:07+05:30",
-"why": "page"
-},
-"https://www.du.ac.in/uploads/new-web/04122026-polsci-ra.pdf": {
-"since": "2026-12-08T04:13:07+05:30",
-"last": "2026-12-08T12:03:53+05:30",
-"why": "page"
-},
-"https://www.du.ac.in/uploads/new-web/07122026-bcas-Guest%20Ad%20PhyEd%20Dec%202026.pdf": {
-"since": "2026-12-08T04:13:07+05:30",
-"last": "2026-12-08T12:03:53+05:30",
-"why": "page"
-},
-"https://www.du.ac.in/uploads/new-web/04122026-Advt-Project%20Associate-I-Geology%20Department-DU.pdf": {
-"since": "2026-12-05T12:57:51+05:30",
-"last": "2026-12-08T10:56:13+05:30",
 "why": "page"
 }
 }
