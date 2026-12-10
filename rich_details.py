@@ -136,8 +136,31 @@ def article_body(page):
     return page[pos:pos + 200000]
 
 
+def _cf_dec(hx):
+    """Cloudflare e-mail protection ('data-cfemail' / '/cdn-cgi/l/email-protection#…') → the real e-mail address"""
+    try:
+        k = int(hx[:2], 16)
+        e = "".join(chr(int(hx[i:i + 2], 16) ^ k) for i in range(2, len(hx), 2))
+        return e if re.fullmatch(r"[\w.+-]+@[\w-]+(\.[\w-]+)+", e) else ""
+    except Exception:
+        return ""
+
+
+NO_MAIL = "the e-mail given in the official notice"
+
+
+def cf_emails(h):
+    """'[email protected]' never reaches the website: decode it, or say where the e-mail is"""
+    if not h or "protected" not in h and "cfemail" not in h:
+        return h
+    h = re.sub(r'(?is)<a\b[^>]*href="[^"]*/cdn-cgi/l/email-protection#([0-9a-f]{4,})"[^>]*>.*?</a>', lambda m: _cf_dec(m.group(1)) or NO_MAIL, h)
+    h = re.sub(r'(?is)<(span|a)\b[^>]*data-cfemail="([0-9a-f]{4,})"[^>]*>.*?</\1>', lambda m: _cf_dec(m.group(2)) or NO_MAIL, h)
+    return re.sub(r"(?i)\[\s*email(?:&#160;|&nbsp;|\u00a0|\s)+protected\s*\]", NO_MAIL, h)
+
+
 def blocks_from(content, title=""):
     """article html → list of clean blocks (see module doc)."""
+    content = cf_emails(content)
     c = re.sub(r"(?is)<(script|style|noscript|iframe|form|button|svg|select|ins|aside|nav|footer)\b.*?</\1>", " ", content or "")
     c = re.sub(r"(?is)<!--.*?-->", " ", c)
     c = re.sub(r"(?is)<div\b[^>]*class=[\"'][^\"']*(share|social|related|adsbygoogle|ads-|ad-slot|toc|whatsapp|telegram|author|comment|breadcrumb)[^\"']*[\"'][^>]*>", "<div>", c)
@@ -764,6 +787,9 @@ def update(jobs, here, log=print, extra=()):
             j.pop("rx", None)
             continue
         body = json.dumps({"b": b}, ensure_ascii=False, separators=(",", ":"))
+        if "protected" in body:
+            body = cf_emails(body)
+            b = json.loads(body)["b"]
         if BRAND.search(re.sub(r'"(https?://[^"]+)"', '""', body)) and _scrub_needed(b):
             b = [x for x in b if not BRAND.search(json.dumps(x, ensure_ascii=False))]
             body = json.dumps({"b": b}, ensure_ascii=False, separators=(",", ":"))
