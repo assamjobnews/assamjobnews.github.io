@@ -50,4 +50,21 @@ def install():
         socket.getaddrinfo = _guarded_getaddrinfo
 
 
+
+def read_capped(r, limit=None, timeout=15):
+    """Reads a web answer, but never longer than a hard total time (normal timeouts only count the wait for each small
+    piece – a website that sends a few bytes now and then could keep the robot busy for many minutes)."""
+    import time as _t
+    stop = _t.time() + max(30, timeout * 2)
+    buf = bytearray()
+    while limit is None or len(buf) < limit:
+        if _t.time() > stop:
+            raise TimeoutError("download too slow – stopped (hard time limit)")
+        piece = r.read(65536 if limit is None else min(65536, limit - len(buf)))
+        if not piece:
+            break
+        buf += piece
+    return bytes(buf)
+
+
 install()

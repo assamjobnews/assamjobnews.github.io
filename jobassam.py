@@ -19,6 +19,7 @@ import re
 import urllib.parse
 import urllib.error
 import urllib.request
+import net_guard  # noqa – hard time limit for downloads
 from datetime import datetime, timedelta
 
 import date_check as D
@@ -48,7 +49,7 @@ NOT_LINK = re.compile(r"jobassam\.in|whatsapp\.com|play\.google|t\.me/|telegram|
 def _get(url, timeout=40):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read().decode("utf-8", "ignore"))
+        return json.loads(net_guard.read_capped(r, None, timeout).decode("utf-8", "ignore"))
 
 
 def _text(h):

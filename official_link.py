@@ -17,6 +17,7 @@ import os
 import re
 import urllib.parse
 import urllib.request
+import net_guard  # noqa – hard time limit for downloads
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
@@ -138,7 +139,7 @@ def _fetch(url, timeout=12):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; JobNewsBot/1.0)",
                                                "Accept": "text/html,application/xhtml+xml"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read(1_500_000).decode("utf-8", "ignore")
+        return net_guard.read_capped(r, 1_500_000, timeout).decode("utf-8", "ignore")
 
 
 A_TAG = re.compile(r"<a\b[^>]*?href\s*=\s*[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", re.I | re.S)

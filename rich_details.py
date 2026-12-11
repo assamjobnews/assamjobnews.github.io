@@ -22,6 +22,7 @@ import os
 import re
 import urllib.parse
 import urllib.request
+import net_guard  # noqa – hard time limit for downloads
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
@@ -589,7 +590,7 @@ def notice_info(blocks, job):
 def _fetch(url, timeout=25):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,application/xhtml+xml", "Accept-Language": "en-IN,en;q=0.9"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read(1_500_000).decode("utf-8", "ignore")
+        return net_guard.read_capped(r, 1_500_000, timeout).decode("utf-8", "ignore")
 
 
 def _article_host(u):

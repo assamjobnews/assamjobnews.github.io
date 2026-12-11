@@ -197,7 +197,12 @@ def _get(url, timeout=15, lenient=False, limit=1_500_000):
 def _get_direct(url, timeout=15, lenient=False, limit=1_500_000):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*", "Accept-Language": "en-IN,en;q=0.8"})
     with urllib.request.urlopen(req, timeout=timeout, context=_ctx(lenient)) as r:
-        return r.read(limit), (r.headers.get("Content-Type") or "").lower()
+        return _read_capped(r, limit, timeout), (r.headers.get("Content-Type") or "").lower()
+
+
+def _read_capped(r, limit, timeout):
+    import net_guard
+    return net_guard.read_capped(r, limit, timeout)   # hard time limit (a slow website made the 11 Dec 12:10 run hit 45 min)
 
 
 def pdf_text(b):

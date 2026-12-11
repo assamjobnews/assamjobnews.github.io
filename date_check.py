@@ -29,6 +29,7 @@ import json
 import os
 import re
 import urllib.request
+import net_guard  # noqa – hard time limit for downloads
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 
@@ -300,7 +301,7 @@ def _fetch_direct(url, timeout=14):
     with urllib.request.urlopen(req, timeout=timeout) as r:
         if "pdf" in (r.headers.get("Content-Type") or "").lower():
             return ""
-        return r.read(1_500_000).decode("utf-8", "ignore")
+        return net_guard.read_capped(r, 1_500_000, timeout).decode("utf-8", "ignore")
 
 
 def _can_read(link):

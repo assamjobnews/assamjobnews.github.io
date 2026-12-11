@@ -19,7 +19,7 @@ import json
 import os
 import re
 import urllib.parse
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed, TimeoutError as FuturesTimeout
 from datetime import datetime, timedelta, timezone
 
 import cross_check as C
@@ -30,6 +30,7 @@ CACHE_NAME = "office_match.json"
 OFFICIAL_SOURCE = "Official websites"
 RECHECK_H = 6
 MAX_PER_RUN = int(os.environ.get("JN_OFFICE_MAX") or 25)      # notices searched per run (the rest next run)
+BUDGET_S = int(os.environ.get("JN_OFFICE_BUDGET") or 240)    # seconds for this search in one run (the rest next run)
 SOURCES = [w["name"] for w in C.WITNESSES]                      # posts made here keep the job website's name (private)
 
 _SKIP_WORDS = set("""notice list candidates candidate regarding post posts the for and of in at to on advt dated link download
@@ -152,13 +153,24 @@ def run(merged, here, make_id, find_posts, log=print):
     due.sort(key=lambda j: j.get("posted") or "", reverse=True)
     due = due[:MAX_PER_RUN]
     found = {}
+    late = 0
     if due:
-        with ThreadPoolExecutor(6) as ex:
-            for j, hits in zip(due, ex.map(_search, due)):
+        ex = ThreadPoolExecutor(6)
+        futs = {ex.submit(_search, j): j for j in due}
+        try:
+            for f in as_completed(futs, timeout=BUDGET_S):     # time budget: a slow job website never holds up the robot
+                j = futs[f]
+                try:
+                    hits = f.result()
+                except Exception:
+                    continue
                 cache[str(j.get("id"))] = {"ts": now.isoformat(timespec="seconds"), "t": j.get("title", "")[:120],
                                            "hit": [{k: x[k] for k in ("site", "t", "u", "day", "why")} for x in hits[:3]]}
                 if hits:
                     found[j.get("id")] = hits
+        except FuturesTimeout:
+            late = sum(1 for f in futs if not f.done())        # these are searched again in the next run
+        ex.shutdown(wait=False, cancel_futures=True)
     # rich details of the new posts → read by rich_details.py (pre-made blocks, no download needed)
     rpath = os.path.join(here, "rich_details_pre.json")
     try:
@@ -222,5 +234,6 @@ def run(merged, here, make_id, find_posts, log=print):
         except OSError:
             pass
     log(f"Office → job website: {len(offices)} office notices waiting · {len(due)} searched on {len(C.WITNESSES)} job websites now"
-        f" · {gone} found (proof: same document / advt no.) · {made} new posts from job websites")
+        f" · {gone} found (proof: same document / advt no.) · {made} new posts from job websites"
+        + (f" · {late} not finished in {BUDGET_S} s (slow websites) – next run" if late else ""))
     return out

@@ -269,7 +269,7 @@ def fetch(url, timeout=20):
         "Accept": "application/rss+xml, application/xml, text/xml, */*",
     })
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+        return net_guard.read_capped(r, None, timeout)
 
 
 CSS_RULE = re.compile(r'(?:@media[^{]*\{(?:[^{}]*\{[^{}]*:[^{}]*\})*[^{}]*\}|(?:[.#][\w-]|(?:body|html|table|thead|tbody|td|th|tr|p|div|span|h[1-6]|ul|ol|li|a|img)\b)[\w\s.#,:>+~\-\[\]="*()]{0,120}\{[^{}]*:[^{}]*\})\s*')

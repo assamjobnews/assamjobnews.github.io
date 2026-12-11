@@ -15,6 +15,7 @@ import os
 import re
 import ssl
 import urllib.request
+import net_guard  # noqa – hard time limit for downloads
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urljoin, urlparse
@@ -98,7 +99,7 @@ def _get_direct(url, timeout=10):
         "Accept-Language": "en-IN,en;q=0.9",
     })
     with urllib.request.urlopen(req, timeout=timeout, context=_CTX) as r:
-        raw = r.read(3_000_000)
+        raw = net_guard.read_capped(r, 3_000_000, timeout)
         cs = r.headers.get_content_charset() or "utf-8"
         return raw.decode(cs, "replace"), r.geturl()
 
