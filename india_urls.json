@@ -1,40 +1,35 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-11T22:44:49+05:30",
+"updatedAt": "2026-12-12T00:12:27+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T22:44:49+05:30",
+"last": "2026-12-12T00:12:27+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T22:44:49+05:30",
+"last": "2026-12-12T00:12:27+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T22:44:49+05:30",
+"last": "2026-12-12T00:12:27+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T22:44:49+05:30",
+"last": "2026-12-12T00:12:27+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T22:44:49+05:30",
+"last": "2026-12-12T00:12:27+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T22:44:49+05:30",
-"why": "official"
-},
-"https://assamrifles.gov.in/": {
-"since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T22:44:49+05:30",
+"last": "2026-12-12T00:12:27+05:30",
 "why": "official"
 },
 "https://gauhati.ac.in/wp-json/wp/v2/gu_notice?per_page=40&_fields=date,title,link": {
@@ -82,6 +77,66 @@
 "last": "2026-12-09T03:42:52+05:30",
 "why": "official"
 },
+"https://assamrifles.gov.in/": {
+"since": "2026-11-29T11:18:00+05:30",
+"last": "2026-12-12T00:12:27+05:30",
+"why": "page"
+},
+"https://dibrugarh.assam.gov.in/sites/default/files/public_utility/Upload%2004-12-2026.pdf": {
+"since": "2026-12-05T17:13:02+05:30",
+"last": "2026-12-12T00:12:27+05:30",
+"why": "page"
+},
+"https://esic.gov.in/attachments/recruitmentfile/WALK_IN_INTERVIEW_FOR_THE_POST_OF_FULL_TIME_PART_TIME_SPECIALISTS_amp_SENIOR_RESIDENTS_ON_CONTRACT_FOR_3_YEARS_SCHEDULED_ON_1796277355.pdf": {
+"since": "2026-12-04T03:38:49+05:30",
+"last": "2026-12-12T00:12:27+05:30",
+"why": "page"
+},
+"https://www.aiimsrajkot.edu.in/api/files/VRDL_Syndromic%20Surveillance%20Recruitments.pdf": {
+"since": "2026-12-06T04:49:15+05:30",
+"last": "2026-12-12T00:12:27+05:30",
+"why": "page"
+},
+"https://nats.education.gov.in/": {
+"since": "2026-12-10T16:54:32+05:30",
+"last": "2026-12-12T00:12:27+05:30",
+"why": "page"
+},
+"https://diccdnmedia.digitalindiacorporation.in/wp-content/uploads/2026/12/Announcement-of-Internship-DIBDDecember-2026.pdf": {
+"since": "2026-12-08T00:31:13+05:30",
+"last": "2026-12-12T00:12:27+05:30",
+"why": "page"
+},
+"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtSAG08122026HI.pdf": {
+"since": "2026-12-12T00:12:27+05:30",
+"last": "2026-12-12T00:12:27+05:30",
+"why": "page"
+},
+"https://npcindia.gov.in/api/v1/careers/files/career_20261209050430_980dcee4e94247cfbef662a26ba9a210.pdf": {
+"since": "2026-12-12T00:12:27+05:30",
+"last": "2026-12-12T00:12:27+05:30",
+"why": "page"
+},
+"https://www.ihbt.res.in/components/com_chronoforms5/chronoforms/uploads/Recruitment/20261209170114_Final_Advt_no._20_by_2026_with_Application_Proforma.pdf": {
+"since": "2026-12-12T00:12:27+05:30",
+"last": "2026-12-12T00:12:27+05:30",
+"why": "page"
+},
+"https://www.aiimsbhopal.edu.in/AIIMSFiles/career/jonUnderProject/Download/Advertisement_COU_Project.pdf": {
+"since": "2026-12-12T00:12:27+05:30",
+"last": "2026-12-12T00:12:27+05:30",
+"why": "page"
+},
+"https://rrpdocuments.aiimsexams.ac.in/1796820140120-311263696.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAVRUVRLXWMSLVSAP7%2F20261210%2Fap-south-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261210T000012Z&amp;X-Amz-Expires=604800&amp;X-Amz-Signature=989cbed2dd8bd768fd605ebee226358860db70d25f194fa63e395f87dbf822d5&amp;X-Amz-SignedHeaders=host&amp;response-content-type=application%2Fpdf": {
+"since": "2026-12-12T00:12:27+05:30",
+"last": "2026-12-12T00:12:27+05:30",
+"why": "page"
+},
+"https://nitrd.mohfw.gov.in/wp-content/uploads/2026/12/4M-KIDS-RECRUITMENT-NOTICE-11.12.2026.pdf": {
+"since": "2026-12-12T00:12:27+05:30",
+"last": "2026-12-12T00:12:27+05:30",
+"why": "page"
+},
 "https://esic.gov.in/attachments/recruitmentfile/WALK_IN_INTERVIEW_FOR_ENGAGEMENT_OF_FULL_TIME_PART_TIME_SPECIALISTS_01_YEAR_amp_SENIOR_RESIDENTS_UNDER_THE_RESIDENCY_SCHEME_03_YEARS_ON_CONTRACT_BASIS_1796702757.pdf": {
 "since": "2026-12-10T00:26:53+05:30",
 "last": "2026-12-11T22:44:49+05:30",
@@ -89,11 +144,6 @@
 },
 "https://esic.gov.in/attachments/recruitmentfile/Advertisement_for_Walk_in_Interview_for_Recruitment_of_Teaching_Faculty_on_Contractual_Basis_English_1796031780.pdf": {
 "since": "2026-12-05T12:57:51+05:30",
-"last": "2026-12-11T22:44:49+05:30",
-"why": "page"
-},
-"https://dibrugarh.assam.gov.in/sites/default/files/public_utility/Upload%2004-12-2026.pdf": {
-"since": "2026-12-05T17:13:02+05:30",
 "last": "2026-12-11T22:44:49+05:30",
 "why": "page"
 },
@@ -272,11 +322,6 @@
 "last": "2026-12-11T19:20:16+05:30",
 "why": "page"
 },
-"https://esic.gov.in/attachments/recruitmentfile/WALK_IN_INTERVIEW_FOR_THE_POST_OF_FULL_TIME_PART_TIME_SPECIALISTS_amp_SENIOR_RESIDENTS_ON_CONTRACT_FOR_3_YEARS_SCHEDULED_ON_1796277355.pdf": {
-"since": "2026-12-04T03:38:49+05:30",
-"last": "2026-12-11T19:20:16+05:30",
-"why": "page"
-},
 "https://dic.gov.in/jobs/database-admin-4/": {
 "since": "2026-12-10T00:26:53+05:30",
 "last": "2026-12-11T19:20:16+05:30",
@@ -285,21 +330,6 @@
 "https://cdn.ncw.gov.in/wp-content/uploads/2026/12/Vacancy-Notice-3-2-13-1.pdf": {
 "since": "2026-12-11T19:20:16+05:30",
 "last": "2026-12-11T19:20:16+05:30",
-"why": "page"
-},
-"https://www.aiimsrajkot.edu.in/api/files/VRDL_Syndromic%20Surveillance%20Recruitments.pdf": {
-"since": "2026-12-06T04:49:15+05:30",
-"last": "2026-12-11T17:43:05+05:30",
-"why": "page"
-},
-"https://nats.education.gov.in/": {
-"since": "2026-12-10T16:54:32+05:30",
-"last": "2026-12-11T17:43:05+05:30",
-"why": "page"
-},
-"https://diccdnmedia.digitalindiacorporation.in/wp-content/uploads/2026/12/Announcement-of-Internship-DIBDDecember-2026.pdf": {
-"since": "2026-12-08T00:31:13+05:30",
-"last": "2026-12-11T17:43:05+05:30",
 "why": "page"
 },
 "https://aiimsgorakhpur.edu.in/wp-content/uploads/2026/12/PREVEENT_FORM.pdf": {
@@ -720,36 +750,6 @@
 "https://cochinport.gov.in/uploads/tenders_attachments/career_1216_1795671825_268.pdf": {
 "since": "2026-12-10T13:14:15+05:30",
 "last": "2026-12-10T13:14:15+05:30",
-"why": "page"
-},
-"https://npcindia.gov.in/api/v1/careers/files/career_20261127172235_95722401f80343f69249971ab3ee7e85.pdf": {
-"since": "2026-12-10T13:14:15+05:30",
-"last": "2026-12-10T13:14:15+05:30",
-"why": "page"
-},
-"https://dhubri.assam.gov.in/sites/default/files/public_utility/Advertisement%20for%20Revenue%20Sheristedar.pdf": {
-"since": "2026-12-10T13:14:15+05:30",
-"last": "2026-12-10T13:14:15+05:30",
-"why": "page"
-},
-"https://apsc.nic.in/status_app_2026/list_of_candidates_04-2026_signed.pdf": {
-"since": "2026-12-10T13:00:14+05:30",
-"last": "2026-12-10T13:00:14+05:30",
-"why": "page"
-},
-"https://rrpdocuments.aiimsexams.ac.in/1796211252075-258943283.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVRUVRLXWMSLVSAP7%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261202T113629Z&X-Amz-Expires=604800&X-Amz-Signature=0b98a0f85e605e0ae6556dfc976177433856a7e364ea13c0acbd9c09528cb99e&X-Amz-SignedHeaders=host&response-content-type=application%2Fpdf": {
-"since": "2026-12-10T13:00:14+05:30",
-"last": "2026-12-10T13:00:14+05:30",
-"why": "page"
-},
-"http://iitmandi.ac.in/recruitment/Advertisement_Parimala_ANRF_2026.pdf": {
-"since": "2026-11-29T15:06:05+05:30",
-"last": "2026-12-10T12:47:23+05:30",
-"why": "page"
-},
-"https://assets-bg.gem.gov.in/resources/upload/shared_doc/jd-assistant-manager-techno-functional-services_1796880450.pdf": {
-"since": "2026-12-10T12:47:23+05:30",
-"last": "2026-12-10T12:47:23+05:30",
 "why": "page"
 }
 }
