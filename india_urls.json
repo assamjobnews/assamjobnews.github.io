@@ -1,40 +1,40 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-11T16:11:54+05:30",
+"updatedAt": "2026-12-11T17:43:05+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T16:11:54+05:30",
+"last": "2026-12-11T17:43:05+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T16:11:54+05:30",
+"last": "2026-12-11T17:43:05+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T16:11:54+05:30",
+"last": "2026-12-11T17:43:05+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T16:11:54+05:30",
+"last": "2026-12-11T17:43:05+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T16:11:54+05:30",
+"last": "2026-12-11T17:43:05+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T16:11:54+05:30",
+"last": "2026-12-11T17:43:05+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T16:11:54+05:30",
+"last": "2026-12-11T17:43:05+05:30",
 "why": "official"
 },
 "https://gauhati.ac.in/wp-json/wp/v2/gu_notice?per_page=40&_fields=date,title,link": {
@@ -82,10 +82,35 @@
 "last": "2026-12-08T22:33:36+05:30",
 "why": "official"
 },
-"https://aau.ac.in/": {
-"since": "2026-12-08T16:44:31+05:30",
-"last": "2026-12-08T16:44:31+05:30",
-"why": "official"
+"https://www.aiimsrajkot.edu.in/api/files/VRDL_Syndromic%20Surveillance%20Recruitments.pdf": {
+"since": "2026-12-06T04:49:15+05:30",
+"last": "2026-12-11T17:43:05+05:30",
+"why": "page"
+},
+"https://nats.education.gov.in/": {
+"since": "2026-12-10T16:54:32+05:30",
+"last": "2026-12-11T17:43:05+05:30",
+"why": "page"
+},
+"https://diccdnmedia.digitalindiacorporation.in/wp-content/uploads/2026/12/Announcement-of-Internship-DIBDDecember-2026.pdf": {
+"since": "2026-12-08T00:31:13+05:30",
+"last": "2026-12-11T17:43:05+05:30",
+"why": "page"
+},
+"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtHQ_DHRV11122026.pdf": {
+"since": "2026-12-11T17:43:05+05:30",
+"last": "2026-12-11T17:43:05+05:30",
+"why": "page"
+},
+"https://aiimsgorakhpur.edu.in/wp-content/uploads/2026/12/PREVEENT_FORM.pdf": {
+"since": "2026-12-11T17:43:05+05:30",
+"last": "2026-12-11T17:43:05+05:30",
+"why": "page"
+},
+"https://www.tcil.net.in/docs/career/11122026.pdf": {
+"since": "2026-12-11T17:43:05+05:30",
+"last": "2026-12-11T17:43:05+05:30",
+"why": "page"
 },
 "https://nims.edu.in/NIMSWP/upload/recruitment_uploads/2026-12-01/SRCAC38942026.pdf": {
 "since": "2026-12-05T01:28:03+05:30",
@@ -229,21 +254,6 @@
 },
 "https://www.cciltd.in/UserFiles/files/Adv_-04%20updated%20(1)(1).pdf": {
 "since": "2026-12-06T00:37:46+05:30",
-"last": "2026-12-11T10:46:02+05:30",
-"why": "page"
-},
-"https://www.aiimsrajkot.edu.in/api/files/VRDL_Syndromic%20Surveillance%20Recruitments.pdf": {
-"since": "2026-12-06T04:49:15+05:30",
-"last": "2026-12-11T10:46:02+05:30",
-"why": "page"
-},
-"https://nats.education.gov.in/": {
-"since": "2026-12-10T16:54:32+05:30",
-"last": "2026-12-11T10:46:02+05:30",
-"why": "page"
-},
-"https://diccdnmedia.digitalindiacorporation.in/wp-content/uploads/2026/12/Announcement-of-Internship-DIBDDecember-2026.pdf": {
-"since": "2026-12-08T00:31:13+05:30",
 "last": "2026-12-11T10:46:02+05:30",
 "why": "page"
 },
@@ -739,16 +749,6 @@
 },
 "https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtSAG08122026HI.pdf": {
 "since": "2026-12-09T23:52:03+05:30",
-"last": "2026-12-10T11:50:18+05:30",
-"why": "page"
-},
-"https://npcindia.gov.in/api/v1/careers/files/career_20261209050430_980dcee4e94247cfbef662a26ba9a210.pdf": {
-"since": "2026-12-10T00:26:53+05:30",
-"last": "2026-12-10T11:50:18+05:30",
-"why": "page"
-},
-"https://nitrd.mohfw.gov.in/wp-content/uploads/2026/12/4M-KIDS-RECRUITMENT-NOTICE-11.12.2026.pdf": {
-"since": "2026-12-10T00:26:53+05:30",
 "last": "2026-12-10T11:50:18+05:30",
 "why": "page"
 }
