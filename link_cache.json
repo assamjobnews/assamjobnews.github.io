@@ -11,8 +11,8 @@
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261211/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261211T223017Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=d16022f348be33d0c8c7b8b1cce46cc7a8adc94121f7e7fc9a714aa7467f144f": {
-"at": "2026-12-12T04:13:34+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261211/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261211T233833Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=927c224283d2702dc25175ce4ec49a5466cdefb91e0ca9649d0c6326cbbf6e4a": {
+"at": "2026-12-12T05:21:53+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
@@ -180,13 +180,13 @@
 "state": "unknown"
 },
 "https://jobassam.in/adre/": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://jobassam.in/anmee-result/": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -204,7 +204,7 @@
 "state": "ok"
 },
 "https://jobassam.in/assam-hslc-omr-sheet/": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -216,7 +216,7 @@
 "state": "ok"
 },
 "https://jobassam.in/assam-tet-result/": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -228,7 +228,7 @@
 "state": "ok"
 },
 "https://jobassam.in/cbse-date-sheet/": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -270,7 +270,7 @@
 "state": "ok"
 },
 "https://jobassam.in/pragyan-bharati-scooty-scheme/": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -282,13 +282,13 @@
 "state": "ok"
 },
 "https://jobassam.in/rrb-group-d-result/": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://jobassam.in/sbi-clerk-admit-card/": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -300,7 +300,7 @@
 "state": "ok"
 },
 "https://jobassam.in/ssc-cgl-result/": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -684,10 +684,10 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPeEpfOVdvTUNOVnhRYUlKRHBBZmZsczlaWmlfQUxLTjVjQXNaLURhM2ZRakJMTlUyTERfSnRTcmJPVkFyZjU4VmNUZTBuU0RCd0ZJNk1halBTT1JrRk9rSGg2UDkwSVU5cXlYcUdET3FvMy1veVdNS1JBNU9BUWpzVldpaWlGMU5McUdiTzQ4aUZHeENFNWJLam1odTZhdXVrYW5vMFFhVXVkdXRoT1dGanEyZGZ6MXVNdi12RE5NMXBnLVZJRUw2c0hjU0o5NEtiUG1BNEtiWDh5c1hqYk1IYzc5SlVuNVlVck1rQS00RFhKdGp0V2dsNNIB_gFBVV95cUxOOG9aVC05R0xaWkVvM2FZMG9vS1JlcU93T0FfMEVpTlhtYTFMMW5TU0pSRmNTZE9McXVaQWZXRUZLY2dJSENaVG1Pb3RiY1QxM0FDb0VSdUduc1pGd00zZEJsQWdDaGhYeEk0dkhGNU5zY0RVY2ZPbGtjbG9HY2hmVDBmTWRtdGcxLWxhSHZ4US1zOWNzNHZzUEdvVms5V0hxTUoyOEhMUF9ndUVmV1QyckNKNEpjZTRwUDd3eHE1eVJQWXBXTHA3QThPVnlJbmtHTDkyOHN5bF8xSFRwQXcxT3pJSV85ZUVKVWlVZVlfeTE0WC1URWJSQU5BMEpCUQ?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
-"code": 429,
+"at": "2026-12-12T05:21:53+05:30",
+"code": 200,
 "fails": 0,
-"state": "unknown"
+"state": "ok"
 },
 "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQVmRyUDdfZzNfNm9mOWg0LXI2R2s0UEpWalZiVEE0YjZrUUtqM2Rmd1F3bTlXODlXekRpWjN1V1d5VFh5a0RGcC1DdkNlc3RTcHBLODJnMmNWXzlnRWh3SmRiajk1YlJ0bmJuelBMZ2dJbDFqbk10YU9iNDE4UWpKWjZCRVZnUk0taVprc1RMbm1Ja2tLRTdZWUNFcjJjbVRKYVc0X1ZsRUpCbVVSNW5iQVBmbU83TXNHLUpSajlNZm9GSnJlbGsyMUFiNVZzVDd0ckpBTEJDUXRRbUgwMFhxcWItRGZNcVNSNVc1a25jRFQ2aEJMZXQ1UQ?oc=5": {
 "at": "2026-12-11T22:27:42+05:30",
@@ -702,10 +702,10 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOX3BRTEpjZ3hoak9CWF9oOTFsdVd0VnJwR2FhUWRxU0xNLVp1ZmZjemVBci1Fd2htVllmSWh5a3pVdmhXeVVqa1I4bXVFVTdzNGU4TV9UcWtESVlWaEtQbnN0aFlrdlQ4NU41RTMtdTRVc25pdjRxc0RWWmtlTGZXZlVaMlppNGtJTFBNQ1U1NklEdGFKSXZpZE9uTjZFS1VKdEhOdFJoMGJqT1Zyb3hXc3dCT1pKMEZZYWtXeFZUM1p3ZE5BZjE2d29nT3Nmcm5yenc?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
-"code": 429,
+"at": "2026-12-12T05:21:53+05:30",
+"code": 200,
 "fails": 0,
-"state": "unknown"
+"state": "ok"
 },
 "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOa1dUcFdpbHcybVR4c09MWHcycy1qemJTQk1mUlJPYXhjWGpDOG1VelFaTHpUak5nUnlGWnM3RjlnVk9mMWNYOUVOekJPdzd5UmU4MXZVdEFsX2RzSVFnZ0J1YVhJallIak9OSFhlNUdCU0NkckpwYTh4LXRENGZLLXhkb2NjTmJPOWtuaVFyaWpfWW9qRjhGdUI0Zm9PRFd2VUZUUnBPcVJHWjhLZlRYVFNVS211X2FZVGxCZDg4SEZBSlhKR19NYmNqa1NFV3JNeGVF?oc=5": {
 "at": "2026-12-12T02:58:58+05:30",
@@ -714,7 +714,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNV3ZHQlNTVjI5UmFCNDJBVS1oRlo0UkpraW1vYU1RVzBRX0tWdkdSenNkZ3FPcG55UXhySUVOVDdXTG5JZVg3eGZ0LUlSaFF2RXFsU3hrNXptaFJNV2F4dUljcG8yY2RnWjl0ZUhQV3lTZXFHUDlKc2FPUDZnekhMRnRSZUlLWTNGaXQ4UzJrZWpTV3o3bkpLc0dqNnpuY1lGZWlsYktHZ1RRTGZyNWdCNkcwYV9pbEFoMTNnZlBGdnU0SWpNUllJMWtiaUs2T0ZaMWJoaFN6MXpEdFdI?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -725,8 +725,14 @@
 "fails": 0,
 "state": "ok"
 },
+"https://news.google.com/rss/articles/CBMi3gFBVV95cUxPRk5YaDNqbjZhZDdSSVNidjRfNlFqdEpUYWVkelNnajMxb2RLVUw0QVZEMUIwUHpNMFJSa2pEcnNnSzlfRzBZUWJIZmUxbzJCLVNwd2g4UkdncVB3cEludlI4TXFMN0RIMjNfbnc1RHozN216SHV4MFVNQzBnVUJNbjlPMFdNcUZSTGZaZnBDTFVJRHJJNXFKNDhEZWZxbE1NT3prNVdQWFpSQUw1RDdhYzJrM2h6bTQ3YkVudXVQLVF0Q1pqanFBajBnRHM1aXlhaTZhT3ZpdV96VG1HanfSAeMBQVVfeXFMTTRIcFhzQkdVLTliUll4Zkt5SWt3eEJ1VWFMa3A5dTFwZXh0RUM0MXpBME9tU1NCR21SUTk2WHl1RkVZa2JtNGtodzBycjM5UnE2Z0JrSkRvUGhIMEFSV2tHUFk1Qm95U3B6WWZKbXZxcGg2Q1ZPTWtORHlpWVZlVElBdDQwX2NhMkRETllvTmFGT2FFVjdYcjFpYVBzTmFicWZGaUdTUmhHZHZrTkUxOEFuYVFsMWJ1UFpGWkNOT0YwYnhzSXZCVTlrdndlN3VpVXplaER3cDBtdzFIU1lOTmN3Q2s?oc=5": {
+"at": "2026-12-12T05:21:53+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQS3p3aTQxbElTUFBONWdaQ0FaMzdkR2M1VFA2dmJ6QTl1bm1HWVJ5eGZ1WEw3cGhDQ0pQWmVrZlNCRUpIOVFjel81M3J3QzBKNnFVWXVFSHdFY09CQ0QwY1hZalBkVlB0bXdSRE1xR0tzVVRXMDhVbTRmVUQzZTItdVBvalZvNVBUUXJ3SmZYWmROTjRYT3ozSFBjRlZFSkRXVjU4R3l2b1FTSDN5c1M1VTVGWVByWWU5LXFnMTVwdXhBWlplLU9XM2NYM3lVcTkzMGU1eDUyVGV4X052QkE?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -744,7 +750,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPaUxaUURHal9adFNaNXhfNWVTOEtpcGpQU05pdGV2RmxMcnNHcXMyR0trU0QyaWU4eFFfMWZFWGN1MktOUzVfV1Jrbkc2ekxDMmZuR0F1ZHdPYUE2MUdRd3R4c0NiOU1FRmI0R0syUjRYNnE3aU5XcFh5Sk01Zi1BTk9vWndGU3R3QnpTYlphX3BKNGFvWUZzWEJWX2tkcmdqazdlb01LYlpnT2VTakMybUZmNlJhdHZ5d2picE9PamNtbWZ5Yk5ZOHZDZENNeGpESlVOcFRycDJmZnExZGxxaQ?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -756,16 +762,16 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQQXU4UnJ1ZnFTYUdPZWU2MzVINWg5ZXNGN0d3ODROTTI0YXV0MVktRURCMDhfVUFEd3RBYzhmaHNsN0RXMjFVcGk5dzRPLWlhYmM4c0poYl9DRy12dTFUeHVZNXJNSUxIaHV6MHZCNVZ1WVQ1REpJSU96d25hS3NlMFhkaVhiMTEzMDgyeVBjYzRqbjg0dElDUzZTRGlOTXBJa280aTAtMTlObTF0dWNTNXRUWjBlejZ2ODZtT2o3b09yaUszVFBlUWNpeGpkSGt3a3hDXzZ2QklQYk1XRkdwdUk0Zw?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOWmgxQTNDNHFESGZ4d2NTY1pBQk8zbTZQYmJKeVNaai1BR2VQOFJGY3F1dFJ0ZHlFUEttR1hjb3kzZWg4ejJvRW5pYWZ1QURQRFZCNGFUeUVRQ2pmVTNiUGloVjZ5S2NjWC11eTk3NmQtRTlkanR1NmpaR3ZHM29rSnlBN3Q2NHVhM2tyQlR4SV80dzlEanllVUpnb1o4U2N0VU9JZTZEZ1ltMFNsT01aei1QdlBnenp3UHZWbk5UckZudnNGUjIxTE9LWWZjY0RfRWFocm1RUE54b1MyU29oUFk3TnU?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
-"code": 429,
+"at": "2026-12-12T05:21:53+05:30",
+"code": 200,
 "fails": 0,
-"state": "unknown"
+"state": "ok"
 },
 "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOanp6V0UtaWtLTjMyRnJxbGgtNUVzWFVaZmhBZkpwZGZkTDF6ZE5mT1lTM2FqbkEydl9WT2UyLXNSaER4UDZvM1IwME1HNkNFQVBTTmwwZFQ2Z3dxdEcwbU5Ublowd2gzZ3ZIX3laUHRmQ2tyZUc1clNPc0RQTmFOS2p5a1RHamFiVzZCMGVaVE5MTzhhNGxnQTBVOThWdElwdTA5MnNnbi1iVjBCd2pWa0J3bTF6dTNWbmt0QWhieUMwdmFhbTNxdFJCUVlfWHJma1YxNWpxczUwY3dpb01nY282Y2laeW8?oc=5": {
 "at": "2026-12-11T22:44:19+05:30",
@@ -774,7 +780,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPSjhhcWl4ZS02dC1rWTF3STh4eThZS2pLTmxWTHFLUHZDVFlWZWtSbGZFeUlzekVpSFA4dWVyMGtHd1A2d2RDakl6YV94OFlkNHpucE1tcExfNTdLY1R3ck9KeEU3Z0lvdXdhZm1TeS1hNk9oLWdfY09RR0RtWmdKTlV6M0I0Y25JVnZxVjRQS2VPRENEVnhsYWxqcWljLU5QTl9GdTdfam11U05XMWhJMlQ0cFlLVHFtWV9Od3NMbEhhcTVjdGcza0Y0QlExTmJQZnB0VGRmaDNxR3ZHcEJrX1RieHRGTFXSAecBQVVfeXFMT0o4YXFpeGUtNnQta1kxd0k4eHk4WUtqS05sVkxxS1B2Q1RZVmVrUmxmRXlJc3pFaUhQOHVlcjBrR3dQNndkQ2pJemFfeDhZZDR6bnBNbXBMXzU3S2NUd3JPSnhFN2dJb3V3YWZtU3ktYTZPaC1nX2NPUUdEbVpnSk5VejNCNGNuSVZ2cVY0UEtlT0RDRFZ4bGFsanFpYy1OUE5fRnU3X2ptdVNOVzFoSTJUNHBZS1RxbVlfTndzTGxIYXE1Y3RnM2tGNEJRMU5iUGZwdFRkZmgzcUd2R3BCa19UYnh0RkxV?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -786,31 +792,31 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPUHA0SEIwT0t2TDFLTHRJVU5CV2g0eGo2cUpRb3JKZjlhRmQ0aGJrcW5YSVc5aW9kb0VLaXkxaHhfZkd5ME53aERoN2Zhemc2MmZ3aXpKTXRjbk5IekxaakFmS1NLa2V0T3p0QndaVURfQktxXzhZSG4xNjJTdi1XT05sVWF3MWVXZWxCU09Eb25MbDZJS0RjOVVNVGwwY0tycjZOc1hvd3dZX0xJek5Gd29jcUJzVGZUYzNFWnJMelNqYlFxVjBPQlhzTDQ1c21zalRTajBnZDh3LUZxdW5NLVVfVURRczNv0gHuAUFVX3lxTFBWOE1GenA5NjJQSF9lRkZPaENIeHFwekJ3azQza2puOXhsMmVfZEdxb2JkNDJkRXhTaEJnOGJMUUQ1VVc0R1BoenNMVF93TDU0NE9mazVOazdtQWlnOWFoWHdzUEhpbE1QNDQ3ZTFQMnZmS2h1clNXWHBleVBzUEdnQVF3SzVRMm1XaDlrYk5EYUxmNUx4SE5jN2V6RGE1MXo5UC1fbFJrZ0M0RkFURnBYVVFsbnplUWdlc29LSmNnTDB4R2tUNDNsNWYtT1k0QW5PdGdsLUlOVl9hcTZvdTNVQ3cxRVFWZkJCenNWNHc?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQRm9Lb1UyczVnV0FuamRfVDkteXVGTkdTRTg1al8yZDg5Mkg4Qk1Ka3ZfNmFZeVBHNGE4ZTBZYmlNRFRNeGV4c0NYUWJxT3NxZlM1ZEtLY3hGcE9GMTNUQURlVF9yNUJvOGEtQ3Y5UGJiVGR0aUhjUEdTT1ZJZUxfdlBFb0QzOWhYcEdpYjQzSENYNDlfZHpFY0xMZlJLTGJzSHdHWWVDU2hac0FZSFR1YU42OTk1dnk2cDEtQ1FjRzlTYS15RXdkTF9hcHFsWUM3c1lhU2UwMVN2YVB1TllqQzNSQ0lCSzV2d1E?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNc3dreHRJeUtpWHQ2bFNTU3hWcGJkem9BTUpOaGU3WklhVnJjcG9sV2JMbk5yQ1BRT24xTHpPUFVJU0lncjdoSWlELUxOcmU1RVhzN0Y0VnY0eFdWVkoydnN6ZGV3b2RMcEkxREZjZTJMN3VxbFI3eHNnNzF3ekwyQzZGM3BKeTgtLXNEV09WdXdKLWNPU3pDdUI5TnQzYl96VXpmXy01QmQ5alk2djBKdmJUaEdzTUNxeUl3blkyN1hVZzZuY2dJUFFXM1RGblIyaHh0UzV3cEtmbkRncURJZi15ZGZoRG11eklR0gHwAUFVX3lxTE1XMWhzNkNZMVNHcFJyenJzcEtRLVJqWU4xd0dhNS12RXhSX3RvbXhNRkhEWTA3LW5BS1dTbURHWmY4OWQyNnhmT043cXBDdmJhWFQxMHI2OTRhMXBFSGtyMWVxckJCY0lkQ2RET3RSZWxUZzZ0bXZUNGNsZXFYa0d3bDZnSWxsVFN4a3B2M04wSVVVdG92cVlDc19BR0NzSmJET1dWVTRrTXVNX3lFR3ZiV0lwdDNBY3hvWnEybmN0RjZuSjRFaGU5aUhMZTFsTDBzN2dFSGstOVJaTGFSa3NMUDIwYVNQcHF1UW1wWUJROA?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOZXFJWFJ3UXRZZ2VUVUF3TjRiWFMxMTZybXhRdFFvSy14bWRFa2FaVGRaQ04yWnJ4d2laX1ljUjdXZEFydDFxWW51QTVVbUFmLXBGbGJJaTlwQlcyZlE2S1VQd3RIWjFBdEJGMm0yTnBKT2M2M2FWRGtaanBkNkpkd2doeGRkWTZmUThYLWVUZEpNN0o3Z2VGRXpCUEJxcWxfcUZqQ3FqRU5Dd2VyaWo1YWJsWUNtMVVKRjNrRHlNb2tPRGdxeEhMcF9qaXNiVXQwMThCTFJ0OG83ZnR2QjhkZU9BQU1KTjNWLWhV0gHrAUFVX3lxTE5lcUlYUndRdFlnZVRVQXdONGJYUzExNnJteFF0UW9LLXhtZEVrYVpUZFpDTjJacnh3aVpfWWNSN1dkQXJ0MXFZbnVBNVVtQWYtcEZsYklpOXBCVzJmUTZLVVB3dEhaMUF0QkYybTJOcEpPYzYzYVZEa1pqcGQ2SmR3Z2h4ZGRZNmZROFgtZVRkSk03SjdnZUZFekJQQnFxbF9xRmpDcWpFTkN3ZXJpajVhYmxZQ20xVUpGM2tEeU1va09EZ3F4SExwX2ppc2JVdDAxOEJMUnQ4bzdmdHZCOGRlT0FBTUpOM1YtaFU?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPYURIY2cxZGN3aDdWNmpqbHJsVnhDZ0huUm4tek80WjVWWUNPc3ltdnFnOFNhR2xaZWd4RGRVUHFtN2JKVnhXUjJha2pndmRTSmhpSllNQ1hieTZjZTZEbjlzNHlCM2FFanhncUJNVjNIQ3l6TmdadGl4ek5XQnZ0bUtoTHZjUUw5bFpMaTh0dGxqSW9YdHNwVERPb2lUcGFxdDBOaWtkSWxkQ3VMRmN3N3BHTURWWTAzS3d1ajg1NndnbXBpcnk5UXk4aklRLTR6MUtESnNneEo5UVp6dzRpVXNHM05YTkRwYi040gHwAUFVX3lxTE5vN0YxbTRVTXJmeGNqLVRlWUJEN2N1d0w0NUU3U05qMHhWYnFwUGhOSGM5MnIyaGFyMUhkNG9NNkdrZmpaRm0wbmFvbjRBc243ZmJLelJBWGZ1RnRZYmpSTXJJRXh5UjI0cmZrVlRJOWVPcENpNFZXQ1hsdy0zVVpMa3ZQUlBGbGE4SkstTGdFdXVHNkU3aWY1WTZzejljaEFLZ1Z5bk9VNHV4YnhKUTVfZ2ZnbEVNMGhpR2taUldMQm9mSmJxUDZSX2trM25odDEyQTlWNUFyVkk5MEdDLWdOUllOLUQ2Ty0zNTEtTDZfZw?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -828,7 +834,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNOEtUTTZPS0lDTFRIRE9hNS00SzlpSnF0WWlvX21mdWxERGRpYmtGcENUV1NuRWl5Uy1LdF9vOUNUeFg0RlJ6MXhmTmtnSllkTUZZT3BTTEpGWlZCOXVUQS1iVUtRXzZ5R05kUXE4aGlCM0NNa0hsWmZsdkdLNXRzNy1ZVTA5ZTR4OU1mWjRvR1BIejJSbXpwcXlrUG1XeUl4NHQ2WTVRNVFtTXRaMi1QRy0xRU9PZmZzUXFiX2pNUFRwR0hQQzhXNlJSckt6dDBTdi12V2Z5UDlaZkJMemZQWEdZSUpnbTNUUTlnakFTd2JqUQ?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -894,7 +900,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMi_AFBVV95cUxOd1h4dzBoOElHSVh1YXF3dUk3SEZRQ3hiNWtvWFRqUmRUaFNVTEpmZ2FJemU1ajh3SlgwbjJLeUxmYnAwX1NJYndUVUNhblY3RzVrTWtEQ0JMRmthZkRjRmRwSF84UU9oOHZkOHd3Nm1IU1ROdkd3ekt4V0ZVTWZaQ0VrRElZSkd2OUVsd1RlWlVRaU16TUR4WTgwNExRdVMtOVFYVlhtaWcxOEV0YlpzSE5sZVRYUzdzQnBRZnBLclUzczgyZU9RalpveGlEZFJEeTdoc3BONE13T2JnMUFHRUJmMUJ1eFllY3d3YzZJM1lSQW9MbzRWUlFqS3Y?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -929,6 +935,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://news.google.com/rss/articles/CBMib0FVX3lxTE5ONXM0VkFMTG9tODl6RlVmT0pPWF91cnJKYVJtUG9uYXRjVS1ScFhBMVFkbnQtM29BdG1icU51bmpsd2hOdVNRNFVhbENlakZuOHFlc3UtY09aZnRXS2JaWHg0V0ZDd1M2aVNUSmNMMA?oc=5": {
+"at": "2026-12-12T05:21:53+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://news.google.com/rss/articles/CBMib0FVX3lxTE5vbUt2dWE2NlVjTEp1dnJMNmY5MTl6YndrNzloS3RHQnphbEF1YnEtOHMxU1ItRFdrZ3VPODdhN05fdmt4UHk0UXUwS0hiMlQ4OVh0c3ZRbVVZUjFjbXdwakpUQkZTSTI4Tl9vU2xLWQ?oc=5": {
 "at": "2026-12-11T17:41:08+05:30",
 "code": 200,
@@ -959,6 +971,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://news.google.com/rss/articles/CBMic0FVX3lxTE0xWmNWeWtSSG5wNllqN01ncGdFMEkyemp4UnV2REN4MVhvNWRvcW1zMXRlZmxNTnlzQ3B1MnNGbThPWlV2MDdDM2x2QVZva0FDNmozZWM2WDBZaEVoUi1vS2NLWk9BSXRvOWZxQVFweDlMQnc?oc=5": {
+"at": "2026-12-12T05:21:53+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://news.google.com/rss/articles/CBMic0FVX3lxTE1NR21lalFLcmV6a0xoRWJBSXZhR0ZmUDk0dE5ZMzFFbWFLRXhTcmdXNEhCcDNWRC1ET2JuRkZRQTdiT2FuUVZuVlhqMUtEa3VwcVhtYUVWNlY1aFIzLTJPelpuSFBsWF9GV29qZXdfNWY4Z3M?oc=5": {
 "at": "2026-12-12T01:41:57+05:30",
 "code": 200,
@@ -972,7 +990,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMicEFVX3lxTE5oVHNfcTI3X05kTlpJeGF1eG9VRUkwYU9nWDY4TWpibF9Ga0R5aGtmV1lfSUtDSDVub215QVBmQ3cydE0xM2l2U0VWc1FxdllEY0JVQTVyOV9pU1dYUUJKLUpmNHBMVWlfZVZ2MVlLcFg?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -990,7 +1008,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMidEFVX3lxTE1rajFQV3NpdmlKSDZsa3l4dWZzWEJZVG9zcll0VGZSQVBCMzVuRGRUb0NRVTZFYU9mQ2xpNEkwWm5fa1F1SEZZaWVpdXJyUGtoOEt6UGtLTWhHQUtjYUQ2Wmg4WXVsNE96Tl94bDB3NS16ZTBH?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1026,7 +1044,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMiekFVX3lxTE51VnAxV004SmFHYllYZDRRTGlEZHUzQ1NIMHpZVTQwTE9WZnZQc25kUTU2ZWVTUFEzNUhsV3NlaEsyTUpoQTZlQ1RiN2FBVkhZVVp4RjZWdmhjbThCRjF1WlJPODd6MXB1VGNzSkdiQnNnbTQwYVZmSmh3?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1050,7 +1068,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMifEFVX3lxTFB0NzU5U0gwS25JUURsMzZkbW5Ib0xpVHNKX2RNNk8zY3NmbUJINm1WZlBJbDFVT3BnOUVucUdzWURjNVF4OUFVdFdkd2FsTVM4eEs0SUZLVXl4V3J6SFM4dkg0NjBTeTF2U3NILVpZZ212SDBkd3pwdzFQLVg?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1110,7 +1128,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMigAJBVV95cUxQSTh2TlNXendyWlpQVVU5MzI4TTJXTERfQXdFa0FSWDVmeTBhVl9WQ2FtVDdEckVQZmliam5iR0xzODR5VHVzRXRVa1JZMDB0LUE0eVQ4UklsVUR0cFAyOHpiMVE0RzAxaVltbWxZdEttNUVJaXhNeEk2OUFONVdEV0JPaDRtOEJTWkpUUW5CcWJ1RWZMeF9vamlmMEpMbDNuRFhtejdwNnZ6b3k3MzV5OVFZaGVzVldNTXdkMzh6MnJ6OGZBTmxJbGZJb0pOTnVGRGF1TjVQRVpSZGxOWkd3VlMwWjk2MmpUQVFQbDhIMzB2dVZaRDNIajVPOWkwY01L0gGGAkFVX3lxTFBRcF9ZV1RhU21vQ2ZCSGF2Ql9CWC1lamMzZG5xTndqN1VkTVZJZUJyY3ZvUGdhYTZDc0pQOWNZNHJ1VlQ4Z09BcWlCRnFzV2pfTzFVQlFid3RKSTY1UDhIbVplNTNoX0hnaHZIa0dSSHVCSlZIZlFmZzQ3Y2p2Y1lmMU54M1RrcEdLNGtJMm9qWE44ZDlmR1ZwQTA0NnE0VFNJUlBpZ2FfNm9KYjlpV0R2eTBGYnU5eVdLU2ZLWkhfZDkweDFmRnVqcXBZWjhlZ1Z4dmdaZlJVV2JBWHpWdVVLN2QwcTNOUWtSVkptdTJHQmpNaFo3WURlVkNacnVzQjZkeV82S2c?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1140,7 +1158,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMigwJBVV95cUxQc1N4d0JYbGt0aDFHZ05wbzJibWFIOEtvM1VLejhWdktIWTlZb21LLUkyNE5zdkJlZ2Y0VF80WkRMUkhqVXFCUUlsaldSaGN6TWJLREpLVGNHWkZreDBOTjV2QmRxSUpkdzBkd2xCZzJyYmFBYVZZTjl0NHp6RmduUk9ZX0FUR01aMGlJWGRmRkxVTEtIYXVkWW4yY2l6d01kbm5ibU1pNEU4T0EzN2I3V0ZsQW5OR1pDQTBsRTRISUdJSGpRd01ySE1sUXZ2SnVzMGdzOVJNbDI2bk4weVNaNUlORExuOEdWdUdCTTRzZGVFU0ltLW1YaXpFRXh3THVNSnB3?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1170,7 +1188,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMiiAJBVV95cUxOOTdQR2tYWWtULU5FemFqR3BFTU5EeWlqcVRCQlcxVFV1eFA1MjdOemhvY0dZaWMteFo3elY5MkFQVzBQUHhlOVpyTXhWU2hXTEVuNjVnbGx6amp6S1UxNzNaSGNPemhRN24wdklZY0l1Z3ZyOGlySGNSM1VqckM5Z1hHMHFoeUFreFNDRGY4MFhMTUR6MldSZFBMQm5OQTBxUnVSNElzbTBvUF9PUzdfb0haRUhpdXlmQXIyLVdDX3VXSmp6VkpxdGE0LWVSU0x5WGphQUVqdVFQQlJiYlV0clh0MDYwbzRzYkV6emlQMWdZZ3ZBaTQ5S2RtLWVwTjc1TlZyNHpydG8?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1188,7 +1206,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNRUtmU2NnOWZOZk1oTDJUTHBiOGNqZjZWTGZLUWZ6bGxsRWZpR3hyaW9oYmotUXJ4b0ZHOXo4emtzZ19PV1JjLXZJUUxZVm9hYk1obURGcTRrbTJhUElRR2I4dmxaN3BNcU5EaHR3SFFiNjFuR2xCUTk0VnhZUm9ySDFiUkNyd3N0YUg4?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1200,10 +1218,10 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMijAFBVV95cUxONmlCSWdYQm1WZTJGYjBJRmRSQmNFbS1CanBlUzJKaHQydzd0Tmh0Y2Y5dERXb2swZzhkZ2xURHFlRG9GSm92S2VKTWN6NFdzdUltYVNmQ1JHbHJRQ09LRFBXSVhfU1VJSTdJX1YzZWxEVzMtblpwVFdWcHY4YTBYOEktUjFlNkNVZUJYeQ?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
-"code": 429,
+"at": "2026-12-12T05:21:53+05:30",
+"code": 200,
 "fails": 0,
-"state": "unknown"
+"state": "ok"
 },
 "https://news.google.com/rss/articles/CBMijAFBVV95cUxQOU5idE5HbDJGV0JGNDFSTV93VVFfSEx5TU45X3BLT2FDbmR4dV9LTENqZmtvN1F5cURrd2tmYTVJUFVnOVk4ejRuX3RudDdkYW9DMlQ1T3R4ejVuWU5oclJXX3Vpc2gtbnhGNmg0NHJfOGpZRHc3SWstYnAxVk83b2VIQUt2dzVfTWtONQ?oc=5": {
 "at": "2026-12-11T17:41:08+05:30",
@@ -1230,7 +1248,7 @@
 "state": "unknown"
 },
 "https://news.google.com/rss/articles/CBMijAJBVV95cUxPRFhOYnZCNVIzWGJwTU9LVUsxX1hpMmdNeHpOc2YzZUQ2OW5NaGo3X1RwR2xaLXJpZlEtSW5CVmxzck9sYXdsUVhvLUVrVURIeHZ0VlM5cWYtYkxBOXZYQkRzcW56QUtrczYwc0hobXFpNXJVSktIWE1iTW1tU0p0VUg1aEV4OHQ2U3ZJQnVSZ0tJMGgtVlR6bEp6eWREVUlqZi1EQ3pyTnRVWGJOMXNFem1uUU1LMUl3a216RTNrRVZFNDZHbEdZcF95RWZkUHFwQkZ4TGw1WklHN21JMkhYMk5MTllXdkVtcDJOQlRrZUtDUDEweGwwcl9QSkloa05ZMzM2S21aUW9wWFRY?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1260,13 +1278,13 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMijgFBVV95cUxQZXlaTjZsNnhGYmZLelFINGs1ZkluREtGbzlyWW81Rm01emdDZlkxWmdwalR3aEFBb204ZU1EVkx6RktodzRNTHZkT2V2SFVTbkdPYURzVDZNZ0xpRXEtdFA4MGZBT0hpTHM4QlVteWprMEUyWV82YjgwWDZpVk9mSjhRRjdCaXhxZllsSzVR?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMijwFBVV95cUxOMFY4dHNCZnVEVmdhaHBsZWFJakFWRlRsTDk2amMycVhSTndUb1YtcFplOS1WbHZESEdzeDVkQ25ZX01GTUtJQlZHR3FYakxGanJwSDU1RFAxc0xKNlZTcjJxZHRFYzBlajVuZEg5TFhhRWJvSGlwTGZ5RWJ2eWd5ZFRrdDNWRV9JU2tWMlFKUQ?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1278,7 +1296,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMikAJBVV95cUxONjU2bGs5Y2FBR3I4Y2YxMUY0XzFHbWFwT0xXZ2w5dGRCM2FEZ212eTZMRHVZU3NWMUtrQm1RZTJOMmp5Zk8zWGlVMkdBYUNWcTFrZjdIVEJMOG9PYmpTUENUSEhfZUQtbHVXa05pUW54NzFHYWdxN2V2LVFiYkNNdVZpNWl2M0RNa0FTRFdySUVfUUxJeW9WWjAwYk9hREc4TXpEcVhPZEY1OThUZjBOdzRsb3Z6LWllN01sdFk3OXB6VjUySUhfSkFQSU5JSTRkaHlhcldkaGhrV1BMZS1Mc2U1eE11UlRJTTZ2bVp0eUVpTTZTYkRnRzFIbTAwUVlBa3F3d1ZsZHVXVkFvVVNkSA?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1320,7 +1338,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMilgFBVV95cUxQNzJzVGUxVVBtQ21kRU5JQ1hFV0dFTUp1eGE0YnRFWFdxWTZRb1h6R0I5alZFZ2ZaeHVvRy1vcGZWektYbW5jbm5FY2RJWDZGSmNFZUJGRnlxdF9yc2RFMUJ4S094RDZQTkxOOEFSZUJnVHlKNVVLRUlnTVpPN3R0Z1l2cklUS045OTVKZVVfdXpocmItUGc?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1368,19 +1386,19 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMingFBVV95cUxNNy1UdGZhZ3BNUHVDVkZhNS0yeVVKaTdNTGJ1b2NsZ2IyNE0zRjBJN1FHanJXajZWcWFZYXdGbk5seC1OOFFZWm5Gb21GVkFYNnB1SllFM0FuRFdRTXJ5aDhibmtkMHlpT1VkUXZ1c1pxaDhYNF9mOGgyRkNtM01tWEgwS3NKeTEwaUtIRTBIcGRGMEFNVlBPZDRwUTlxZw?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMingFBVV95cUxNUlpuUHd4bVhQS25Jazl0bVl6SmIwNUhWZ3JwWkJkUEU2eHNDZUN3MnVuMDVRZ2ZncmQtX2tWUFg0M1RUX1puZFNvUVl6Y3lzUkFkRzRyRlpGRUtSaERVYVFoTzNOUWhsWmwxdV92d2ltMU5oaS03NDhORmRCZU0zWklqZzR5ZlI0eVZMbTRHMXY5SEFmd0ZvcF9yaGxIQQ?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMingFBVV95cUxPcXBHS1JlM0diS1JqVk1NOFA0YjhUTFV0bmFCemZRa04zRUlJY3c5YVFNSjdFVFVtMENjbUlMMzdEVW9LbzdzX05jZnZocHktdVRJLTBzX0YzbXVVZEJDVlpfMDJLaDduaVFZMU8wM1duSE96Y2Vhd2lnRkduYlNULTl0NmRHOG5sTnczWHQwYTBrX3cwbk5MbHlMVXlJQdIBqwFBVV95cUxQaHVoSlNCUXZYRENlVHdEVXBjT1d0ZW5TYXoyNExqUkY1bXFMenpLTHFDdHAwYnNkcXBkSEdUcDV4OWZFSmhPbkJkMlM4dDJSMm0za1h0RlVYSk5FYkF5YzliVHdPTWU1QlZ5REpGcTlQT2pVbXFLcGE3RUJqcllqdnI2MUFVSkcwX2VlTFRWOV91bzRDU2NuLU02RGJfY0dOMDVXVnQtZDlVQVU?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1410,7 +1428,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMiowFBVV95cUxQRVdBSGFkWDhycS1neGNKcHdRZFJlQUp5dmNKY3dMdVhfYUk5VzZwSVNmZ1Q2OHlrTVkxMEVlaWJJZktobjhGVU5ia2hCeWI1TWVhZUZvbjJzNGpXTHFXUlNlbkRGZEJIQmY0aDJyb1I3VGcwQmwzSnN6LVRHbHNvdW5rOWxodV9fZkc1cjdrejBpdWEwcDh3SHItSy1feVRtZF84?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1440,13 +1458,13 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMipwFBVV95cUxQeGp4TWt6UTNwYzFjaDhPQjU5QlE2TC1reC1KTkg0RFNkS0RuZDNYM0k1ZWNVUjRyVVhJbW13ZTV0aWx4eDlsYkIyTmpJU2hxMGhpVXU0N3oxQ3c2Wmc3bUVCLUdxdVo4LWZTSS1RTWs3NFBRR0Q2dktnM011TTNkTG1UMV90amxSVmExclR2QWNpNFZ6VFllbkd6bmNOTElmdUJzV3FHZw?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOY0tiQzBZVFFvR0c2SmsydVhyNWZ0ZFZJVlcyQ1laSVkxeGZtTEtYWFdLLUZIS244Y2psUjMwLURING9SSjE0Wmwtc0x5R1R5bXR4Z1I1VXBINjZBNUxEQ2RrVU9TZWR5Z2oyWnRpamxzZUdUV2lDNWtzUmhVT2x0SlpKTmU4aVgwZ3FQWWItY196cmFfV0NQdzRrU1hEWGszWWRQMGg1bEw?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1500,13 +1518,13 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMirgFBVV95cUxOT05xRVJPSWhtLUxrbHMwOFFXR0l4T1Bhb2JNN2ZTdzBwT3picDFERzlOQjJSYmxOeDdZZEM4dEF3MEpubG9SUHRyMlREUlFQR2JlRzZzUG1UaFExc09kaXdXY0t1TVlMZXozVTFncWVYeE4wc1g2S3pKRjJhUlh4aVhtbHExUU5kOTRESUMyaEI5T2trbzZjampGb1FzWHVtZ20xMThaT2tSZ0w2SWc?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMirgFBVV95cUxOY2tKM3RhdnhTUGF3T2ZiMFRtcV9UUjJ3SERoNTg2NTNHbkdudjd6WnJEeHpvREJOODNKcHZLZzV1QnM1TGZyY2d0cl9seE9HSGozZVBZODBxNjAyVWhLZmNEVm5uWUliVkxtZlJJaG0xRHVsakljbTFzcWhtdDRJSkViOThnYmtENm9qMU5aTXhrVi02ZWRhMUdkQlVYcWQtN2FkQ01qUXFFMVhaT0E?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1548,7 +1566,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMiswFBVV95cUxQaE5zR2x3ZXZtakN0dFY4Yy1mMTVyVlJWQkpJNXZpcEVjWmZ0Ni1iYjFOdkpMMnRwMzNpdHI5RHpKOWprOHdneDFtVmdWY093bS02Wmc1blZDd0I4MlVpVF9haTBETUFGSjhfR1ByMWFRMm5NSDRjbjFzM21HNENqYlpBNXJfUi1KRFVBdFFDcEEwZUE5aFctdGhEVVA0elpkYjF4V1VKaEY3amYzbWNkcmhOSdIBuAFBVV95cUxQTHRMSHlnNlBiVjNuY1ZWWjVKaDVmX1JpTDgwcFJHNWstQmR2MXVhemxFTWMxUTRIYmY4dndzeEs5OHVTTE5ucWN0ZXJ4LUM5bk4ycUZVWjVaMDRoc2tORkRNMXRmcUFmMm12NlV2V1E1czBaRjlJaUhVYWI3OEN3SFZrSlFiQjBEX3EtNHF3amVTdjlvQXJ4VWd4VGd2cl9BNjFUVXctNVA4U0RYTWhjZ2dtbUpPNVR1?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1566,13 +1584,13 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMitAFBVV95cUxQZzdHS3duSGp0dE1ZNURBVkd4Z1UzYTJrWURxcjQ5SGY4amJhNnlCQ0NFTW5jaHlOQ0wyZE45dWNGZG5fMzExVDZ6eWx1b2ZSMk9CLUl4bFZPNm5sdGUyRGxicVZkMFhPNHRNcTVjcVljeTluOGJHRDRMV1RZZjcwT3cyZzBsLWtfUGdyZlpRbzd3WVdyaS02S09xYWtTNTRIQ21DdEdkYURCS0pIdTBNTXRCQ1bSAcIBQVVfeXFMTXFWTmEzdW01T3N0UHVsU2Z3R1Rkd1VqLWl5Y0JlS1VTQ2xTclp6eGMzZTk4VG9odHNFQ3ZmSEY0al9CQXhFam1kQnpvTXN4MmRRUlpyc0hKelRZZnlqUFlHRHFhcDhHZzVKWjk1VG91bC1pVzN2aHRrR3BCX21yak5PZXk0ZENJaDFVSWhjeFY0VXZ2WFcwZlhIdmNnbElnUUlrV0Zaazktb1Ryem1nSGhuV3VlYlRjSjlnd2VvcTV0TUE?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMitgFBVV95cUxQeGtZT0dKaFVkVU1peUpwOGxlTDZBaHZ1QjZsMzMzUmczQkxhTXBUVGhEX3lrT3c5dnRPZHJGeEEwZldVdE1TcWZneUZtdWI3M09fa2pCNFhFZ1B2SzFLb2hvVmdlb1FQZE9oZy0xbHdWZS1XcGdLNmRZMmZQVU5QdnlTbkt3TUFEUWwzVWRIb2VGYWR1c0xhRzE2d09lOHBpbnlGbFBjblVRT21GUnVqX1dzUzNmUdIBuwFBVV95cUxNdTRaVTI3c05mUWRManlDbmJjVVdWRkVTQ2N4eW1aOGlIOElpSEkwMnlWY1lBaXBydWdHWEpNSU4yM2FzU1RYYXNRWm42VzUydnpadEJPbEJrbFJleDI4SzV3LTZCd2hKRjNMTE5uUlJnMGhOakxsM0NHeWhjdFRCZ0h5eUJpemlwek1URy1mOXUtTkNFaXhCMWNKWndWdTVTQWRvcWN2VFdKNGhnM3hxWWJMazZqenRnU1Jv?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1583,8 +1601,14 @@
 "fails": 0,
 "state": "ok"
 },
+"https://news.google.com/rss/articles/CBMitwFBVV95cUxQVzBXbk1Ic0lIQUFqd1V1QzhsT0xDMm9uTlZQQk0wWm1nSWRzSkUtemR5X0EwNjZiQ1ZKLWdhaGRBWjlDTDQzOXIxRHVySnpCQ2VqTnZjVTJjN3BTd0wteHVBR0hvWlpIWVU1Rktfck1MLVp3NEVPQ25CbHhVTVd3ZXpUdC1kUnhPNVBZTnU3bVN3ZHloS2hVdUxpa0Q3aGhLeXNNN1JrelBpRXp4cDFSYzNxRi0wYzTSAbwBQVVfeXFMTXJXMkZyVHZMVWhHdlcxU0hFc3F6bVhrV3l5QlZEcVF6T25ZN0ZxYUdlZHhMdDd0Smh5VWlkZmlpcHgwSE9ETF9SSm9JVWdUM1ZNbm0xcnp2Qm85WF9xQXBfb21nUHUzclJqUXR1N2hlUlNxTjNNQnBqWTI0RlZEQ2JXMlJLUDVWQkc3QlFfX0FZS0N6Q0hTOUF0Vm5vaWVtaHJ2MnE5Qnl6bUxqTkVUSUpaMnphRFVTYjBuRTc?oc=5": {
+"at": "2026-12-12T05:21:53+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://news.google.com/rss/articles/CBMiuAFBVV95cUxONlluNDV0NXhTNDk2TU1NNlZHV1BwRlZxSHhxbTB4RjhjVU1wN2dzYldPM2tGM3RjZEt4dWJjRXFKd1JLWDVqa1pnUnVqOHJKNDBnRnI3RUpkVEtia3ZrTml4S21VTFN3TFBQWnZjazd4clZVYU1FVlVPSlV5OXlqQk1mOFd5cDRVajg5bno1OWdDQ2wxVklJcU5CTi1wMmZXSkVvYkhMbVV6aEhscEtvVjJlOGVjZE9L?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1602,13 +1626,13 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMixgFBVV95cUxNTWtvZG9mOTZpX2pEWFFxeXprUEV0N0JLRmpsLUI4NWpaRWM1ZFVBRWh0MXRiWUpkNFVpaTF1a2hjb0xwU1N2aUtqcmplVDdWZVR2Rk5IZTlpdzc3aTRzS19qbmZlZjVZVDU2Yk5KR01MOVo2dDBiVDJ5QTBVa0szSVpuZXdCT1U4UGZmS3lKTHBpTFlIdE5UR1YtNjFfUG5UdU1tWWdkekFlVWw3RXpqb05EV0F6RktnRmdrbUhFeVhXRXpBM3fSAcwBQVVfeXFMTlFQTERyMUtkX28zeDlrMUxjT0pNbkZNUFpDd2JxUXFWMzUtVkRIQjB5cmZmVkFROXFNOG1kR3RicXdyMjRFNmFBeXNiOURnbXNvem5GQlNxSkdsak4tQlNEMGJrVkg2NUNsam15cHJxSjBPMlFLTjdLLWd4Y1MxOUZDWG5JdTBSdmgxUktJUXcwdEQ1LVNEWkRfSkNGcjVzQmtwZ29WTU5Rbk0xMnpjNnNNV0FwVTE1QmNPWGFyMGs5dkxjYmN4YkYwNUtD?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMixwFBVV95cUxOOXQzczV6cHdkOXRHQkEwZXJza3pST0hoMUswQlZjcW5IcVlPeXFCNmpyNWF1MEc1bTdTWUJIamwxdHNlREFzaVk1R3JtREVBaERiRjdvdk55dzNTUWxBT1IzdEtob1FCSzBGbFNEdnpYWXNuWDhNdnBHZGpWWGNENTlCR1pQbUp3MjZTanNXeDJqQ1YzNmxIVDNrdEJHNTVrZnFacjF6Rl9mbXdUNUtaTFp6M0xQdklzRFV6Y0tCd1p6a3JURHBJ?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1620,7 +1644,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMiywFBVV95cUxOdzhGX0w3alJTSk1RWEpRaGNObVVBV3dCc1NtaVctclltVXNlZ1Y2cG55TWV1U1VMSTlsUFF3WjI2SGowN2YxRUhiNGstT3E1QlpaWnU4dDM2RGFCa3d1NWFucE5TRkJxbVZORWxIZUljemYyZVh4V3FyazJwcnJIMkFLLXV2R0hOUnZyYXppYnVkbWN3OF9zeEU0d3Q5S19kQU9QN04wWXJ5TGhXbU9zcEpabkhxMFo3amZEcUNScUR6U3I0b0llLUhjY9IB0gFBVV95cUxNMGR6MXMyTEJOOUNtWlR0SDUtV2VLUHBia0NtLU4zMzNmTFl5TWdjaDJURXhJUjBfYWNzcVpnT3hPZUJKOUtfYjF0NUY1QkJhX25QVVpzSG9UTUE0dFI2aWNhUFZrSGZLdXFGSl9XUzJCYVY3RDMyMHItaktDcF9Tb19USWRPTHNYYS1rUFBBMmYzMWRZejE5RVFWVVNXcUU1V29tR1AwZjU4R3hDUGkxaFV4T2QzLVJFNUJYcVN4U2pRMkZ4X3FiYmx2WlczOG5aeVE?oc=5": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1638,115 +1662,115 @@
 "state": "ok"
 },
 "https://sarkariyojana.com/apun-bahan-scheme-assam/": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://sarkariyojana.com/apun-ghar-loan-scheme/": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://sarkariyojana.com/assam-job-card-list/": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://sarkariyojana.com/assam-lakhpati-didi-monitoring-report/": {
-"at": "2026-12-11T10:45:11+05:30",
-"code": 500,
+"at": "2026-12-12T05:21:53+05:30",
+"code": 200,
 "fails": 0,
-"state": "unknown"
+"state": "ok"
 },
 "https://sarkariyojana.com/assam-nijut-moina-first-installment/": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://sarkariyojana.com/assam-orunodoi-3-0-list/": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://sarkariyojana.com/assam-orunodoi-3-0-scheme/": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://sarkariyojana.com/assam-orunodoi-scheme/": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://sarkariyojana.com/assam-prerona-scheme/": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://sarkariyojana.com/assam-scooty-merit-list/": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://sarkariyojana.com/atmanirbhar-assam-list/": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://sarkariyojana.com/chief-minister-jibon-prerana-scheme/": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://sarkariyojana.com/lakhpati-baideo-list-assam/": {
-"at": "2026-12-11T10:45:11+05:30",
-"code": 500,
+"at": "2026-12-12T05:21:53+05:30",
+"code": 200,
 "fails": 0,
-"state": "unknown"
+"state": "ok"
 },
 "https://sarkariyojana.com/mukhya-mantri-nijut-moina/": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://sarkariyojana.com/mukhyamantri-mahila-udyamita-abhiyan-mmua-list/": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://sarkariyojana.com/nijut-moina-colleges-list/": {
-"at": "2026-12-11T10:45:11+05:30",
-"code": 500,
+"at": "2026-12-12T05:21:53+05:30",
+"code": 200,
 "fails": 0,
-"state": "unknown"
+"state": "ok"
 },
 "https://sarkariyojana.com/orunodoi-3-0-online-apply/": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://sarkariyojana.com/pm-awas-yojana-list-assam/": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://sarkariyojana.com/shg-list/": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -2965,12 +2989,6 @@
 },
 "https://www.freejobalert.com/articles/bsf-paramedical-staff-result-2026-3088861": {
 "at": "2026-12-12T04:13:34+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
-"https://www.freejobalert.com/articles/bsf-tradesman-answer-key-2026-3088114": {
-"at": "2026-12-11T19:19:46+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -6167,12 +6185,6 @@
 "fails": 0,
 "state": "ok"
 },
-"https://www.freejobalert.com/articles/ncl-score-card-2026-3088605": {
-"at": "2026-12-11T17:41:08+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
 "https://www.freejobalert.com/articles/ncl-trainee-final-answer-key-2026-3088623": {
 "at": "2026-12-11T17:41:08+05:30",
 "code": 200,
@@ -7878,73 +7890,73 @@
 "state": "ok"
 },
 "https://www.gyaanjob.com/2024/03/world-geography-gk-geography-gk.html": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://www.gyaanjob.com/2025/11/how-to-prepare-for-apsc-examcomplete.html": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://www.gyaanjob.com/2025/11/how-to-prepare-for-assam-police-exam.html": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://www.gyaanjob.com/2025/12/indian-freedom-movement-gk-important.html": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://www.gyaanjob.com/2025/12/physical-geography-general-knowledge.html": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://www.gyaanjob.com/2026/01/geography-gk-of-india-rivers-mountain.html": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://www.gyaanjob.com/2026/02/indian-climate-soil-gk-important.html": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://www.gyaanjob.com/2026/05/constitution-polity-gk.html": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://www.gyaanjob.com/2026/06/indian-polity-gk-president.html": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://www.gyaanjob.com/2026/09/fundamental-rights-of-india-gk.html": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://www.gyaanjob.com/2026/10/nagaon-university-recruitment-2026.html": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://www.gyaanjob.com/2026/10/supreme-court-high-courts-of-india.html": {
-"at": "2026-12-11T10:45:11+05:30",
+"at": "2026-12-12T05:21:53+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -8165,20 +8177,8 @@
 "fails": 0,
 "state": "ok"
 },
-"https://www.indgovtjobs.in/2026/11/nta-office-assistant-recruitment.html": {
-"at": "2026-12-12T02:58:58+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
 "https://www.indgovtjobs.in/2026/11/rites-technical-assistant-technician.html": {
 "at": "2026-12-12T01:41:57+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
-"https://www.indgovtjobs.in/2026/11/sbi-data-scientist-recruitment.html": {
-"at": "2026-12-11T22:27:42+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"

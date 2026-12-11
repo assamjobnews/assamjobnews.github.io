@@ -1,40 +1,40 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-12T04:15:38+05:30",
+"updatedAt": "2026-12-12T05:22:51+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-12T04:15:38+05:30",
+"last": "2026-12-12T05:22:51+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-12T04:15:38+05:30",
+"last": "2026-12-12T05:22:51+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-12T04:15:38+05:30",
+"last": "2026-12-12T05:22:51+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-12T04:15:38+05:30",
+"last": "2026-12-12T05:22:51+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-12T04:15:38+05:30",
+"last": "2026-12-12T05:22:51+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-12T04:15:38+05:30",
+"last": "2026-12-12T05:22:51+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-12T04:15:38+05:30",
+"last": "2026-12-12T05:22:51+05:30",
 "why": "official"
 },
 "https://gauhati.ac.in/wp-json/wp/v2/gu_notice?per_page=40&_fields=date,title,link": {
@@ -66,6 +66,66 @@
 "since": "2026-12-09T15:05:30+05:30",
 "last": "2026-12-09T15:05:30+05:30",
 "why": "official"
+},
+"https://webbackend.pragjyotishcollege.ac.in/src/uploads/COLLEGE_ADMIN_NOTICE/1_2_3_4_5_merged_sfy1KkhqaJ.pdf": {
+"since": "2026-11-30T18:32:35+05:30",
+"last": "2026-12-12T05:22:51+05:30",
+"why": "page"
+},
+"https://nims.edu.in/NIMSWP/upload/recruitment_uploads/2026-12-01/SRCAC38942026.pdf": {
+"since": "2026-12-05T01:28:03+05:30",
+"last": "2026-12-12T05:22:51+05:30",
+"why": "page"
+},
+"https://main.icmr.nic.in": {
+"since": "2026-12-10T00:26:53+05:30",
+"last": "2026-12-12T05:22:51+05:30",
+"why": "page"
+},
+"https://nims.edu.in/NIMSWP/upload/recruitment_uploads/2026-12-01/SRCAC39152026.pdf": {
+"since": "2026-12-06T04:49:15+05:30",
+"last": "2026-12-12T05:22:51+05:30",
+"why": "page"
+},
+"https://www.ils.res.in/wp-content/uploads/2026/11/Advt-42-2026.pdf": {
+"since": "2026-12-05T05:14:44+05:30",
+"last": "2026-12-12T05:22:51+05:30",
+"why": "page"
+},
+"https://iica.nic.in/Images/Vacancy-2026/Vacancy-Circular-Consultant-Assistant-Librarian-26-27.pdf": {
+"since": "2026-12-10T13:14:15+05:30",
+"last": "2026-12-12T05:22:51+05:30",
+"why": "page"
+},
+"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtCABS27112026.pdf": {
+"since": "2026-11-29T11:41:06+05:30",
+"last": "2026-12-12T05:22:51+05:30",
+"why": "page"
+},
+"https://aiimsjodhpur.edu.in/recruitment/Research/2026/1796015622_PRR_RES_Adv.46.pdf": {
+"since": "2026-11-30T12:23:31+05:30",
+"last": "2026-12-12T05:22:51+05:30",
+"why": "page"
+},
+"https://career.nsic.co.in/": {
+"since": "2026-11-29T11:44:02+05:30",
+"last": "2026-12-12T05:22:51+05:30",
+"why": "page"
+},
+"https://trti.maharashtra.gov.in/assets/uploads/home_page/news_pdf/1796207832_AdiVaani_Language_Interns_Advertisement_(2).pdf": {
+"since": "2026-12-08T02:03:04+05:30",
+"last": "2026-12-12T05:22:51+05:30",
+"why": "page"
+},
+"https://www.dic.gov.in": {
+"since": "2026-12-01T20:28:54+05:30",
+"last": "2026-12-12T05:22:51+05:30",
+"why": "page"
+},
+"https://www.careerpower.in/blog/iocl-apprentice-recruitment-2026": {
+"since": "2026-12-04T07:32:57+05:30",
+"last": "2026-12-12T05:22:51+05:30",
+"why": "page"
 },
 "https://esic.gov.in/attachments/recruitmentfile/Recruitment_process_of_Senior_Residents_1796031598.pdf": {
 "since": "2026-12-01T14:16:20+05:30",
@@ -159,11 +219,6 @@
 },
 "https://www.aiimsbhopal.edu.in/AIIMSFiles/career/jonUnderProject/Download/Advertisement_and_Application.pdf": {
 "since": "2026-12-12T01:42:31+05:30",
-"last": "2026-12-12T03:04:15+05:30",
-"why": "page"
-},
-"https://webbackend.pragjyotishcollege.ac.in/src/uploads/COLLEGE_ADMIN_NOTICE/1_2_3_4_5_merged_sfy1KkhqaJ.pdf": {
-"since": "2026-11-30T18:32:35+05:30",
 "last": "2026-12-12T03:04:15+05:30",
 "why": "page"
 },
@@ -282,58 +337,8 @@
 "last": "2026-12-11T22:29:40+05:30",
 "why": "page"
 },
-"https://nims.edu.in/NIMSWP/upload/recruitment_uploads/2026-12-01/SRCAC38942026.pdf": {
-"since": "2026-12-05T01:28:03+05:30",
-"last": "2026-12-11T22:29:40+05:30",
-"why": "page"
-},
-"https://main.icmr.nic.in": {
-"since": "2026-12-10T00:26:53+05:30",
-"last": "2026-12-11T22:29:40+05:30",
-"why": "page"
-},
-"https://nims.edu.in/NIMSWP/upload/recruitment_uploads/2026-12-01/SRCAC39152026.pdf": {
-"since": "2026-12-06T04:49:15+05:30",
-"last": "2026-12-11T22:29:40+05:30",
-"why": "page"
-},
 "https://cnci.ac.in/backend/uploads/2026/11/30/Advertisemnet%20CNCI@01.12.2026.pdf": {
 "since": "2026-12-10T15:28:56+05:30",
-"last": "2026-12-11T22:29:40+05:30",
-"why": "page"
-},
-"https://www.ils.res.in/wp-content/uploads/2026/11/Advt-42-2026.pdf": {
-"since": "2026-12-05T05:14:44+05:30",
-"last": "2026-12-11T22:29:40+05:30",
-"why": "page"
-},
-"https://iica.nic.in/Images/Vacancy-2026/Vacancy-Circular-Consultant-Assistant-Librarian-26-27.pdf": {
-"since": "2026-12-10T13:14:15+05:30",
-"last": "2026-12-11T22:29:40+05:30",
-"why": "page"
-},
-"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtCABS27112026.pdf": {
-"since": "2026-11-29T11:41:06+05:30",
-"last": "2026-12-11T22:29:40+05:30",
-"why": "page"
-},
-"https://aiimsjodhpur.edu.in/recruitment/Research/2026/1796015622_PRR_RES_Adv.46.pdf": {
-"since": "2026-11-30T12:23:31+05:30",
-"last": "2026-12-11T22:29:40+05:30",
-"why": "page"
-},
-"https://career.nsic.co.in/": {
-"since": "2026-11-29T11:44:02+05:30",
-"last": "2026-12-11T22:29:40+05:30",
-"why": "page"
-},
-"https://trti.maharashtra.gov.in/assets/uploads/home_page/news_pdf/1796207832_AdiVaani_Language_Interns_Advertisement_(2).pdf": {
-"since": "2026-12-08T02:03:04+05:30",
-"last": "2026-12-11T22:29:40+05:30",
-"why": "page"
-},
-"https://www.dic.gov.in": {
-"since": "2026-12-01T20:28:54+05:30",
 "last": "2026-12-11T22:29:40+05:30",
 "why": "page"
 },
@@ -709,11 +714,6 @@
 },
 "https://esic.gov.in/attachments/recruitmentfile/RESULT_OF_WALK_IN_INTERVIEWS_FOR_RECRUITMENT_OF_PROFESSOR_ASSOCIATE_PROFESSOR_ASST_PROFESSOR_SENIOR_RESIDENT_AND_JUNIOR_RESIDENT_ON_CONTRACT_BASIS_1796788030.pdf": {
 "since": "2026-12-10T13:14:15+05:30",
-"last": "2026-12-10T15:28:56+05:30",
-"why": "page"
-},
-"https://www.careerpower.in/blog/iocl-apprentice-recruitment-2026": {
-"since": "2026-12-04T07:32:57+05:30",
 "last": "2026-12-10T15:28:56+05:30",
 "why": "page"
 },
