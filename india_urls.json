@@ -1,40 +1,45 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-11T22:29:40+05:30",
+"updatedAt": "2026-12-11T22:44:49+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T22:29:40+05:30",
+"last": "2026-12-11T22:44:49+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T22:29:40+05:30",
+"last": "2026-12-11T22:44:49+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T22:29:40+05:30",
+"last": "2026-12-11T22:44:49+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T22:29:40+05:30",
+"last": "2026-12-11T22:44:49+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T22:29:40+05:30",
+"last": "2026-12-11T22:44:49+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T22:29:40+05:30",
+"last": "2026-12-11T22:44:49+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-11T22:29:40+05:30",
+"last": "2026-12-11T22:44:49+05:30",
+"why": "official"
+},
+"https://gauhati.ac.in/wp-json/wp/v2/gu_notice?per_page=40&_fields=date,title,link": {
+"since": "2026-12-11T16:11:54+05:30",
+"last": "2026-12-11T22:44:49+05:30",
 "why": "official"
 },
 "https://www.tezu.ernet.in/other/jobs.htm": {
@@ -45,11 +50,6 @@
 "https://ghconline.gov.in/": {
 "since": "2026-11-30T10:44:13+05:30",
 "last": "2026-12-11T20:58:54+05:30",
-"why": "official"
-},
-"https://gauhati.ac.in/wp-json/wp/v2/gu_notice?per_page=40&_fields=date,title,link": {
-"since": "2026-12-11T16:11:54+05:30",
-"last": "2026-12-11T16:11:54+05:30",
 "why": "official"
 },
 "https://www.aegcl.co.in/career-recruitment/": {
@@ -82,10 +82,30 @@
 "last": "2026-12-09T03:42:52+05:30",
 "why": "official"
 },
-"https://aau.ac.in/recruitments": {
-"since": "2026-12-07T03:18:28+05:30",
-"last": "2026-12-08T22:33:36+05:30",
-"why": "official"
+"https://esic.gov.in/attachments/recruitmentfile/WALK_IN_INTERVIEW_FOR_ENGAGEMENT_OF_FULL_TIME_PART_TIME_SPECIALISTS_01_YEAR_amp_SENIOR_RESIDENTS_UNDER_THE_RESIDENCY_SCHEME_03_YEARS_ON_CONTRACT_BASIS_1796702757.pdf": {
+"since": "2026-12-10T00:26:53+05:30",
+"last": "2026-12-11T22:44:49+05:30",
+"why": "page"
+},
+"https://esic.gov.in/attachments/recruitmentfile/Advertisement_for_Walk_in_Interview_for_Recruitment_of_Teaching_Faculty_on_Contractual_Basis_English_1796031780.pdf": {
+"since": "2026-12-05T12:57:51+05:30",
+"last": "2026-12-11T22:44:49+05:30",
+"why": "page"
+},
+"https://dibrugarh.assam.gov.in/sites/default/files/public_utility/Upload%2004-12-2026.pdf": {
+"since": "2026-12-05T17:13:02+05:30",
+"last": "2026-12-11T22:44:49+05:30",
+"why": "page"
+},
+"https://esic.gov.in/attachments/recruitmentfile/Recruitment_notice_of_ICMR_Project_1796721936.pdf": {
+"since": "2026-12-10T00:26:53+05:30",
+"last": "2026-12-11T22:44:49+05:30",
+"why": "page"
+},
+"https://thekanal.in/en-IN/details/punjab-sind-bank-chief-manager-reportedly-dies-by-suicide-in-chandigarh-70609": {
+"since": "2026-12-11T22:44:49+05:30",
+"last": "2026-12-11T22:44:49+05:30",
+"why": "page"
 },
 "https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtHQ_DHRV11122026.pdf": {
 "since": "2026-12-11T17:43:05+05:30",
@@ -342,16 +362,6 @@
 "last": "2026-12-11T09:03:10+05:30",
 "why": "page"
 },
-"https://esic.gov.in/attachments/recruitmentfile/WALK_IN_INTERVIEW_FOR_ENGAGEMENT_OF_FULL_TIME_PART_TIME_SPECIALISTS_01_YEAR_amp_SENIOR_RESIDENTS_UNDER_THE_RESIDENCY_SCHEME_03_YEARS_ON_CONTRACT_BASIS_1796702757.pdf": {
-"since": "2026-12-10T00:26:53+05:30",
-"last": "2026-12-11T09:03:10+05:30",
-"why": "page"
-},
-"https://esic.gov.in/attachments/recruitmentfile/Advertisement_for_Walk_in_Interview_for_Recruitment_of_Teaching_Faculty_on_Contractual_Basis_English_1796031780.pdf": {
-"since": "2026-12-05T12:57:51+05:30",
-"last": "2026-12-11T09:03:10+05:30",
-"why": "page"
-},
 "https://tinsukia.assam.gov.in/": {
 "since": "2026-12-11T09:03:10+05:30",
 "last": "2026-12-11T09:03:10+05:30",
@@ -374,11 +384,6 @@
 },
 "https://www.aiimsbhopal.edu.in/AIIMSFiles/career/jonUnderProject/Download/Advt_Palliative_Care_CSR_Dec_2026.pdf": {
 "since": "2026-12-04T21:13:32+05:30",
-"last": "2026-12-11T05:40:02+05:30",
-"why": "page"
-},
-"https://dibrugarh.assam.gov.in/sites/default/files/public_utility/Upload%2004-12-2026.pdf": {
-"since": "2026-12-05T17:13:02+05:30",
 "last": "2026-12-11T05:40:02+05:30",
 "why": "page"
 },
@@ -455,11 +460,6 @@
 "https://gauhatint.samarth.edu.in/": {
 "since": "2026-11-29T12:22:18+05:30",
 "last": "2026-12-10T22:54:02+05:30",
-"why": "page"
-},
-"https://esic.gov.in/attachments/recruitmentfile/Recruitment_notice_of_ICMR_Project_1796721936.pdf": {
-"since": "2026-12-10T00:26:53+05:30",
-"last": "2026-12-10T20:39:12+05:30",
 "why": "page"
 },
 "https://apwd.assam.gov.in/home-notifications": {
