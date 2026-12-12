@@ -11,8 +11,8 @@
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261212/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261212T194442Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=fec3957a77468246106a75984283fd620efa31726040af9f1f09c7ff4452b3f8": {
-"at": "2026-12-13T01:29:31+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261212/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261212T200438Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=a37cc43afe3c9bad270addef3dc922b219153d0992e80620583eac0c798a53df": {
+"at": "2026-12-13T01:49:31+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
@@ -463,12 +463,6 @@
 },
 "https://nenow.in/assam-career/assam-govt-job-2026-rangachahi-college-majuli-recruitment-1.html": {
 "at": "2026-12-12T22:22:01+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
-"https://nenow.in/assam-career/assam-govt-job-2026-samagra-shiksha-biswanath-recruitment.html": {
-"at": "2026-12-13T00:49:34+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
