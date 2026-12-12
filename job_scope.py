@@ -67,13 +67,14 @@ OTHER_STATE = re.compile(r"""\b(?:
  |nssb|nagaland\ staff\ selection|staff\ selection\ board|kgbv|kasturba\ gandhi|vnsgu|veer\ narmad|mkbu|maharaja\ krishnakumarsinhji
  |cdpo|child\ development\ project\ officer|anganwadi|sahayika|icds|poshan\ project|u-?sac|mseb|msebhcl|mahagenco|mahatransco|mahavitaran
  |rmlims|ram\ manohar\ lohia\ institute|kgmu|king\ george'?s\ medical|sgpgi|ilbs|institute\ of\ liver
+ |hpseb|hpsebl|hpsssb|cgssb|mprdc|vssut|veer\ surendra\ sai|iimtu|iimt\ university|cg\ vyapam|tg\ (?:special\ )?tet|ts\ tet|ap\ tet|htet|reet|mahatet|kohima\ (?:bench|high\ court)|itanagar\ bench|aizawl\ bench
  |nhm\ (?!assam)[a-z]+|(?<!gauhati\ )high\ court(?!.{0,20}gauhati)|state\ university|police\ (?:constable|si|sub[-\ ]inspector)(?!.{0,30}assam)
 )\b""".replace("\n", ""), re.I | re.X)
 
 ASSAM = re.compile(r"\b(assam|guwahati|gauhati|dispur|dibrugarh|silchar|jorhat|tezpur|nagaon|kokrajhar|bodoland|btc|btr|dima hasao|haflong|karbi|"
                    r"diphu|tinsukia|sivasagar|golaghat|barpeta|nalbari|bongaigaon|dhubri|goalpara|karimganj|sribhumi|hailakandi|cachar|dhemaji|"
                    r"majuli|morigaon|hojai|kamrup|darrang|udalguri|baksa|chirang|biswanath|sonitpur|charaideo|digboi|duliajan|numaligarh|apsc|"
-                   r"slprb(?![\s-]*(?:ap|ts|tn|andhra|telangana)\b)|slrc|adre|seba|asseb|ahsec|ssuhs|apdcl|aegcl|apgcl|kkhsou|astu|nlujaa|lakhimpur)\b", re.I)
+                   r"slprb(?![\s-]*(?:ap|ts|tn|andhra|telangana)\b)|slrc|adre|seba|asseb|ahsec|ssuhs|apdcl|aegcl|apgcl|kkhsou|astu|nlujaa|lakhimpur|jbu|jagannath barooah)\b", re.I)
 
 # state names (any "location" that is one of these, except Assam, is another state)
 NOT_STATES = {"", "All India", "India", "Assam", "Online", "See notification"}
@@ -89,7 +90,9 @@ STATE_TEXT = re.compile(r"\b(" + "|".join(re.escape(x) for x in STATE_NAMES) + r
 # state government web addresses: prd.kerala.gov.in, tn.gov.in, wb.gov.in, xyz.up.nic.in …
 STATE_HOST = re.compile(r"(^|\.)(kerala|tn|tamilnadu|ap|aponline|telangana|ts|wb|wbgov|up|upsdc|mp|mponline|bihar|odisha|orissa|rajasthan|"
                         r"gujarat|maharashtra|mahaonline|karnataka|kar|punjab|haryana|hp|himachal|jk|jkgad|delhi|cg|chhattisgarh|jharkhand|"
-                        r"goa|uk|uttarakhand|manipur|meghalaya|mizoram|nagaland|tripura|arunachal|sikkim|puducherry|py|chd|ladakh)\.(gov|nic)\.in$", re.I)
+                        r"goa|uk|uttarakhand|manipur|meghalaya|mizoram|nagaland|tripura|arunachal|sikkim|puducherry|py|chd|ladakh)\.(gov|nic)\.in$"
+                        r"|(^|\.)(cgstate|mpstate|upstate|hpstate)\.gov\.in$"                       # cgssb.cgstate.gov.in …
+                        r"|(^|\.)(aptonline|tgtet|tstet|hpseb|hpsebl|hpsssb|cgvyapam|vyapam)\.(in|org|nic\.in|gov\.in)$", re.I)   # 12 Dec check
 
 
 def _host(u):
@@ -115,6 +118,9 @@ def classify(job):
     # even when a wrong guess put an Assam office / location on it
     st = STATE_TEXT.search(title)
     if st and not CENTRAL.search(text):
+        return "other"
+    # Gauhati High Court's benches in other states (Kohima = Nagaland, Itanagar = Arunachal, Aizawl = Mizoram) hire for that state
+    if re.search(r"\b(kohima|itanagar|naharlagun|aizawl)\b", text, re.I) and not CENTRAL.search(text):
         return "other"
     if loc == "Assam" or ASSAM.search(org):
         return "assam"
