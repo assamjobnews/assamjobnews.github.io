@@ -105,6 +105,9 @@ def classify(job):
     org = job.get("org") or ""
     loc = (job.get("location") or "").strip()
     text = f"{title} {org}"
+    # private outsourcing companies the owner asked to remove (13 Dec: A-1 Facility and Property Managers Pvt. Ltd.)
+    if re.search(r"\ba-?1\s+facility", text, re.I):
+        return "other"
     # the OFFICIAL website is another state's government site (slprb.ap.gov.in …) → that state's post,
     # even if a short name (SLPRB, PSC, TET …) looks like an Assam body
     _d = job.get("details") if isinstance(job.get("details"), dict) else {}
