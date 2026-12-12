@@ -1,50 +1,50 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-12T19:57:44+05:30",
+"updatedAt": "2026-12-12T21:13:47+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-12T19:57:44+05:30",
+"last": "2026-12-12T21:13:47+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-12T19:57:44+05:30",
+"last": "2026-12-12T21:13:47+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-12T19:57:44+05:30",
+"last": "2026-12-12T21:13:47+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-12T19:57:44+05:30",
+"last": "2026-12-12T21:13:47+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-12T19:57:44+05:30",
+"last": "2026-12-12T21:13:47+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-12T19:57:44+05:30",
+"last": "2026-12-12T21:13:47+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-12T19:57:44+05:30",
+"last": "2026-12-12T21:13:47+05:30",
+"why": "official"
+},
+"https://gauhati.ac.in/wp-json/wp/v2/gu_notice?per_page=40&_fields=date,title,link": {
+"since": "2026-12-11T16:11:54+05:30",
+"last": "2026-12-12T21:13:47+05:30",
 "why": "official"
 },
 "https://www.tezu.ernet.in/other/jobs.htm": {
 "since": "2026-12-11T22:29:40+05:30",
 "last": "2026-12-12T06:34:17+05:30",
-"why": "official"
-},
-"https://gauhati.ac.in/wp-json/wp/v2/gu_notice?per_page=40&_fields=date,title,link": {
-"since": "2026-12-11T16:11:54+05:30",
-"last": "2026-12-11T22:44:49+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/": {
@@ -61,6 +61,76 @@
 "since": "2026-12-10T03:40:18+05:30",
 "last": "2026-12-10T03:40:18+05:30",
 "why": "official"
+},
+"https://biswanath.assam.gov.in/sites/default/files/public_utility/Advertisement_4.pdf": {
+"since": "2026-12-11T22:29:40+05:30",
+"last": "2026-12-12T21:13:47+05:30",
+"why": "page"
+},
+"https://admin.gem.gov.in/resources/upload/shared_doc/jd-chief-manager-buyer-management-central-ministri_1796878241.pdf": {
+"since": "2026-12-12T18:26:29+05:30",
+"last": "2026-12-12T21:13:47+05:30",
+"why": "page"
+},
+"https://afcat.edcil.co.in/": {
+"since": "2026-12-12T18:26:29+05:30",
+"last": "2026-12-12T21:13:47+05:30",
+"why": "page"
+},
+"https://rect.crpf.gov.in/Upload/Recruitment/Corrigendum_Addendum_Walk-in_Interview_for_Appointment_of_Specialist_Medical_Officers_in_CRPF-594.pdf": {
+"since": "2026-12-12T18:26:29+05:30",
+"last": "2026-12-12T21:13:47+05:30",
+"why": "page"
+},
+"https://www.gbpant.delhigovt.nic.in": {
+"since": "2026-12-12T18:26:29+05:30",
+"last": "2026-12-12T21:13:47+05:30",
+"why": "page"
+},
+"https://esic.gov.in/attachments/recruitmentfile/Rescheduling_of_Interview_Dates_for_Recruitment_of_Teaching_Faculty_and_Senior_Residents_on_Contractual_Basis_at_ESIC_Medical_College_amp_Hospital_Bibvewadi_Pune_ndash_Reg_1796202165.pdf": {
+"since": "2026-12-09T00:23:36+05:30",
+"last": "2026-12-12T21:13:47+05:30",
+"why": "page"
+},
+"https://www.sambalpur.nic.in": {
+"since": "2026-12-08T02:03:04+05:30",
+"last": "2026-12-12T21:13:47+05:30",
+"why": "page"
+},
+"https://www.cciltd.in/UserFiles/files/Adv_-04%20updated%20(1)(1).pdf": {
+"since": "2026-12-06T00:37:46+05:30",
+"last": "2026-12-12T21:13:47+05:30",
+"why": "page"
+},
+"https://dic.gov.in/jobs/database-admin-4/": {
+"since": "2026-12-10T00:26:53+05:30",
+"last": "2026-12-12T21:13:47+05:30",
+"why": "page"
+},
+"https://trti.maharashtra.gov.in/assets/uploads/home_page/news_pdf/1796207832_AdiVaani_Language_Interns_Advertisement_(2).pdf": {
+"since": "2026-12-08T02:03:04+05:30",
+"last": "2026-12-12T21:13:47+05:30",
+"why": "page"
+},
+"https://www.dic.gov.in": {
+"since": "2026-12-01T20:28:54+05:30",
+"last": "2026-12-12T21:13:47+05:30",
+"why": "page"
+},
+"https://aiimskalyani.edu.in/aiimsapi/uploads/documents/general/adobe_scan_2_dec_2026_20261202_210650_e3981a08.pdf": {
+"since": "2026-12-12T14:45:27+05:30",
+"last": "2026-12-12T21:13:47+05:30",
+"why": "page"
+},
+"https://rrb.indianrailways.gov.in/-/image/1797057703427Notice_on_Application_Status_CEN-07_2026_(English).pdf/examsDocuments": {
+"since": "2026-12-12T21:13:47+05:30",
+"last": "2026-12-12T21:13:47+05:30",
+"why": "page"
+},
+"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtINMAS30112026.pdf": {
+"since": "2026-12-12T21:13:47+05:30",
+"last": "2026-12-12T21:13:47+05:30",
+"why": "page"
 },
 "https://www.aiimsrajkot.edu.in/api/files/VRDL_Syndromic%20Surveillance%20Recruitments.pdf": {
 "since": "2026-12-06T04:49:15+05:30",
@@ -182,11 +252,6 @@
 "last": "2026-12-12T18:26:29+05:30",
 "why": "page"
 },
-"https://biswanath.assam.gov.in/sites/default/files/public_utility/Advertisement_4.pdf": {
-"since": "2026-12-11T22:29:40+05:30",
-"last": "2026-12-12T18:26:29+05:30",
-"why": "page"
-},
 "https://www.apprenticeshipindia.gov.in/": {
 "since": "2026-11-29T15:06:05+05:30",
 "last": "2026-12-12T18:26:29+05:30",
@@ -194,11 +259,6 @@
 },
 "https://www.nlcindia.in/website/en/": {
 "since": "2026-12-10T16:54:32+05:30",
-"last": "2026-12-12T18:26:29+05:30",
-"why": "page"
-},
-"https://admin.gem.gov.in/resources/upload/shared_doc/jd-chief-manager-buyer-management-central-ministri_1796878241.pdf": {
-"since": "2026-12-12T18:26:29+05:30",
 "last": "2026-12-12T18:26:29+05:30",
 "why": "page"
 },
@@ -212,22 +272,7 @@
 "last": "2026-12-12T18:26:29+05:30",
 "why": "page"
 },
-"https://afcat.edcil.co.in/": {
-"since": "2026-12-12T18:26:29+05:30",
-"last": "2026-12-12T18:26:29+05:30",
-"why": "page"
-},
-"https://rect.crpf.gov.in/Upload/Recruitment/Corrigendum_Addendum_Walk-in_Interview_for_Appointment_of_Specialist_Medical_Officers_in_CRPF-594.pdf": {
-"since": "2026-12-12T18:26:29+05:30",
-"last": "2026-12-12T18:26:29+05:30",
-"why": "page"
-},
 "https://plapps.indianoilpipelines.in/": {
-"since": "2026-12-12T18:26:29+05:30",
-"last": "2026-12-12T18:26:29+05:30",
-"why": "page"
-},
-"https://www.gbpant.delhigovt.nic.in": {
 "since": "2026-12-12T18:26:29+05:30",
 "last": "2026-12-12T18:26:29+05:30",
 "why": "page"
@@ -310,41 +355,6 @@
 "https://www.isical.ac.in/isical_web/admin/uploads/jobs/20261204_135045_cff8c8_Advertisement.pdf": {
 "since": "2026-12-10T00:26:53+05:30",
 "last": "2026-12-12T16:07:35+05:30",
-"why": "page"
-},
-"https://esic.gov.in/attachments/recruitmentfile/Rescheduling_of_Interview_Dates_for_Recruitment_of_Teaching_Faculty_and_Senior_Residents_on_Contractual_Basis_at_ESIC_Medical_College_amp_Hospital_Bibvewadi_Pune_ndash_Reg_1796202165.pdf": {
-"since": "2026-12-09T00:23:36+05:30",
-"last": "2026-12-12T14:45:27+05:30",
-"why": "page"
-},
-"https://www.sambalpur.nic.in": {
-"since": "2026-12-08T02:03:04+05:30",
-"last": "2026-12-12T14:45:27+05:30",
-"why": "page"
-},
-"https://www.cciltd.in/UserFiles/files/Adv_-04%20updated%20(1)(1).pdf": {
-"since": "2026-12-06T00:37:46+05:30",
-"last": "2026-12-12T14:45:27+05:30",
-"why": "page"
-},
-"https://dic.gov.in/jobs/database-admin-4/": {
-"since": "2026-12-10T00:26:53+05:30",
-"last": "2026-12-12T14:45:27+05:30",
-"why": "page"
-},
-"https://trti.maharashtra.gov.in/assets/uploads/home_page/news_pdf/1796207832_AdiVaani_Language_Interns_Advertisement_(2).pdf": {
-"since": "2026-12-08T02:03:04+05:30",
-"last": "2026-12-12T14:45:27+05:30",
-"why": "page"
-},
-"https://www.dic.gov.in": {
-"since": "2026-12-01T20:28:54+05:30",
-"last": "2026-12-12T14:45:27+05:30",
-"why": "page"
-},
-"https://aiimskalyani.edu.in/aiimsapi/uploads/documents/general/adobe_scan_2_dec_2026_20261202_210650_e3981a08.pdf": {
-"since": "2026-12-12T14:45:27+05:30",
-"last": "2026-12-12T14:45:27+05:30",
 "why": "page"
 },
 "https://esic.gov.in/attachments/recruitmentfile/Recruitment_process_of_Senior_Residents_1796031598.pdf": {
@@ -738,16 +748,6 @@
 "why": "page"
 },
 "https://careers.bhel.in/static/FTA%20FSIP%20Advertisement_03.12.2026.pdf": {
-"since": "2026-12-10T16:54:32+05:30",
-"last": "2026-12-10T16:54:32+05:30",
-"why": "page"
-},
-"http://incometaxgujarat.gov.in/uploads/documents/extension_seniour_juniour_counclier_02_12_26.pdf": {
-"since": "2026-12-10T16:54:32+05:30",
-"last": "2026-12-10T16:54:32+05:30",
-"why": "page"
-},
-"https://aiimsjodhpur.edu.in/recruitment/Research/2026/1796365292_Advertisement_Psychologist-ICMR_signed.pdf": {
 "since": "2026-12-10T16:54:32+05:30",
 "last": "2026-12-10T16:54:32+05:30",
 "why": "page"
