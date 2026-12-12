@@ -11,8 +11,8 @@
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261212/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261212T184313Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=bfee45d37568e72dce4838aa764962f1b60a6db5fe835b7b86c602aead407649": {
-"at": "2026-12-13T00:26:47+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261212/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261212T190334Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=e7f6c6722cca83b7574de3d9a4b64015e137f09ce026a9bcb894ad6688751d24": {
+"at": "2026-12-13T00:49:34+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
@@ -463,6 +463,12 @@
 },
 "https://nenow.in/assam-career/assam-govt-job-2026-rangachahi-college-majuli-recruitment-1.html": {
 "at": "2026-12-12T22:22:01+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://nenow.in/assam-career/assam-govt-job-2026-samagra-shiksha-biswanath-recruitment.html": {
+"at": "2026-12-13T00:49:34+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -3149,12 +3155,6 @@
 "fails": 0,
 "state": "ok"
 },
-"https://www.freejobalert.com/articles/cgssb-forest-guard-recruitment-2026-3088890": {
-"at": "2026-12-12T14:44:51+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
 "https://www.freejobalert.com/articles/cgst-pune-sports-quota-recruitment-2026-3087512": {
 "at": "2026-12-13T00:26:47+05:30",
 "code": 200,
@@ -4133,12 +4133,6 @@
 "fails": 0,
 "state": "ok"
 },
-"https://www.freejobalert.com/articles/hpseb-junior-t-mates-junior-helpers-final-result-2026-3089580": {
-"at": "2026-12-12T16:06:49+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
 "https://www.freejobalert.com/articles/hurl-recruitment-2026-assistant-engineer-engineer-3088319": {
 "at": "2026-12-12T17:25:45+05:30",
 "code": 200,
@@ -4747,18 +4741,6 @@
 },
 "https://www.freejobalert.com/articles/iimc-mental-health-counsellor-recruitment-2026-3089772": {
 "at": "2026-12-12T19:57:03+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
-"https://www.freejobalert.com/articles/iimtu-director-hr-recruitment-2027-3087227": {
-"at": "2026-12-13T00:26:47+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
-"https://www.freejobalert.com/articles/iimtu-head-liaisoning-department-recruitment-2027-3087223": {
-"at": "2026-12-13T00:26:47+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -5939,12 +5921,6 @@
 "fails": 0,
 "state": "ok"
 },
-"https://www.freejobalert.com/articles/kohima-high-court-stenographer-grade-iii-eligible-list-2026-3087173": {
-"at": "2026-12-12T13:18:30+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
 "https://www.freejobalert.com/articles/konkan-railway-apprentice-recruitment-2026-3086645": {
 "at": "2026-12-12T13:18:30+05:30",
 "code": 200,
@@ -6107,6 +6083,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/mnnit-allahabad-junior-research-assistant-jra-recruitment-2026-3090083": {
+"at": "2026-12-13T00:49:34+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/moefcc-recruitment-2026-adgf-ddgf-3077174": {
 "at": "2026-12-12T14:44:51+05:30",
 "code": 200,
@@ -6133,12 +6115,6 @@
 },
 "https://www.freejobalert.com/articles/mpmmcc-recruitment-2026-medical-officer-radiodiagnosis-3086189": {
 "at": "2026-12-12T14:44:51+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
-"https://www.freejobalert.com/articles/mprdc-recruitment-2026-computer-technician-assistant-general-manager-3089092": {
-"at": "2026-12-13T00:26:47+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -7649,12 +7625,6 @@
 "fails": 0,
 "state": "ok"
 },
-"https://www.freejobalert.com/articles/tg-special-tet-result-2026-3089862": {
-"at": "2026-12-12T21:13:07+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
 "https://www.freejobalert.com/articles/thsti-highly-skilled-executive-assistant-recruitment-2026-3087539": {
 "at": "2026-12-13T00:26:47+05:30",
 "code": 200,
@@ -7987,12 +7957,6 @@
 },
 "https://www.freejobalert.com/articles/vocpa-deputy-chief-engineer-civil-recruitment-2026-3085819": {
 "at": "2026-12-12T18:25:51+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
-"https://www.freejobalert.com/articles/vssut-non-teaching-exam-date-2026-postponed-3089418": {
-"at": "2026-12-12T19:57:03+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
