@@ -150,6 +150,7 @@
 "https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261215/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261215T180707Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=973c2c4dbfb7e7e8b4f36c178cf79d7354efad2e45b813aa3929f95f5589ba81": "2026-12-15",
 "https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261215/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261215T193019Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=8ce9d17d44a71272c53945441f9f4c0b301f7fdbf1883edd33258bb396598126": "2026-12-16",
 "https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261215/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261215T204852Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=0c364c383dd269ead11bcea96ab80cb4be9aa68dc17f2bebcdc1738203449269": "2026-12-16",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261215/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261215T215617Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=ccb9aaaf524d241cd928cc2ecc81bed9a7d9c9900221483b8a8e9f3eafbb7610": "2026-12-16",
 "https://cdn.digialm.com/EForms/configuredHtml/1258/98093/login.html": "2026-12-03",
 "https://cetcell.net/SLPRB_CO_CWT/?r": "2026-11-27",
 "https://cetcell.net/SLPRB_CO_CWT_I/": "2026-11-27",
@@ -1100,7 +1101,7 @@
 "AEGCL": {
 "count": 6,
 "fail": 0,
-"lastTry": "2026-12-16T02:18:51+05:30",
+"lastTry": "2026-12-16T03:26:17+05:30",
 "ok": "2026-12-16"
 },
 "AIIMS Guwahati": {
@@ -1114,13 +1115,13 @@
 "APSC online portal": {
 "count": 1,
 "fail": 0,
-"lastTry": "2026-12-16T02:18:51+05:30",
+"lastTry": "2026-12-16T03:26:17+05:30",
 "ok": "2026-12-16"
 },
 "Assam Agricultural University": {
 "count": 1,
-"fail": 1,
-"lastTry": "2026-12-16T02:18:51+05:30",
+"fail": 0,
+"lastTry": "2026-12-16T03:26:17+05:30",
 "ok": "2026-12-16"
 },
 "Assam Rifles": {
@@ -1130,13 +1131,13 @@
 "Cotton University": {
 "count": 156,
 "fail": 0,
-"lastTry": "2026-12-16T02:18:51+05:30",
+"lastTry": "2026-12-16T03:26:17+05:30",
 "ok": "2026-12-16"
 },
 "DEE Assam": {
 "count": 1,
 "fail": 0,
-"lastTry": "2026-12-16T02:18:51+05:30",
+"lastTry": "2026-12-16T03:26:17+05:30",
 "ok": "2026-12-16"
 },
 "DHS Assam": {
@@ -1150,7 +1151,7 @@
 "Dibrugarh University": {
 "count": 0,
 "fail": 0,
-"lastTry": "2026-12-16T02:18:51+05:30",
+"lastTry": "2026-12-16T03:26:17+05:30",
 "ok": "2026-12-16"
 },
 "Gauhati High Court": {
@@ -1160,19 +1161,19 @@
 "Gauhati University": {
 "count": 0,
 "fail": 0,
-"lastTry": "2026-12-16T02:18:51+05:30",
+"lastTry": "2026-12-16T03:26:17+05:30",
 "ok": "2026-12-16"
 },
 "IIT Guwahati": {
 "count": 33,
-"fail": 2,
-"lastTry": "2026-12-16T02:18:51+05:30",
+"fail": 3,
+"lastTry": "2026-12-16T03:26:17+05:30",
 "ok": "2026-12-15"
 },
 "ISRO": {
 "count": 16,
 "fail": 0,
-"lastTry": "2026-12-16T02:18:51+05:30",
+"lastTry": "2026-12-16T03:26:17+05:30",
 "ok": "2026-12-16"
 },
 "MPSC Manipur": {
@@ -1184,7 +1185,7 @@
 "NEIGRIHMS": {
 "count": 131,
 "fail": 0,
-"lastTry": "2026-12-16T02:18:51+05:30",
+"lastTry": "2026-12-16T03:26:17+05:30",
 "ok": "2026-12-16"
 },
 "NHM Assam": {
@@ -1194,31 +1195,31 @@
 "NIT Silchar": {
 "count": 96,
 "fail": 0,
-"lastTry": "2026-12-16T02:18:51+05:30",
+"lastTry": "2026-12-16T03:26:17+05:30",
 "ok": "2026-12-16"
 },
 "Oil India": {
 "count": 5,
-"fail": 1,
-"lastTry": "2026-12-16T02:18:51+05:30",
+"fail": 0,
+"lastTry": "2026-12-16T03:26:17+05:30",
 "ok": "2026-12-16"
 },
 "SEBA / SLRC": {
 "count": 6,
 "fail": 0,
-"lastTry": "2026-12-16T02:18:51+05:30",
+"lastTry": "2026-12-16T03:26:17+05:30",
 "ok": "2026-12-16"
 },
 "SLPRB Assam": {
 "count": 22,
 "fail": 0,
-"lastTry": "2026-12-16T02:18:51+05:30",
+"lastTry": "2026-12-16T03:26:17+05:30",
 "ok": "2026-12-16"
 },
 "Tezpur University": {
 "count": 164,
 "fail": 0,
-"lastTry": "2026-12-16T02:18:51+05:30",
+"lastTry": "2026-12-16T03:26:17+05:30",
 "ok": "2026-12-16"
 }
 }
