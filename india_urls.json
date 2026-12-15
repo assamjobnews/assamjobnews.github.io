@@ -1,55 +1,60 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-16T01:12:53+05:30",
+"updatedAt": "2026-12-16T02:37:14+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-16T01:12:53+05:30",
+"last": "2026-12-16T02:37:14+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-16T01:12:53+05:30",
+"last": "2026-12-16T02:37:14+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-16T01:12:53+05:30",
+"last": "2026-12-16T02:37:14+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-16T01:12:53+05:30",
+"last": "2026-12-16T02:37:14+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-16T01:12:53+05:30",
+"last": "2026-12-16T02:37:14+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-16T01:12:53+05:30",
+"last": "2026-12-16T02:37:14+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-16T01:12:53+05:30",
+"last": "2026-12-16T02:37:14+05:30",
 "why": "official"
 },
 "https://iitg.ac.in/iitg_reqr?ct=RzNJNURKa005enFYa3RJWWtvM2cvQT09": {
 "since": "2026-12-12T22:22:33+05:30",
-"last": "2026-12-16T01:12:53+05:30",
+"last": "2026-12-16T02:37:14+05:30",
 "why": "official"
 },
 "https://iitg.ac.in/iitg_reqr?ct=ZHBsTmd0Y0VWdkJTRzU0ZU92bHAwdz09": {
 "since": "2026-12-12T22:22:33+05:30",
-"last": "2026-12-16T01:12:53+05:30",
+"last": "2026-12-16T02:37:14+05:30",
 "why": "official"
 },
 "https://iitg.ac.in/iitg_reqr?ct=YjY3OFRpbEJoZmZtYjdiaW5Hdjd4dz09": {
 "since": "2026-12-12T22:22:33+05:30",
-"last": "2026-12-16T01:12:53+05:30",
+"last": "2026-12-16T02:37:14+05:30",
+"why": "official"
+},
+"https://aau.ac.in/recruitments": {
+"since": "2026-12-16T02:37:14+05:30",
+"last": "2026-12-16T02:37:14+05:30",
 "why": "official"
 },
 "https://gauhati.ac.in/wp-json/wp/v2/gu_notice?per_page=40&_fields=date,title,link": {
@@ -61,6 +66,116 @@
 "since": "2026-11-30T10:44:13+05:30",
 "last": "2026-12-15T08:12:45+05:30",
 "why": "official"
+},
+"https://aiimsbibinagar.edu.in/pdf/SR%2063%20posts%20detailed%20Advt_%20Dec%202026_05122026.pdf": {
+"since": "2026-12-16T01:12:53+05:30",
+"last": "2026-12-16T02:37:14+05:30",
+"why": "page"
+},
+"http://www.wesilchar.ac.in": {
+"since": "2026-12-16T01:12:53+05:30",
+"last": "2026-12-16T02:37:14+05:30",
+"why": "page"
+},
+"https://www.ihbt.res.in/components/com_chronoforms5/chronoforms/uploads/Recruitment/20261209170114_Final_Advt_no._20_by_2026_with_Application_Proforma.pdf": {
+"since": "2026-12-12T00:12:27+05:30",
+"last": "2026-12-16T02:37:14+05:30",
+"why": "page"
+},
+"https://nims.edu.in/NIMSWP/upload/recruitment_uploads/2026-12-08/PTS_III.pdf": {
+"since": "2026-12-12T01:42:31+05:30",
+"last": "2026-12-16T02:37:14+05:30",
+"why": "page"
+},
+"https://npcindia.gov.in/api/v1/careers/files/career_20261209050430_980dcee4e94247cfbef662a26ba9a210.pdf": {
+"since": "2026-12-12T00:12:27+05:30",
+"last": "2026-12-16T02:37:14+05:30",
+"why": "page"
+},
+"https://nims.edu.in/NIMSWP/upload/recruitment_uploads/2026-12-08/CRC.pdf": {
+"since": "2026-12-12T01:42:31+05:30",
+"last": "2026-12-16T02:37:14+05:30",
+"why": "page"
+},
+"https://npcindia.gov.in/api/v1/careers/files/career_20261209050247_8b528ec6903549378252e19efeabb0f4.pdf": {
+"since": "2026-12-15T08:12:45+05:30",
+"last": "2026-12-16T02:37:14+05:30",
+"why": "page"
+},
+"https://www.ddd.gov.in": {
+"since": "2026-12-15T08:12:45+05:30",
+"last": "2026-12-16T02:37:14+05:30",
+"why": "page"
+},
+"https://niperhajipur.ac.in/wp-content/uploads/2026/12/Recruitment_HTAIn-Hajipur-1.pdf": {
+"since": "2026-12-15T08:12:45+05:30",
+"last": "2026-12-16T02:37:14+05:30",
+"why": "page"
+},
+"https://coconutboard.gov.in/docs/cdbrecruitment.pdf": {
+"since": "2026-12-14T00:28:23+05:30",
+"last": "2026-12-16T02:37:14+05:30",
+"why": "page"
+},
+"https://people.iitism.ac.in/~download/projectOpening//uploads/pdfprj/1739/Technical%20Executive%20-%20Mechanical_2026-12-09_18-33-51.pdf": {
+"since": "2026-12-12T10:03:51+05:30",
+"last": "2026-12-16T02:37:14+05:30",
+"why": "page"
+},
+"https://iitg.ac.in/iitg_reqr_details.php?p=4606/advertisement-for-project-position-on-adhoc-basis-at-the-school-of-energy-science-and-engineering-iit-guwahati-under-the-project-no-xceeicnunid01134xxpk014-adv-no-iitg-ii-si-project-staff-rectt-2026-170-": {
+"since": "2026-12-16T02:37:14+05:30",
+"last": "2026-12-16T02:37:14+05:30",
+"why": "page"
+},
+"https://iari.res.in/files/jobs/Walk_in_Interview_yp_I_07122026.pdf": {
+"since": "2026-12-16T02:37:14+05:30",
+"last": "2026-12-16T02:37:14+05:30",
+"why": "page"
+},
+"https://www.coalindia.in": {
+"since": "2026-12-16T02:37:14+05:30",
+"last": "2026-12-16T02:37:14+05:30",
+"why": "page"
+},
+"http://www.wcsilchar.ac.in": {
+"since": "2026-12-16T02:37:14+05:30",
+"last": "2026-12-16T02:37:14+05:30",
+"why": "page"
+},
+"https://www.aiims.edu/images/pdf/recruitment/advertisement/stemcell-8-12-26.pdf": {
+"since": "2026-12-16T02:37:14+05:30",
+"last": "2026-12-16T02:37:14+05:30",
+"why": "page"
+},
+"https://www.aiims.edu/images/pdf/recruitment/advertisement/anatomy-9-12-26.pdf": {
+"since": "2026-12-16T02:37:14+05:30",
+"last": "2026-12-16T02:37:14+05:30",
+"why": "page"
+},
+"https://kamrup.assam.gov.in/sites/default/files/public_utility/Mouzadar_Adv.pdf": {
+"since": "2026-12-16T02:37:14+05:30",
+"last": "2026-12-16T02:37:14+05:30",
+"why": "page"
+},
+"https://www.aiims.edu/images/pdf/recruitment/advertisement/micro-09-12-26.pdf": {
+"since": "2026-12-16T02:37:14+05:30",
+"last": "2026-12-16T02:37:14+05:30",
+"why": "page"
+},
+"https://www.aiims.edu/images/pdf/recruitment/advertisement/PTS-9-12-26_merged.pdf": {
+"since": "2026-12-16T02:37:14+05:30",
+"last": "2026-12-16T02:37:14+05:30",
+"why": "page"
+},
+"https://www.aiims.edu/images/pdf/recruitment/advertisement/PRS-09-12-26.pdf": {
+"since": "2026-12-16T02:37:14+05:30",
+"last": "2026-12-16T02:37:14+05:30",
+"why": "page"
+},
+"https://lakhimpur.assam.gov.in/": {
+"since": "2026-12-16T02:37:14+05:30",
+"last": "2026-12-16T02:37:14+05:30",
+"why": "page"
 },
 "https://pminternship.mca.gov.in/login/": {
 "since": "2026-12-15T06:32:21+05:30",
@@ -102,17 +217,7 @@
 "last": "2026-12-16T01:12:53+05:30",
 "why": "page"
 },
-"https://aiimsbibinagar.edu.in/pdf/SR%2063%20posts%20detailed%20Advt_%20Dec%202026_05122026.pdf": {
-"since": "2026-12-16T01:12:53+05:30",
-"last": "2026-12-16T01:12:53+05:30",
-"why": "page"
-},
 "https://www.iift.ac.in/uploads/manage-files/2026/12/crpc_-2nd-phaserevised.pdf": {
-"since": "2026-12-16T01:12:53+05:30",
-"last": "2026-12-16T01:12:53+05:30",
-"why": "page"
-},
-"http://www.wesilchar.ac.in": {
 "since": "2026-12-16T01:12:53+05:30",
 "last": "2026-12-16T01:12:53+05:30",
 "why": "page"
@@ -422,41 +527,6 @@
 "last": "2026-12-15T08:12:45+05:30",
 "why": "page"
 },
-"https://www.ihbt.res.in/components/com_chronoforms5/chronoforms/uploads/Recruitment/20261209170114_Final_Advt_no._20_by_2026_with_Application_Proforma.pdf": {
-"since": "2026-12-12T00:12:27+05:30",
-"last": "2026-12-15T08:12:45+05:30",
-"why": "page"
-},
-"https://nims.edu.in/NIMSWP/upload/recruitment_uploads/2026-12-08/PTS_III.pdf": {
-"since": "2026-12-12T01:42:31+05:30",
-"last": "2026-12-15T08:12:45+05:30",
-"why": "page"
-},
-"https://npcindia.gov.in/api/v1/careers/files/career_20261209050430_980dcee4e94247cfbef662a26ba9a210.pdf": {
-"since": "2026-12-12T00:12:27+05:30",
-"last": "2026-12-15T08:12:45+05:30",
-"why": "page"
-},
-"https://nims.edu.in/NIMSWP/upload/recruitment_uploads/2026-12-08/CRC.pdf": {
-"since": "2026-12-12T01:42:31+05:30",
-"last": "2026-12-15T08:12:45+05:30",
-"why": "page"
-},
-"https://npcindia.gov.in/api/v1/careers/files/career_20261209050247_8b528ec6903549378252e19efeabb0f4.pdf": {
-"since": "2026-12-15T08:12:45+05:30",
-"last": "2026-12-15T08:12:45+05:30",
-"why": "page"
-},
-"https://www.ddd.gov.in": {
-"since": "2026-12-15T08:12:45+05:30",
-"last": "2026-12-15T08:12:45+05:30",
-"why": "page"
-},
-"https://niperhajipur.ac.in/wp-content/uploads/2026/12/Recruitment_HTAIn-Hajipur-1.pdf": {
-"since": "2026-12-15T08:12:45+05:30",
-"last": "2026-12-15T08:12:45+05:30",
-"why": "page"
-},
 "https://aiimsguwahati.ac.in": {
 "since": "2026-12-15T01:18:29+05:30",
 "last": "2026-12-15T06:32:21+05:30",
@@ -515,11 +585,6 @@
 "https://www.apprenticeshipindia.gov.in": {
 "since": "2026-12-15T02:42:13+05:30",
 "last": "2026-12-15T02:42:13+05:30",
-"why": "page"
-},
-"https://coconutboard.gov.in/docs/cdbrecruitment.pdf": {
-"since": "2026-12-14T00:28:23+05:30",
-"last": "2026-12-15T01:18:29+05:30",
 "why": "page"
 },
 "https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtCABS_JRF27112026.pdf": {
@@ -685,71 +750,6 @@
 "https://career.nsic.co.in/": {
 "since": "2026-11-29T11:44:02+05:30",
 "last": "2026-12-13T19:55:19+05:30",
-"why": "page"
-},
-"https://people.iitism.ac.in/~download/projectOpening//uploads/pdfprj/1207/Project%20Associate_2026-12-08_16-22-51.pdf": {
-"since": "2026-12-12T22:22:33+05:30",
-"last": "2026-12-13T19:55:19+05:30",
-"why": "page"
-},
-"https://people.iitism.ac.in/~download/projectOpening//uploads/pdfprj/1739/Technical%20Executive%20-%20Mechanical_2026-12-09_18-33-51.pdf": {
-"since": "2026-12-12T10:03:51+05:30",
-"last": "2026-12-13T19:55:19+05:30",
-"why": "page"
-},
-"https://people.iitism.ac.in/~download/projectOpening//uploads/pdfprj/1739/Technical%20Executive%20-%20Mining_2026-12-09_18-33-00.pdf": {
-"since": "2026-12-12T10:03:51+05:30",
-"last": "2026-12-13T19:55:19+05:30",
-"why": "page"
-},
-"https://www.nlcindia.in/website/en/": {
-"since": "2026-12-10T16:54:32+05:30",
-"last": "2026-12-13T19:55:19+05:30",
-"why": "page"
-},
-"https://www.assamrifles.gov.in/": {
-"since": "2026-12-13T19:55:19+05:30",
-"last": "2026-12-13T19:55:19+05:30",
-"why": "page"
-},
-"https://www.cciltd.in/UserFiles/files/Adv_-04%20updated%20(1)(1).pdf": {
-"since": "2026-12-06T00:37:46+05:30",
-"last": "2026-12-13T18:22:40+05:30",
-"why": "page"
-},
-"https://aiimskalyani.edu.in/aiimsapi/uploads/documents/general/adobe_scan_2_dec_2026_20261202_210650_e3981a08.pdf": {
-"since": "2026-12-12T14:45:27+05:30",
-"last": "2026-12-13T18:22:40+05:30",
-"why": "page"
-},
-"https://www.iffcoyuva.in": {
-"since": "2026-12-12T10:03:51+05:30",
-"last": "2026-12-13T17:10:56+05:30",
-"why": "page"
-},
-"https://esic.gov.in/attachments/recruitmentfile/WALK_IN_INTERVIEW_ON_16TH_DECEMBER_2026_FOR_THE_POST_OF_FULL_TIME_PART_TIME_CONTRACTUAL_SPECIALISTSAT_AND_CONTRACTUAL_SENIOR_RESIDENT_3_YEARS_1_YEAR_TENURE_ESIC_HOSPITAL_MAHARASHTRA_416003_1796617968.pdf": {
-"since": "2026-12-12T10:03:51+05:30",
-"last": "2026-12-13T17:10:56+05:30",
-"why": "page"
-},
-"https://rrpdocuments.aiimsexams.ac.in/1796211252075-258943283.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAVRUVRLXWMSLVSAP7%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261202T113629Z&amp;X-Amz-Expires=604800&amp;X-Amz-Signature=0b98a0f85e605e0ae6556dfc976177433856a7e364ea13c0acbd9c09528cb99e&amp;X-Amz-SignedHeaders=host&amp;response-content-type=application%2Fpdf": {
-"since": "2026-12-13T17:10:56+05:30",
-"last": "2026-12-13T17:10:56+05:30",
-"why": "page"
-},
-"https://nitw.ac.in/api/static/files/Contract_Notification_Architech_2026_2026-12-1-17-17-57.pdf": {
-"since": "2026-12-13T02:55:41+05:30",
-"last": "2026-12-13T10:08:20+05:30",
-"why": "page"
-},
-"https://punjabandsind.bank.in/system/uploads/recruitment/7932_2026113023010497554.pdf": {
-"since": "2026-12-13T10:08:20+05:30",
-"last": "2026-12-13T10:08:20+05:30",
-"why": "page"
-},
-"https://www.cipet.gov.in/job-opportunities/downloads/04-12-2026-001/Advertisement.pdf": {
-"since": "2026-12-11T03:01:46+05:30",
-"last": "2026-12-13T08:15:07+05:30",
 "why": "page"
 }
 }
