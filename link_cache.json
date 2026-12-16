@@ -11,8 +11,8 @@
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261216/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261216T184523Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=f4c05b2419904b13687b4dac9c8e8fc1d78d8d266c585ab385b202e7cc0a382a": {
-"at": "2026-12-17T00:28:17+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261216/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261216T192623Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=30a0943bff02ac4f6dab3fe6d7e4326855cc2e8c0d06ef3f8e4eb020e2c82f48": {
+"at": "2026-12-17T01:08:03+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
@@ -6755,6 +6755,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/mnnit-allahabad-jra-sra-ra-computer-science-recruitment-2026-3091319": {
+"at": "2026-12-17T01:08:03+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/mnnit-allahabad-junior-research-assistant-jra-recruitment-2026-3090083": {
 "at": "2026-12-16T19:06:24+05:30",
 "code": 200,
@@ -7469,6 +7475,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/nit-rourkela-ad-hoc-faculty-recruitment-2026-3091317": {
+"at": "2026-12-17T01:08:03+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/nit-rourkela-junior-research-fellow-jrf-recruitment-2026-3088118": {
 "at": "2026-12-16T17:07:39+05:30",
 "code": 200,
@@ -7477,6 +7489,12 @@
 },
 "https://www.freejobalert.com/articles/nit-rourkela-junior-research-fellow-phd-recruitment-2026-3082740": {
 "at": "2026-12-16T16:08:18+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/nit-rourkela-recruitment-2026-ad-hoc-faculty-3091315": {
+"at": "2026-12-17T01:08:03+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
