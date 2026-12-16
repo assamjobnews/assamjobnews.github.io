@@ -11,8 +11,8 @@
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261216/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261216T204649Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=c164d7db444b84563784a1f1adf1c2f93c6ea14a95398114cdc8faa83c7b8f58": {
-"at": "2026-12-17T02:30:20+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261216/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261216T212458Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=51e293faca3309ea5930487dd50b2fd08100a0a5879f85736c3c6003f792c0e9": {
+"at": "2026-12-17T03:09:12+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
@@ -9432,7 +9432,7 @@
 "state": "ok"
 },
 "https://www.nta.ac.in": {
-"at": "2026-12-16T02:35:49+05:30",
+"at": "2026-12-17T03:09:12+05:30",
 "code": "[Errno 104] Connection reset by peer",
 "fails": 0,
 "state": "unknown"
