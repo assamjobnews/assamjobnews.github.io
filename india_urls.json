@@ -1,45 +1,45 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-17T13:26:34+05:30",
+"updatedAt": "2026-12-17T14:19:05+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-17T13:26:34+05:30",
+"last": "2026-12-17T14:19:05+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-17T13:26:34+05:30",
+"last": "2026-12-17T14:19:05+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-17T13:26:34+05:30",
+"last": "2026-12-17T14:19:05+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-17T13:26:34+05:30",
+"last": "2026-12-17T14:19:05+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-17T13:26:34+05:30",
+"last": "2026-12-17T14:19:05+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-17T13:26:34+05:30",
+"last": "2026-12-17T14:19:05+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-17T13:26:34+05:30",
+"last": "2026-12-17T14:19:05+05:30",
 "why": "official"
 },
 "https://dee.assam.gov.in/": {
 "since": "2026-12-17T00:29:16+05:30",
-"last": "2026-12-17T13:26:34+05:30",
+"last": "2026-12-17T14:19:05+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/": {
@@ -76,6 +76,31 @@
 "since": "2026-12-11T16:11:54+05:30",
 "last": "2026-12-15T15:45:43+05:30",
 "why": "official"
+},
+"https://www.aiimsbhopal.edu.in/AIIMSFiles/career/jonUnderProject/Download/Advt_Tele_MANAS_24_Dec.pdf": {
+"since": "2026-12-17T00:29:16+05:30",
+"last": "2026-12-17T14:19:05+05:30",
+"why": "page"
+},
+"https://esic.gov.in/attachments/recruitmentfile/H_1796985005.pdf": {
+"since": "2026-12-17T00:29:16+05:30",
+"last": "2026-12-17T14:19:05+05:30",
+"why": "page"
+},
+"https://csb.gov.in/index.php/job-opportunities": {
+"since": "2026-12-14T00:28:23+05:30",
+"last": "2026-12-17T14:19:05+05:30",
+"why": "page"
+},
+"https://dic.gov.in/jobs/database-admin-4/": {
+"since": "2026-12-10T00:26:53+05:30",
+"last": "2026-12-17T14:19:05+05:30",
+"why": "page"
+},
+"https://nats.education.gov.in/": {
+"since": "2026-12-10T16:54:32+05:30",
+"last": "2026-12-17T14:19:05+05:30",
+"why": "page"
 },
 "https://pesb.gov.in/": {
 "since": "2026-11-29T12:22:18+05:30",
@@ -492,28 +517,8 @@
 "last": "2026-12-17T07:40:06+05:30",
 "why": "page"
 },
-"https://www.aiimsbhopal.edu.in/AIIMSFiles/career/jonUnderProject/Download/Advt_Tele_MANAS_24_Dec.pdf": {
-"since": "2026-12-17T00:29:16+05:30",
-"last": "2026-12-17T07:40:06+05:30",
-"why": "page"
-},
-"https://esic.gov.in/attachments/recruitmentfile/H_1796985005.pdf": {
-"since": "2026-12-17T00:29:16+05:30",
-"last": "2026-12-17T07:40:06+05:30",
-"why": "page"
-},
 "https://dkdcollege.ac.in/recruitment-notice-assistant-professor-vacancies-at-d-k-d-college-autonomous-dergaon/": {
 "since": "2026-12-17T01:09:11+05:30",
-"last": "2026-12-17T07:40:06+05:30",
-"why": "page"
-},
-"https://csb.gov.in/index.php/job-opportunities": {
-"since": "2026-12-14T00:28:23+05:30",
-"last": "2026-12-17T07:40:06+05:30",
-"why": "page"
-},
-"https://dic.gov.in/jobs/database-admin-4/": {
-"since": "2026-12-10T00:26:53+05:30",
 "last": "2026-12-17T07:40:06+05:30",
 "why": "page"
 },
@@ -705,11 +710,6 @@
 "http://recruitment.iitgn.ac.in/projectstaff/": {
 "since": "2026-12-16T17:08:50+05:30",
 "last": "2026-12-16T17:08:50+05:30",
-"why": "page"
-},
-"https://nats.education.gov.in/": {
-"since": "2026-12-10T16:54:32+05:30",
-"last": "2026-12-16T14:14:00+05:30",
 "why": "page"
 },
 "https://nehu.ac.in/public/assets/files/advertisements/20261214055356_New-Doc-2026-12-10-163617.pdf": {
