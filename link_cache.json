@@ -11,8 +11,8 @@
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261217/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261217T204424Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=9af568fc5d760b5f5a1e89872e554de6e48aa7a2446815bddce042d839a1c4fa": {
-"at": "2026-12-18T02:28:00+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261217/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261217T212328Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=4511d6a827fc36ea9981cd1bec1db08c8dcff0c7f3cfa73b3c292f8ce86fb1fb": {
+"at": "2026-12-18T03:07:46+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
@@ -2573,6 +2573,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/aiims-bhubaneswar-recruitment-2026-project-research-scientist-3091687": {
+"at": "2026-12-18T03:07:46+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/aiims-bhubaneswar-senior-resident-recruitment-2026-apply-online-for-87-posts-3089722": {
 "at": "2026-12-17T23:39:08+05:30",
 "code": 200,
@@ -2891,6 +2897,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/aiims-rishikesh-project-technical-support-iii-recruitment-2026-3091729": {
+"at": "2026-12-18T03:07:46+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/aiims-rishikesh-recruitment-2026-consultant-and-public-relation-3086072": {
 "at": "2026-12-17T16:44:21+05:30",
 "code": 200,
@@ -2953,6 +2965,12 @@
 },
 "https://www.freejobalert.com/articles/amc-dibrugarh-recruitment-2026-project-technical-support-iii-chw-3088464": {
 "at": "2026-12-17T16:01:22+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/amc-recruitment-2026-deo-laboratory-technician-3091747": {
+"at": "2026-12-18T03:07:46+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -3539,6 +3557,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/coe-iks-iit-bhu-d-k-itar-heritage-chair-recruitment-2026-3091707": {
+"at": "2026-12-18T03:07:46+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/coh-bermiok-medical-officer-recruitment-2026-3090998": {
 "at": "2026-12-17T16:01:22+05:30",
 "code": 200,
@@ -3871,6 +3895,12 @@
 },
 "https://www.freejobalert.com/articles/cwc-exam-pattern-assistant-manager-junior-executive-3090145": {
 "at": "2026-12-17T18:06:58+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/cwc-recruitment-2026-chairperson-member-3091733": {
+"at": "2026-12-18T03:07:46+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -4289,6 +4319,12 @@
 "fails": 0,
 "state": "unknown"
 },
+"https://www.freejobalert.com/articles/gandhigram-rural-institute-guest-faculty-recruitment-2026-3091705": {
+"at": "2026-12-18T03:07:46+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/gandhigram-rural-institute-guest-faculty-teaching-recruitment-2026-3090769": {
 "at": "2026-12-17T21:44:44+05:30",
 "code": 200,
@@ -4363,12 +4399,6 @@
 },
 "https://www.freejobalert.com/articles/gp-amravati-visiting-lecturer-recruitment-2026-3091638": {
 "at": "2026-12-17T18:06:58+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
-"https://www.freejobalert.com/articles/gp-ratnagiri-recruitment-2026-clerk-cnc-operator-3091525": {
-"at": "2026-12-17T15:10:19+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -4675,6 +4705,12 @@
 },
 "https://www.freejobalert.com/articles/icar-cicfr-recruitment-2026-apply-offline-for-17-assistant-udc-and-more-posts-3088776": {
 "at": "2026-12-17T15:10:19+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/icar-cife-young-professional-ii-yp-ii-legal-recruitment-2026-3091709": {
+"at": "2026-12-18T03:07:46+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -5359,6 +5395,12 @@
 },
 "https://www.freejobalert.com/articles/iima-manager-sap-recruitment-2026-3086121": {
 "at": "2026-12-17T16:44:21+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/iima-postdoctoral-fellow-recruitment-2026-3091721": {
+"at": "2026-12-18T03:07:46+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -7853,6 +7895,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/pesb-director-marketing-recruitment-2026-3091735": {
+"at": "2026-12-18T03:07:46+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/pesb-director-refineries-recruitment-2026-3087454": {
 "at": "2026-12-18T01:47:36+05:30",
 "code": 200,
@@ -7891,6 +7939,12 @@
 },
 "https://www.freejobalert.com/articles/powergrid-engineer-trainee-dv-gd-interview-shortlist-2026-3090661": {
 "at": "2026-12-17T20:12:41+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/ppsm-post-doctoral-fellow-recruitment-2026-3091699": {
+"at": "2026-12-18T03:07:46+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -8351,6 +8405,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/si-met-recruitment-2026-lecturer-tutor-3091725": {
+"at": "2026-12-18T03:07:46+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/si-met-recruitment-2026-professor-and-nursing-professor-3089906": {
 "at": "2026-12-17T18:06:58+05:30",
 "code": 200,
@@ -8665,6 +8725,12 @@
 },
 "https://www.freejobalert.com/articles/tahsildar-office-lanja-revenue-servant-kotwal-recruitment-2026-3091245": {
 "at": "2026-12-17T21:03:37+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/tahsildar-office-mulchera-recruitment-2026-kotwal-3091723": {
+"at": "2026-12-18T03:07:46+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
