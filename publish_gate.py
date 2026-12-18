@@ -194,6 +194,7 @@ def final_dupes(jobs, raw_settings=None, log=print):
     ("SIDBI Recruitment 2026: 68 Assistant Manager…" / "SIDBI Officers Recruitment 2026 – 68 Posts").
     The better one stays; the other is parked (hold) so the website shows the job only once."""
     import re as _re
+    from urllib.parse import unquote as _unq
     allowed = {int(x) for x in (raw_settings or {}).get("allowedJobs", []) if str(x).isdigit()} | owner_checked(raw_settings)
 
     def key(j):
@@ -255,7 +256,9 @@ def final_dupes(jobs, raw_settings=None, log=print):
         return urlparse(str(j.get("off") or "")).netloc.lower().removeprefix("www.")
     def deep_url(j):
         u = urlparse(str(j.get("off") or ""))
-        return (u.netloc.lower().removeprefix("www.") + u.path.rstrip("/") + ("?" + u.query if u.query else "")) if len(u.path.strip("/")) > 3 or u.query else ""
+        # "%28CMS%29.pdf" and "(CMS).pdf" are the same file (18 Dec: AITEC Guwahati shown twice) → compare the decoded address
+        path = _unq(_unq(u.path)).rstrip("/").replace(" ", "")
+        return (u.netloc.lower().removeprefix("www.") + path + ("?" + _unq(u.query) if u.query else "")) if len(u.path.strip("/")) > 3 or u.query else ""
     def is_home(j):
         return not deep_url(j)
     GEN2 = {"recruitment", "apply", "online", "offline", "for", "posts", "post", "vacancy", "vacancies", "notification", "out", "and",
