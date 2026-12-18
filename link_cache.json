@@ -11,8 +11,8 @@
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261218/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261218T085400Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=38434c6823fc2b9ec32923e66ebc17f76bc7d2b7167ba5182f5d601aa1e9c4ce": {
-"at": "2026-12-18T14:38:01+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261218/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261218T092003Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=3ec2537c09d3641518f5964f0a98409fed030e32f33bc865a84350bb10958ea7": {
+"at": "2026-12-18T15:07:45+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
@@ -571,6 +571,12 @@
 },
 "https://nenow.in/assam-career/assam-jobs-2026-guwahati-planetarium-recruitment.html": {
 "at": "2026-12-18T04:36:41+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://nenow.in/assam-career/assam-jobs-2026-icar-nrcp-guwahati-recruitment.html": {
+"at": "2026-12-18T15:07:45+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1747,12 +1753,6 @@
 },
 "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQcGd6LWVRUHRJNC01aUxSYlVmVVFSdHRlcm9uU0RhTGhEODdGbmtfTTlQcVhPZTQxV1lNZzdOMm81dFNkdDlPTlhvaF85eTk0dUpJbTltMFlPTW0xY3FTOHlPcXB6MGE2ak03OFdqLXl1T1ZFTV85c3RvN3liNS1HUTJ5TVh6RHhkVHU0TDVxb0VDRTUwcGNwOGo2WGYtYkNXYTAtTHowZmRpYkHSAbABQVVfeXFMTTdOMGdManBJektVMzVILWR3UnNRbFdZaGtETW1FQmhqaE5yekh4YUNQSm9BRHd3RFBZalhLMWxwUF8yVksxaEtTbnU2YndvWWV1ZXVSZXd0cXlWLUd1R0pianBuWWxrd3RMNi1GYWxGQVQ1Y1ROR0FtUFdQRnpJM2FJaURZU1Uzc2x2RDVqZy1YdEc3ay1yTGZwZHdCT3VjLVVDTTVLZFMxS2FjSlViczY?oc=5": {
 "at": "2026-12-18T11:03:46+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
-"https://news.google.com/rss/articles/CBMirAFBVV95cUxQc0R5OXRnWGxMUzRWNE5FSXozcW1xWWI5UGczZmY2bmNhQ1Rha0t4RzZSNC05dnYtZkotbE1DcFJ0dE5RVzJUSWJleFdZbjlWZmozcTUwb1JwejlWM3Uxa0lERnlfMEI4emtwck9YSVJ5RGl5Y21MNkNSVkFGX1NnWVA1b0NReWU5ZFg2Vm9XVU1zNTZhNU00UXBJTnZwckZGMWlfS1dUOG0ta0x1?oc=5": {
-"at": "2026-12-18T10:14:58+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -4085,6 +4085,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/divisional-commissioner-office-amravati-legal-officer-recruitment-2026-3091917": {
+"at": "2026-12-18T15:07:45+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/dopt-administrative-member-recruitment-2026-apply-offline-3079042": {
 "at": "2026-12-18T08:01:02+05:30",
 "code": 200,
@@ -4615,6 +4621,12 @@
 },
 "https://www.freejobalert.com/articles/health-department-diu-recruitment-2026-radiographer-x-ray-technician-3090255": {
 "at": "2026-12-18T09:33:17+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/hemrl-paid-intern-recruitment-2026-3091914": {
+"at": "2026-12-18T15:07:45+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -6245,6 +6257,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/iit-kharagpur-project-assistant-pa-recruitment-2026-3091921": {
+"at": "2026-12-18T15:07:45+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/iit-kharagpur-project-associate-i-mechanical-recruitment-2026-3089164": {
 "at": "2026-12-18T12:41:28+05:30",
 "code": 200,
@@ -6445,6 +6463,12 @@
 },
 "https://www.freejobalert.com/articles/indian-navy-10-2-b-tech-cadet-entry-recruitment-2026-27-3090171": {
 "at": "2026-12-18T07:11:56+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/indian-navy-incet-01-2025-updated-answer-key-2026-3091924": {
+"at": "2026-12-18T15:07:45+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -8999,6 +9023,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/tmc-dentist-recruitment-2026-3091928": {
+"at": "2026-12-18T15:07:45+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/tmc-hbch-varanasi-medical-officer-recruitment-2026-3089801": {
 "at": "2026-12-18T11:42:56+05:30",
 "code": 200,
@@ -9755,6 +9785,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.indgovtjobs.in/2026/12/eastern-railway-apprentice-recruitment.html": {
+"at": "2026-12-18T15:07:45+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.indgovtjobs.in/2026/12/eastern-railway-sports-quota.html": {
 "at": "2026-12-18T11:42:56+05:30",
 "code": 204,
@@ -9805,6 +9841,12 @@
 },
 "https://www.indgovtjobs.in/2026/12/kamarajar-port-limited-pilot.html": {
 "at": "2026-12-18T14:20:31+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.indgovtjobs.in/2026/12/mdl-apprentice-recruitment.html": {
+"at": "2026-12-18T15:07:45+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
