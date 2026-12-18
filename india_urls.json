@@ -1,45 +1,45 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-18T15:11:41+05:30",
+"updatedAt": "2026-12-18T15:30:00+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-18T15:11:41+05:30",
+"last": "2026-12-18T15:30:00+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-18T15:11:41+05:30",
+"last": "2026-12-18T15:30:00+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-18T15:11:41+05:30",
+"last": "2026-12-18T15:30:00+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-18T15:11:41+05:30",
+"last": "2026-12-18T15:30:00+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-18T15:11:41+05:30",
+"last": "2026-12-18T15:30:00+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-18T15:11:41+05:30",
+"last": "2026-12-18T15:30:00+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-18T15:11:41+05:30",
+"last": "2026-12-18T15:30:00+05:30",
 "why": "official"
 },
 "https://dee.assam.gov.in/": {
 "since": "2026-12-17T00:29:16+05:30",
-"last": "2026-12-18T15:11:41+05:30",
+"last": "2026-12-18T15:30:00+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/": {
@@ -91,6 +91,21 @@
 "since": "2026-12-11T16:11:54+05:30",
 "last": "2026-12-15T15:45:43+05:30",
 "why": "official"
+},
+"https://sakti.gov.in": {
+"since": "2026-12-14T00:28:23+05:30",
+"last": "2026-12-18T15:30:00+05:30",
+"why": "page"
+},
+"http://pesb.gov.in/": {
+"since": "2026-12-14T00:28:23+05:30",
+"last": "2026-12-18T15:30:00+05:30",
+"why": "page"
+},
+"https://esic.gov.in/attachments/recruitmentfile/WALK_IN_INTERVIEW_FOR_THE_POST_OF_PROFESSOR_ASSOCIATE_PROFESSOR_amp_ASSISTANT_PROFESSOR_ON_CONTRACT_BASIS_BROAD_SPECIALTY_DEPARTMENT_1797231996.pdf": {
+"since": "2026-12-18T15:30:00+05:30",
+"last": "2026-12-18T15:30:00+05:30",
+"why": "page"
 },
 "https://www.aninews.in/news/business/iim-ahmedabad-honours-iifl-groups-founder-nirmal-jain-with-its-distinguished-alumni-award20261215173256/": {
 "since": "2026-12-18T12:43:52+05:30",
@@ -487,16 +502,6 @@
 "last": "2026-12-18T09:35:51+05:30",
 "why": "page"
 },
-"https://sakti.gov.in": {
-"since": "2026-12-14T00:28:23+05:30",
-"last": "2026-12-18T08:48:06+05:30",
-"why": "page"
-},
-"http://pesb.gov.in/": {
-"since": "2026-12-14T00:28:23+05:30",
-"last": "2026-12-18T08:48:06+05:30",
-"why": "page"
-},
 "https://www.gbpant.delhigovt.nic.in": {
 "since": "2026-12-17T17:23:48+05:30",
 "last": "2026-12-18T08:48:06+05:30",
@@ -744,11 +749,6 @@
 },
 "https://www.iiitg.ac.in/vacancy-for-field-investigator-positions": {
 "since": "2026-12-16T11:14:05+05:30",
-"last": "2026-12-18T04:37:12+05:30",
-"why": "page"
-},
-"https://rect.crpf.gov.in/Upload/Recruitment/WINDOW_ADVERTISEMENT_WALK_IN_INTERVIEW_IN_CRPF_339112026-463.pdf": {
-"since": "2026-12-14T00:28:23+05:30",
 "last": "2026-12-18T04:37:12+05:30",
 "why": "page"
 }
