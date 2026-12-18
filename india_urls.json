@@ -1,45 +1,45 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-18T15:30:00+05:30",
+"updatedAt": "2026-12-18T15:46:08+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-18T15:30:00+05:30",
+"last": "2026-12-18T15:46:08+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-18T15:30:00+05:30",
+"last": "2026-12-18T15:46:08+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-18T15:30:00+05:30",
+"last": "2026-12-18T15:46:08+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-18T15:30:00+05:30",
+"last": "2026-12-18T15:46:08+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-18T15:30:00+05:30",
+"last": "2026-12-18T15:46:08+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-18T15:30:00+05:30",
+"last": "2026-12-18T15:46:08+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-18T15:30:00+05:30",
+"last": "2026-12-18T15:46:08+05:30",
 "why": "official"
 },
 "https://dee.assam.gov.in/": {
 "since": "2026-12-17T00:29:16+05:30",
-"last": "2026-12-18T15:30:00+05:30",
+"last": "2026-12-18T15:46:08+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/": {
@@ -87,10 +87,40 @@
 "last": "2026-12-16T03:47:18+05:30",
 "why": "official"
 },
-"https://gauhati.ac.in/wp-json/wp/v2/gu_notice?per_page=40&_fields=date,title,link": {
-"since": "2026-12-11T16:11:54+05:30",
-"last": "2026-12-15T15:45:43+05:30",
-"why": "official"
+"https://esic.gov.in/attachments/recruitmentfile/Recruitment_process_of_Senior_Residents_1796031598.pdf": {
+"since": "2026-12-01T14:16:20+05:30",
+"last": "2026-12-18T15:46:08+05:30",
+"why": "page"
+},
+"https://itat.gov.in/public/files/upload/1796733344-dhUGZj4H-CMS.pdf": {
+"since": "2026-12-13T14:23:19+05:30",
+"last": "2026-12-18T15:46:08+05:30",
+"why": "page"
+},
+"https://nihfw.ac.in/upload/recruitment/6ad83be74746eDetail%20Advt%20ACO%20Acctt%20Prog..pdf": {
+"since": "2026-12-07T17:24:00+05:30",
+"last": "2026-12-18T15:46:08+05:30",
+"why": "page"
+},
+"https://csb.gov.in/index.php/job-opportunities": {
+"since": "2026-12-14T00:28:23+05:30",
+"last": "2026-12-18T15:46:08+05:30",
+"why": "page"
+},
+"https://www.gbpant.delhigovt.nic.in": {
+"since": "2026-12-17T17:23:48+05:30",
+"last": "2026-12-18T15:46:08+05:30",
+"why": "page"
+},
+"https://yet.nta.ac.in": {
+"since": "2026-12-16T21:42:39+05:30",
+"last": "2026-12-18T15:46:08+05:30",
+"why": "page"
+},
+"https://www.nitrkl.ac.in/docs/Career/Faculty/2026/16122026210233944.pdf": {
+"since": "2026-12-18T15:46:08+05:30",
+"last": "2026-12-18T15:46:08+05:30",
+"why": "page"
 },
 "https://sakti.gov.in": {
 "since": "2026-12-14T00:28:23+05:30",
@@ -140,21 +170,6 @@
 "https://www.businesstoday.in/best-b-schools/video/mba-in-the-ai-eraiim-ahmedabad-director-on-the-changes-in-management-education-559627-2026-10-05": {
 "since": "2026-12-18T15:11:41+05:30",
 "last": "2026-12-18T15:11:41+05:30",
-"why": "page"
-},
-"https://esic.gov.in/attachments/recruitmentfile/Recruitment_process_of_Senior_Residents_1796031598.pdf": {
-"since": "2026-12-01T14:16:20+05:30",
-"last": "2026-12-18T14:40:17+05:30",
-"why": "page"
-},
-"https://itat.gov.in/public/files/upload/1796733344-dhUGZj4H-CMS.pdf": {
-"since": "2026-12-13T14:23:19+05:30",
-"last": "2026-12-18T14:40:17+05:30",
-"why": "page"
-},
-"https://nihfw.ac.in/upload/recruitment/6ad83be74746eDetail%20Advt%20ACO%20Acctt%20Prog..pdf": {
-"since": "2026-12-07T17:24:00+05:30",
-"last": "2026-12-18T14:40:17+05:30",
 "why": "page"
 },
 "http://iitmandi.ac.in/recruitment/IITM_MeitY_SKS_470_2026_4.pdf": {
@@ -497,16 +512,6 @@
 "last": "2026-12-18T10:16:56+05:30",
 "why": "page"
 },
-"https://csb.gov.in/index.php/job-opportunities": {
-"since": "2026-12-14T00:28:23+05:30",
-"last": "2026-12-18T09:35:51+05:30",
-"why": "page"
-},
-"https://www.gbpant.delhigovt.nic.in": {
-"since": "2026-12-17T17:23:48+05:30",
-"last": "2026-12-18T08:48:06+05:30",
-"why": "page"
-},
 "https://gmdwsb.assam.gov.in/sites/default/files/public_utility/Detailed%20Advertisement.pdf": {
 "since": "2026-12-18T08:48:06+05:30",
 "last": "2026-12-18T08:48:06+05:30",
@@ -710,11 +715,6 @@
 "https://iari.res.in/files/jobs/Junior_Research_Fellow_and_Project_Associate-I_03122026.pdf": {
 "since": "2026-12-18T05:30:52+05:30",
 "last": "2026-12-18T05:30:52+05:30",
-"why": "page"
-},
-"https://yet.nta.ac.in": {
-"since": "2026-12-16T21:42:39+05:30",
-"last": "2026-12-18T05:00:55+05:30",
 "why": "page"
 },
 "https://aiimsbhubaneswar.nic.in/wp-content/uploads/2026/12/Eligibility-status-applicants_-deputation-posts.pdf": {
