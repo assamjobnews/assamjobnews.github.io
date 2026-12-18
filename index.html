@@ -1254,7 +1254,7 @@ function earlyFetch(u){var p=window.__early&&window.__early[u];if(p){window.__ea
       <strong>📤 Upload photos or files</strong>
       Click to browse or drag &amp; drop — JPG / PNG photos, Word .docx, .txt, .md, .csv, .json, .html (many at once)
     </div>
-    <input type="file" id="pdfInput" accept="image/*,.docx,.md,.markdown,.txt,.text,.log,.csv,.tsv,.json,.html,.htm,.xml,.yml,.yaml,.ini,.srt,text/plain,text/markdown" multiple hidden />
+    <input type="file" id="pdfInput" accept="image/*,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.doc,application/msword,.md,.markdown,.txt,.text,.log,.csv,.tsv,.json,.html,.htm,.xml,.yml,.yaml,.ini,.srt,text/plain,text/markdown" multiple hidden />
 
     <div class="pdf-thumbs" id="pdfThumbs"></div>
 
@@ -3163,11 +3163,12 @@ function addPdfImages(files){
     const ext = ((f.name || "").match(/\.([a-z0-9]+)$/i) || ["", ""])[1].toLowerCase();
     if(f.type.startsWith("image/") && !/svg/.test(f.type))
       return blobToImage(f).then(img => ({ kind: "img", img, url: URL.createObjectURL(f), name: f.name })).catch(() => { skipped.push(f.name); return null; });
-    if(PDF_DOC_EXT.test(f.name || "") || /^text\//.test(f.type)){
+    const isDocx = ext === "docx" || /wordprocessingml/.test(f.type);   // WhatsApp / Drive / phone files often come without ".docx" in the name
+    if(isDocx || PDF_DOC_EXT.test(f.name || "") || /^text\//.test(f.type)){
       if(f.size > 15 * 1024 * 1024){ skipped.push(f.name + " (too big, max 15 MB)"); return null; }
-      return Promise.resolve({ kind: "doc", name: f.name, ext: ext || "txt", file: f });
+      return Promise.resolve({ kind: "doc", name: f.name || "document.docx", ext: isDocx ? "docx" : (ext || "txt"), file: f });
     }
-    skipped.push(f.name + (ext === "pdf" ? " (already a PDF)" : ""));
+    skipped.push(f.name + (ext === "pdf" ? " (already a PDF)" : (ext === "doc" || /msword/.test(f.type)) ? " (old Word .doc – open it in Word / Google Docs and save as .docx, then add it again)" : ""));
     return Promise.resolve(null);
   })).then(items => {                                   // keeps the same order you selected
     pdfImages.push(...items.filter(Boolean));
@@ -3197,14 +3198,18 @@ const LIB_SRI = {
   [H2C_URL]: "sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA==",
   [MAMMOTH_URL]: "sha512-5hAL8cCOeSztnaZ+3xjLAflXeSwJpGrdrH6McLq2Dtl0vfvCQw+jO9q652eMASTNAU8anRvrXnlW9QqzlfN2HA=="
 };
+function withTimeout(p, ms){                                     // a step that hangs (slow internet, weak phone) must not keep the button stuck
+  return Promise.race([p, new Promise((ok, fail) => setTimeout(() => fail(new Error("timeout")), ms))]);
+}
 function loadScriptOnce(src){
   loadScriptOnce.cache = loadScriptOnce.cache || {};
   if(!loadScriptOnce.cache[src]) loadScriptOnce.cache[src] = new Promise((ok, fail) => {
     const s = document.createElement("script");
     if(LIB_SRI[src]){ s.integrity = LIB_SRI[src]; s.crossOrigin = "anonymous"; s.referrerPolicy = "no-referrer"; }
     s.src = src; s.async = true;
-    s.onload = ok;
+    s.onload = () => { s.dataset.ok = 1; ok(); };
     s.onerror = () => { delete loadScriptOnce.cache[src]; s.remove(); fail(new Error("load failed")); };
+    setTimeout(() => { if(!s.dataset.ok){ delete loadScriptOnce.cache[src]; fail(new Error("load timeout")); } }, 30000);
     document.head.appendChild(s);
   });
   return loadScriptOnce.cache[src];
@@ -3378,19 +3383,39 @@ async function addHtmlPages(doc, html, Q, first){
   stage.appendChild(box); document.body.appendChild(stage);
   try{
     await Promise.all([...box.querySelectorAll("img")].map(im => im.complete ? 0 : new Promise(ok => { im.onload = im.onerror = ok; })));
-    if(document.fonts && document.fonts.ready) await document.fonts.ready;
+    if(document.fonts && document.fonts.ready) await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 3000))]);
     const mL = 14, mT = 14, pw = 210 - mL * 2, ph = 297 - mT * 2;   // mm
     const pageH = Math.floor(box.offsetWidth * ph / pw);              // px of content per A4 page
-    const cuts = pdfBreaks(box, pageH);
-    for(let k = 0; k + 1 < cuts.length; k++){
-      const h = cuts[k + 1] - cuts[k];
-      if(h < 2) continue;
-      const c = await window.html2canvas(box, { scale: Q.scale, backgroundColor: "#ffffff", logging: false, useCORS: false,
-        x: 0, y: cuts[k], width: box.offsetWidth, height: h, windowWidth: 1200 });
-      if(!first.v) doc.addPage();
-      first.v = false;
-      doc.addImage(c.toDataURL("image/jpeg", Q.q), "JPEG", mL, mT, pw, h * pw / box.offsetWidth, undefined, "FAST");
-      c.width = c.height = 0;
+    const cuts = pdfBreaks(box, pageH), W = box.offsetWidth;
+    /* draw SEVERAL pages with one html2canvas call, then cut the picture into A4 pages
+       (drawing the whole file again for every page made long Word files take minutes on a phone – 18 Dec fix) */
+    const maxPx = 9000000, sc = Q.scale;                               // stay far below phone canvas limits
+    const ign = el => el.parentNode === document.body && el !== stage;   // do not copy the whole job website for each picture
+    let k = 0;
+    while(k + 1 < cuts.length){
+      let e = k + 1;
+      while(e + 1 < cuts.length && W * sc * (cuts[e + 1] - cuts[k]) * sc <= maxPx) e++;
+      if(Q.onPage) Q.onPage(e, cuts.length - 1);
+      const y0 = cuts[k], hh = cuts[e] - y0;
+      const big = await withTimeout(window.html2canvas(box, { scale: sc, backgroundColor: "#ffffff", logging: false, useCORS: false,
+        x: 0, y: y0, width: W, height: hh, windowWidth: 1200, ignoreElements: ign }), 90000);
+      const f = big.width / W;
+      for(let p = k; p < e; p++){
+        const h = cuts[p + 1] - cuts[p];
+        if(h < 2) continue;
+        const pc = document.createElement("canvas");
+        pc.width = big.width; pc.height = Math.max(1, Math.round(h * f));
+        const g = pc.getContext("2d");
+        g.fillStyle = "#fff"; g.fillRect(0, 0, pc.width, pc.height);
+        g.drawImage(big, 0, Math.round((cuts[p] - y0) * f), big.width, pc.height, 0, 0, pc.width, pc.height);
+        if(!first.v) doc.addPage();
+        first.v = false;
+        doc.addImage(pc.toDataURL("image/jpeg", Q.q), "JPEG", mL, mT, pw, h * pw / W, undefined, "FAST");
+        pc.width = pc.height = 0;
+      }
+      big.width = big.height = 0;
+      k = e;
+      await new Promise(r => setTimeout(r, 0));                        // let the phone breathe / update the button
     }
   } finally { stage.remove(); }
 }
@@ -3422,8 +3447,9 @@ $("makePdfBtn").onclick = async () => {
         first.v = false;
         doc.addImage(dataUrl, "JPEG", (pageW - w) / 2, (pageH - h) / 2, w, h, undefined, "FAST");
       } else {
-        try{ await addHtmlPages(doc, await docToHtml(it), Q, first); }
-        catch(e){ failed.push(it.name); }
+        Q.onPage = (p, n) => { b.textContent = `⏳ ${pdfImages.length > 1 ? "File " + (idx + 1) + "/" + pdfImages.length + " · " : ""}Page ${p} / ${n}…`; };
+        try{ await addHtmlPages(doc, await withTimeout(docToHtml(it), 60000), Q, first); }
+        catch(e){ failed.push(it.name + (/timeout/.test(e && e.message) ? " (took too long – try Small quality or check the internet)" : "")); }
       }
     }
     if(first.v){ alert("Sorry, the PDF could not be made from these files."); return; }
