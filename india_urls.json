@@ -1,40 +1,55 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-19T01:59:15+05:30",
+"updatedAt": "2026-12-19T02:47:38+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-19T01:59:15+05:30",
+"last": "2026-12-19T02:47:38+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-19T01:59:15+05:30",
+"last": "2026-12-19T02:47:38+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-19T01:59:15+05:30",
+"last": "2026-12-19T02:47:38+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-19T01:59:15+05:30",
+"last": "2026-12-19T02:47:38+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-19T01:59:15+05:30",
+"last": "2026-12-19T02:47:38+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-19T01:59:15+05:30",
+"last": "2026-12-19T02:47:38+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-19T01:59:15+05:30",
+"last": "2026-12-19T02:47:38+05:30",
+"why": "official"
+},
+"https://iitg.ac.in/iitg_reqr?ct=RzNJNURKa005enFYa3RJWWtvM2cvQT09": {
+"since": "2026-12-12T22:22:33+05:30",
+"last": "2026-12-19T02:47:38+05:30",
+"why": "official"
+},
+"https://iitg.ac.in/iitg_reqr?ct=ZHBsTmd0Y0VWdkJTRzU0ZU92bHAwdz09": {
+"since": "2026-12-12T22:22:33+05:30",
+"last": "2026-12-19T02:47:38+05:30",
+"why": "official"
+},
+"https://iitg.ac.in/iitg_reqr?ct=YjY3OFRpbEJoZmZtYjdiaW5Hdjd4dz09": {
+"since": "2026-12-12T22:22:33+05:30",
+"last": "2026-12-19T02:47:38+05:30",
 "why": "official"
 },
 "https://dee.assam.gov.in/": {
@@ -57,21 +72,6 @@
 "last": "2026-12-18T15:11:41+05:30",
 "why": "official"
 },
-"https://iitg.ac.in/iitg_reqr?ct=RzNJNURKa005enFYa3RJWWtvM2cvQT09": {
-"since": "2026-12-12T22:22:33+05:30",
-"last": "2026-12-18T13:43:13+05:30",
-"why": "official"
-},
-"https://iitg.ac.in/iitg_reqr?ct=ZHBsTmd0Y0VWdkJTRzU0ZU92bHAwdz09": {
-"since": "2026-12-12T22:22:33+05:30",
-"last": "2026-12-18T13:43:13+05:30",
-"why": "official"
-},
-"https://iitg.ac.in/iitg_reqr?ct=YjY3OFRpbEJoZmZtYjdiaW5Hdjd4dz09": {
-"since": "2026-12-12T22:22:33+05:30",
-"last": "2026-12-18T13:43:13+05:30",
-"why": "official"
-},
 "https://cottonuniversity.ac.in/index_news_category?c=elN5S25McE1zYTRuQm1WcStNYmZmQT09": {
 "since": "2026-12-17T23:05:04+05:30",
 "last": "2026-12-17T23:05:04+05:30",
@@ -86,6 +86,41 @@
 "since": "2026-12-16T03:47:18+05:30",
 "last": "2026-12-16T03:47:18+05:30",
 "why": "official"
+},
+"https://amch-dibrugarh.assam.gov.in/sites/default/files/public_utility/Enable%202.pdf": {
+"since": "2026-12-15T03:50:37+05:30",
+"last": "2026-12-19T02:47:38+05:30",
+"why": "page"
+},
+"http://iitmandi.ac.in/recruitment/Advertisement_Parimala_ANRF_2026.pdf": {
+"since": "2026-12-17T03:10:06+05:30",
+"last": "2026-12-19T02:47:38+05:30",
+"why": "page"
+},
+"https://iitg.ac.in/iitg_reqr_details.php?p=4580/advertisement-for-project-positions-in-the-department-of-design-iit-guwahati-xdesspntihf01322xxsa002-": {
+"since": "2026-12-19T02:47:38+05:30",
+"last": "2026-12-19T02:47:38+05:30",
+"why": "page"
+},
+"https://iitg.ac.in/iitg_reqr_details.php?p=4581/advertisement-for-project-position-on-adhoc-basis-at-the-civil-engineering-iit-guwahati-under-the-project-no-2627c-0182-cien0793labo-adv-no-iitg-ii-si-project-staff-rectt-2026-166-": {
+"since": "2026-12-19T02:47:38+05:30",
+"last": "2026-12-19T02:47:38+05:30",
+"why": "page"
+},
+"https://iitg.ac.in/iitg_reqr_details.php?p=4579/corrigendem-advertisement-for-project-position-on-adhoc-basis-at-the-department-of-civil-engineering-iit-guwahati-under-the-project-no-2627c-0596-cien1097anjk-adv-no-iitg-ii-si-project-staff-rectt-2026-162-": {
+"since": "2026-12-19T02:47:38+05:30",
+"last": "2026-12-19T02:47:38+05:30",
+"why": "page"
+},
+"https://iitg.ac.in/iitg_reqr_details.php?p=4578/advertisement-for-project-positions-in-the-department-of-chemical-engineering-iit-guwahati-2627r-0564-cleg0619kakm-": {
+"since": "2026-12-19T02:47:38+05:30",
+"last": "2026-12-19T02:47:38+05:30",
+"why": "page"
+},
+"https://iitg.ac.in/iitg_reqr_details.php?p=4473/advertisement-for-positions-of-manager": {
+"since": "2026-12-19T02:47:38+05:30",
+"last": "2026-12-19T02:47:38+05:30",
+"why": "page"
 },
 "https://www.aiimsbhopal.edu.in/AIIMSFiles/career/jonUnderProject/Download/Annexure-II_Advertisement_HTAIn_AIIMS_Bhopal_HE_12112026.pdf": {
 "since": "2026-12-19T01:15:20+05:30",
@@ -452,16 +487,6 @@
 "last": "2026-12-18T21:01:25+05:30",
 "why": "page"
 },
-"https://amch-dibrugarh.assam.gov.in/sites/default/files/public_utility/Enable%202.pdf": {
-"since": "2026-12-15T03:50:37+05:30",
-"last": "2026-12-18T20:07:40+05:30",
-"why": "page"
-},
-"http://iitmandi.ac.in/recruitment/Advertisement_Parimala_ANRF_2026.pdf": {
-"since": "2026-12-17T03:10:06+05:30",
-"last": "2026-12-18T20:07:40+05:30",
-"why": "page"
-},
 "https://www.tcil.net.in/docs/career/11122026.pdf": {
 "since": "2026-12-18T13:43:13+05:30",
 "last": "2026-12-18T20:07:40+05:30",
@@ -723,31 +748,6 @@
 "why": "page"
 },
 "https://navodaya.gov.in/api/public/media/354/download": {
-"since": "2026-12-18T07:12:23+05:30",
-"last": "2026-12-18T07:12:23+05:30",
-"why": "page"
-},
-"https://careers.bhel.in": {
-"since": "2026-12-18T07:12:23+05:30",
-"last": "2026-12-18T07:12:23+05:30",
-"why": "page"
-},
-"https://cochinport.gov.in/uploads/tenders_attachments/career_1216_1795671825_268.pdf": {
-"since": "2026-12-18T07:12:23+05:30",
-"last": "2026-12-18T07:12:23+05:30",
-"why": "page"
-},
-"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtDEAL27112026.pdf": {
-"since": "2026-12-18T07:12:23+05:30",
-"last": "2026-12-18T07:12:23+05:30",
-"why": "page"
-},
-"https://npcindia.gov.in/api/v1/careers/files/career_20261127172235_95722401f80343f69249971ab3ee7e85.pdf": {
-"since": "2026-12-18T07:12:23+05:30",
-"last": "2026-12-18T07:12:23+05:30",
-"why": "page"
-},
-"https://cdnbbsr.s3waas.gov.in/s3ca43108ded5aabc7793d3f9b928cdd54/uploads/2026/11/20261130448565753.pdf": {
 "since": "2026-12-18T07:12:23+05:30",
 "last": "2026-12-18T07:12:23+05:30",
 "why": "page"
