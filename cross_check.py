@@ -906,8 +906,18 @@ def run(jobs, here, log=print):
                 for P in posts:
                     how = inside_match(j, P)
                     if how:
-                        got.append({"s": site, "t": P[0][:120], "u": P[1], "last": ld, "start": "", "ext": 0, "in": how})
+                        got.append({"s": site, "t": P[0][:120], "u": P[1], "last": ld, "start": "", "ext": 0, "in": how, "ts": today})
                         break
+            # 18 Dec fix: a website that did not open this time (or whose newest-posts window has moved past this post)
+            # must not take its earlier confirmation away – otherwise good jobs vanish and come back every run
+            # (10 / 14 / 11 websites read in 3 runs → 150 / 286 / 161 confirmed). The old confirmation stays while it shows
+            # the SAME last date as our post, for at most 30 days.
+            now_s = {g["s"] for g in got}
+            lim = (datetime.fromisoformat(today) - timedelta(days=30)).date().isoformat()
+            for old in (e.get("pw") or []):
+                if isinstance(old, dict) and old.get("s") not in now_s and old.get("last") == ld and str(old.get("ts") or today) >= lim:
+                    got.append(dict(old, ts=old.get("ts") or today))
+                    now_s.add(old.get("s"))
             e["pw"] = got                                              # kept – used again if a website does not open next time
         else:
             got = e.get("pw") or []
