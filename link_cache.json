@@ -11,8 +11,8 @@
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261219/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261219T220248Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=d61a9c371eff3fa6158cfc8951d601f49c08e9d3051fa1aa4d923f4fcdfd3c86": {
-"at": "2026-12-20T03:51:03+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261219/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261219T223006Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=498a9317bee8ddeb5648e4c231f719293b3e0d8645a702a3881c9bce913f9112": {
+"at": "2026-12-20T04:13:51+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
@@ -1673,12 +1673,6 @@
 "fails": 0,
 "state": "ok"
 },
-"https://news.google.com/rss/articles/CBMingFBVV95cUxQbV9aOW5YSVZkTlBRRk5iUGlqbG9ISklFcmRRYlZnY0hRQkxVdEJHcHgyRnpDV1BhMDh6cGtSTGc1V0ZHY21wdmI2M3F3c2RXeHUtRkNIa2t6OXVaR0l4SzVUMS0xY3RRclZWT0hwYXVmZnk1SS10ejdFVDhhMnpwZ3VoVFpqMHc5UEFlMDM1SWlCbDRoUW1lWFd6M0NJZw?oc=5": {
-"at": "2026-12-20T02:46:29+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
 "https://news.google.com/rss/articles/CBMinwFBVV95cUxQU1JHekJsVWw0VTByODh0c2pCU245UERqWjNyM3VVN29zQmkwdHZJSUE2YjlMV19XaXVPT1lxd094N25tZWdoX2xvTV9ldkNvWko2c01jNkVmbU82YXNEYjFlV21kN29SSDB0WkZsRUZhbG9vT3V4TjNtMHlIYWs0bW9QQnp5OGlpcWlQSmt0SmxzUzFHMVVXWGtETjFtSXM?oc=5": {
 "at": "2026-12-19T23:42:30+05:30",
 "code": 200,
@@ -2032,6 +2026,12 @@
 "code": 429,
 "fails": 0,
 "state": "unknown"
+},
+"https://news.google.com/rss/articles/CBMizgFBVV95cUxPRlI2ZXgyeVUzakYtX2VtQmpmM0QzOTVBRUlXRE9pSkVfM3RnRzhXWjJHS0lCc2V0WnBPeWJUZzFTQXpCTVBqQUZlZTB1YVZ1UktRQ2JoY0VMNXA3blE0ZE90SlFIWm1GTVpQbTRyOEJqR3JhUGdHc0k1ZmZGU05WVVVLb0dsZHhjWTRGNGFtVUdUd3R3QjZUcEo3cW10cWhlMFZocmxGRlYzYmxadkZ3b19kT21XVWgzUE1wcXRTU0NMNDJ3ZUYwY3VTSF9yd9IB0wFBVV95cUxNMFlsY1JOSVU1MmUwSF84dWsyb2pPOU9IN3A5dVE4VlRBUk9fOVVXTXBJWERVeTZuWFBPeEE1M3hDaHNjaWxlRmJCQmJ0VHFtZ3NBLUFOZy0xTUNQRndIZ2x1WXZNQlBiWFlVZ3ZILTFnWEg1SWR4SnNyWDZCS1c4UnFac0RRbXVRTzdFbDhWVHVyUVRJU0FOVzMwVUNUWWZOaDl6b0tfclk4Nzh2eTFSUnhhd1l2TjlXa3ZQQ3NCbC12blZ0SnRaNS1YSmZ2MTFQbVhv?oc=5": {
+"at": "2026-12-20T04:13:51+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
 },
 "https://news.google.com/rss/articles/CBMizwFBVV95cUxQRFdzdUlxTFFucWFZcVRMdUFqYWJLNkd2TTJQWTJZWkxHaFpjU1VSRUQ1Tzctb2hPMDVJR0RZTG92c1ZXNEJaOFowNm1vSlZ2YUgwd2JjTTk5ZGlzRUd5eTd5RTlDNWZpakhhM0MtdHJLemRMOWJFZ1NUQ3JfaU04Yk9LNHBabXNsM1c4enBxQ0otSFJWd003Z0EtS05DLUQxVTg3Sm5rQjBaOWM4Q3VxVnpHN3l3eHFibWJqenVuRGNoVGFYWWlxMFY4ZFVJdEXSAdQBQVVfeXFMUGtpNFp6dU9CQkV3alBqbE90cmtxelJHRUgzdGd3aVJ4WEdFMEl1OUxkdHFpZ2o1aUIzSkVpd3I5aUxIQlNqV1dZZG1xaXJOQkhWTlZoZUpqaE1uU1A2UnhMaU5kN3ZuYksxdUVIRk1JcE5iRElCc0ZHQXlEOTdyWGszUXhBOFNKY2FSYlFlczdLN1VBU3J4bXd2RnNYWEpxY3JrWUlKc2JVVkdzblpXcjlhZWNWMGNLb2hlcDkzOWxDcThGYmxhdTdMMGNlLVdHaC1LNGo?oc=5": {
 "at": "2026-12-19T17:48:14+05:30",
@@ -9960,7 +9960,7 @@
 "state": "ok"
 },
 "https://www.nta.ac.in": {
-"at": "2026-12-19T03:52:46+05:30",
+"at": "2026-12-20T04:13:51+05:30",
 "code": "[Errno 104] Connection reset by peer",
 "fails": 0,
 "state": "unknown"
