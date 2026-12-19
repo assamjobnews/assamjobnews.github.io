@@ -11,8 +11,8 @@
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261219/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261219T195840Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=e4f1fb5f73f7b206a45744e916528da6cf5a6b475b14a89d59e242e7f74c8f54": {
-"at": "2026-12-20T01:44:01+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261219/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261219T203547Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=22be11abf16f782b31e04b5f847648c0ae40b797aa2a8c0a6678081b2a249cfd": {
+"at": "2026-12-20T02:21:28+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
@@ -1829,6 +1829,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://news.google.com/rss/articles/CBMirgJBVV95cUxPQWotZFlxUUMtbEVfWG1scW5STjZ3aF92X2EtT3dqNzBaX2NCTkZLU1lNTFdCWVBkcHp5bXRpVHFMaFFJOWU5dGZacFpjcjFuelA4cHl4bXZoeGZEZXJBYlNkcjNTVXB5cWFrXzdtTzh4ZFhNc3AtVXp4MTE0UDJRVUV3R3lMWUgwV3U4RHh5VVdpY25WWE5wUWk4c0RjY3hrRHZvRlVybXZDVlF2MVhkMFNsNHVpd1VuRzJyLTIwcWkxMDU0WGdKd19iakpGSkVEYl9LQWl6Qk5fV3RkUzE2ZUs3VXg1MHZoNVFvQlVwXzRGOHJYbjZjV0NndG9DcWV2ajM5N2RwN01HTTVRekQwRnRoRGVtSGxicGRMbkl2QTlNOGZaaDBaYXRnTjZJdw?oc=5": {
+"at": "2026-12-20T02:21:28+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://news.google.com/rss/articles/CBMirwFBVV95cUxOR01BNWhOQjJteFJtNloxLTd3NW1mTk9neDVXdmI1Qlc0TGFXcW9xVnJxQUlCdThBaFVDUkZXZ0tqcDRUUHlDUEF6WFkyVGpmcnpJTjl5YUhPM0dDQlpGUHA4WU5PcDViTDlOcWM0Z2lLQk03TGQ4MWl2WU1ub0h4V0V6MjUxak9Ybks5SmdOQjN6UGFWU0Q5Skdvd1BRbzFHV3BpOUNVOWRLUk56a0NN0gG8AUFVX3lxTFBpNjdka2lxQVQtTTlOcDlNTnMyM3JaOUVZT3lMT1lVS2JFVTM2ZkJiVHJzejBIT3JEamw1Y2oyczFaZlFuY1FNYnVod1hTbzNmVS16UlIyS3JNbEYzQWtvTDdTTWpWRTByX00xNURzaEZsYkEzVEk1dTVkNGpkTXZwM3FRdmFEZmRIRFZCc3VETjQwc3JLMk04elI4QVdSMV9uNDJVcV9jZU9zRHFMUC14SG43dW5zU2xHWGJl?oc=5": {
 "at": "2026-12-19T15:03:54+05:30",
 "code": 200,
@@ -2094,12 +2100,6 @@
 "state": "ok"
 },
 "https://sarkariyojana.com/pm-awas-yojana-list-assam/": {
-"at": "2026-12-20T01:44:01+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
-"https://sarkariyojana.com/shg-list/": {
 "at": "2026-12-20T01:44:01+05:30",
 "code": 200,
 "fails": 0,
