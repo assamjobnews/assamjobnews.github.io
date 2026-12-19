@@ -11,8 +11,8 @@
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261219/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261219T110334Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=5ad6169b7bd00d530aedef0495b5f071173bfcb86b8b2d32f7a42de18fdfdae9": {
-"at": "2026-12-19T16:48:11+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261219/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261219T113522Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=5bcdf4325fd2aca4e9d256b2df702987462f2c3793a7407b91cbcc45b473f3d2": {
+"at": "2026-12-19T17:17:12+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
@@ -373,6 +373,12 @@
 },
 "https://neigrihms.gov.in/Latest%20News/estt-2/2026/Important%20Notice%20for%20Faculty%20interviews.pdf": {
 "at": "2026-12-19T13:03:26+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://nenow.in/assam-career/arunachal-jobs-2026-apply-for-17-vacancies-in-nit-arunachal.html": {
+"at": "2026-12-19T17:17:12+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -2717,12 +2723,6 @@
 "fails": 0,
 "state": "ok"
 },
-"https://www.freejobalert.com/articles/aiims-jodhpur-occupational-therapist-dv-schedule-2026-3087583": {
-"at": "2026-12-19T15:03:54+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
 "https://www.freejobalert.com/articles/aiims-jodhpur-project-nurse-iii-clinical-psychologist-recruitment-2026-3087551": {
 "at": "2026-12-19T15:03:54+05:30",
 "code": 200,
@@ -3761,12 +3761,6 @@
 "fails": 0,
 "state": "ok"
 },
-"https://www.freejobalert.com/articles/csir-ampri-technical-assistant-technician-final-answer-key-2026-3090262": {
-"at": "2026-12-19T09:58:22+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
 "https://www.freejobalert.com/articles/csir-cbri-multi-tasking-staff-recruitment-2026-3090192": {
 "at": "2026-12-19T09:08:18+05:30",
 "code": 200,
@@ -4075,6 +4069,12 @@
 },
 "https://www.freejobalert.com/articles/debel-junior-research-fellow-jrf-recruitment-2026-3091672": {
 "at": "2026-12-19T07:42:29+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/dei-shortlisted-candidates-list-yoga-instructor-2026-3092286": {
+"at": "2026-12-19T17:17:12+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -5081,6 +5081,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/icf-act-apprentice-result-2026-3092276": {
+"at": "2026-12-19T17:17:12+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/icfre-ifgtb-recruitment-2026-senior-project-associate-3087215": {
 "at": "2026-12-19T15:03:54+05:30",
 "code": 200,
@@ -5683,6 +5689,12 @@
 },
 "https://www.freejobalert.com/articles/iiser-berhampur-faculty-recruitment-2027-3085739": {
 "at": "2026-12-19T08:27:40+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/iiser-berhampur-post-doctoral-research-fellow-recruitment-2026-3092282": {
+"at": "2026-12-19T17:17:12+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -6461,12 +6473,6 @@
 "fails": 0,
 "state": "ok"
 },
-"https://www.freejobalert.com/articles/india-optel-project-technician-provisional-selection-list-2026-3091446": {
-"at": "2026-12-19T15:03:54+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
 "https://www.freejobalert.com/articles/india-optel-recruitment-2026-apply-offline-for-19-project-technician-divisional-project-manager-and-more-posts-3090179": {
 "at": "2026-12-19T09:08:18+05:30",
 "code": 200,
@@ -6593,6 +6599,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/ippb-recruitment-2026-apply-online-for-285-assistant-manager-junior-associate-posts-3092278": {
+"at": "2026-12-19T17:17:12+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/ircon-company-secretary-recruitment-2026-3089686": {
 "at": "2026-12-19T10:40:17+05:30",
 "code": 200,
@@ -6649,6 +6661,12 @@
 },
 "https://www.freejobalert.com/articles/isro-icrb-interview-shortlist-2026-3089623": {
 "at": "2026-12-19T10:40:17+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/isro-sac-technician-b-final-result-2026-3092280": {
+"at": "2026-12-19T17:17:12+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -7823,6 +7841,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/nit-mizoram-office-attendant-answer-key-2026-3092287": {
+"at": "2026-12-19T17:17:12+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/nit-patna-temporary-faculty-recruitment-2026-3089799": {
 "at": "2026-12-19T13:03:26+05:30",
 "code": 200,
@@ -8351,6 +8375,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/rrb-cen-03-2026-score-card-2026-3092288": {
+"at": "2026-12-19T17:17:12+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/rrb-group-d-apprentice-new-rule-2026-10484": {
 "at": "2026-12-19T11:22:46+05:30",
 "code": 200,
@@ -8755,6 +8785,12 @@
 },
 "https://www.freejobalert.com/articles/ssc-jht-result-2026-out-cht-paper-1-result-and-cut-off-3091668": {
 "at": "2026-12-19T07:42:29+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/ssc-mpr-phase-xiii-photographer-grade-i-eligible-list-2026-3092279": {
+"at": "2026-12-19T17:17:12+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -9283,12 +9319,6 @@
 },
 "https://www.freejobalert.com/articles/uidai-director-technology-recruitment-2026-3090119": {
 "at": "2026-12-19T16:48:11+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
-"https://www.freejobalert.com/articles/ukmssb-nursing-officer-result-2026-3091466": {
-"at": "2026-12-19T15:03:54+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
