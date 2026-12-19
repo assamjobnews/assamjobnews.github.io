@@ -1,30 +1,30 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-19T17:18:12+05:30",
+"updatedAt": "2026-12-19T17:48:36+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-19T17:18:12+05:30",
+"last": "2026-12-19T17:48:36+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-19T17:18:12+05:30",
+"last": "2026-12-19T17:48:36+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-19T17:18:12+05:30",
+"last": "2026-12-19T17:48:36+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-19T17:18:12+05:30",
+"last": "2026-12-19T17:48:36+05:30",
 "why": "official"
 },
 "https://aau.ac.in/recruitments": {
 "since": "2026-12-16T02:37:14+05:30",
-"last": "2026-12-19T17:18:12+05:30",
+"last": "2026-12-19T17:48:36+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/": {
@@ -86,6 +86,41 @@
 "since": "2026-12-17T23:05:04+05:30",
 "last": "2026-12-17T23:05:04+05:30",
 "why": "official"
+},
+"https://www.aiimsbhopal.edu.in/AIIMSFiles/career/jonUnderProject/Download/Advt_Tele_MANAS_24_Dec.pdf": {
+"since": "2026-12-17T00:29:16+05:30",
+"last": "2026-12-19T17:48:36+05:30",
+"why": "page"
+},
+"https://iitgn.ac.in/assets/pdfs/careers/Advertisement-Media-Communication-Office-Nov_2026.pdf": {
+"since": "2026-12-16T11:14:05+05:30",
+"last": "2026-12-19T17:48:36+05:30",
+"why": "page"
+},
+"https://esic.gov.in/attachments/recruitmentfile/ROLLING_ADVERTISEMENT_FOR_RECRUITMENT_OF_TEACHING_FACULTY_TUTORS_AND_SENIOR_RESIDENTS_ON_CONTRACTUAL_BASIS_1797407813.pdf": {
+"since": "2026-12-16T19:07:02+05:30",
+"last": "2026-12-19T17:48:36+05:30",
+"why": "page"
+},
+"https://esic.gov.in/attachments/recruitmentfile/Applications_Invited_for_Project_Research_Scientist_Non_Medical_and_Project_Technical_Support_Positions_at_ESIC_Medical_College_and_Hospital_Gulbarg_1797319448.pdf": {
+"since": "2026-12-16T11:59:27+05:30",
+"last": "2026-12-19T17:48:36+05:30",
+"why": "page"
+},
+"https://spa.ac.in/sites/default/files/2026-12/VF_Visiting_Faculty.pdf": {
+"since": "2026-12-16T20:09:23+05:30",
+"last": "2026-12-19T17:48:36+05:30",
+"why": "page"
+},
+"https://nims.edu.in/NIMSWP/upload/recruitment_uploads/2026-12-16/SRC_AC3_842_2026_16122026.pdf": {
+"since": "2026-12-19T01:15:20+05:30",
+"last": "2026-12-19T17:48:36+05:30",
+"why": "page"
+},
+"https://webcdn.grid-india.in/files/grdw/2026/12/Advt%20Apprentice%202026-27%20-%20FINAL_196.pdf": {
+"since": "2026-12-19T17:48:36+05:30",
+"last": "2026-12-19T17:48:36+05:30",
+"why": "page"
 },
 "https://www.aicte.gov.in": {
 "since": "2026-12-16T11:59:27+05:30",
@@ -452,38 +487,8 @@
 "last": "2026-12-19T12:04:07+05:30",
 "why": "page"
 },
-"https://www.aiimsbhopal.edu.in/AIIMSFiles/career/jonUnderProject/Download/Advt_Tele_MANAS_24_Dec.pdf": {
-"since": "2026-12-17T00:29:16+05:30",
-"last": "2026-12-19T11:23:25+05:30",
-"why": "page"
-},
-"https://iitgn.ac.in/assets/pdfs/careers/Advertisement-Media-Communication-Office-Nov_2026.pdf": {
-"since": "2026-12-16T11:14:05+05:30",
-"last": "2026-12-19T11:23:25+05:30",
-"why": "page"
-},
-"https://esic.gov.in/attachments/recruitmentfile/ROLLING_ADVERTISEMENT_FOR_RECRUITMENT_OF_TEACHING_FACULTY_TUTORS_AND_SENIOR_RESIDENTS_ON_CONTRACTUAL_BASIS_1797407813.pdf": {
-"since": "2026-12-16T19:07:02+05:30",
-"last": "2026-12-19T11:23:25+05:30",
-"why": "page"
-},
 "https://nagaon.assam.gov.in/sites/default/files/public_utility/FRA%20Advertisement_0.pdf": {
 "since": "2026-12-16T19:07:02+05:30",
-"last": "2026-12-19T11:23:25+05:30",
-"why": "page"
-},
-"https://esic.gov.in/attachments/recruitmentfile/Applications_Invited_for_Project_Research_Scientist_Non_Medical_and_Project_Technical_Support_Positions_at_ESIC_Medical_College_and_Hospital_Gulbarg_1797319448.pdf": {
-"since": "2026-12-16T11:59:27+05:30",
-"last": "2026-12-19T11:23:25+05:30",
-"why": "page"
-},
-"https://spa.ac.in/sites/default/files/2026-12/VF_Visiting_Faculty.pdf": {
-"since": "2026-12-16T20:09:23+05:30",
-"last": "2026-12-19T11:23:25+05:30",
-"why": "page"
-},
-"https://nims.edu.in/NIMSWP/upload/recruitment_uploads/2026-12-16/SRC_AC3_842_2026_16122026.pdf": {
-"since": "2026-12-19T01:15:20+05:30",
 "last": "2026-12-19T11:23:25+05:30",
 "why": "page"
 },
@@ -744,11 +749,6 @@
 },
 "https://nihfw.ac.in/upload/recruitment/6ad83be74746eDetail%20Advt%20ACO%20Acctt%20Prog..pdf": {
 "since": "2026-12-07T17:24:00+05:30",
-"last": "2026-12-18T15:46:08+05:30",
-"why": "page"
-},
-"https://www.nitrkl.ac.in/docs/Career/Faculty/2026/16122026210233944.pdf": {
-"since": "2026-12-18T15:46:08+05:30",
 "last": "2026-12-18T15:46:08+05:30",
 "why": "page"
 }
