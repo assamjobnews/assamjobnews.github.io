@@ -1,45 +1,45 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-20T01:08:39+05:30",
+"updatedAt": "2026-12-20T01:44:56+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-20T01:08:39+05:30",
+"last": "2026-12-20T01:44:56+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-20T01:08:39+05:30",
+"last": "2026-12-20T01:44:56+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-20T01:08:39+05:30",
+"last": "2026-12-20T01:44:56+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-20T01:08:39+05:30",
+"last": "2026-12-20T01:44:56+05:30",
 "why": "official"
 },
 "https://aau.ac.in/recruitments": {
 "since": "2026-12-16T02:37:14+05:30",
-"last": "2026-12-20T01:08:39+05:30",
+"last": "2026-12-20T01:44:56+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-20T01:08:39+05:30",
+"last": "2026-12-20T01:44:56+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-20T01:08:39+05:30",
+"last": "2026-12-20T01:44:56+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-20T01:08:39+05:30",
+"last": "2026-12-20T01:44:56+05:30",
 "why": "official"
 },
 "https://iitg.ac.in/iitg_reqr?ct=RzNJNURKa005enFYa3RJWWtvM2cvQT09": {
@@ -96,6 +96,51 @@
 "since": "2026-12-17T23:05:04+05:30",
 "last": "2026-12-17T23:05:04+05:30",
 "why": "official"
+},
+"https://www.aicte.gov.in": {
+"since": "2026-12-16T11:59:27+05:30",
+"last": "2026-12-20T01:44:56+05:30",
+"why": "page"
+},
+"https://natboard.edu.in": {
+"since": "2026-12-16T11:59:27+05:30",
+"last": "2026-12-20T01:44:56+05:30",
+"why": "page"
+},
+"https://rrpdocuments.aiimsexams.ac.in/1796211252075-258943283.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVRUVRLXWMSLVSAP7%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261202T113629Z&X-Amz-Expires=604800&X-Amz-Signature=0b98a0f85e605e0ae6556dfc976177433856a7e364ea13c0acbd9c09528cb99e&X-Amz-SignedHeaders=host&response-content-type=application%2Fpdf": {
+"since": "2026-12-16T01:12:53+05:30",
+"last": "2026-12-20T01:44:56+05:30",
+"why": "page"
+},
+"https://esic.gov.in/attachments/recruitmentfile/Recruitment_of_Teaching_Faculty_Professor_Associate_Professor_Assistant_Professor_Senior_Residents_on_a_contract_basis_at_ESIC_Medical_College_and_Hospital_Ranchi_Jharkhand_1797599173.pdf": {
+"since": "2026-12-18T23:38:03+05:30",
+"last": "2026-12-20T01:44:56+05:30",
+"why": "page"
+},
+"https://diphumch.assam.gov.in/sites/default/files/public_utility/MRU%20Recruitment.pdf": {
+"since": "2026-12-18T23:38:03+05:30",
+"last": "2026-12-20T01:44:56+05:30",
+"why": "page"
+},
+"https://dme.assam.gov.in": {
+"since": "2026-12-16T11:59:27+05:30",
+"last": "2026-12-20T01:44:56+05:30",
+"why": "page"
+},
+"https://pesb.gov.in/": {
+"since": "2026-12-20T01:44:56+05:30",
+"last": "2026-12-20T01:44:56+05:30",
+"why": "page"
+},
+"https://iifm.ac.in/uploads/files/ADVTDEPU.pdf": {
+"since": "2026-12-20T01:44:56+05:30",
+"last": "2026-12-20T01:44:56+05:30",
+"why": "page"
+},
+"https://www.careerpower.in/blog/sbi-rajbhasha-adhikari-recruitment-2026": {
+"since": "2026-12-20T01:44:56+05:30",
+"last": "2026-12-20T01:44:56+05:30",
+"why": "page"
 },
 "https://joinindiancoastguard.cdac.in/": {
 "since": "2026-12-20T00:24:20+05:30",
@@ -542,36 +587,6 @@
 "last": "2026-12-19T19:53:45+05:30",
 "why": "page"
 },
-"https://www.aicte.gov.in": {
-"since": "2026-12-16T11:59:27+05:30",
-"last": "2026-12-19T19:10:06+05:30",
-"why": "page"
-},
-"https://natboard.edu.in": {
-"since": "2026-12-16T11:59:27+05:30",
-"last": "2026-12-19T19:10:06+05:30",
-"why": "page"
-},
-"https://rrpdocuments.aiimsexams.ac.in/1796211252075-258943283.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVRUVRLXWMSLVSAP7%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261202T113629Z&X-Amz-Expires=604800&X-Amz-Signature=0b98a0f85e605e0ae6556dfc976177433856a7e364ea13c0acbd9c09528cb99e&X-Amz-SignedHeaders=host&response-content-type=application%2Fpdf": {
-"since": "2026-12-16T01:12:53+05:30",
-"last": "2026-12-19T19:10:06+05:30",
-"why": "page"
-},
-"https://esic.gov.in/attachments/recruitmentfile/Recruitment_of_Teaching_Faculty_Professor_Associate_Professor_Assistant_Professor_Senior_Residents_on_a_contract_basis_at_ESIC_Medical_College_and_Hospital_Ranchi_Jharkhand_1797599173.pdf": {
-"since": "2026-12-18T23:38:03+05:30",
-"last": "2026-12-19T19:10:06+05:30",
-"why": "page"
-},
-"https://diphumch.assam.gov.in/sites/default/files/public_utility/MRU%20Recruitment.pdf": {
-"since": "2026-12-18T23:38:03+05:30",
-"last": "2026-12-19T19:10:06+05:30",
-"why": "page"
-},
-"https://dme.assam.gov.in": {
-"since": "2026-12-16T11:59:27+05:30",
-"last": "2026-12-19T19:10:06+05:30",
-"why": "page"
-},
 "https://rrpdocuments.aiimsexams.ac.in/1796211252075-258943283.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAVRUVRLXWMSLVSAP7%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261202T113629Z&amp;X-Amz-Expires=604800&amp;X-Amz-Signature=0b98a0f85e605e0ae6556dfc976177433856a7e364ea13c0acbd9c09528cb99e&amp;X-Amz-SignedHeaders=host&amp;response-content-type=application%2Fpdf": {
 "since": "2026-12-19T18:37:49+05:30",
 "last": "2026-12-19T18:37:49+05:30",
@@ -735,21 +750,6 @@
 "https://www.careerpower.in/blog/rbi-grade-a-recruitment-2026": {
 "since": "2026-12-19T06:44:32+05:30",
 "last": "2026-12-19T06:44:32+05:30",
-"why": "page"
-},
-"https://careers.bhel.in/static/Extension%20for%20Last%20Date%20for%20Application%20Submission.pdf": {
-"since": "2026-12-19T05:48:37+05:30",
-"last": "2026-12-19T05:48:37+05:30",
-"why": "page"
-},
-"https://esic.gov.in/attachments/recruitmentfile/Recruitment_process_of_Senior_Residents_1796031598.pdf": {
-"since": "2026-12-01T14:16:20+05:30",
-"last": "2026-12-19T04:37:57+05:30",
-"why": "page"
-},
-"https://www.apprenticeshipindia.gov.in": {
-"since": "2026-12-19T04:37:57+05:30",
-"last": "2026-12-19T04:37:57+05:30",
 "why": "page"
 }
 }
