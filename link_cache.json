@@ -11,8 +11,8 @@
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261220/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261220T120511Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=c1faf3292d5445db545ec56ae088228d5e95876d01b7a60247ad39a9dec265ed": {
-"at": "2026-12-20T17:53:58+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261220/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261220T125149Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=17e84406b6ed80084e009d73357678f092befba6d72ab9f18af59318d624086f": {
+"at": "2026-12-20T18:33:06+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
@@ -2234,12 +2234,6 @@
 "https://www.dailyassamjob.in/2026/12/assam-university-diphu-recruitment-2026.html": {
 "at": "2026-12-20T06:39:11+05:30",
 "code": 204,
-"fails": 0,
-"state": "ok"
-},
-"https://www.dailyassamjob.in/2026/12/astu-guwahati-recruitment-2026-apply.html": {
-"at": "2026-12-20T09:25:30+05:30",
-"code": 200,
 "fails": 0,
 "state": "ok"
 },
