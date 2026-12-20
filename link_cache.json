@@ -11,8 +11,8 @@
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261220/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261220T103355Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=9e506711185d520a4ae86600a0c01ad7c3f40d72d72f8582a5bc4cdc93268d39": {
-"at": "2026-12-20T16:17:03+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261220/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261220T110413Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=88886511144faaf55ef59dbed2e779eadba22bbed535e4d9391cabceb76f2c55": {
+"at": "2026-12-20T16:46:38+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
@@ -468,7 +468,7 @@
 "state": "ok"
 },
 "https://nenow.in/assam-career/assam-career-2026-pa-vacancy-in-assam-don-bosco-university.html": {
-"at": "2026-12-20T04:44:04+05:30",
+"at": "2026-12-20T16:46:38+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -714,7 +714,7 @@
 "state": "ok"
 },
 "https://nenow.in/assam-career/mizoram-jobs-2026-tgtla-vacancy-in-sainik-school-chhingchhip.html": {
-"at": "2026-12-20T04:44:04+05:30",
+"at": "2026-12-20T16:46:38+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1063,6 +1063,12 @@
 },
 "https://news.google.com/rss/articles/CBMiVEFVX3lxTE81akdtYkU1UXdIaU81RTVsSzFJZG1yS3ZVdXRoMFFfUUxGZUVoZHZGSTAxdUVVOXF1QzdvM3VBYUNfZGZ0dnRuR0w3Snh6ZjVxdzV5eA?oc=5": {
 "at": "2026-12-20T10:55:17+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://news.google.com/rss/articles/CBMiX0FVX3lxTE05bjNBTnoyT3VlWnN3TnlfZUR4Z18zWUlIR0Z4OHNPVEd2czVPSmx1RWN3d2NUalNXajZrOVZxRXkxbTlLUy0yQXh5R1RPQUxQVzBPZm1HS25nTEtTd3Vv?oc=5": {
+"at": "2026-12-20T16:46:38+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -2586,7 +2592,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/aiims-bhubaneswar-recruitment-2026-project-research-scientist-3091687": {
-"at": "2026-12-20T04:44:04+05:30",
+"at": "2026-12-20T16:46:38+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -2874,7 +2880,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/aiims-rishikesh-project-technical-support-iii-recruitment-2026-3091729": {
-"at": "2026-12-20T04:44:04+05:30",
+"at": "2026-12-20T16:46:38+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -2946,7 +2952,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/amc-recruitment-2026-deo-laboratory-technician-3091747": {
-"at": "2026-12-20T04:44:04+05:30",
+"at": "2026-12-20T16:46:38+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -3600,7 +3606,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/coe-iks-iit-bhu-d-k-itar-heritage-chair-recruitment-2026-3091707": {
-"at": "2026-12-20T04:44:04+05:30",
+"at": "2026-12-20T16:46:38+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -3936,7 +3942,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/cwc-recruitment-2026-chairperson-member-3091733": {
-"at": "2026-12-20T04:44:04+05:30",
+"at": "2026-12-20T16:46:38+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -4380,7 +4386,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/gandhigram-rural-institute-guest-faculty-recruitment-2026-3091705": {
-"at": "2026-12-20T04:44:04+05:30",
+"at": "2026-12-20T16:46:38+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -4800,7 +4806,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/icar-cife-young-professional-ii-yp-ii-legal-recruitment-2026-3091709": {
-"at": "2026-12-20T04:44:04+05:30",
+"at": "2026-12-20T16:46:38+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -5514,7 +5520,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/iima-postdoctoral-fellow-recruitment-2026-3091721": {
-"at": "2026-12-20T04:44:04+05:30",
+"at": "2026-12-20T16:46:38+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -8028,7 +8034,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/pesb-director-marketing-recruitment-2026-3091735": {
-"at": "2026-12-20T04:44:04+05:30",
+"at": "2026-12-20T16:46:38+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -8082,7 +8088,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/ppsm-post-doctoral-fellow-recruitment-2026-3091699": {
-"at": "2026-12-20T04:44:04+05:30",
+"at": "2026-12-20T16:46:38+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -8556,7 +8562,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/si-met-recruitment-2026-lecturer-tutor-3091725": {
-"at": "2026-12-20T04:44:04+05:30",
+"at": "2026-12-20T16:46:38+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -8958,7 +8964,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/tahsildar-office-mulchera-recruitment-2026-kotwal-3091723": {
-"at": "2026-12-20T04:44:04+05:30",
+"at": "2026-12-20T16:46:38+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
