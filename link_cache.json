@@ -11,14 +11,14 @@
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261221/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261221T184924Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=ed7cdc48ed5c7811b02231e674a34480d70824b9dd6167b2ad1f67a3ce3c1c9e": {
-"at": "2026-12-22T00:32:00+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261221/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261221T193129Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=7db6c28b5c9620be058c3088438abfdfd8bfc4b3143fae4355f2a743c2acc8ef": {
+"at": "2026-12-22T01:13:27+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df5a83-766d-4da4-8504-537128e3978b/639331822730599370_Advt_14_2026_APGCL.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261221/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261221T184924Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=aa6aebc9413239c3789ae8ac17bb2d25b4073f665fa67eeb2f126199be8cbbf7": {
-"at": "2026-12-22T00:32:00+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df5a83-766d-4da4-8504-537128e3978b/639331822730599370_Advt_14_2026_APGCL.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261221/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261221T193129Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=394b4571ad182eadbfa7827e6922320f88fa82609ecebb0de61477818fe81212": {
+"at": "2026-12-22T01:13:27+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
@@ -114,9 +114,9 @@
 "state": "ok"
 },
 "https://finance.assam.gov.in/portlets/orunodoi-30": {
-"at": "2026-12-21T22:52:31+05:30",
+"at": "2026-12-22T01:13:27+05:30",
 "code": 404,
-"fails": 4,
+"fails": 5,
 "state": "dead"
 },
 "https://iaentrytest.sebaregistration.org/User/UserLogin.aspx": {
@@ -4873,6 +4873,12 @@
 },
 "https://www.freejobalert.com/articles/icmr-recruitment-2027-scientist-c-medical-scientist-c-non-medical-3086955": {
 "at": "2026-12-21T17:31:10+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/idbi-bank-internal-ombudsman-io-designated-as-chief-recruitment-2026-3092777": {
+"at": "2026-12-22T01:13:27+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
