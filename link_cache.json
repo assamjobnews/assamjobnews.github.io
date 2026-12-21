@@ -11,14 +11,14 @@
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261221/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261221T134123Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=e49a4e09170d7dc70c60324f73899ce7d8c2c69fa6f454b48d7356baa81b7ffd": {
-"at": "2026-12-21T19:26:47+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261221/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261221T143511Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=e1b92057b96ab73df67e6a0d6a06e81fd85a43f03668979563c7a27f0452a8eb": {
+"at": "2026-12-21T20:17:20+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df5a83-766d-4da4-8504-537128e3978b/639331822730599370_Advt_14_2026_APGCL.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261221/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261221T134123Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=a2d6849630afb3bcbe7f0677baa89a56635b3f6209492533815314a4306dce29": {
-"at": "2026-12-21T19:26:47+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df5a83-766d-4da4-8504-537128e3978b/639331822730599370_Advt_14_2026_APGCL.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261221/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261221T143511Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=51a31f92523e5abe229116e5bc2e50bf24635588b9c1199c1b85b2f0e93afad7": {
+"at": "2026-12-21T20:17:20+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
@@ -114,9 +114,9 @@
 "state": "ok"
 },
 "https://finance.assam.gov.in/portlets/orunodoi-30": {
-"at": "2026-12-21T18:16:47+05:30",
+"at": "2026-12-21T20:17:20+05:30",
 "code": 404,
-"fails": 2,
+"fails": 3,
 "state": "dead"
 },
 "https://iaentrytest.sebaregistration.org/User/UserLogin.aspx": {
@@ -2100,7 +2100,7 @@
 "state": "ok"
 },
 "https://sebaonline.org": {
-"at": "2026-12-20T20:11:55+05:30",
+"at": "2026-12-21T20:17:20+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -3079,6 +3079,12 @@
 },
 "https://www.freejobalert.com/articles/avfccl-recruitment-2026-senior-officer-assistant-manager-safety-3090908": {
 "at": "2026-12-21T14:45:33+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/avfu-un-skilled-worker-contractual-recruitment-2026-3092721": {
+"at": "2026-12-21T20:17:20+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -5513,6 +5519,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/iim-ranchi-manager-academics-recruitment-2026-3092713": {
+"at": "2026-12-21T20:17:20+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/iim-sambalpur-non-teaching-recruitment-2026-3091812": {
 "at": "2026-12-21T13:38:18+05:30",
 "code": 200,
@@ -6593,6 +6605,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/iucte-research-assistant-ra-1-recruitment-2026-3092719": {
+"at": "2026-12-21T20:17:20+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/iwai-director-recruitment-2026-apply-offline-3075320": {
 "at": "2026-12-21T15:41:48+05:30",
 "code": 200,
@@ -7189,6 +7207,12 @@
 },
 "https://www.freejobalert.com/articles/ncmei-recruitment-2027-young-professional-consultant-3086981": {
 "at": "2026-12-21T17:31:10+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/ncpcr-consultant-senior-consultant-recruitment-2026-3092683": {
+"at": "2026-12-21T20:17:20+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -8255,6 +8279,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/rgniyd-training-associate-on-contract-recruitment-2026-3092695": {
+"at": "2026-12-21T20:17:20+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/rgu-recruitment-2026-office-assistant-mts-nursing-officer-3091108": {
 "at": "2026-12-21T08:18:23+05:30",
 "code": 200,
@@ -8311,6 +8341,12 @@
 },
 "https://www.freejobalert.com/articles/rml-hospital-assistant-professor-recruitment-2026-3090015": {
 "at": "2026-12-21T12:16:19+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/rpcau-recruitment-2026-subject-matter-specialist-and-sms-3092709": {
+"at": "2026-12-21T20:17:20+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -8827,12 +8863,6 @@
 },
 "https://www.freejobalert.com/articles/sub-divisional-magistrate-office-erandol-police-patil-recruitment-2026-3092145": {
 "at": "2026-12-21T12:16:19+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
-"https://www.freejobalert.com/articles/sub-divisional-magistrate-office-jalgaon-police-patil-recruitment-2026-3092561": {
-"at": "2026-12-21T17:31:10+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -9857,12 +9887,6 @@
 "fails": 0,
 "state": "ok"
 },
-"https://www.indgovtjobs.in/2026/12/csir-nml-technician-recruitment.html": {
-"at": "2026-12-21T14:45:33+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
 "https://www.indgovtjobs.in/2026/12/deendayal-port-authority-engineer.html": {
 "at": "2026-12-21T13:38:18+05:30",
 "code": 204,
@@ -10033,6 +10057,12 @@
 },
 "https://www.indgovtjobs.in/2026/12/rcfl-technician-attendant-recruitment.html": {
 "at": "2026-12-21T13:38:18+05:30",
+"code": 204,
+"fails": 0,
+"state": "ok"
+},
+"https://www.indgovtjobs.in/2026/12/sbi-cdba-circle-advisor-recruitment.html": {
+"at": "2026-12-21T20:17:20+05:30",
 "code": 204,
 "fails": 0,
 "state": "ok"
