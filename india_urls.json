@@ -1,25 +1,25 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-21T20:18:19+05:30",
+"updatedAt": "2026-12-21T21:13:56+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-21T20:18:19+05:30",
+"last": "2026-12-21T21:13:56+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-21T20:18:19+05:30",
+"last": "2026-12-21T21:13:56+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-21T20:18:19+05:30",
+"last": "2026-12-21T21:13:56+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-21T20:18:19+05:30",
+"last": "2026-12-21T21:13:56+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/": {
@@ -81,6 +81,21 @@
 "since": "2026-12-17T00:29:16+05:30",
 "last": "2026-12-19T15:41:30+05:30",
 "why": "official"
+},
+"https://dbtindia.gov.in": {
+"since": "2026-12-20T00:24:20+05:30",
+"last": "2026-12-21T21:13:56+05:30",
+"why": "page"
+},
+"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtDEAL27112026.pdf": {
+"since": "2026-12-20T00:24:20+05:30",
+"last": "2026-12-21T21:13:56+05:30",
+"why": "page"
+},
+"https://tripurachronicle.in/local-news/tripura-hc-directs-nit-agartala-to-pay-over-rs-85-lakh-in-retirement-benefits-to-former-employee/": {
+"since": "2026-12-21T21:13:56+05:30",
+"last": "2026-12-21T21:13:56+05:30",
+"why": "page"
 },
 "https://nitw.ac.in/api/static/files/JRF_07122026_2026-12-7-15-57-38.pdf": {
 "since": "2026-12-21T00:15:39+05:30",
@@ -447,16 +462,6 @@
 "last": "2026-12-21T15:42:29+05:30",
 "why": "page"
 },
-"https://dbtindia.gov.in": {
-"since": "2026-12-20T00:24:20+05:30",
-"last": "2026-12-21T14:49:30+05:30",
-"why": "page"
-},
-"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtDEAL27112026.pdf": {
-"since": "2026-12-20T00:24:20+05:30",
-"last": "2026-12-21T14:49:30+05:30",
-"why": "page"
-},
 "https://dgms.gov.in/writereaddata/UploadFile/YOUNGPROFESSIONALS_IT_11122026.pdf": {
 "since": "2026-12-20T17:19:53+05:30",
 "last": "2026-12-21T13:40:33+05:30",
@@ -745,11 +750,6 @@
 "https://aiteccsds.assam.gov.in/sites/default/files/public_utility/ToR%20Engagement%20of%20Contract%20Management%20Specialist%20(CMS).pdf": {
 "since": "2026-12-20T23:41:26+05:30",
 "last": "2026-12-20T23:41:26+05:30",
-"why": "page"
-},
-"https://cwc.gov.in/sites/default/files/steno-post-english-om.pdf?https://cwc.gov.in/sites/default/files/steno-post-hindi-om.pdf": {
-"since": "2026-12-20T16:47:39+05:30",
-"last": "2026-12-20T22:41:40+05:30",
 "why": "page"
 }
 }
