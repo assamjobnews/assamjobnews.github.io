@@ -11,14 +11,14 @@
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261222/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261222T111632Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=51763b9d42709a0813995d3bc2a81808952c15e9c6e2d971246e435785f78394": {
-"at": "2026-12-22T16:59:09+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261222/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261222T115938Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=cc88ba7a133532163f88a6de39ed6de6a7dc85d67994f68db622b68257a7b73b": {
+"at": "2026-12-22T17:43:18+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df5a83-766d-4da4-8504-537128e3978b/639331822730599370_Advt_14_2026_APGCL.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261222/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261222T111632Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=735f34ef1bbd95417fd2cfd803ea57e42ab3593c2f2d6329bcfc887e33f2b62d": {
-"at": "2026-12-22T16:59:09+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df5a83-766d-4da4-8504-537128e3978b/639331822730599370_Advt_14_2026_APGCL.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261222/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261222T115938Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=1edfab4b2498b7944815bc4d8c8999a98874f985a0c3172932db805e7f394538": {
+"at": "2026-12-22T17:43:18+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
@@ -36,7 +36,7 @@
 "state": "ok"
 },
 "https://cdn.digialm.com/EForms/configuredHtml/1258/98093/login.html": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 400,
 "fails": 0,
 "state": "unknown"
@@ -78,7 +78,7 @@
 "state": "ok"
 },
 "https://dee.assam.gov.in/document-details/notice-regarding-recruitment-against-special-recruitment-drive": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -120,7 +120,7 @@
 "state": "dead"
 },
 "https://iaentrytest.sebaregistration.org/User/UserLogin.aspx": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -156,7 +156,7 @@
 "state": "ok"
 },
 "https://iitg.ac.in/iitg_reqr_details.php?p=4584/advertisement-for-project-position-on-adhoc-basis-at-the-chemical-engineering-iit-guwahati-under-the-project-no-2627r-0379-cleg0763asku-adv-no-iitg-ii-si-project-staff-rectt-2026-167-": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -282,7 +282,7 @@
 "state": "ok"
 },
 "https://jobassam.in/ishan-uday-scholarship-scheme/": {
-"at": "2026-12-22T00:32:00+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -432,7 +432,7 @@
 "state": "ok"
 },
 "https://nenow.in/assam-career/assam-career-2026-apply-for-pts-post-in-niper-guwahati.html": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -462,7 +462,7 @@
 "state": "ok"
 },
 "https://nenow.in/assam-career/assam-career-2026-pa-vacancy-in-assam-don-bosco-university.html": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -474,7 +474,7 @@
 "state": "ok"
 },
 "https://nenow.in/assam-career/assam-govt-job-2026-apply-for-asst-prof-in-samaguri-college.html": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -660,7 +660,7 @@
 "state": "ok"
 },
 "https://nenow.in/assam-career/meghalaya-jobs-2026-apply-for-prof-asst-prof-in-nit-meghalaya.html": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -696,13 +696,13 @@
 "state": "ok"
 },
 "https://nenow.in/assam-career/tripura-jobs-2026-nit-agartala-recruitment-7.html": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://nenow.in/assam-career/union-bank-of-india-recruitment-2026-apply-for-cro-post.html": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -768,7 +768,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQVmRyUDdfZzNfNm9mOWg0LXI2R2s0UEpWalZiVEE0YjZrUUtqM2Rmd1F3bTlXODlXekRpWjN1V1d5VFh5a0RGcC1DdkNlc3RTcHBLODJnMmNWXzlnRWh3SmRiajk1YlJ0bmJuelBMZ2dJbDFqbk10YU9iNDE4UWpKWjZCRVZnUk0taVprc1RMbm1Ja2tLRTdZWUNFcjJjbVRKYVc0X1ZsRUpCbVVSNW5iQVBmbU83TXNHLUpSajlNZm9GSnJlbGsyMUFiNVZzVDd0ckpBTEJDUXRRbUgwMFhxcWItRGZNcVNSNVc1a25jRFQ2aEJMZXQ1UQ?oc=5": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -966,7 +966,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNTjd3X2c5WFhHZ0ZYa2VCS3NNV1FaWDdOWnh4NFZHNzBxTWNCeGNGamJGWm5HaU40TmMtYXhxOFZyRm5iLTR0TUNDaTAzalR1alFWR0l3RVNnOC14R2IwcHNzVUVSQnhUTHMtc0g1SjFWXzlJckdFSlN3ZWo1R09YdE9sUlE3emlQQzFiaFBxakJiR216MkJWb0FlbWY4WjF1S0h0Y2Zfek1xOUd5aXFSQkNBcE1kTS1GVS1pWHlQSWZrWjJaMlZEXzJkbHlXUl80SWNLbldiZUQtZ1VBSDIyZG5wOEVTUV8wLVhXZHN3ejjSAf4BQVVfeXFMTTZ5anFNWXg2Vlh0NDd2VHM4S3FjLVRYWElaOHl4RVF1X3owWXJtNmgwT2FTQ3JiblEwbk55NWZLeEllV3VZTWhIM3lEYzdKLVl1WUVsN1pRTnZ3NGlOSEsxaXFMNkVIc0cyNzdydWVacE13NG1pUUpNRGRJWXJiS3gwV1l4VTRlb3ZwOFI5bThaMlZteGZLSzh4amZoTVJ5cEpYSWM3dmFtV215NUUyRUNVSUltckxDUUVJQkNBWVBxbWV1dm0yc3dtcGhfdkUwV2ZmZUQyeHZGMjZFQ2dSbTEyRndldC1SUnJ3dG13UDlXXzZxTnF0X1diSWI5b1E?oc=5": {
-"at": "2026-12-21T22:52:31+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1032,7 +1032,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMiX0FVX3lxTE05bjNBTnoyT3VlWnN3TnlfZUR4Z18zWUlIR0Z4OHNPVEd2czVPSmx1RWN3d2NUalNXajZrOVZxRXkxbTlLUy0yQXh5R1RPQUxQVzBPZm1HS25nTEtTd3Vv?oc=5": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1104,7 +1104,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9UVFRnOWNZb2V4b0ZfQU1RSVJzWU1Jai1hOWFiNWtLWEMtdjdiZFFlZFhjNHlOQWtkLThYV0VlVWJhdzZ6STJmTE41ZldiME9SMDFMTFA4bjJRaEE0S0FkYkRxV1NTOXNt?oc=5": {
-"at": "2026-12-22T00:32:00+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1146,7 +1146,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMic0FVX3lxTFBPeUNyaWU2YXFMTFpYZnhwakRxaFpIcVlveWlzcUlUdVFULUFKN1BvR1NjVmhocnRCTDcwU1BDbElaX25vWG1LUjZWNnFZeDdjeGw2Mkx6M25fb1hEWmxtczQzSmpnb25GU1VDQWRRQU5qalU?oc=5": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1200,7 +1200,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMidEFVX3lxTFBJSXBIRDlDN3JKQWYtTlRkNFVITm1JMlJVMmhUYm5STmtOZWYyOHRVM2NFXzB4UHUxbUlKRDZfeG5mUDZIY05uTlNTSDd0b1pzOUxnT2JKTExSMFBwQXdHOXBVNU1LaHJPenFGTjRSS1c5QXNa?oc=5": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1248,13 +1248,13 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMif0FVX3lxTE9HWjBvOUJvaEIwVzZDUkMzM1lvOFR3OU4tSFVILU1aekIxdFRycDl6bWZNcmk1cl9HSWNJVFc1THdDc0Q0My0tanh5TVh2OS0tZGpCZUpjcEc3NGMwNXUtYy1pZWZwY0kyU1pMMG43NG5rMFNJR0VGZkhuYjNrQlk?oc=5": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMifEFVX3lxTE5FMS0tUmE0ZThaS2FiUm5nazltVk9hdVM1UGpva1RMN1YtbUIyaU5qaV9rc2RBeTg0TjF4bkE5Mmk4Vi0xUmVMdEQ3QS1IcC1LamI4Y0hzeG5FS0tOX0pvUERwd1dfcUJwVUxnSTRGWjR2SEFOeFdzZkFBcUU?oc=5": {
-"at": "2026-12-22T04:53:29+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1272,7 +1272,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMifkFVX3lxTE1VZVNfYXVyY29Xb19IOTBwdVBjRmhGMzA0aGM4YUJ6dXdBS2RmR09zRlpveU9HNE9Ka0I1LTNGcGcxWXZDQzFtWTRBLTduaTNQcWtIenliTzdWQVUxWnl3MU5wemlpWUFjSXlYWHNINTROR2RjLUdtbTlac1I4dw?oc=5": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1290,7 +1290,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMifkFVX3lxTFBrUVhlUVRtYURCYjFVaXVzbHdGMnZfRFlVd3A3aG94d3BObkxWTk9saEYwTFAwQ0R5ZEtkZHJ1Y1FBRnZ2U21NeXhqMURzbzlEcWxPWnFSMzFxQmVyU0dYUkJ0RXVaNGpLcXN6UVpxZzg1eTJqRnJRTGJ6bW1oUQ?oc=5": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1308,7 +1308,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMigAFBVV95cUxNZjljYWhJbWFNY1BRbklJRllVQXlhbHA4S3YtTlpJcjJwMFlPTWFkQjFlcnN5YVh2VGE4Z0tYSzZFb1J2UmI0VnljbnpHZzloVzVPeFFROEw1a0YxMmV6MFF1cDBtbGlXc2NfbmRjQnl5bTYxSTlDaDlOTlZtMzRabw?oc=5": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1326,7 +1326,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMigAFBVV95cUxPc0F3S0QyRTJ1RVA5XzVoTUtBelVpeHpCTS01cG0wTmZTTTkzal94SURkOEU0MGtPNm85VmtDeEdjaS02bHRyNTdfblR5U3ozNmRWS29IeE1mcW9RR0sxWlY3S2FLallEUlZXenJYVWJERjN3cU12MlFrOERoVEI2Uw?oc=5": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1344,13 +1344,13 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMiggFBVV95cUxNdVI0YmNWdXhOOTVqanBrVUl2cnZaVjBqWkE3TmpiM0IySXVDSkkwNzVFM1JCUkxsc3BtaHRhUlk5ZWxrNHRWOHptb2FyZEl0cDh3OXFXNUFHNEEzVmVCYU9rclNCSENmWFlOZnlLaFlBZkNERGJfWjBBYmU1cFA1MEtB?oc=5": {
-"at": "2026-12-21T22:52:31+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMiggFBVV95cUxPTnhIYW0xQnQ4bDcwWnBwa2t6SmNCYkV0SzZldVk0bGNOUkk4czgyenlwbm5JRUJYcFlxeHU0THJRZy1PbmltUlVLZk5PQl9jOTAxdk90YlRYRTFDZlVWUjgxWi1mNUdUVU1ray1nenlubmZ5YXF4ZE5oVWVKeGNpUUFn?oc=5": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1386,7 +1386,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMihgFBVV95cUxPSXhIQUk1N3d4c1RIZmNNeVVjOWp3ZnA2LTQ4Tjg2RmhSRFNvd3BRa0Uya0VZUXUtMjl3aGpaSXY2clpybzRSb3I0aEx5OW9oejd5UGZKTDg0OHdyR2tWNzlnbXl1d1cyNnctRl9XQTItTFkyRUNEdTAySlBTOFlYZnBMTjVsdw?oc=5": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1428,7 +1428,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNaUhiS3UtRmdKWTNpdUMwVERxMDlHOVRNV2g1cTRpc3JVWC1YVTZkWGxNUnRsZzdWZC1mUk5OZ0M4VGtoRTFOZS1Ldks3VFhKUDRRamFuclNITWQ4b1VwOS1sQXozdWhiNzdKUTVJTURQdC1FejR3Ry13SWxBOWJXUUpycThwSWRsMjVr?oc=5": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1488,13 +1488,13 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMijgFBVV95cUxOT04tSUpGamJmYWowUFQ2QnBvRUQ3cVBGcDVFTlQ3REpjMzlCMXI1dEdHMHEwNVhLeWx6YXlJNEJXbW5KamNHT1ljYi1BVXFXdXNEb2NhM0tJNVRGbFIwcEt0cVRtRzN0M1J0cHMzWlpKWWtsRDdodUZCajMwb1lMWERvSTN3MTk3TTYzczFB?oc=5": {
-"at": "2026-12-21T22:52:31+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMijgFBVV95cUxOTHlYNmhCdkozQlN6TDVPSG5vM0NtdGdpd2MtYzBuWUpZWDR1Qkl1S2txTDVtSzJrSkx0QzdMdTg1Y1dueUtRR2dvSzktREtZUjlKak5lZENVMDdLdTJ3cGl0Y1lBQWhUekJuOFQyNXRrV0t3TmE5X2Q4c1ZhMVA5U2h2dXZvaXJOU3l3dEJR?oc=5": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1548,7 +1548,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMikgFBVV95cUxQZzRrUmh6ZzI1QnNGZlc0TG1Fb1BtMFUtRXRzZkluMGZhZmN2OXlmR2hoYTNJSS1nMkg0LTBPRkFTX3F3WTZ2LTc2RzFVbDU1RjJKNW5SbGpYeFI2Sk9LU1Q4SWpqcmdjZ184cHNJQ25aSUhjZFk2ZTl2Yi1zUmZiV0tTSlBvN3NRcWlfazl5SXRRQQ?oc=5": {
-"at": "2026-12-21T22:52:31+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1608,7 +1608,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMimgFBVV95cUxPVWFHT0VtRDFJeUF0cjd1WEVRNktvRDJSZVhmV1hIVnBUQjBodVoyMEpJdXZUaDU0aGVsTTBsTWV2N1hxTk82WXhreWJ5TGNvb3lvZG8tcFRyNG1NNkV0LUQ0NWxLVmk0WUxJREhvTUNNZ1ZsLWpoN2trdWh1NkVzTXpOQkdIUVhnX0szeUFIZTNUcGVwUDY3ZWR3?oc=5": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1626,7 +1626,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMimwFBVV95cUxQejhqLTdpSXlmcmpIckRZS1ozVllGNGt4Znh5Vk90ejlRYmc4SGUwNU83NTY2S2xVOExTTzNqLS1nSG9FZmpYRmR4QzZ0UFN3SjJQanFoN1R2NGI5QjdhMFhNRkdQaTVGcm1sR25CNTA3RDF0aktlVy1uVTF0YlF5OFMzRVhJdjEzckM3QVdSc0xGWm5VR0hTOHB3UdIBoAFBVV95cUxORzJ5cGxXVFMyYV9vRmI1RnRRMU8wRk5IYmt1bVV5WVVFT1ZYSV9tY1V2OHJPZ01ISXFFX3FEQ3o1LWRuc2xIT3VmaFZyblhTZEo5SFhoZ3ZZQ1lZNTJ2TV9sSzh3d2hFQU1jUDBNVGpRbmFKRUR6UUFYMi0zeDBqalF4TjR2MHZPMEZUN21nMXNpSnc3N3B2U29zRk1Bbjky?oc=5": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1668,7 +1668,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMiogFBVV95cUxNTTg5dTg4OGpOX2F4alh4aHlIWWFiUjFyaDY1VkE2TDJ3ZklKb3ZWc3QyVzdaUzI3bWxJZ1dIOG9qRXRMTmpsMTNkamVMd1dkS1VVZzlZME5fdkQ5Z2ZVd01tYllIWWNvdW5DQldwZ3pQdlpTMmREOG54eWt5UDYwMXRlOVU1OUVfamFBdnl4ZDhLTHNyUTV1dTNsVERqRUl5Mnc?oc=5": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1698,7 +1698,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMipAFBVV95cUxPMFlEZ2d1X2pYOXJuekNELXF2LTRlQWdfMWtPMXFIS29lZnNRV0dVdVI4bEtUWVQ0aHZ1R0NSZ0FRVXVQNkI5MEZtVm8zVzktbjJfODBxLVlZZG00dG82RFpDMVAtcE5FaWtZYkY4SjJQeHlMRk1XUWVscDBoZjM3bTlWaGJ0OVRMeE82d2l0Q24tVlBORVRFNDlQUG1ldXBNUGI3bg?oc=5": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1818,13 +1818,13 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMisAFBVV95cUxNa0JSWnM1WVQ1bjRPamd1aDJXbWwyWHBGN3otN1NKTUZ5Mi1XYUJId2JPSEotcEQ5aFdRRl9wWnNyLTVqVUdIclRhcGRmZm5SSlE0c3JFbDlpdHotcVdTcG9LM0xEMkF5bkNzcmRWVWZ3VlZDZVgtXzlxYnJTVUNEQ3Mzek1WWVE2UG1CLXJRWWpqVE9aaUw4eFB1Z1h3Z0NtSFFERDg0RG1yRFdwUVBpNA?oc=5": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMisAFBVV95cUxNcENlUENpNkJBQzNVMndJZ2UyYkVWalhJdHdHX01OUnF4Y2hOemJUWjdzMU9sNW1YQUJ0MEd1R0F3QURveFpZTW5ua1FweUhBdTFmV0E5dHdOX2JPMHhNWTNhRWwtQTZpQlhBY25JQ3JIWWQ2Y283Vl9FUUJJVHNCVmxlY0xWWW9MTzRYd1V1VENkbU0wekhxTkEtSDRPOXMtWi1Pakpmeml2UTk3Sm94dNIBvgFBVV95cUxQREdxWU9jZmhydU9VNUVCVlo2YjRxb2t6SGdOcXg1NzR4bEptTEtEaEk5eHZYOFduTFhlOEN6VndRMGRDSVU2OXFFWkVjQXZaQ3NBZjRfQTFnT2NBd0dlMlY5U1hodVNYbjh4Wi01SDVlalJyZ2haa0V3Z01FQ1p1U29BVThjcmRUQy1haHR3ZnI0ZXNUVTJjNU5wSXBfdkRzTUo3a1Z5d2pGNnNwY2l2Qk9VMUV3U0VoS090ajhn?oc=5": {
-"at": "2026-12-21T22:52:31+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -1914,7 +1914,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOcFpzd0h5cm1VSWVCcV9XNVU5VjNvdFlHNG5WVnZYZldvcWpSWGdnRVEzNHZZMlRHcUxlUXJkOU9xa1NRb0h5ZFlqR0liUUtXUW9pRXpuVEpDbktEMVUzTjhTNjFQV3hPNi1VOEx0QWhqUHM2Uy0yOGpVZHFQQlZ4V2Vvc2lYUm9hZ0h5SHUwcWZuR2JyaEZvbk1SQkJETXVMU19BQko5ckEwazV1UW1MeHpnZGJXVkVh?oc=5": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -2010,7 +2010,7 @@
 "state": "ok"
 },
 "https://news.google.com/rss/articles/CBMizgFBVV95cUxOZ0lJRFhnSnNLX05qUmhpUl9Db21jaW1nTEZrTnVQWjVGb19paS13OGttdGtLLWFUdWplVGlkWVpjMENDcnlUenFuSjhxdmx0LWxVYWhjMUJTY2FMYkdBX1pQVG9IbEtBSk83V0pxTDlKV1JDWXVSUUNIcWx5NXN3Q0JwQ3dfeUpiSjhWVXEzeGFBRGN3NkhUN0tWXzkyRGtPMHl5el9JQUg5OXNUZFVWZVctZHB0Y0NjM2M0V0gyYkJ6NTRUeXZzZkNFcW1idw?oc=5": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -2514,7 +2514,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/aft-registrar-recruitment-2027-3086018": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -2610,7 +2610,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/aiims-bhubaneswar-recruitment-2026-project-research-scientist-3091687": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -2640,7 +2640,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/aiims-cre-5-junior-hindi-translator-programmer-skill-test-date-2026-3087170": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -2736,7 +2736,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/aiims-jodhpur-project-research-scientist-i-medical-recruitment-2026-3092254": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -2808,7 +2808,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/aiims-new-delhi-fellowship-programme-time-table-2027-3092543": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -2845,6 +2845,12 @@
 },
 "https://www.freejobalert.com/articles/aiims-new-delhi-recruitment-2026-project-technical-support-3093050": {
 "at": "2026-12-22T16:08:33+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/aiims-patna-faculty-recruitment-2026-apply-online-for-42-professor-associate-professor-and-more-posts-3093085": {
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -2898,7 +2904,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/aiims-rajkot-recruitment-2027-senior-resident-non-dm-mch-3086516": {
-"at": "2026-12-21T22:52:31+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -2910,7 +2916,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/aiims-rishikesh-project-technical-support-iii-recruitment-2026-3091729": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -2940,13 +2946,13 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/aiish-recruitment-2026-assistant-audit-officer-3086383": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/aiish-recruitment-2026-stores-and-purchase-officer-and-assistant-3086381": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -2982,7 +2988,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/amc-recruitment-2026-deo-laboratory-technician-3091747": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -3006,7 +3012,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/amu-assistant-professor-temporary-recruitment-2026-3092540": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -3095,6 +3101,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/asacs-various-post-shortlist-2026-3093098": {
+"at": "2026-12-22T17:43:18+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/asbb-computer-programmer-recruitment-2026-3092755": {
 "at": "2026-12-22T11:07:52+05:30",
 "code": 200,
@@ -3138,7 +3150,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/balmer-lawrie-recruitment-2026-chief-operating-officer-3086544": {
-"at": "2026-12-21T22:52:31+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -3210,7 +3222,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/bhel-rajbhasha-hindi-translator-recruitment-2026-apply-online-3087486": {
-"at": "2026-12-22T04:53:29+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -3474,7 +3486,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/ccl-apprentice-recruitment-2026-3087061": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -3534,7 +3546,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/cgst-pune-sports-quota-recruitment-2026-3087512": {
-"at": "2026-12-22T04:53:29+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -3642,7 +3654,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/coe-iks-iit-bhu-d-k-itar-heritage-chair-recruitment-2026-3091707": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -3660,7 +3672,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/concor-general-manager-c-o-e-6-senior-general-manager-recruitment-2026-3086048": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -3678,7 +3690,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/cpao-consultant-for-pensioner-facility-cell-recruitment-2026-apply-offline-3087087": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -3816,7 +3828,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/csir-nal-multi-tasking-staff-marks-2026-3086334": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -3840,7 +3852,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/csir-ngri-principal-project-associate-recruitment-2026-3092264": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -3864,7 +3876,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/csl-recruitment-2026-fitter-intern-warehouse-assistant-3086637": {
-"at": "2026-12-21T22:52:31+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -3954,7 +3966,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/cwc-recruitment-2026-chairperson-member-3091733": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -4038,13 +4050,13 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/delhi-university-recruitment-2026-laboratory-assistant-technical-assistant-3086347": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/department-of-biotechnology-director-recruitment-2026-apply-online-3086577": {
-"at": "2026-12-21T22:52:31+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -4068,7 +4080,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/dfccil-advisor-safety-wdfc-recruitment-2026-3092545": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -4128,7 +4140,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/dgosh-director-recruitment-2027-3086717": {
-"at": "2026-12-21T22:52:31+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -4206,7 +4218,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/drdo-consultant-recruitment-2026-3092542": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -4278,7 +4290,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/echs-pulgaon-recruitment-2026-3087202": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -4308,19 +4320,19 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/echs-recruitment-2027-clerk-driver-3087179": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/ecil-recruitment-2026-deputy-general-manager-senior-manager-3092256": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/ecil-recruitment-2026-general-manager-3092252": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -4434,7 +4446,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/gandhigram-rural-institute-guest-faculty-recruitment-2026-3091705": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -4452,7 +4464,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/gbpnihe-recruitment-2026-project-associate-3087368": {
-"at": "2026-12-22T04:53:29+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -4464,7 +4476,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/gem-manager-senior-manager-category-management-recruitment-2026-3092530": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -4483,6 +4495,12 @@
 },
 "https://www.freejobalert.com/articles/gem-sr-asst-director-asst-director-buyer-management-recruitment-2026-3092494": {
 "at": "2026-12-22T16:59:09+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/gims-staff-nurse-result-2026-3093087": {
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -4716,7 +4734,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/hemrl-paid-intern-recruitment-2026-3091914": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -4758,7 +4776,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/iari-junior-research-fellow-jrf-project-associate-i-recruitment-2026-3087260": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -4799,6 +4817,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/ibps-server-administrator-assistant-programming-assistant-admit-card-2026-3093101": {
+"at": "2026-12-22T17:43:18+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/icar-cazri-recruitment-2026-field-assistant-young-professional-3090796": {
 "at": "2026-12-22T13:20:15+05:30",
 "code": 200,
@@ -4824,7 +4848,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/icar-cife-young-professional-ii-yp-ii-legal-recruitment-2026-3091709": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -4986,7 +5010,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/icar-iasri-recruitment-2026-young-professional-it-professional-3092173": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -5016,7 +5040,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/icar-niap-recruitment-2026-udc-mts-3086064": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -5045,6 +5069,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/icmr-nirdh-consultant-scientific-medical-recruitment-2026-3093072": {
+"at": "2026-12-22T17:43:18+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/icmr-nirdh-recruitment-2026-young-professional-i-young-professional-ii-3090665": {
 "at": "2026-12-22T12:03:10+05:30",
 "code": 200,
@@ -5057,8 +5087,14 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/icmr-recruitment-2026-senior-consultant-3093116": {
+"at": "2026-12-22T17:43:18+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/icmr-recruitment-2027-scientist-c-medical-scientist-c-non-medical-3086955": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -5076,7 +5112,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/ignou-january-2027-re-registration-started-check-last-date-online-3087081": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -5166,13 +5202,13 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/iifm-assistant-professor-recruitment-2027-3087045": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/iifm-faculty-recruitment-2027-3087084": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -5190,7 +5226,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/iifm-recruitment-2027-manager-deputy-manager-3087088": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -5220,7 +5256,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/iiit-guwahati-postdoctoral-fellowship-pdf-recruitment-2026-3087394": {
-"at": "2026-12-22T04:53:29+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -5346,19 +5382,19 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/iim-ahmedabad-assistant-general-manager-recruitment-2026-3086166": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/iim-ahmedabad-manager-recruitment-2026-apply-online-3086160": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/iim-ahmedabad-recruitment-2026-vice-president-advisor-research-3086165": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -5502,7 +5538,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/iim-tiruchirappalli-academic-associate-recruitment-2026-3092570": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -5526,7 +5562,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/iima-postdoctoral-fellow-recruitment-2026-3091721": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -5760,7 +5796,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/iit-bhu-senior-research-fellow-recruitment-2026-3092549": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -5976,7 +6012,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/iit-hyderabad-chief-operating-officer-coo-corporate-recruitment-2026-3087207": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -5994,13 +6030,19 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/iit-hyderabad-project-research-scientist-i-recruitment-2026-3086375": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/iit-hyderabad-project-research-scientist-ii-recruitment-2026-3092008": {
 "at": "2026-12-22T10:08:20+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/iit-indore-attendant-hostel-coordination-unit-recruitment-2026-3093114": {
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -6036,7 +6078,13 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/iit-indore-project-assistant-pa-recruitment-2026-3086397": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/iit-indore-recruitment-2026-electrician-plumber-carpenter-3093094": {
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -6198,7 +6246,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/iit-kharagpur-project-assistant-pa-recruitment-2026-3091921": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -6223,6 +6271,12 @@
 },
 "https://www.freejobalert.com/articles/iit-kharagpur-recruitment-2026-assistant-security-officer-3091595": {
 "at": "2026-12-22T10:08:20+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/iit-kharagpur-research-associate-geology-recruitment-2026-3093074": {
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -6330,7 +6384,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/iit-ropar-recruitment-2026-field-assistant-field-investigator-3087321": {
-"at": "2026-12-22T04:53:29+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -6372,7 +6426,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/income-tax-department-gujarat-recruitment-2026-senior-standing-counsel-3077286": {
-"at": "2026-12-22T04:53:29+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -6408,7 +6462,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/indian-navy-incet-01-2025-updated-answer-key-2026-3091924": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -6432,7 +6486,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/inst-junior-research-fellow-recruitment-2026-apply-online-3078010": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -6563,12 +6617,6 @@
 "fails": 0,
 "state": "ok"
 },
-"https://www.freejobalert.com/articles/isro-sac-technician-b-final-result-2026-3092280": {
-"at": "2026-12-22T07:26:48+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
 "https://www.freejobalert.com/articles/isro-sdsc-shar-exam-date-2026-3092928": {
 "at": "2026-12-22T14:20:42+05:30",
 "code": 200,
@@ -6654,7 +6702,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/jipmer-project-technical-support-iii-recruitment-2026-3092572": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -6894,7 +6942,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/mbpa-senior-associate-deck-recruitment-2026-3087463": {
-"at": "2026-12-22T04:53:29+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -7038,7 +7086,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/moefcc-recruitment-2026-adgf-ddgf-3077174": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -7068,7 +7116,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/mpmmcc-recruitment-2026-medical-officer-radiodiagnosis-3086189": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -7140,7 +7188,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/national-library-principal-library-and-information-recruitment-2027-3087027": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -7194,7 +7242,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/nccs-recruitment-2026-junior-engineer-junior-telecom-officer-3087319": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -7230,7 +7278,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/ncmei-recruitment-2027-young-professional-consultant-3086981": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -7248,7 +7296,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/ncrb-joint-assistant-director-recruitment-2027-3086212": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -7350,7 +7398,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/nfsu-assistant-professor-contractual-recruitment-2027-3087343": {
-"at": "2026-12-22T04:53:29+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -7440,7 +7488,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/nhsrcl-senior-manager-rolling-stock-recruitment-2026-3086688": {
-"at": "2026-12-21T22:52:31+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -7656,7 +7704,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/nisd-consultant-accountant-recruitment-2026-3087371": {
-"at": "2026-12-22T04:53:29+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -7817,6 +7865,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/nit-raipur-junior-research-fellow-jrf-recruitment-2026-3093061": {
+"at": "2026-12-22T17:43:18+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/nit-raipur-postdoctoral-fellow-recruitment-2026-3088620": {
 "at": "2026-12-22T15:17:24+05:30",
 "code": 200,
@@ -7872,7 +7926,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/niti-aayog-assistant-welfare-officer-recruitment-2026-apply-offline-3075705": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -8004,7 +8058,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/nsc-recruitment-2026-deputy-director-general-assistant-director-tech-3086554": {
-"at": "2026-12-21T22:52:31+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -8075,6 +8129,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/one-stop-centre-nagapattinam-security-recruitment-2026-3093081": {
+"at": "2026-12-22T17:43:18+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/ordnance-factory-khamari-tenure-based-dbw-danger-recruitment-2026-3089813": {
 "at": "2026-12-22T14:20:42+05:30",
 "code": 200,
@@ -8094,13 +8154,13 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/pesb-director-marketing-recruitment-2026-3091735": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/pesb-director-refineries-recruitment-2026-3087454": {
-"at": "2026-12-22T04:53:29+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -8136,7 +8196,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/pm-shri-kv-raichur-recruitment-2026-walkin-for-primary-teacher-staff-nurse-and-more-posts-3092538": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -8172,7 +8232,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/ppsm-post-doctoral-fellow-recruitment-2026-3091699": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -8243,12 +8303,6 @@
 "fails": 0,
 "state": "ok"
 },
-"https://www.freejobalert.com/articles/rfcl-officer-materials-interview-shortlist-2026-3091428": {
-"at": "2026-12-22T16:59:09+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
 "https://www.freejobalert.com/articles/rgcb-project-associate-i-recruitment-2026-3091587": {
 "at": "2026-12-22T10:08:20+05:30",
 "code": 200,
@@ -8256,7 +8310,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/rgcb-project-research-scientist-ii-non-medical-recruitment-2026-3086263": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -8286,7 +8340,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/rites-ggm-gm-civil-recruitment-2026-3087366": {
-"at": "2026-12-22T04:53:29+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -8341,12 +8395,6 @@
 },
 "https://www.freejobalert.com/articles/rpcau-recruitment-2026-young-professional-research-associate-3089812": {
 "at": "2026-12-22T14:20:42+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
-"https://www.freejobalert.com/articles/rrb-cen-03-2026-score-card-2026-3092288": {
-"at": "2026-12-22T07:26:48+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -8466,7 +8514,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/rrc-northern-railway-sports-quota-recruitment-2026-3085560": {
-"at": "2026-12-21T22:52:31+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -8478,7 +8526,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/rrc-nwr-sports-quota-trial-date-level-1-level-2-3-level-4-5-2026-3087496": {
-"at": "2026-12-22T04:53:29+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -8514,7 +8562,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/rri-science-communicator-social-media-recruitment-2027-3087504": {
-"at": "2026-12-22T04:53:29+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -8574,7 +8622,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/sail-recruitment-2026-apply-online-for-12-young-professional-project-engineer-and-more-posts-3092555": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -8658,7 +8706,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/sdo-ambajogai-revenue-servant-kotwal-recruitment-2026-3092366": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -8712,7 +8760,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/si-met-recruitment-2026-lecturer-tutor-3091725": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -8875,6 +8923,12 @@
 },
 "https://www.freejobalert.com/articles/sub-divisional-officer-office-partur-recruitment-2026-kotwal-3091020": {
 "at": "2026-12-22T10:08:20+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/supreme-court-assistant-librarian-score-card-2026-3093100": {
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -9066,7 +9120,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/tahsildar-office-khamgaon-recruitment-2026-mahsul-sevak-kotwal-3092557": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -9090,7 +9144,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/tahsildar-office-mulchera-recruitment-2026-kotwal-3091723": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -9120,13 +9174,25 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/tdsat-recruitment-2026-personal-assistant-or-stenographer-3086062": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/tehsil-office-deulgaon-raja-revenue-sevak-recruitment-2026-apply-offline-3093070": {
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/tehsil-office-sengaon-mahsul-sevak-kotwal-recruitment-2026-3093046": {
 "at": "2026-12-22T16:08:33+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/tehsil-office-sindkhed-raja-mahasul-sevak-recruitment-2026-apply-offline-3093078": {
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -9192,7 +9258,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/tmc-dentist-recruitment-2026-3091928": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -9329,12 +9395,6 @@
 "fails": 0,
 "state": "ok"
 },
-"https://www.freejobalert.com/articles/union-bank-dv-and-interview-call-letter-2026-3088887": {
-"at": "2026-12-22T14:20:42+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
 "https://www.freejobalert.com/articles/uoh-anrf-junior-research-fellow-recruitment-2026-3088366": {
 "at": "2026-12-22T15:17:24+05:30",
 "code": 200,
@@ -9414,7 +9474,7 @@
 "state": "ok"
 },
 "https://www.freejobalert.com/articles/visakhapatnam-port-authority-senior-assistant-traffic-manager-recruitment-2026-apply-offline-3087094": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -9451,6 +9511,12 @@
 },
 "https://www.freejobalert.com/articles/vocpa-deputy-chief-engineer-civil-recruitment-2026-3085819": {
 "at": "2026-12-22T04:07:44+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/vpa-deputy-chief-mechanical-engineer-recruitment-2026-3093063": {
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -9588,7 +9654,7 @@
 "state": "ok"
 },
 "https://www.gyaanjob.com/2026/12/asacs-recruitment-2026-walk-in.html": {
-"at": "2026-12-22T04:53:29+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -9630,7 +9696,7 @@
 "state": "ok"
 },
 "https://www.gyaanjob.com/2026/12/sbi-rajbhasha-adhikari-recruitment-2026.html": {
-"at": "2026-12-22T04:07:44+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -9744,7 +9810,7 @@
 "state": "ok"
 },
 "https://www.indgovtjobs.in/2026/11/aiims-gorakhpur-faculty-recruitment.html": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 204,
 "fails": 0,
 "state": "ok"
@@ -9768,12 +9834,6 @@
 "state": "ok"
 },
 "https://www.indgovtjobs.in/2026/11/csir-npl-mts-recruitment.html": {
-"at": "2026-12-22T14:20:42+05:30",
-"code": 204,
-"fails": 0,
-"state": "ok"
-},
-"https://www.indgovtjobs.in/2026/11/csir-recruitment.html": {
 "at": "2026-12-22T14:20:42+05:30",
 "code": 204,
 "fails": 0,
@@ -9816,7 +9876,7 @@
 "state": "ok"
 },
 "https://www.indgovtjobs.in/2026/12/bank-of-maharashtra-generalist-officer.html": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 204,
 "fails": 0,
 "state": "ok"
@@ -9888,7 +9948,7 @@
 "state": "ok"
 },
 "https://www.indgovtjobs.in/2026/12/eastern-railway-apprentice-recruitment.html": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 204,
 "fails": 0,
 "state": "ok"
@@ -9948,7 +10008,7 @@
 "state": "ok"
 },
 "https://www.indgovtjobs.in/2026/12/mdl-apprentice-recruitment.html": {
-"at": "2026-12-22T05:33:34+05:30",
+"at": "2026-12-22T17:43:18+05:30",
 "code": 204,
 "fails": 0,
 "state": "ok"
@@ -9979,12 +10039,6 @@
 },
 "https://www.indgovtjobs.in/2026/12/nielit-delhi-it-resource-persons.html": {
 "at": "2026-12-22T11:07:52+05:30",
-"code": 204,
-"fails": 0,
-"state": "ok"
-},
-"https://www.indgovtjobs.in/2026/12/nit-meghalaya-recruitment.html": {
-"at": "2026-12-22T10:08:20+05:30",
 "code": 204,
 "fails": 0,
 "state": "ok"
