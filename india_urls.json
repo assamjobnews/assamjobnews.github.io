@@ -1,25 +1,35 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-22T18:38:22+05:30",
+"updatedAt": "2026-12-22T19:43:09+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-22T18:38:22+05:30",
+"last": "2026-12-22T19:43:09+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-22T18:38:22+05:30",
+"last": "2026-12-22T19:43:09+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-22T18:38:22+05:30",
+"last": "2026-12-22T19:43:09+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-22T18:38:22+05:30",
+"last": "2026-12-22T19:43:09+05:30",
+"why": "official"
+},
+"https://nhm.assam.gov.in/": {
+"since": "2026-11-29T11:18:00+05:30",
+"last": "2026-12-22T19:43:09+05:30",
+"why": "official"
+},
+"https://dee.assam.gov.in/": {
+"since": "2026-12-22T19:43:09+05:30",
+"last": "2026-12-22T19:43:09+05:30",
 "why": "official"
 },
 "https://cottonuniversity.ac.in/index_news_category?c=elN5S25McE1zYTRuQm1WcStNYmZmQT09": {
@@ -52,11 +62,6 @@
 "last": "2026-12-21T09:17:05+05:30",
 "why": "official"
 },
-"https://nhm.assam.gov.in/": {
-"since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-21T09:17:05+05:30",
-"why": "official"
-},
 "https://dme.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
 "last": "2026-12-21T09:17:05+05:30",
@@ -81,6 +86,51 @@
 "since": "2026-12-19T15:04:48+05:30",
 "last": "2026-12-20T16:18:02+05:30",
 "why": "official"
+},
+"https://www.aicte.gov.in": {
+"since": "2026-12-16T11:59:27+05:30",
+"last": "2026-12-22T19:43:09+05:30",
+"why": "page"
+},
+"https://natboard.edu.in": {
+"since": "2026-12-16T11:59:27+05:30",
+"last": "2026-12-22T19:43:09+05:30",
+"why": "page"
+},
+"https://afcat.cdac.in": {
+"since": "2026-12-21T05:41:31+05:30",
+"last": "2026-12-22T19:43:09+05:30",
+"why": "page"
+},
+"https://www.isical.ac.in/isical_web/admin/uploads/jobs/20261211_180522_168ed5_Detailed_advertisement-for-website.pdf": {
+"since": "2026-12-21T05:41:31+05:30",
+"last": "2026-12-22T19:43:09+05:30",
+"why": "page"
+},
+"https://www.ndma.gov.in": {
+"since": "2026-12-22T03:23:47+05:30",
+"last": "2026-12-22T19:43:09+05:30",
+"why": "page"
+},
+"http://onlinevacancy.shipmin.nic.in": {
+"since": "2026-12-22T03:23:47+05:30",
+"last": "2026-12-22T19:43:09+05:30",
+"why": "page"
+},
+"https://esic.gov.in/attachments/recruitmentfile/RESULT_OF_WALK_IN_INTERVIEWS_FOR_RECRUITMENT_OF_PROFESSOR_ASSOCIATE_PROFESSOR_ASST_PROFESSOR_SENIOR_RESIDENT_AND_JUNIOR_RESIDENT_ON_CONTRACT_BASIS_1796788030.pdf": {
+"since": "2026-12-22T03:23:47+05:30",
+"last": "2026-12-22T19:43:09+05:30",
+"why": "page"
+},
+"https://aiimsbhubaneswar.nic.in/wp-content/uploads/2026/12/Eligibility-status-applicants_-deputation-posts.pdf": {
+"since": "2026-12-20T21:37:17+05:30",
+"last": "2026-12-22T19:43:09+05:30",
+"why": "page"
+},
+"https://rect.crpf.gov.in/Upload/Recruitment/NOTICE_FOR_RECRUITMENT_OF_PARA_MEDICAL_STAFF_IN_CRPF_340122026-630.pdf": {
+"since": "2026-12-22T19:43:09+05:30",
+"last": "2026-12-22T19:43:09+05:30",
+"why": "page"
 },
 "https://yet.nta.ac.in": {
 "since": "2026-12-16T21:42:39+05:30",
@@ -190,16 +240,6 @@
 "https://www.iiitg.ac.in/vacancy-for-field-investigator-positions": {
 "since": "2026-12-22T17:43:55+05:30",
 "last": "2026-12-22T17:43:55+05:30",
-"why": "page"
-},
-"https://www.aicte.gov.in": {
-"since": "2026-12-16T11:59:27+05:30",
-"last": "2026-12-22T16:59:51+05:30",
-"why": "page"
-},
-"https://natboard.edu.in": {
-"since": "2026-12-16T11:59:27+05:30",
-"last": "2026-12-22T16:59:51+05:30",
 "why": "page"
 },
 "https://rrpdocuments.aiimsexams.ac.in/1796211252075-258943283.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVRUVRLXWMSLVSAP7%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261202T113629Z&X-Amz-Expires=604800&X-Amz-Signature=0b98a0f85e605e0ae6556dfc976177433856a7e364ea13c0acbd9c09528cb99e&X-Amz-SignedHeaders=host&response-content-type=application%2Fpdf": {
@@ -427,26 +467,6 @@
 "last": "2026-12-22T14:21:30+05:30",
 "why": "page"
 },
-"https://afcat.cdac.in": {
-"since": "2026-12-21T05:41:31+05:30",
-"last": "2026-12-22T13:20:51+05:30",
-"why": "page"
-},
-"https://www.isical.ac.in/isical_web/admin/uploads/jobs/20261211_180522_168ed5_Detailed_advertisement-for-website.pdf": {
-"since": "2026-12-21T05:41:31+05:30",
-"last": "2026-12-22T13:20:51+05:30",
-"why": "page"
-},
-"https://www.ndma.gov.in": {
-"since": "2026-12-22T03:23:47+05:30",
-"last": "2026-12-22T13:20:51+05:30",
-"why": "page"
-},
-"http://onlinevacancy.shipmin.nic.in": {
-"since": "2026-12-22T03:23:47+05:30",
-"last": "2026-12-22T13:20:51+05:30",
-"why": "page"
-},
 "https://www.indiaoptel.in": {
 "since": "2026-12-22T03:23:47+05:30",
 "last": "2026-12-22T13:20:51+05:30",
@@ -485,16 +505,6 @@
 "https://portal.asseb.in/recruitment/files/SLRC_Paper_IV_SET_C.pdf": {
 "since": "2026-12-22T03:23:47+05:30",
 "last": "2026-12-22T13:20:51+05:30",
-"why": "page"
-},
-"https://esic.gov.in/attachments/recruitmentfile/RESULT_OF_WALK_IN_INTERVIEWS_FOR_RECRUITMENT_OF_PROFESSOR_ASSOCIATE_PROFESSOR_ASST_PROFESSOR_SENIOR_RESIDENT_AND_JUNIOR_RESIDENT_ON_CONTRACT_BASIS_1796788030.pdf": {
-"since": "2026-12-22T03:23:47+05:30",
-"last": "2026-12-22T12:03:37+05:30",
-"why": "page"
-},
-"https://aiimsbhubaneswar.nic.in/wp-content/uploads/2026/12/Eligibility-status-applicants_-deputation-posts.pdf": {
-"since": "2026-12-20T21:37:17+05:30",
-"last": "2026-12-22T12:03:37+05:30",
 "why": "page"
 },
 "https://iitgoa.ac.in/wp-content/uploads/Advt_SRF_098.pdf": {
@@ -740,16 +750,6 @@
 "https://www.gbpant.delhigovt.nic.in": {
 "since": "2026-12-20T17:19:53+05:30",
 "last": "2026-12-21T23:40:22+05:30",
-"why": "page"
-},
-"https://apwd.assam.gov.in/home-notifications": {
-"since": "2026-12-13T19:55:19+05:30",
-"last": "2026-12-21T22:53:12+05:30",
-"why": "page"
-},
-"https://caomod.gov.in/storage/circulars/en/tpRNeDsvdZkkzzdAl78b.pdf": {
-"since": "2026-12-14T01:47:51+05:30",
-"last": "2026-12-21T22:53:12+05:30",
 "why": "page"
 }
 }
