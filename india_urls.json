@@ -1,25 +1,25 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-22T17:43:55+05:30",
+"updatedAt": "2026-12-22T18:38:22+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-22T17:43:55+05:30",
+"last": "2026-12-22T18:38:22+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-22T17:43:55+05:30",
+"last": "2026-12-22T18:38:22+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-22T17:43:55+05:30",
+"last": "2026-12-22T18:38:22+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-22T17:43:55+05:30",
+"last": "2026-12-22T18:38:22+05:30",
 "why": "official"
 },
 "https://cottonuniversity.ac.in/index_news_category?c=elN5S25McE1zYTRuQm1WcStNYmZmQT09": {
@@ -82,6 +82,61 @@
 "last": "2026-12-20T16:18:02+05:30",
 "why": "official"
 },
+"https://yet.nta.ac.in": {
+"since": "2026-12-16T21:42:39+05:30",
+"last": "2026-12-22T18:38:22+05:30",
+"why": "page"
+},
+"https://niperhajipur.ac.in/wp-content/uploads/2026/12/Recruitment_HTAIn-Hajipur-1.pdf": {
+"since": "2026-12-15T08:12:45+05:30",
+"last": "2026-12-22T18:38:22+05:30",
+"why": "page"
+},
+"http://www.wesilchar.ac.in": {
+"since": "2026-12-20T20:12:26+05:30",
+"last": "2026-12-22T18:38:22+05:30",
+"why": "page"
+},
+"https://www.coalindia.in": {
+"since": "2026-12-20T20:12:26+05:30",
+"last": "2026-12-22T18:38:22+05:30",
+"why": "page"
+},
+"http://www.wcsilchar.ac.in": {
+"since": "2026-12-20T20:12:26+05:30",
+"last": "2026-12-22T18:38:22+05:30",
+"why": "page"
+},
+"https://npcindia.gov.in/api/v1/careers/files/career_20261209050247_8b528ec6903549378252e19efeabb0f4.pdf": {
+"since": "2026-12-20T20:12:26+05:30",
+"last": "2026-12-22T18:38:22+05:30",
+"why": "page"
+},
+"https://www.hindprefab.in/career/Engagement-of-Consultant-Civil-Engineering.pdf": {
+"since": "2026-12-20T20:58:45+05:30",
+"last": "2026-12-22T18:38:22+05:30",
+"why": "page"
+},
+"https://www.chennaiport.gov.in/api/static/default/career/Medical%20notification.pdf": {
+"since": "2026-12-20T20:12:26+05:30",
+"last": "2026-12-22T18:38:22+05:30",
+"why": "page"
+},
+"https://aiimsbhubaneswar.nic.in/wp-content/uploads/2026/12/advt-1-1.pdf": {
+"since": "2026-12-20T20:12:26+05:30",
+"last": "2026-12-22T18:38:22+05:30",
+"why": "page"
+},
+"https://apsc.nic.in/status_app_2026/list_of_candidates_04-2026_signed.pdf": {
+"since": "2026-12-20T17:19:53+05:30",
+"last": "2026-12-22T18:38:22+05:30",
+"why": "page"
+},
+"https://rrpdocuments.aiimsexams.ac.in/1796211252075-258943283.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAVRUVRLXWMSLVSAP7%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261202T113629Z&amp;X-Amz-Expires=604800&amp;X-Amz-Signature=0b98a0f85e605e0ae6556dfc976177433856a7e364ea13c0acbd9c09528cb99e&amp;X-Amz-SignedHeaders=host&amp;response-content-type=application%2Fpdf": {
+"since": "2026-12-22T18:38:22+05:30",
+"last": "2026-12-22T18:38:22+05:30",
+"why": "page"
+},
 "https://www.apprenticeshipindia.gov.in/": {
 "since": "2026-12-21T08:19:02+05:30",
 "last": "2026-12-22T17:43:55+05:30",
@@ -139,11 +194,6 @@
 },
 "https://www.aicte.gov.in": {
 "since": "2026-12-16T11:59:27+05:30",
-"last": "2026-12-22T16:59:51+05:30",
-"why": "page"
-},
-"https://yet.nta.ac.in": {
-"since": "2026-12-16T21:42:39+05:30",
 "last": "2026-12-22T16:59:51+05:30",
 "why": "page"
 },
@@ -437,46 +487,6 @@
 "last": "2026-12-22T13:20:51+05:30",
 "why": "page"
 },
-"https://niperhajipur.ac.in/wp-content/uploads/2026/12/Recruitment_HTAIn-Hajipur-1.pdf": {
-"since": "2026-12-15T08:12:45+05:30",
-"last": "2026-12-22T12:03:37+05:30",
-"why": "page"
-},
-"http://www.wesilchar.ac.in": {
-"since": "2026-12-20T20:12:26+05:30",
-"last": "2026-12-22T12:03:37+05:30",
-"why": "page"
-},
-"https://www.coalindia.in": {
-"since": "2026-12-20T20:12:26+05:30",
-"last": "2026-12-22T12:03:37+05:30",
-"why": "page"
-},
-"http://www.wcsilchar.ac.in": {
-"since": "2026-12-20T20:12:26+05:30",
-"last": "2026-12-22T12:03:37+05:30",
-"why": "page"
-},
-"https://npcindia.gov.in/api/v1/careers/files/career_20261209050247_8b528ec6903549378252e19efeabb0f4.pdf": {
-"since": "2026-12-20T20:12:26+05:30",
-"last": "2026-12-22T12:03:37+05:30",
-"why": "page"
-},
-"https://www.hindprefab.in/career/Engagement-of-Consultant-Civil-Engineering.pdf": {
-"since": "2026-12-20T20:58:45+05:30",
-"last": "2026-12-22T12:03:37+05:30",
-"why": "page"
-},
-"https://www.chennaiport.gov.in/api/static/default/career/Medical%20notification.pdf": {
-"since": "2026-12-20T20:12:26+05:30",
-"last": "2026-12-22T12:03:37+05:30",
-"why": "page"
-},
-"https://aiimsbhubaneswar.nic.in/wp-content/uploads/2026/12/advt-1-1.pdf": {
-"since": "2026-12-20T20:12:26+05:30",
-"last": "2026-12-22T12:03:37+05:30",
-"why": "page"
-},
 "https://esic.gov.in/attachments/recruitmentfile/RESULT_OF_WALK_IN_INTERVIEWS_FOR_RECRUITMENT_OF_PROFESSOR_ASSOCIATE_PROFESSOR_ASST_PROFESSOR_SENIOR_RESIDENT_AND_JUNIOR_RESIDENT_ON_CONTRACT_BASIS_1796788030.pdf": {
 "since": "2026-12-22T03:23:47+05:30",
 "last": "2026-12-22T12:03:37+05:30",
@@ -500,11 +510,6 @@
 "https://cotcorp.org.in/storage/recruitments-documents/recruitment_6b1fe263d061f1797251683.pdf": {
 "since": "2026-12-22T11:08:21+05:30",
 "last": "2026-12-22T11:08:21+05:30",
-"why": "page"
-},
-"https://apsc.nic.in/status_app_2026/list_of_candidates_04-2026_signed.pdf": {
-"since": "2026-12-20T17:19:53+05:30",
-"last": "2026-12-22T10:08:52+05:30",
 "why": "page"
 },
 "https://itra.ac.in/wp-content/uploads/2026/12/Walk-in-Interview-04-2026.pdf": {
@@ -743,11 +748,6 @@
 "why": "page"
 },
 "https://caomod.gov.in/storage/circulars/en/tpRNeDsvdZkkzzdAl78b.pdf": {
-"since": "2026-12-14T01:47:51+05:30",
-"last": "2026-12-21T22:53:12+05:30",
-"why": "page"
-},
-"https://aiimsjodhpur.edu.in/recruitment/Research/2026/1796618967_Recruitment%20of%20Project%20Research%20Scientist%20II%20(Medical).docx%20(1).pdf": {
 "since": "2026-12-14T01:47:51+05:30",
 "last": "2026-12-21T22:53:12+05:30",
 "why": "page"
