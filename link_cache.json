@@ -11,14 +11,14 @@
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261222/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261222T185125Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=0e91327745c21159e737aa060806a2760165cf0a9295ee10957c6e0a84ce1d4d": {
-"at": "2026-12-23T00:32:40+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261222/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261222T193725Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=803abb6a2585ba44b815b5c6ef94c9c57537ebcae1aaa287432ebefee14293b5": {
+"at": "2026-12-23T01:19:11+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df5a83-766d-4da4-8504-537128e3978b/639331822730599370_Advt_14_2026_APGCL.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261222/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261222T185125Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=111bd0f61562c8d5d8b826d058917c698254ec38cdbbf55d6ef8c04318be1855": {
-"at": "2026-12-23T00:32:40+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df5a83-766d-4da4-8504-537128e3978b/639331822730599370_Advt_14_2026_APGCL.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261222/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261222T193725Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=755964396b41ec0919d6490f6c4d7475ebe7617a13954392f526ed916cb41dd4": {
+"at": "2026-12-23T01:19:11+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
@@ -1937,6 +1937,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://news.google.com/rss/articles/CBMivAFBVV95cUxPb3VUbV9HSUFjWTJjYk1acGFlV0gwM1ZuX0MzTXY3clkxbEhJdWdOU3VVZjVxSnlUVFFsZFAzSGhsQllZZ2Z3djhVTk5aVk5HeU9MYnRZNF80Wlp1NFZrRHRBT1Vta2hlZ19iQWpNYXU5M29oX2d2c3VESWF1Y3RRODdzYzdvTjZXVTYyd3pndEtqLUpGaFF6RU9EZGE4UXBYNTR2MngwMXc4QUI2ZEdNQ0RHdmhpWFhxUE5iVdIBwgFBVV95cUxPTXdLQjg1djBqcjF2ZnlyOUFjN3l6eVRhUUctNVE1SklmVTNiOVBOektrd2J2TjlTeUh2Sl9GN3JzRFJUOTFybG5WaU5WbElMaDRuYThoTnpnajNBYTVPQ0lMbE1ub1RhRDZOaXNfaEduVFhVWENYaVF1a2lTNHRSblR3MGMzR1FzVGdIVXp3ekthVDhEZmQzVEg5cUZxMk9EdkZZNXhLdUNoN2lXWHF5dXZFbEUxNDV3SEVpODh4TTBuUQ?oc=5": {
+"at": "2026-12-23T01:19:11+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://news.google.com/rss/articles/CBMivgFBVV95cUxOaDhzdmxGMmtLSGM5d2Rkd21CellNVTA1c0dIZm9zOWZuWjVGTnhkT0JSRElPVkNqLXQ0UzdiS0FVRm9USXd3Slljc0t3OXNhd2M0d29YUEVTNDlEUFI5M0NIcWNjRlNneEQ1cEVidnF3VlFodVNCMkRWaGdhcDMwU0M1ZHhnUERpcGZMaEJGU0dfbVNoQldNVC1VVEk5bElmZ0pNd18zel90MktPMmRDaHdXMTdFSFVaZk9WbC13?oc=5": {
 "at": "2026-12-22T18:37:52+05:30",
 "code": 200,
@@ -2088,12 +2094,6 @@
 "state": "ok"
 },
 "https://sarkariyojana.com/orunodoi-3-0-online-apply/": {
-"at": "2026-12-22T20:32:55+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
-"https://sarkariyojana.com/pm-awas-yojana-list-assam/": {
 "at": "2026-12-22T20:32:55+05:30",
 "code": 200,
 "fails": 0,
