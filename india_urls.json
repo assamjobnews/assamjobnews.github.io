@@ -1,25 +1,25 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-22T16:09:14+05:30",
+"updatedAt": "2026-12-22T16:59:51+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-22T16:09:14+05:30",
+"last": "2026-12-22T16:59:51+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-22T16:09:14+05:30",
+"last": "2026-12-22T16:59:51+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-22T16:09:14+05:30",
+"last": "2026-12-22T16:59:51+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-22T16:09:14+05:30",
+"last": "2026-12-22T16:59:51+05:30",
 "why": "official"
 },
 "https://cottonuniversity.ac.in/index_news_category?c=elN5S25McE1zYTRuQm1WcStNYmZmQT09": {
@@ -81,6 +81,66 @@
 "since": "2026-12-19T15:04:48+05:30",
 "last": "2026-12-20T16:18:02+05:30",
 "why": "official"
+},
+"https://www.aicte.gov.in": {
+"since": "2026-12-16T11:59:27+05:30",
+"last": "2026-12-22T16:59:51+05:30",
+"why": "page"
+},
+"https://yet.nta.ac.in": {
+"since": "2026-12-16T21:42:39+05:30",
+"last": "2026-12-22T16:59:51+05:30",
+"why": "page"
+},
+"https://natboard.edu.in": {
+"since": "2026-12-16T11:59:27+05:30",
+"last": "2026-12-22T16:59:51+05:30",
+"why": "page"
+},
+"https://rrpdocuments.aiimsexams.ac.in/1796211252075-258943283.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVRUVRLXWMSLVSAP7%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261202T113629Z&X-Amz-Expires=604800&X-Amz-Signature=0b98a0f85e605e0ae6556dfc976177433856a7e364ea13c0acbd9c09528cb99e&X-Amz-SignedHeaders=host&response-content-type=application%2Fpdf": {
+"since": "2026-12-16T01:12:53+05:30",
+"last": "2026-12-22T16:59:51+05:30",
+"why": "page"
+},
+"https://cfqcti.da.gov.in/": {
+"since": "2026-12-20T00:24:20+05:30",
+"last": "2026-12-22T16:59:51+05:30",
+"why": "page"
+},
+"https://dbtindia.gov.in": {
+"since": "2026-12-20T00:24:20+05:30",
+"last": "2026-12-22T16:59:51+05:30",
+"why": "page"
+},
+"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtDEAL27112026.pdf": {
+"since": "2026-12-20T00:24:20+05:30",
+"last": "2026-12-22T16:59:51+05:30",
+"why": "page"
+},
+"https://bunivadm.samarth.edu.in": {
+"since": "2026-12-22T01:14:41+05:30",
+"last": "2026-12-22T16:59:51+05:30",
+"why": "page"
+},
+"https://aiimsguwahati.ac.in": {
+"since": "2026-12-22T01:14:41+05:30",
+"last": "2026-12-22T16:59:51+05:30",
+"why": "page"
+},
+"https://esic.gov.in/attachments/recruitmentfile/WALK_IN_INTERVIEW_FOR_THE_POST_OF_PROFESSOR_ASSOCIATE_PROFESSOR_amp_ASSISTANT_PROFESSOR_ON_CONTRACT_BASIS_BROAD_SPECIALTY_DEPARTMENT_1797231996.pdf": {
+"since": "2026-12-22T16:59:51+05:30",
+"last": "2026-12-22T16:59:51+05:30",
+"why": "page"
+},
+"https://mcf.indianrailways.gov.in/admin/cms/downloadCmsDoc?path=sgeFAp_ABtlTnOa1j0pUorbKNb3DLSDf9-ddiahLXAfeKJBD30_vgTV7gghAB9oDhyBg3IQY_QjZ13fmLuhgu4BycXNecFbGoXaO2HnNcXesaAfJXmU": {
+"since": "2026-12-22T16:59:51+05:30",
+"last": "2026-12-22T16:59:51+05:30",
+"why": "page"
+},
+"https://www.moneylife.in/article/cbi-arrests-sfio-deputy-director-two-others-in-1-crore-bribery-case-linked-to-dhfl-scam/81954.html": {
+"since": "2026-12-22T16:59:51+05:30",
+"last": "2026-12-22T16:59:51+05:30",
+"why": "page"
 },
 "https://pminternship.mca.gov.in/login/": {
 "since": "2026-12-22T11:08:21+05:30",
@@ -267,11 +327,6 @@
 "last": "2026-12-22T14:21:30+05:30",
 "why": "page"
 },
-"https://www.aicte.gov.in": {
-"since": "2026-12-16T11:59:27+05:30",
-"last": "2026-12-22T13:20:51+05:30",
-"why": "page"
-},
 "https://afcat.cdac.in": {
 "since": "2026-12-21T05:41:31+05:30",
 "last": "2026-12-22T13:20:51+05:30",
@@ -330,16 +385,6 @@
 "https://portal.asseb.in/recruitment/files/SLRC_Paper_IV_SET_C.pdf": {
 "since": "2026-12-22T03:23:47+05:30",
 "last": "2026-12-22T13:20:51+05:30",
-"why": "page"
-},
-"https://yet.nta.ac.in": {
-"since": "2026-12-16T21:42:39+05:30",
-"last": "2026-12-22T12:03:37+05:30",
-"why": "page"
-},
-"https://natboard.edu.in": {
-"since": "2026-12-16T11:59:27+05:30",
-"last": "2026-12-22T12:03:37+05:30",
 "why": "page"
 },
 "https://niperhajipur.ac.in/wp-content/uploads/2026/12/Recruitment_HTAIn-Hajipur-1.pdf": {
@@ -452,26 +497,6 @@
 "last": "2026-12-22T11:08:21+05:30",
 "why": "page"
 },
-"https://rrpdocuments.aiimsexams.ac.in/1796211252075-258943283.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVRUVRLXWMSLVSAP7%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261202T113629Z&X-Amz-Expires=604800&X-Amz-Signature=0b98a0f85e605e0ae6556dfc976177433856a7e364ea13c0acbd9c09528cb99e&X-Amz-SignedHeaders=host&response-content-type=application%2Fpdf": {
-"since": "2026-12-16T01:12:53+05:30",
-"last": "2026-12-22T10:08:52+05:30",
-"why": "page"
-},
-"https://cfqcti.da.gov.in/": {
-"since": "2026-12-20T00:24:20+05:30",
-"last": "2026-12-22T10:08:52+05:30",
-"why": "page"
-},
-"https://dbtindia.gov.in": {
-"since": "2026-12-20T00:24:20+05:30",
-"last": "2026-12-22T10:08:52+05:30",
-"why": "page"
-},
-"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtDEAL27112026.pdf": {
-"since": "2026-12-20T00:24:20+05:30",
-"last": "2026-12-22T10:08:52+05:30",
-"why": "page"
-},
 "https://apsc.nic.in/status_app_2026/list_of_candidates_04-2026_signed.pdf": {
 "since": "2026-12-20T17:19:53+05:30",
 "last": "2026-12-22T10:08:52+05:30",
@@ -495,16 +520,6 @@
 "https://www.careerpower.in/blog/rbi-grade-a-recruitment-2026": {
 "since": "2026-12-22T09:09:29+05:30",
 "last": "2026-12-22T09:09:29+05:30",
-"why": "page"
-},
-"https://bunivadm.samarth.edu.in": {
-"since": "2026-12-22T01:14:41+05:30",
-"last": "2026-12-22T08:17:19+05:30",
-"why": "page"
-},
-"https://aiimsguwahati.ac.in": {
-"since": "2026-12-22T01:14:41+05:30",
-"last": "2026-12-22T08:17:19+05:30",
 "why": "page"
 },
 "https://media.nitdelhi.ac.in/uploads/announcements/Recruitment/Advt2PAonly@nitdelhi28f8bc10-f478-47b9-98fc-e547bc7ac3c0.pdf": {
@@ -734,16 +749,6 @@
 },
 "https://aiimsjodhpur.edu.in/recruitment/Research/2026/1796365173_14%20READV%20DEC%202026_signed.pdf": {
 "since": "2026-12-14T01:47:51+05:30",
-"last": "2026-12-21T22:53:12+05:30",
-"why": "page"
-},
-"https://aiimsjodhpur.edu.in/recruitment/Research/2026/1796365292_Advertisement_Psychologist-ICMR_signed.pdf": {
-"since": "2026-12-14T01:47:51+05:30",
-"last": "2026-12-21T22:53:12+05:30",
-"why": "page"
-},
-"https://www.aus.ac.in/wp-content/uploads/2026/12/Guest-Faculty-Deptt-of-Life-Science-Bioinformatics-AUDC-1.pdf": {
-"since": "2026-12-21T10:17:20+05:30",
 "last": "2026-12-21T22:53:12+05:30",
 "why": "page"
 }
