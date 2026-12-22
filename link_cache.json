@@ -11,14 +11,14 @@
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261221/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261221T235219Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=68f44009f9f8605099287af772eee2ef88db7043f66b91b39823d648924541f5": {
-"at": "2026-12-22T05:33:34+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261222/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261222T002624Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=f6ef70225654ed1778eb29fd65fd88247f46b1e64b93522be6a950d64f64ead3": {
+"at": "2026-12-22T06:13:11+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df5a83-766d-4da4-8504-537128e3978b/639331822730599370_Advt_14_2026_APGCL.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261221/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261221T235219Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=4ffbd7a70e534feec95c2111907b34fbd22c58435e023f6a6e84cfb244bca7b5": {
-"at": "2026-12-22T05:33:34+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df5a83-766d-4da4-8504-537128e3978b/639331822730599370_Advt_14_2026_APGCL.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261222/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261222T002624Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=a0b19a810d11a1d1835f775aa86ec82a234cca53ba0e99a43240290e5c697bb1": {
+"at": "2026-12-22T06:13:11+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
@@ -6725,6 +6725,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/mnnit-allahabad-field-investigator-recruitment-2026-3092787": {
+"at": "2026-12-22T06:13:11+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/mnnit-allahabad-jra-computer-science-and-engineering-recruitment-2026-3092299": {
 "at": "2026-12-21T21:13:02+05:30",
 "code": 200,
@@ -6745,6 +6751,12 @@
 },
 "https://www.freejobalert.com/articles/mnnit-allahabad-junior-research-fellow-jrf-recruitment-2026-3092297": {
 "at": "2026-12-21T21:13:02+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/mnnit-allahabad-recruitment-2026-junior-research-fellow-3092785": {
+"at": "2026-12-22T06:13:11+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
