@@ -1,30 +1,35 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-23T20:35:28+05:30",
+"updatedAt": "2026-12-23T21:34:51+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-23T20:35:28+05:30",
+"last": "2026-12-23T21:34:51+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-23T20:35:28+05:30",
+"last": "2026-12-23T21:34:51+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-23T20:35:28+05:30",
+"last": "2026-12-23T21:34:51+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-23T20:35:28+05:30",
+"last": "2026-12-23T21:34:51+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/": {
 "since": "2026-11-30T10:44:13+05:30",
-"last": "2026-12-22T20:34:44+05:30",
+"last": "2026-12-23T21:34:51+05:30",
+"why": "official"
+},
+"https://www.tezu.ernet.in/other/jobs.htm": {
+"since": "2026-12-19T22:44:04+05:30",
+"last": "2026-12-23T21:34:51+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
@@ -72,15 +77,105 @@
 "last": "2026-12-21T02:48:05+05:30",
 "why": "official"
 },
-"https://www.tezu.ernet.in/other/jobs.htm": {
-"since": "2026-12-19T22:44:04+05:30",
-"last": "2026-12-21T02:48:05+05:30",
-"why": "official"
-},
 "https://www.tezu.ernet.in/ProjectWalkin/project_jobs.htm": {
 "since": "2026-12-19T22:44:04+05:30",
 "last": "2026-12-21T02:48:05+05:30",
 "why": "official"
+},
+"http://iitmandi.ac.in/recruitment/Advertisement_Parimala_ANRF_2026.pdf": {
+"since": "2026-12-20T17:19:53+05:30",
+"last": "2026-12-23T21:34:51+05:30",
+"why": "page"
+},
+"https://iifm.ac.in/uploads/files/Notification.pdf": {
+"since": "2026-12-23T01:20:47+05:30",
+"last": "2026-12-23T21:34:51+05:30",
+"why": "page"
+},
+"http://www.nitrd.nic.in/": {
+"since": "2026-12-23T01:20:47+05:30",
+"last": "2026-12-23T21:34:51+05:30",
+"why": "page"
+},
+"https://aiimsbathinda.edu.in/images/Reqruitment/20261219112603.pdf": {
+"since": "2026-12-23T01:20:47+05:30",
+"last": "2026-12-23T21:34:51+05:30",
+"why": "page"
+},
+"https://aiimsjodhpur.edu.in/recruitment/Research/2026/1797664649_PRS-I%20recruitment%20SARI%20(1).pdf": {
+"since": "2026-12-23T01:20:47+05:30",
+"last": "2026-12-23T21:34:51+05:30",
+"why": "page"
+},
+"https://www.apprenticeshipindia.gov.in/": {
+"since": "2026-12-21T08:19:02+05:30",
+"last": "2026-12-23T21:34:51+05:30",
+"why": "page"
+},
+"https://drdo.gov.in/": {
+"since": "2026-12-22T02:43:42+05:30",
+"last": "2026-12-23T21:34:51+05:30",
+"why": "page"
+},
+"http://wii.gov.in/uploads/media/pdf/recruitment/advertisement.1_RP-Cell_December_2026.pdf": {
+"since": "2026-12-22T01:14:41+05:30",
+"last": "2026-12-23T21:34:51+05:30",
+"why": "page"
+},
+"https://assets-bg.gem.gov.in/resources/upload/shared_doc/jd-senior-assistant-director_ass_1797838527.pdf": {
+"since": "2026-12-21T18:18:22+05:30",
+"last": "2026-12-23T21:34:51+05:30",
+"why": "page"
+},
+"https://assets-bg.gem.gov.in/resources/upload/shared_doc/jd-manager_senior-manager-category-management-prod_1797838298.pdf": {
+"since": "2026-12-21T18:18:22+05:30",
+"last": "2026-12-23T21:34:51+05:30",
+"why": "page"
+},
+"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtITM21122026.pdf": {
+"since": "2026-12-21T18:18:22+05:30",
+"last": "2026-12-23T21:34:51+05:30",
+"why": "page"
+},
+"https://csb.gov.in/sites/default/files/2026-12/ADVERTISEMENT%20OF%20PROJECT%20ASSISTANT_0001.pdf": {
+"since": "2026-12-21T18:18:22+05:30",
+"last": "2026-12-23T21:34:51+05:30",
+"why": "page"
+},
+"https://assets-bg.gem.gov.in/resources/upload/shared_doc/jd-senior-manager_manager-design-and-development-1_1797838493.pdf": {
+"since": "2026-12-21T17:31:42+05:30",
+"last": "2026-12-23T21:34:51+05:30",
+"why": "page"
+},
+"https://assets-bg.gem.gov.in/resources/upload/shared_doc/jd-manager-architect-1512_1797838459.pdf": {
+"since": "2026-12-21T17:31:42+05:30",
+"last": "2026-12-23T21:34:51+05:30",
+"why": "page"
+},
+"https://assets-bg.gem.gov.in/resources/upload/shared_doc/jd-senior-manager_chief-manager-cloud-automation-l_1797838381.pdf": {
+"since": "2026-12-21T17:31:42+05:30",
+"last": "2026-12-23T21:34:51+05:30",
+"why": "page"
+},
+"https://nwda.gov.in/upload/VacancyConsultation04122026.pdf": {
+"since": "2026-12-20T17:19:53+05:30",
+"last": "2026-12-23T21:34:51+05:30",
+"why": "page"
+},
+"https://iari.res.in/files/jobs/NASF_manpower_ADVT_Agril_Physics_08122026.pdf": {
+"since": "2026-12-23T21:34:51+05:30",
+"last": "2026-12-23T21:34:51+05:30",
+"why": "page"
+},
+"https://nipgr.ac.in/nipgrv4/wp-content/uploads/2026/12/Advt-RA-III-SKM-21-12-2026.pdf": {
+"since": "2026-12-23T21:34:51+05:30",
+"last": "2026-12-23T21:34:51+05:30",
+"why": "page"
+},
+"https://cdn.ncw.gov.in/wp-content/uploads/2026/12/Vacancy-Notice-3-2-13-1.pdf": {
+"since": "2026-12-23T21:34:51+05:30",
+"last": "2026-12-23T21:34:51+05:30",
+"why": "page"
 },
 "https://www.aicte.gov.in": {
 "since": "2026-12-16T11:59:27+05:30",
@@ -387,88 +482,8 @@
 "last": "2026-12-23T16:08:27+05:30",
 "why": "page"
 },
-"http://iitmandi.ac.in/recruitment/Advertisement_Parimala_ANRF_2026.pdf": {
-"since": "2026-12-20T17:19:53+05:30",
-"last": "2026-12-23T15:18:03+05:30",
-"why": "page"
-},
-"https://iifm.ac.in/uploads/files/Notification.pdf": {
-"since": "2026-12-23T01:20:47+05:30",
-"last": "2026-12-23T15:18:03+05:30",
-"why": "page"
-},
-"http://www.nitrd.nic.in/": {
-"since": "2026-12-23T01:20:47+05:30",
-"last": "2026-12-23T15:18:03+05:30",
-"why": "page"
-},
 "https://www.cet.ac.in/wp-content/uploads/2026/12/adhoccse19122026.pdf": {
 "since": "2026-12-23T01:20:47+05:30",
-"last": "2026-12-23T15:18:03+05:30",
-"why": "page"
-},
-"https://aiimsbathinda.edu.in/images/Reqruitment/20261219112603.pdf": {
-"since": "2026-12-23T01:20:47+05:30",
-"last": "2026-12-23T15:18:03+05:30",
-"why": "page"
-},
-"https://aiimsjodhpur.edu.in/recruitment/Research/2026/1797664649_PRS-I%20recruitment%20SARI%20(1).pdf": {
-"since": "2026-12-23T01:20:47+05:30",
-"last": "2026-12-23T15:18:03+05:30",
-"why": "page"
-},
-"https://www.apprenticeshipindia.gov.in/": {
-"since": "2026-12-21T08:19:02+05:30",
-"last": "2026-12-23T15:18:03+05:30",
-"why": "page"
-},
-"https://drdo.gov.in/": {
-"since": "2026-12-22T02:43:42+05:30",
-"last": "2026-12-23T15:18:03+05:30",
-"why": "page"
-},
-"http://wii.gov.in/uploads/media/pdf/recruitment/advertisement.1_RP-Cell_December_2026.pdf": {
-"since": "2026-12-22T01:14:41+05:30",
-"last": "2026-12-23T15:18:03+05:30",
-"why": "page"
-},
-"https://assets-bg.gem.gov.in/resources/upload/shared_doc/jd-senior-assistant-director_ass_1797838527.pdf": {
-"since": "2026-12-21T18:18:22+05:30",
-"last": "2026-12-23T15:18:03+05:30",
-"why": "page"
-},
-"https://assets-bg.gem.gov.in/resources/upload/shared_doc/jd-manager_senior-manager-category-management-prod_1797838298.pdf": {
-"since": "2026-12-21T18:18:22+05:30",
-"last": "2026-12-23T15:18:03+05:30",
-"why": "page"
-},
-"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtITM21122026.pdf": {
-"since": "2026-12-21T18:18:22+05:30",
-"last": "2026-12-23T15:18:03+05:30",
-"why": "page"
-},
-"https://csb.gov.in/sites/default/files/2026-12/ADVERTISEMENT%20OF%20PROJECT%20ASSISTANT_0001.pdf": {
-"since": "2026-12-21T18:18:22+05:30",
-"last": "2026-12-23T15:18:03+05:30",
-"why": "page"
-},
-"https://assets-bg.gem.gov.in/resources/upload/shared_doc/jd-senior-manager_manager-design-and-development-1_1797838493.pdf": {
-"since": "2026-12-21T17:31:42+05:30",
-"last": "2026-12-23T15:18:03+05:30",
-"why": "page"
-},
-"https://assets-bg.gem.gov.in/resources/upload/shared_doc/jd-manager-architect-1512_1797838459.pdf": {
-"since": "2026-12-21T17:31:42+05:30",
-"last": "2026-12-23T15:18:03+05:30",
-"why": "page"
-},
-"https://assets-bg.gem.gov.in/resources/upload/shared_doc/jd-senior-manager_chief-manager-cloud-automation-l_1797838381.pdf": {
-"since": "2026-12-21T17:31:42+05:30",
-"last": "2026-12-23T15:18:03+05:30",
-"why": "page"
-},
-"https://nwda.gov.in/upload/VacancyConsultation04122026.pdf": {
-"since": "2026-12-20T17:19:53+05:30",
 "last": "2026-12-23T15:18:03+05:30",
 "why": "page"
 },
@@ -735,21 +750,6 @@
 "https://pesb.gov.in/": {
 "since": "2026-12-23T03:44:05+05:30",
 "last": "2026-12-23T03:44:05+05:30",
-"why": "page"
-},
-"https://careers.bhel.in/static/FTA%20FSIP%20Advertisement_03.12.2026.pdf": {
-"since": "2026-12-23T02:04:31+05:30",
-"last": "2026-12-23T02:04:31+05:30",
-"why": "page"
-},
-"https://joinindiancoastguard.cdac.in/": {
-"since": "2026-12-23T02:04:31+05:30",
-"last": "2026-12-23T02:04:31+05:30",
-"why": "page"
-},
-"https://www.tcil.net.in/docs/career/11122026.pdf": {
-"since": "2026-12-23T02:04:31+05:30",
-"last": "2026-12-23T02:04:31+05:30",
 "why": "page"
 }
 }
