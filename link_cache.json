@@ -11,14 +11,14 @@
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261223/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261223T033414Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=400ee747e7e0080768b6efab9f9f22d7ebacd373ab82184232bcdfb046cbd7e0": {
-"at": "2026-12-23T09:18:01+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261223/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261223T042805Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=d7778be7f2c2c484b70c955e5f4a637177d393c4399c6ed2d0bb7af230acaf1d": {
+"at": "2026-12-23T10:12:10+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df5a83-766d-4da4-8504-537128e3978b/639331822730599370_Advt_14_2026_APGCL.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261223/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261223T033414Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=a60a484c8706196cd285d4b79b73ff1e4e3178b022b57548deb1975e255fc48c": {
-"at": "2026-12-23T09:18:01+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df5a83-766d-4da4-8504-537128e3978b/639331822730599370_Advt_14_2026_APGCL.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261223/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261223T042805Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=58e563107be98121a2b58857ab49fc9483a9d447a8d06f96d1ec79ae71e3bb32": {
+"at": "2026-12-23T10:12:10+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
@@ -325,6 +325,12 @@
 },
 "https://jobassam.in/ssc-chsl-admit-card/": {
 "at": "2026-12-23T08:32:33+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://jobassam.in/supreme-court-recruitment/": {
+"at": "2026-12-23T10:12:10+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -3097,12 +3103,6 @@
 },
 "https://www.freejobalert.com/articles/atma-giridih-recruitment-2026-accountant-cum-clerk-3093214": {
 "at": "2026-12-23T07:42:55+05:30",
-"code": 200,
-"fails": 0,
-"state": "ok"
-},
-"https://www.freejobalert.com/articles/aud-non-teaching-admit-card-2026-3092205": {
-"at": "2026-12-23T02:56:37+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -7925,6 +7925,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/oicl-ao-recruitment-2026-3093319": {
+"at": "2026-12-23T10:12:10+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/oil-consultant-land-coordination-recruitment-2026-3089571": {
 "at": "2026-12-23T03:42:19+05:30",
 "code": 200,
@@ -8095,6 +8101,12 @@
 },
 "https://www.freejobalert.com/articles/rcf-recruitment-2026-boiler-operator-x-ray-technician-3090487": {
 "at": "2026-12-22T23:42:42+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
+"https://www.freejobalert.com/articles/rcfl-operator-trainee-recruitment-2026-27-3093323": {
+"at": "2026-12-23T10:12:10+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -9275,6 +9287,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.freejobalert.com/articles/upsc-cds-1-2027-notification-3086932": {
+"at": "2026-12-23T10:12:10+05:30",
+"code": 200,
+"fails": 0,
+"state": "ok"
+},
 "https://www.freejobalert.com/articles/upsc-deputy-superintendent-of-police-in-cbi-recruitment-2026-3091335": {
 "at": "2026-12-23T02:56:37+05:30",
 "code": 200,
@@ -9785,12 +9803,6 @@
 "fails": 0,
 "state": "ok"
 },
-"https://www.indgovtjobs.in/2026/12/heavy-water-board-recruitment.html": {
-"at": "2026-12-23T02:56:37+05:30",
-"code": 204,
-"fails": 0,
-"state": "ok"
-},
 "https://www.indgovtjobs.in/2026/12/hemrl-drdo-paid-internship.html": {
 "at": "2026-12-23T02:56:37+05:30",
 "code": 204,
@@ -9895,6 +9907,12 @@
 },
 "https://www.indgovtjobs.in/2026/12/ntpc-limited-executive-internal-audit.html": {
 "at": "2026-12-23T02:03:47+05:30",
+"code": 204,
+"fails": 0,
+"state": "ok"
+},
+"https://www.indgovtjobs.in/2026/12/oriental-insurance-ao-recruitment.html": {
+"at": "2026-12-23T10:12:10+05:30",
 "code": 204,
 "fails": 0,
 "state": "ok"
