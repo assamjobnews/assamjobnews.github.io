@@ -1,25 +1,25 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-23T08:33:10+05:30",
+"updatedAt": "2026-12-23T09:18:51+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-23T08:33:10+05:30",
+"last": "2026-12-23T09:18:51+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-23T08:33:10+05:30",
+"last": "2026-12-23T09:18:51+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-23T08:33:10+05:30",
+"last": "2026-12-23T09:18:51+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-23T08:33:10+05:30",
+"last": "2026-12-23T09:18:51+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/": {
@@ -87,13 +87,63 @@
 "last": "2026-12-20T16:18:02+05:30",
 "why": "official"
 },
-"https://www.aicte.gov.in": {
-"since": "2026-12-16T11:59:27+05:30",
-"last": "2026-12-23T08:33:10+05:30",
-"why": "page"
-},
 "https://yet.nta.ac.in": {
 "since": "2026-12-16T21:42:39+05:30",
+"last": "2026-12-23T09:18:51+05:30",
+"why": "page"
+},
+"https://nitw.ac.in/api/static/files/Project_Staff_CDS_11122026_2026-12-11-10-50-56.pdf": {
+"since": "2026-12-22T00:33:23+05:30",
+"last": "2026-12-23T09:18:51+05:30",
+"why": "page"
+},
+"https://www.kamdhenuuni.edu.in/Content/images/2026/2248.pdf": {
+"since": "2026-12-22T00:33:23+05:30",
+"last": "2026-12-23T09:18:51+05:30",
+"why": "page"
+},
+"http://iitmandi.ac.in/recruitment/Advertisement_Parimala_ANRF_2026.pdf": {
+"since": "2026-12-20T17:19:53+05:30",
+"last": "2026-12-23T09:18:51+05:30",
+"why": "page"
+},
+"http://www.negd.gov.in/": {
+"since": "2026-12-20T20:58:45+05:30",
+"last": "2026-12-23T09:18:51+05:30",
+"why": "page"
+},
+"https://cbi.gov.in/download/L2Fzc2V0cy9maWxlcy92YWNhbmN5LzEwNDgwMTQ5NDlBZHZlcnRpc2VtZW50IGZvciBhcHBvaW50bWVudCBvZiBSZXRhaW5lciBDb3Vuc2Vscy5QREY=": {
+"since": "2026-12-21T00:15:39+05:30",
+"last": "2026-12-23T09:18:51+05:30",
+"why": "page"
+},
+"https://nims.edu.in/NIMSWP/upload/recruitment_uploads/2026-12-16/NotificationforScientificandTechnical_Positions.pdf": {
+"since": "2026-12-21T00:15:39+05:30",
+"last": "2026-12-23T09:18:51+05:30",
+"why": "page"
+},
+"https://iitgn.ac.in/assets/pdfs/careers/Advertisement-Media-Communication-Office-Nov_2026.pdf": {
+"since": "2026-12-20T20:58:45+05:30",
+"last": "2026-12-23T09:18:51+05:30",
+"why": "page"
+},
+"https://nims.edu.in/NIMSWP/upload/recruitment_uploads/2026-12-16/SRC_AC3_842_2026_16122026.pdf": {
+"since": "2026-12-20T20:58:45+05:30",
+"last": "2026-12-23T09:18:51+05:30",
+"why": "page"
+},
+"https://www.iiserkol.ac.in/web/assets/advertisements/1796993672_adv_mohitprasad_fw_dec_2026.pdf": {
+"since": "2026-12-23T09:18:51+05:30",
+"last": "2026-12-23T09:18:51+05:30",
+"why": "page"
+},
+"https://dme.assam.gov.in/sites/default/files/swf_utility_folder/departments/dme_lipl_in_oid_8/latest/admission_notice_after_special_stray_round_online_counselling_session_2025.pdf": {
+"since": "2026-12-23T09:18:51+05:30",
+"last": "2026-12-23T09:18:51+05:30",
+"why": "page"
+},
+"https://www.aicte.gov.in": {
+"since": "2026-12-16T11:59:27+05:30",
 "last": "2026-12-23T08:33:10+05:30",
 "why": "page"
 },
@@ -522,46 +572,6 @@
 "last": "2026-12-23T03:44:05+05:30",
 "why": "page"
 },
-"https://nitw.ac.in/api/static/files/Project_Staff_CDS_11122026_2026-12-11-10-50-56.pdf": {
-"since": "2026-12-22T00:33:23+05:30",
-"last": "2026-12-23T02:57:08+05:30",
-"why": "page"
-},
-"https://www.kamdhenuuni.edu.in/Content/images/2026/2248.pdf": {
-"since": "2026-12-22T00:33:23+05:30",
-"last": "2026-12-23T02:57:08+05:30",
-"why": "page"
-},
-"http://iitmandi.ac.in/recruitment/Advertisement_Parimala_ANRF_2026.pdf": {
-"since": "2026-12-20T17:19:53+05:30",
-"last": "2026-12-23T02:57:08+05:30",
-"why": "page"
-},
-"http://www.negd.gov.in/": {
-"since": "2026-12-20T20:58:45+05:30",
-"last": "2026-12-23T02:57:08+05:30",
-"why": "page"
-},
-"https://cbi.gov.in/download/L2Fzc2V0cy9maWxlcy92YWNhbmN5LzEwNDgwMTQ5NDlBZHZlcnRpc2VtZW50IGZvciBhcHBvaW50bWVudCBvZiBSZXRhaW5lciBDb3Vuc2Vscy5QREY=": {
-"since": "2026-12-21T00:15:39+05:30",
-"last": "2026-12-23T02:57:08+05:30",
-"why": "page"
-},
-"https://nims.edu.in/NIMSWP/upload/recruitment_uploads/2026-12-16/NotificationforScientificandTechnical_Positions.pdf": {
-"since": "2026-12-21T00:15:39+05:30",
-"last": "2026-12-23T02:57:08+05:30",
-"why": "page"
-},
-"https://iitgn.ac.in/assets/pdfs/careers/Advertisement-Media-Communication-Office-Nov_2026.pdf": {
-"since": "2026-12-20T20:58:45+05:30",
-"last": "2026-12-23T02:57:08+05:30",
-"why": "page"
-},
-"https://nims.edu.in/NIMSWP/upload/recruitment_uploads/2026-12-16/SRC_AC3_842_2026_16122026.pdf": {
-"since": "2026-12-20T20:58:45+05:30",
-"last": "2026-12-23T02:57:08+05:30",
-"why": "page"
-},
 "https://apsc.nic.in/status_app_2026/list_of_candidates_04-2026_signed.pdf": {
 "since": "2026-12-20T17:19:53+05:30",
 "last": "2026-12-23T02:57:08+05:30",
@@ -738,16 +748,6 @@
 "why": "page"
 },
 "https://iitgoa.ac.in/wp-content/uploads/Advt_SRF_098.pdf": {
-"since": "2026-12-22T11:08:21+05:30",
-"last": "2026-12-22T11:08:21+05:30",
-"why": "page"
-},
-"https://www.aiims.edu/images/pdf/recruitment/advertisement/cder-14-12-26.pdf": {
-"since": "2026-12-22T11:08:21+05:30",
-"last": "2026-12-22T11:08:21+05:30",
-"why": "page"
-},
-"https://cotcorp.org.in/storage/recruitments-documents/recruitment_6b1fe263d061f1797251683.pdf": {
 "since": "2026-12-22T11:08:21+05:30",
 "last": "2026-12-22T11:08:21+05:30",
 "why": "page"
