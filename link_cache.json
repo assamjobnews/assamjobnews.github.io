@@ -11,14 +11,14 @@
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261223/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261223T163223Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=4d7497de5bd7506450e32ff5b8ff940ab80c0b7812c63bd7af42b2e20f408974": {
-"at": "2026-12-23T22:14:07+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df512e-1008-4fcf-8063-0cee4481b658/639319783722605560_13_2026.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261223/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261223T172322Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=88ae7a298fad8221e0f578331fef4b343a6456ba8aac2fe556148328c8b9db1e": {
+"at": "2026-12-23T23:04:52+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
 },
-"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df5a83-766d-4da4-8504-537128e3978b/639331822730599370_Advt_14_2026_APGCL.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261223/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261223T163223Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=9646dee83ed223b9da3c53ba75f447319964463e5d5ea64dc102554890ce4346": {
-"at": "2026-12-23T22:14:07+05:30",
+"https://apscdocuments.s3.ap-south-1.amazonaws.com/Production/Advertisement/AdvertisementDocument/08df5a83-766d-4da4-8504-537128e3978b/639331822730599370_Advt_14_2026_APGCL.pdf?X-Amz-Expires=604800&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAXR6R4BEDBVFTPTRI/20261223/ap-south-1/s3/aws4_request&amp;X-Amz-Date=20261223T172322Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=9f7cfd698a8478d88c2283e84c31065f74c60347c5e0a90cc207ee01e9803a33": {
+"at": "2026-12-23T23:04:52+05:30",
 "code": 403,
 "fails": 0,
 "state": "unknown"
@@ -1048,6 +1048,12 @@
 "code": 200,
 "fails": 0,
 "state": "ok"
+},
+"https://news.google.com/rss/articles/CBMiS0FVX3lxTFBrZDU5Y2F6OURkN0N5eFZiV01UZWppQ0pSR0k1M3NMbUFmNS1MS0lnbWRCRW5DQkZPSHUtYnQ2a05VUkpXSmZtWWpBVQ?oc=5": {
+"at": "2026-12-23T23:04:52+05:30",
+"code": 429,
+"fails": 0,
+"state": "unknown"
 },
 "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9ENlpLV0lCRDloaE5vYXU0VnVvbDZLQUtZTFB6djFjSVZLQVVyMWQ5S0plWDlYajA4SV9Ya2xoa3NQeks5MEx0cTBYOXJRRjA?oc=5": {
 "at": "2026-12-23T22:14:07+05:30",
@@ -2196,7 +2202,7 @@
 "state": "ok"
 },
 "https://www.aau.ac.in": {
-"at": "2026-12-22T23:04:09+05:30",
+"at": "2026-12-23T23:04:52+05:30",
 "code": 200,
 "fails": 0,
 "state": "ok"
@@ -2333,6 +2339,12 @@
 "fails": 0,
 "state": "ok"
 },
+"https://www.dailyassamjob.in/2026/12/ecil-recruitment-2026-apply-for-20.html": {
+"at": "2026-12-23T23:04:52+05:30",
+"code": 204,
+"fails": 0,
+"state": "ok"
+},
 "https://www.dailyassamjob.in/2026/12/esic-recruitment-2026-apply-for-871.html": {
 "at": "2026-12-23T20:34:56+05:30",
 "code": 204,
@@ -2449,6 +2461,12 @@
 },
 "https://www.dailyassamjob.in/2026/12/rgipt-sivasagar-recruitment-2026-apply.html": {
 "at": "2026-12-23T13:28:09+05:30",
+"code": 204,
+"fails": 0,
+"state": "ok"
+},
+"https://www.dailyassamjob.in/2026/12/samaguri-college-recruitment-2026-apply.html": {
+"at": "2026-12-23T23:04:52+05:30",
 "code": 204,
 "fails": 0,
 "state": "ok"
