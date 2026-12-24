@@ -1,25 +1,40 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-24T23:16:47+05:30",
+"updatedAt": "2026-12-25T03:53:54+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-24T23:16:47+05:30",
+"last": "2026-12-25T03:53:54+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-24T23:16:47+05:30",
+"last": "2026-12-25T03:53:54+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-24T23:16:47+05:30",
+"last": "2026-12-25T03:53:54+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-24T23:16:47+05:30",
+"last": "2026-12-25T03:53:54+05:30",
+"why": "official"
+},
+"https://nhm.assam.gov.in/": {
+"since": "2026-11-29T11:18:00+05:30",
+"last": "2026-12-25T03:53:54+05:30",
+"why": "official"
+},
+"https://dhs.assam.gov.in/": {
+"since": "2026-12-25T03:53:54+05:30",
+"last": "2026-12-25T03:53:54+05:30",
+"why": "official"
+},
+"https://dme.assam.gov.in/": {
+"since": "2026-12-25T03:53:54+05:30",
+"last": "2026-12-25T03:53:54+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/": {
@@ -32,20 +47,85 @@
 "last": "2026-12-23T21:34:51+05:30",
 "why": "official"
 },
-"https://nhm.assam.gov.in/": {
-"since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-22T19:43:09+05:30",
-"why": "official"
-},
 "https://dee.assam.gov.in/": {
 "since": "2026-12-22T19:43:09+05:30",
 "last": "2026-12-22T19:43:09+05:30",
 "why": "official"
 },
-"https://cottonuniversity.ac.in/index_news_category?c=elN5S25McE1zYTRuQm1WcStNYmZmQT09": {
-"since": "2026-12-22T01:57:22+05:30",
-"last": "2026-12-22T01:57:22+05:30",
-"why": "official"
+"https://itat.gov.in/public/files/upload/1796733344-dhUGZj4H-CMS.pdf": {
+"since": "2026-12-21T01:37:51+05:30",
+"last": "2026-12-25T03:53:54+05:30",
+"why": "page"
+},
+"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtINMAS30112026.pdf": {
+"since": "2026-12-24T09:15:39+05:30",
+"last": "2026-12-25T03:53:54+05:30",
+"why": "page"
+},
+"https://www.joinindianarmy.nic.in/writereaddata/Portal/Images/pdf/DIRECT_ENTRY_HAVILDAR_AND_NAIB_SUBEDAR_(SPORTS)_INTAKE_SER_NO_07_2026.pdf": {
+"since": "2026-12-23T10:13:09+05:30",
+"last": "2026-12-25T03:53:54+05:30",
+"why": "page"
+},
+"https://www.mea.gov.in/Portal/Vacancy/145_1_Advertisement_for_Consultant_in_CCCS.pdf": {
+"since": "2026-12-20T16:47:39+05:30",
+"last": "2026-12-25T03:53:54+05:30",
+"why": "page"
+},
+"https://sgpgi.ac.in": {
+"since": "2026-12-24T05:00:13+05:30",
+"last": "2026-12-25T03:53:54+05:30",
+"why": "page"
+},
+"https://www.mea.gov.in/Portal/Vacancy/148_1_Advertisement_for_Consultant_in_XPD_Division.pdf": {
+"since": "2026-12-20T16:47:39+05:30",
+"last": "2026-12-25T03:53:54+05:30",
+"why": "page"
+},
+"https://agriwelfare.gov.in/public/agriwelfare/35/Complete_Vacancy_Circular_17.11.2026.pdf": {
+"since": "2026-12-23T10:13:09+05:30",
+"last": "2026-12-25T03:53:54+05:30",
+"why": "page"
+},
+"https://iifm.ac.in/uploads/files/advtap.pdf": {
+"since": "2026-12-23T10:13:09+05:30",
+"last": "2026-12-25T03:53:54+05:30",
+"why": "page"
+},
+"https://iifm.ac.in/uploads/files/ADVTDEPUTATION.pdf": {
+"since": "2026-12-23T10:13:09+05:30",
+"last": "2026-12-25T03:53:54+05:30",
+"why": "page"
+},
+"https://iifm.ac.in/uploads/files/ADVTFP.pdf": {
+"since": "2026-12-23T10:13:09+05:30",
+"last": "2026-12-25T03:53:54+05:30",
+"why": "page"
+},
+"https://www.nlcindia.in": {
+"since": "2026-12-25T03:53:54+05:30",
+"last": "2026-12-25T03:53:54+05:30",
+"why": "page"
+},
+"https://www.iiitg.ac.in/uploads/2026/12/03/dbcd1acff7439febc3fae7b7a6afe4f0.pdf": {
+"since": "2026-12-25T03:53:54+05:30",
+"last": "2026-12-25T03:53:54+05:30",
+"why": "page"
+},
+"https://www.iitk.ac.in/dord/project/me-pe-v-04-12-26.html": {
+"since": "2026-12-25T03:53:54+05:30",
+"last": "2026-12-25T03:53:54+05:30",
+"why": "page"
+},
+"https://joinindiancoastguard.cdac.in/": {
+"since": "2026-12-25T03:53:54+05:30",
+"last": "2026-12-25T03:53:54+05:30",
+"why": "page"
+},
+"https://epi.gov.in/admin/image/1796276472_07122026_GRADUATE_APPRENTICE_ADVT_DT_07.12.2026.pdf": {
+"since": "2026-12-25T03:53:54+05:30",
+"last": "2026-12-25T03:53:54+05:30",
+"why": "page"
 },
 "https://bbci.in/Content/uploads/advertisement/Walk%20in%20Interview%20for%20Quality%20Manager.pdf": {
 "since": "2026-12-24T05:00:13+05:30",
@@ -92,11 +172,6 @@
 "last": "2026-12-24T23:16:47+05:30",
 "why": "page"
 },
-"https://itat.gov.in/public/files/upload/1796733344-dhUGZj4H-CMS.pdf": {
-"since": "2026-12-21T01:37:51+05:30",
-"last": "2026-12-24T23:16:47+05:30",
-"why": "page"
-},
 "https://www.nlcindia.in/nlcilapi/cmp/static/downloadfile/100703": {
 "since": "2026-12-22T04:08:18+05:30",
 "last": "2026-12-24T23:16:47+05:30",
@@ -112,17 +187,7 @@
 "last": "2026-12-24T23:16:47+05:30",
 "why": "page"
 },
-"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtINMAS30112026.pdf": {
-"since": "2026-12-24T09:15:39+05:30",
-"last": "2026-12-24T16:38:03+05:30",
-"why": "page"
-},
 "https://careers.bhel.in": {
-"since": "2026-12-23T10:13:09+05:30",
-"last": "2026-12-24T16:38:03+05:30",
-"why": "page"
-},
-"https://www.joinindianarmy.nic.in/writereaddata/Portal/Images/pdf/DIRECT_ENTRY_HAVILDAR_AND_NAIB_SUBEDAR_(SPORTS)_INTAKE_SER_NO_07_2026.pdf": {
 "since": "2026-12-23T10:13:09+05:30",
 "last": "2026-12-24T16:38:03+05:30",
 "why": "page"
@@ -147,11 +212,6 @@
 "last": "2026-12-24T05:00:13+05:30",
 "why": "page"
 },
-"https://www.mea.gov.in/Portal/Vacancy/145_1_Advertisement_for_Consultant_in_CCCS.pdf": {
-"since": "2026-12-20T16:47:39+05:30",
-"last": "2026-12-24T05:00:13+05:30",
-"why": "page"
-},
 "https://nhmssd.assam.gov.in/eHRMIS_latest/uploadAdmin/uploads/job229-doc-1.pdf": {
 "since": "2026-12-23T18:42:11+05:30",
 "last": "2026-12-24T05:00:13+05:30",
@@ -173,11 +233,6 @@
 "why": "page"
 },
 "http://incometaxgujarat.gov.in/uploads/documents/extension_seniour_juniour_counclier_02_12_26.pdf": {
-"since": "2026-12-24T05:00:13+05:30",
-"last": "2026-12-24T05:00:13+05:30",
-"why": "page"
-},
-"https://sgpgi.ac.in": {
 "since": "2026-12-24T05:00:13+05:30",
 "last": "2026-12-24T05:00:13+05:30",
 "why": "page"
@@ -537,11 +592,6 @@
 "last": "2026-12-23T18:42:11+05:30",
 "why": "page"
 },
-"https://www.mea.gov.in/Portal/Vacancy/148_1_Advertisement_for_Consultant_in_XPD_Division.pdf": {
-"since": "2026-12-20T16:47:39+05:30",
-"last": "2026-12-23T18:42:11+05:30",
-"why": "page"
-},
 "https://www.aiimsbhopal.edu.in/AIIMSFiles/career/jonUnderProject/Download/Annexure-II_Advertisement_HTAIn_AIIMS_Bhopal_HE_12112026.pdf": {
 "since": "2026-12-19T01:15:20+05:30",
 "last": "2026-12-23T18:42:11+05:30",
@@ -642,27 +692,7 @@
 "last": "2026-12-23T10:13:09+05:30",
 "why": "page"
 },
-"https://agriwelfare.gov.in/public/agriwelfare/35/Complete_Vacancy_Circular_17.11.2026.pdf": {
-"since": "2026-12-23T10:13:09+05:30",
-"last": "2026-12-23T10:13:09+05:30",
-"why": "page"
-},
 "https://www.ctcri.icar.gov.in": {
-"since": "2026-12-23T10:13:09+05:30",
-"last": "2026-12-23T10:13:09+05:30",
-"why": "page"
-},
-"https://iifm.ac.in/uploads/files/advtap.pdf": {
-"since": "2026-12-23T10:13:09+05:30",
-"last": "2026-12-23T10:13:09+05:30",
-"why": "page"
-},
-"https://iifm.ac.in/uploads/files/ADVTDEPUTATION.pdf": {
-"since": "2026-12-23T10:13:09+05:30",
-"last": "2026-12-23T10:13:09+05:30",
-"why": "page"
-},
-"https://iifm.ac.in/uploads/files/ADVTFP.pdf": {
 "since": "2026-12-23T10:13:09+05:30",
 "last": "2026-12-23T10:13:09+05:30",
 "why": "page"
@@ -720,31 +750,6 @@
 "https://exams.nta.ac.in/CUET-PG/": {
 "since": "2026-12-23T05:04:08+05:30",
 "last": "2026-12-23T05:37:23+05:30",
-"why": "page"
-},
-"https://www.indiaoptel.in": {
-"since": "2026-12-22T03:23:47+05:30",
-"last": "2026-12-23T05:37:23+05:30",
-"why": "page"
-},
-"https://indiaoptel.in/sites/default/files/2026-12/detailed-advt-project-technician-19.12.26.pdf": {
-"since": "2026-12-22T21:18:30+05:30",
-"last": "2026-12-23T05:37:23+05:30",
-"why": "page"
-},
-"https://sportsauthorityofindia.gov.in/sai_new/assets/uploads/results/01f2ded9-0320-4cea-97ca-654eeb4abcc4.pdf": {
-"since": "2026-12-21T16:40:02+05:30",
-"last": "2026-12-23T05:04:08+05:30",
-"why": "page"
-},
-"https://navodaya.gov.in/api/public/media/354/download": {
-"since": "2026-12-22T04:08:18+05:30",
-"last": "2026-12-23T05:04:08+05:30",
-"why": "page"
-},
-"https://indianrailways.gov.in/": {
-"since": "2026-12-22T04:08:18+05:30",
-"last": "2026-12-23T05:04:08+05:30",
 "why": "page"
 }
 }
