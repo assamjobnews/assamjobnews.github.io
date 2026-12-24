@@ -1,25 +1,25 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-24T09:15:39+05:30",
+"updatedAt": "2026-12-24T16:38:03+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-24T09:15:39+05:30",
+"last": "2026-12-24T16:38:03+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-24T09:15:39+05:30",
+"last": "2026-12-24T16:38:03+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-24T09:15:39+05:30",
+"last": "2026-12-24T16:38:03+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-24T09:15:39+05:30",
+"last": "2026-12-24T16:38:03+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/": {
@@ -47,44 +47,74 @@
 "last": "2026-12-22T01:57:22+05:30",
 "why": "official"
 },
-"https://iitg.ac.in/iitg_reqr?ct=RzNJNURKa005enFYa3RJWWtvM2cvQT09": {
-"since": "2026-12-12T22:22:33+05:30",
-"last": "2026-12-21T14:49:30+05:30",
-"why": "official"
-},
-"https://iitg.ac.in/iitg_reqr?ct=ZHBsTmd0Y0VWdkJTRzU0ZU92bHAwdz09": {
-"since": "2026-12-12T22:22:33+05:30",
-"last": "2026-12-21T14:49:30+05:30",
-"why": "official"
-},
-"https://iitg.ac.in/iitg_reqr?ct=YjY3OFRpbEJoZmZtYjdiaW5Hdjd4dz09": {
-"since": "2026-12-12T22:22:33+05:30",
-"last": "2026-12-21T14:49:30+05:30",
-"why": "official"
-},
-"https://dhs.assam.gov.in/": {
-"since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-21T09:17:05+05:30",
-"why": "official"
-},
-"https://dme.assam.gov.in/": {
-"since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-21T09:17:05+05:30",
-"why": "official"
-},
 "https://bbci.in/Content/uploads/advertisement/Walk%20in%20Interview%20for%20Quality%20Manager.pdf": {
 "since": "2026-12-24T05:00:13+05:30",
-"last": "2026-12-24T09:15:39+05:30",
+"last": "2026-12-24T16:38:03+05:30",
 "why": "page"
 },
 "https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtINMAS30112026.pdf": {
 "since": "2026-12-24T09:15:39+05:30",
-"last": "2026-12-24T09:15:39+05:30",
+"last": "2026-12-24T16:38:03+05:30",
 "why": "page"
 },
 "http://iitmandi.ac.in/recruitment/Advertisement_Parimala_ANRF_2026.pdf": {
 "since": "2026-12-20T17:19:53+05:30",
-"last": "2026-12-24T05:00:13+05:30",
+"last": "2026-12-24T16:38:03+05:30",
+"why": "page"
+},
+"https://cfqcti.da.gov.in/": {
+"since": "2026-12-20T00:24:20+05:30",
+"last": "2026-12-24T16:38:03+05:30",
+"why": "page"
+},
+"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtDEAL27112026.pdf": {
+"since": "2026-12-20T00:24:20+05:30",
+"last": "2026-12-24T16:38:03+05:30",
+"why": "page"
+},
+"https://cdnbbsr.s3waas.gov.in/s3ca43108ded5aabc7793d3f9b928cdd54/uploads/2026/11/20261130448565753.pdf": {
+"since": "2026-12-21T00:15:39+05:30",
+"last": "2026-12-24T16:38:03+05:30",
+"why": "page"
+},
+"https://npcindia.gov.in/api/v1/careers/files/career_20261127172235_95722401f80343f69249971ab3ee7e85.pdf": {
+"since": "2026-12-21T00:15:39+05:30",
+"last": "2026-12-24T16:38:03+05:30",
+"why": "page"
+},
+"https://career.uidai.gov.in/en/opportunities": {
+"since": "2026-12-22T04:54:07+05:30",
+"last": "2026-12-24T16:38:03+05:30",
+"why": "page"
+},
+"https://www.nhsrcl.in/Uploads/CurrentOpening/EN/Pdf1/Vacancy%20Notice%2054-2026.pdf": {
+"since": "2026-12-23T10:13:09+05:30",
+"last": "2026-12-24T16:38:03+05:30",
+"why": "page"
+},
+"https://cdn.s3waas.gov.in/s353c3bce66e43be4f209556518c2fcb54/uploads/2026/12/17977565586105.pdf": {
+"since": "2026-12-23T05:04:08+05:30",
+"last": "2026-12-24T16:38:03+05:30",
+"why": "page"
+},
+"https://careers.bhel.in": {
+"since": "2026-12-23T10:13:09+05:30",
+"last": "2026-12-24T16:38:03+05:30",
+"why": "page"
+},
+"https://www.joinindianarmy.nic.in/writereaddata/Portal/Images/pdf/DIRECT_ENTRY_HAVILDAR_AND_NAIB_SUBEDAR_(SPORTS)_INTAKE_SER_NO_07_2026.pdf": {
+"since": "2026-12-23T10:13:09+05:30",
+"last": "2026-12-24T16:38:03+05:30",
+"why": "page"
+},
+"https://iith.ac.in/assets/files/careers/staff/Project_Research_Scientist-I_NonMedical_ICMR-Dec2026.pdf": {
+"since": "2026-12-24T16:38:03+05:30",
+"last": "2026-12-24T16:38:03+05:30",
+"why": "page"
+},
+"https://esic.gov.in/recruitments": {
+"since": "2026-12-24T16:38:03+05:30",
+"last": "2026-12-24T16:38:03+05:30",
 "why": "page"
 },
 "https://www.aiimsbhopal.edu.in/AIIMSFiles/career/jonUnderProject/Download/Advt_Tele_MANAS_24_Dec.pdf": {
@@ -92,17 +122,7 @@
 "last": "2026-12-24T05:00:13+05:30",
 "why": "page"
 },
-"https://cfqcti.da.gov.in/": {
-"since": "2026-12-20T00:24:20+05:30",
-"last": "2026-12-24T05:00:13+05:30",
-"why": "page"
-},
 "https://dbtindia.gov.in": {
-"since": "2026-12-20T00:24:20+05:30",
-"last": "2026-12-24T05:00:13+05:30",
-"why": "page"
-},
-"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtDEAL27112026.pdf": {
 "since": "2026-12-20T00:24:20+05:30",
 "last": "2026-12-24T05:00:13+05:30",
 "why": "page"
@@ -112,33 +132,8 @@
 "last": "2026-12-24T05:00:13+05:30",
 "why": "page"
 },
-"https://cdnbbsr.s3waas.gov.in/s3ca43108ded5aabc7793d3f9b928cdd54/uploads/2026/11/20261130448565753.pdf": {
-"since": "2026-12-21T00:15:39+05:30",
-"last": "2026-12-24T05:00:13+05:30",
-"why": "page"
-},
-"https://npcindia.gov.in/api/v1/careers/files/career_20261127172235_95722401f80343f69249971ab3ee7e85.pdf": {
-"since": "2026-12-21T00:15:39+05:30",
-"last": "2026-12-24T05:00:13+05:30",
-"why": "page"
-},
 "https://nhmssd.assam.gov.in/eHRMIS_latest/uploadAdmin/uploads/job229-doc-1.pdf": {
 "since": "2026-12-23T18:42:11+05:30",
-"last": "2026-12-24T05:00:13+05:30",
-"why": "page"
-},
-"https://career.uidai.gov.in/en/opportunities": {
-"since": "2026-12-22T04:54:07+05:30",
-"last": "2026-12-24T05:00:13+05:30",
-"why": "page"
-},
-"https://www.nhsrcl.in/Uploads/CurrentOpening/EN/Pdf1/Vacancy%20Notice%2054-2026.pdf": {
-"since": "2026-12-23T10:13:09+05:30",
-"last": "2026-12-24T05:00:13+05:30",
-"why": "page"
-},
-"https://cdn.s3waas.gov.in/s353c3bce66e43be4f209556518c2fcb54/uploads/2026/12/17977565586105.pdf": {
-"since": "2026-12-23T05:04:08+05:30",
 "last": "2026-12-24T05:00:13+05:30",
 "why": "page"
 },
@@ -627,17 +622,7 @@
 "last": "2026-12-23T10:13:09+05:30",
 "why": "page"
 },
-"https://careers.bhel.in": {
-"since": "2026-12-23T10:13:09+05:30",
-"last": "2026-12-23T10:13:09+05:30",
-"why": "page"
-},
 "https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtCABS_JRF27112026.pdf": {
-"since": "2026-12-23T10:13:09+05:30",
-"last": "2026-12-23T10:13:09+05:30",
-"why": "page"
-},
-"https://www.joinindianarmy.nic.in/writereaddata/Portal/Images/pdf/DIRECT_ENTRY_HAVILDAR_AND_NAIB_SUBEDAR_(SPORTS)_INTAKE_SER_NO_07_2026.pdf": {
 "since": "2026-12-23T10:13:09+05:30",
 "last": "2026-12-23T10:13:09+05:30",
 "why": "page"
