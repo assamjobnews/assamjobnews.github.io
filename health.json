@@ -5,7 +5,7 @@
  "lastAlert": "2026-12-24T03:37:21+05:30",
  "lastChange": "2026-12-24T03:37:21+05:30",
  "issues": [
-  "Jobs have not been updated for 4 hours — the auto-update has stopped (open GitHub → Actions → 'Auto-update jobs' and press 'Run workflow' / 'Enable workflow')"
+  "Jobs have not been updated for 3 hours — the auto-update has stopped (open GitHub → Actions → 'Auto-update jobs' and press 'Run workflow' / 'Enable workflow')"
  ],
  "warnings": [
   "official link does not open: https://finance.assam.gov.in/portlets/orunodoi-30"
@@ -14,50 +14,50 @@
   {
    "name": "Home page",
    "ok": true,
-   "ms": 370,
+   "ms": 174,
    "info": ""
   },
   {
    "name": "Photo tools page",
    "ok": true,
-   "ms": 197,
+   "ms": 240,
    "info": ""
   },
   {
    "name": "Settings file",
    "ok": true,
-   "ms": 160,
+   "ms": 156,
    "info": ""
   },
   {
    "name": "Guides page",
    "ok": true,
-   "ms": 158,
+   "ms": 176,
    "info": ""
   },
   {
    "name": "Background-remover AI file",
    "ok": true,
-   "ms": 394,
+   "ms": 671,
    "info": ""
   },
   {
    "name": "Job list",
    "ok": false,
-   "ms": 173,
-   "info": "503 jobs, updated 3.6 h ago, 14 sources working"
+   "ms": 347,
+   "info": "447 jobs, updated 3.2 h ago, 14 sources working"
   },
   {
    "name": "Accuracy check",
    "ok": true,
    "ms": 0,
-   "info": "1821 posts checked, 43 corrected, 45 taken off, 1725 links open"
+   "info": "1762 posts checked, 42 corrected, 45 taken off, 1667 links open"
   },
   {
    "name": "Date check",
    "ok": false,
    "ms": 0,
-   "info": "1250 last dates confirmed, 94 need checking"
+   "info": "1198 last dates confirmed, 87 need checking"
   },
   {
    "name": "Auto doctor",
@@ -75,13 +75,13 @@
    "name": "HTTPS certificate",
    "ok": true,
    "ms": 0,
-   "info": "65 days left"
+   "info": "64 days left"
   }
  ],
  "jobs": {
-  "count": 503,
-  "updatedAt": "2026-12-24T00:02:45+05:30",
-  "ageHours": 3.6,
+  "count": 447,
+  "updatedAt": "2026-12-24T05:00:13+05:30",
+  "ageHours": 3.2,
   "sources": [
    "FreeJobAlert (100)",
    "GovtJobsBlog (50)",
@@ -96,7 +96,7 @@
    "GK & Exam Preparation (9)",
    "Exam Preparation (5)",
    "Official websites (18 sites, 2 new)",
-   "JobAssam (54, 5 already here)"
+   "JobAssam (53, 5 already here)"
   ]
  },
  "dateMailed": []
