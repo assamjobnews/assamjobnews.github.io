@@ -2,10 +2,10 @@
  "site": "https://assamjobnews.github.io/",
  "status": "problem",
  "since": "2026-12-24T03:37:21+05:30",
- "lastAlert": "2026-12-24T03:37:21+05:30",
+ "lastAlert": "2026-12-24T15:00:05+05:30",
  "lastChange": "2026-12-24T03:37:21+05:30",
  "issues": [
-  "Jobs have not been updated for 3 hours — the auto-update has stopped (open GitHub → Actions → 'Auto-update jobs' and press 'Run workflow' / 'Enable workflow')"
+  "Jobs have not been updated for 6 hours — the auto-update has stopped (open GitHub → Actions → 'Auto-update jobs' and press 'Run workflow' / 'Enable workflow')"
  ],
  "warnings": [
   "official link does not open: https://finance.assam.gov.in/portlets/orunodoi-30"
@@ -14,50 +14,50 @@
   {
    "name": "Home page",
    "ok": true,
-   "ms": 174,
+   "ms": 425,
    "info": ""
   },
   {
    "name": "Photo tools page",
    "ok": true,
-   "ms": 240,
+   "ms": 119,
    "info": ""
   },
   {
    "name": "Settings file",
    "ok": true,
-   "ms": 156,
+   "ms": 165,
    "info": ""
   },
   {
    "name": "Guides page",
    "ok": true,
-   "ms": 176,
+   "ms": 110,
    "info": ""
   },
   {
    "name": "Background-remover AI file",
    "ok": true,
-   "ms": 671,
+   "ms": 527,
    "info": ""
   },
   {
    "name": "Job list",
    "ok": false,
-   "ms": 347,
-   "info": "447 jobs, updated 3.2 h ago, 14 sources working"
+   "ms": 360,
+   "info": "448 jobs, updated 5.7 h ago, 13 sources working"
   },
   {
    "name": "Accuracy check",
    "ok": true,
    "ms": 0,
-   "info": "1762 posts checked, 42 corrected, 45 taken off, 1667 links open"
+   "info": "1764 posts checked, 42 corrected, 45 taken off, 1669 links open"
   },
   {
    "name": "Date check",
    "ok": false,
    "ms": 0,
-   "info": "1198 last dates confirmed, 87 need checking"
+   "info": "1199 last dates confirmed, 87 need checking"
   },
   {
    "name": "Auto doctor",
@@ -79,13 +79,12 @@
   }
  ],
  "jobs": {
-  "count": 447,
-  "updatedAt": "2026-12-24T05:00:13+05:30",
-  "ageHours": 3.2,
+  "count": 448,
+  "updatedAt": "2026-12-24T09:15:38+05:30",
+  "ageHours": 5.7,
   "sources": [
    "FreeJobAlert (100)",
    "GovtJobsBlog (50)",
-   "AssamJobAlert (10)",
    "IndGovtJobs (100)",
    "NENow Assam Career (10)",
    "DailyAssamJob (100)",
@@ -96,7 +95,7 @@
    "GK & Exam Preparation (9)",
    "Exam Preparation (5)",
    "Official websites (18 sites, 2 new)",
-   "JobAssam (53, 5 already here)"
+   "JobAssam (54, 5 already here)"
   ]
  },
  "dateMailed": []
