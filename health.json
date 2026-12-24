@@ -2,7 +2,7 @@
  "site": "https://assamjobnews.github.io/",
  "status": "problem",
  "since": "2026-12-24T03:37:21+05:30",
- "lastAlert": "2026-12-24T15:00:05+05:30",
+ "lastAlert": "2026-12-24T22:19:06+05:30",
  "lastChange": "2026-12-24T03:37:21+05:30",
  "issues": [
   "Jobs have not been updated for 6 hours — the auto-update has stopped (open GitHub → Actions → 'Auto-update jobs' and press 'Run workflow' / 'Enable workflow')"
@@ -14,50 +14,50 @@
   {
    "name": "Home page",
    "ok": true,
-   "ms": 425,
+   "ms": 173,
    "info": ""
   },
   {
    "name": "Photo tools page",
    "ok": true,
-   "ms": 119,
+   "ms": 212,
    "info": ""
   },
   {
    "name": "Settings file",
    "ok": true,
-   "ms": 165,
+   "ms": 115,
    "info": ""
   },
   {
    "name": "Guides page",
    "ok": true,
-   "ms": 110,
+   "ms": 159,
    "info": ""
   },
   {
    "name": "Background-remover AI file",
    "ok": true,
-   "ms": 527,
+   "ms": 497,
    "info": ""
   },
   {
    "name": "Job list",
    "ok": false,
-   "ms": 360,
-   "info": "448 jobs, updated 5.7 h ago, 13 sources working"
+   "ms": 173,
+   "info": "452 jobs, updated 5.7 h ago, 14 sources working"
   },
   {
    "name": "Accuracy check",
    "ok": true,
    "ms": 0,
-   "info": "1764 posts checked, 42 corrected, 45 taken off, 1669 links open"
+   "info": "1808 posts checked, 48 corrected, 47 taken off, 1707 links open"
   },
   {
    "name": "Date check",
    "ok": false,
    "ms": 0,
-   "info": "1199 last dates confirmed, 87 need checking"
+   "info": "1242 last dates confirmed, 85 need checking"
   },
   {
    "name": "Auto doctor",
@@ -79,12 +79,13 @@
   }
  ],
  "jobs": {
-  "count": 448,
-  "updatedAt": "2026-12-24T09:15:38+05:30",
+  "count": 452,
+  "updatedAt": "2026-12-24T16:38:03+05:30",
   "ageHours": 5.7,
   "sources": [
    "FreeJobAlert (100)",
    "GovtJobsBlog (50)",
+   "AssamJobAlert (10)",
    "IndGovtJobs (100)",
    "NENow Assam Career (10)",
    "DailyAssamJob (100)",
@@ -94,7 +95,7 @@
    "Scholarship News (20)",
    "GK & Exam Preparation (9)",
    "Exam Preparation (5)",
-   "Official websites (18 sites, 2 new)",
+   "Official websites (18 sites, 6 new)",
    "JobAssam (54, 5 already here)"
   ]
  },
