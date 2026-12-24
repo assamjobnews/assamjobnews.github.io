@@ -1,25 +1,25 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-24T05:00:13+05:30",
+"updatedAt": "2026-12-24T09:15:39+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-24T05:00:13+05:30",
+"last": "2026-12-24T09:15:39+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-24T05:00:13+05:30",
+"last": "2026-12-24T09:15:39+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-24T05:00:13+05:30",
+"last": "2026-12-24T09:15:39+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-24T05:00:13+05:30",
+"last": "2026-12-24T09:15:39+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/": {
@@ -71,6 +71,16 @@
 "since": "2026-11-29T11:18:00+05:30",
 "last": "2026-12-21T09:17:05+05:30",
 "why": "official"
+},
+"https://bbci.in/Content/uploads/advertisement/Walk%20in%20Interview%20for%20Quality%20Manager.pdf": {
+"since": "2026-12-24T05:00:13+05:30",
+"last": "2026-12-24T09:15:39+05:30",
+"why": "page"
+},
+"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtINMAS30112026.pdf": {
+"since": "2026-12-24T09:15:39+05:30",
+"last": "2026-12-24T09:15:39+05:30",
+"why": "page"
 },
 "http://iitmandi.ac.in/recruitment/Advertisement_Parimala_ANRF_2026.pdf": {
 "since": "2026-12-20T17:19:53+05:30",
@@ -138,11 +148,6 @@
 "why": "page"
 },
 "https://pesb.gov.in/": {
-"since": "2026-12-24T05:00:13+05:30",
-"last": "2026-12-24T05:00:13+05:30",
-"why": "page"
-},
-"https://bbci.in/Content/uploads/advertisement/Walk%20in%20Interview%20for%20Quality%20Manager.pdf": {
 "since": "2026-12-24T05:00:13+05:30",
 "last": "2026-12-24T05:00:13+05:30",
 "why": "page"
@@ -743,11 +748,6 @@
 "why": "page"
 },
 "https://indianrailways.gov.in/": {
-"since": "2026-12-22T04:08:18+05:30",
-"last": "2026-12-23T05:04:08+05:30",
-"why": "page"
-},
-"https://www.rrbcdg.gov.in/": {
 "since": "2026-12-22T04:08:18+05:30",
 "last": "2026-12-23T05:04:08+05:30",
 "why": "page"
