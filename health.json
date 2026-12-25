@@ -2,72 +2,66 @@
  "site": "https://assamjobnews.github.io/",
  "status": "problem",
  "since": "2026-12-24T03:37:21+05:30",
- "lastAlert": "2026-12-24T22:19:06+05:30",
+ "lastAlert": "2026-12-25T07:25:51+05:30",
  "lastChange": "2026-12-24T03:37:21+05:30",
  "issues": [
   "Jobs have not been updated for 4 hours — the auto-update has stopped (open GitHub → Actions → 'Auto-update jobs' and press 'Run workflow' / 'Enable workflow')"
  ],
- "warnings": [
-  "official link does not open: https://finance.assam.gov.in/portlets/orunodoi-30",
-  "🩺 APSC: official website blocks computers outside India – it is read through the India helper / India proxy when set up (see INDIA_HELPER_GUIDE), and its jobs still come from the job websites",
-  "🩺 Gauhati High Court: official website blocks computers outside India – it is read through the India helper / India proxy when set up (see INDIA_HELPER_GUIDE), and its jobs still come from the job websites",
-  "🩺 Assam Rifles: official website blocks computers outside India – it is read through the India helper / India proxy when set up (see INDIA_HELPER_GUIDE), and its jobs still come from the job websites",
-  "🩺 AIIMS Guwahati: official website blocks computers outside India – it is read through the India helper / India proxy when set up (see INDIA_HELPER_GUIDE), and its jobs still come from the job websites"
- ],
+ "warnings": [],
  "checks": [
   {
    "name": "Home page",
    "ok": true,
-   "ms": 281,
+   "ms": 271,
    "info": ""
   },
   {
    "name": "Photo tools page",
    "ok": true,
-   "ms": 247,
+   "ms": 153,
    "info": ""
   },
   {
    "name": "Settings file",
    "ok": true,
-   "ms": 117,
+   "ms": 172,
    "info": ""
   },
   {
    "name": "Guides page",
    "ok": true,
-   "ms": 154,
+   "ms": 83,
    "info": ""
   },
   {
    "name": "Background-remover AI file",
    "ok": true,
-   "ms": 315,
+   "ms": 252,
    "info": ""
   },
   {
    "name": "Job list",
    "ok": false,
-   "ms": 157,
-   "info": "458 jobs, updated 3.9 h ago, 14 sources working"
+   "ms": 247,
+   "info": "429 jobs, updated 3.5 h ago, 14 sources working"
   },
   {
    "name": "Accuracy check",
    "ok": true,
    "ms": 0,
-   "info": "1850 posts checked, 44 corrected, 47 taken off, 1749 links open"
+   "info": "1784 posts checked, 43 corrected, 49 taken off, 1679 links open"
   },
   {
    "name": "Date check",
    "ok": false,
    "ms": 0,
-   "info": "1275 last dates confirmed, 93 need checking"
+   "info": "1212 last dates confirmed, 89 need checking"
   },
   {
    "name": "Auto doctor",
-   "ok": false,
+   "ok": true,
    "ms": 0,
-   "info": "0 problem(s) repaired automatically today, 4 need you"
+   "info": "0 problem(s) repaired automatically today, 0 need you"
   },
   {
    "name": "Coverage check",
@@ -79,13 +73,13 @@
    "name": "HTTPS certificate",
    "ok": true,
    "ms": 0,
-   "info": "64 days left"
+   "info": "63 days left"
   }
  ],
  "jobs": {
-  "count": 458,
-  "updatedAt": "2026-12-24T23:15:45+05:30",
-  "ageHours": 3.9,
+  "count": 429,
+  "updatedAt": "2026-12-25T03:53:54+05:30",
+  "ageHours": 3.5,
   "sources": [
    "FreeJobAlert (100)",
    "GovtJobsBlog (50)",
@@ -99,8 +93,8 @@
    "Scholarship News (20)",
    "GK & Exam Preparation (9)",
    "Exam Preparation (5)",
-   "Official websites (18 sites, 3 new)",
-   "JobAssam (54, 5 already here)"
+   "Official websites (15 sites, 2 new)",
+   "JobAssam (52, 5 already here)"
   ]
  },
  "dateMailed": []
