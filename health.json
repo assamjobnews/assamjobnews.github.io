@@ -2,66 +2,70 @@
  "site": "https://assamjobnews.github.io/",
  "status": "problem",
  "since": "2026-12-24T03:37:21+05:30",
- "lastAlert": "2026-12-25T14:23:06+05:30",
+ "lastAlert": "2026-12-25T21:58:14+05:30",
  "lastChange": "2026-12-24T03:37:21+05:30",
  "issues": [
-  "Jobs have not been updated for 6 hours — the auto-update has stopped (open GitHub → Actions → 'Auto-update jobs' and press 'Run workflow' / 'Enable workflow')"
+  "Jobs have not been updated for 7 hours — the auto-update has stopped (open GitHub → Actions → 'Auto-update jobs' and press 'Run workflow' / 'Enable workflow')"
  ],
- "warnings": [],
+ "warnings": [
+  "🩺 DHS Assam: official website blocks computers outside India – it is read through the India helper / India proxy when set up (see INDIA_HELPER_GUIDE), and its jobs still come from the job websites",
+  "🩺 NHM Assam: official website blocks computers outside India – it is read through the India helper / India proxy when set up (see INDIA_HELPER_GUIDE), and its jobs still come from the job websites",
+  "🩺 DME Assam: official website blocks computers outside India – it is read through the India helper / India proxy when set up (see INDIA_HELPER_GUIDE), and its jobs still come from the job websites"
+ ],
  "checks": [
   {
    "name": "Home page",
    "ok": true,
-   "ms": 330,
+   "ms": 124,
    "info": ""
   },
   {
    "name": "Photo tools page",
    "ok": true,
-   "ms": 150,
+   "ms": 91,
    "info": ""
   },
   {
    "name": "Settings file",
    "ok": true,
-   "ms": 155,
+   "ms": 55,
    "info": ""
   },
   {
    "name": "Guides page",
    "ok": true,
-   "ms": 166,
+   "ms": 106,
    "info": ""
   },
   {
    "name": "Background-remover AI file",
    "ok": true,
-   "ms": 576,
+   "ms": 343,
    "info": ""
   },
   {
    "name": "Job list",
    "ok": false,
-   "ms": 320,
-   "info": "431 jobs, updated 6.0 h ago, 14 sources working"
+   "ms": 111,
+   "info": "431 jobs, updated 6.7 h ago, 14 sources working"
   },
   {
    "name": "Accuracy check",
    "ok": true,
    "ms": 0,
-   "info": "1785 posts checked, 42 corrected, 50 taken off, 1682 links open"
+   "info": "1789 posts checked, 43 corrected, 50 taken off, 1686 links open"
   },
   {
    "name": "Date check",
    "ok": false,
    "ms": 0,
-   "info": "1213 last dates confirmed, 89 need checking"
+   "info": "1215 last dates confirmed, 90 need checking"
   },
   {
    "name": "Auto doctor",
-   "ok": true,
+   "ok": false,
    "ms": 0,
-   "info": "0 problem(s) repaired automatically today, 0 need you"
+   "info": "0 problem(s) repaired automatically today, 3 need you"
   },
   {
    "name": "Coverage check",
@@ -78,8 +82,8 @@
  ],
  "jobs": {
   "count": 431,
-  "updatedAt": "2026-12-25T08:23:33+05:30",
-  "ageHours": 6.0,
+  "updatedAt": "2026-12-25T15:17:10+05:30",
+  "ageHours": 6.7,
   "sources": [
    "FreeJobAlert (100)",
    "GovtJobsBlog (50)",
@@ -94,7 +98,7 @@
    "GK & Exam Preparation (9)",
    "Exam Preparation (5)",
    "Official websites (15 sites, 2 new)",
-   "JobAssam (52, 5 already here)"
+   "JobAssam (53, 5 already here)"
   ]
  },
  "dateMailed": []
