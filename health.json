@@ -5,67 +5,63 @@
  "lastAlert": "2026-12-25T21:58:14+05:30",
  "lastChange": "2026-12-24T03:37:21+05:30",
  "issues": [
-  "Jobs have not been updated for 7 hours — the auto-update has stopped (open GitHub → Actions → 'Auto-update jobs' and press 'Run workflow' / 'Enable workflow')"
+  "Jobs have not been updated for 4 hours — the auto-update has stopped (open GitHub → Actions → 'Auto-update jobs' and press 'Run workflow' / 'Enable workflow')"
  ],
- "warnings": [
-  "🩺 DHS Assam: official website blocks computers outside India – it is read through the India helper / India proxy when set up (see INDIA_HELPER_GUIDE), and its jobs still come from the job websites",
-  "🩺 NHM Assam: official website blocks computers outside India – it is read through the India helper / India proxy when set up (see INDIA_HELPER_GUIDE), and its jobs still come from the job websites",
-  "🩺 DME Assam: official website blocks computers outside India – it is read through the India helper / India proxy when set up (see INDIA_HELPER_GUIDE), and its jobs still come from the job websites"
- ],
+ "warnings": [],
  "checks": [
   {
    "name": "Home page",
    "ok": true,
-   "ms": 124,
+   "ms": 176,
    "info": ""
   },
   {
    "name": "Photo tools page",
    "ok": true,
-   "ms": 91,
+   "ms": 199,
    "info": ""
   },
   {
    "name": "Settings file",
    "ok": true,
-   "ms": 55,
+   "ms": 117,
    "info": ""
   },
   {
    "name": "Guides page",
    "ok": true,
-   "ms": 106,
+   "ms": 156,
    "info": ""
   },
   {
    "name": "Background-remover AI file",
    "ok": true,
-   "ms": 343,
+   "ms": 487,
    "info": ""
   },
   {
    "name": "Job list",
    "ok": false,
-   "ms": 111,
-   "info": "431 jobs, updated 6.7 h ago, 14 sources working"
+   "ms": 237,
+   "info": "433 jobs, updated 4.5 h ago, 14 sources working"
   },
   {
    "name": "Accuracy check",
    "ok": true,
    "ms": 0,
-   "info": "1789 posts checked, 43 corrected, 50 taken off, 1686 links open"
+   "info": "1791 posts checked, 44 corrected, 50 taken off, 1688 links open"
   },
   {
    "name": "Date check",
    "ok": false,
    "ms": 0,
-   "info": "1215 last dates confirmed, 90 need checking"
+   "info": "1218 last dates confirmed, 90 need checking"
   },
   {
    "name": "Auto doctor",
-   "ok": false,
+   "ok": true,
    "ms": 0,
-   "info": "0 problem(s) repaired automatically today, 3 need you"
+   "info": "0 problem(s) repaired automatically today, 0 need you"
   },
   {
    "name": "Coverage check",
@@ -81,9 +77,9 @@
   }
  ],
  "jobs": {
-  "count": 431,
-  "updatedAt": "2026-12-25T15:17:10+05:30",
-  "ageHours": 6.7,
+  "count": 433,
+  "updatedAt": "2026-12-25T22:33:14+05:30",
+  "ageHours": 4.5,
   "sources": [
    "FreeJobAlert (100)",
    "GovtJobsBlog (50)",
@@ -93,12 +89,12 @@
    "DailyAssamJob (100)",
    "GyaanJob (50)",
    "Education News (6)",
-   "Education News India (8)",
+   "Education News India (10)",
    "Scholarship News (20)",
    "GK & Exam Preparation (9)",
    "Exam Preparation (5)",
    "Official websites (15 sites, 2 new)",
-   "JobAssam (53, 5 already here)"
+   "JobAssam (53, 6 already here)"
   ]
  },
  "dateMailed": []
