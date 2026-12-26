@@ -1,40 +1,45 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-26T07:39:21+05:30",
+"updatedAt": "2026-12-26T13:37:02+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-26T07:39:21+05:30",
+"last": "2026-12-26T13:37:02+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-26T07:39:21+05:30",
+"last": "2026-12-26T13:37:02+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-26T07:39:21+05:30",
+"last": "2026-12-26T13:37:02+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-26T07:39:21+05:30",
+"last": "2026-12-26T13:37:02+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-26T07:39:21+05:30",
+"last": "2026-12-26T13:37:02+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-12-25T03:53:54+05:30",
-"last": "2026-12-26T07:39:21+05:30",
+"last": "2026-12-26T13:37:02+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-12-25T03:53:54+05:30",
-"last": "2026-12-26T07:39:21+05:30",
+"last": "2026-12-26T13:37:02+05:30",
+"why": "official"
+},
+"https://aau.ac.in/recruitments": {
+"since": "2026-12-26T13:37:02+05:30",
+"last": "2026-12-26T13:37:02+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/": {
@@ -46,6 +51,111 @@
 "since": "2026-12-19T22:44:04+05:30",
 "last": "2026-12-23T21:34:51+05:30",
 "why": "official"
+},
+"https://indiaoptel.in/sites/default/files/2026-12/advertisement-for-engagement-of-superannuated-employees-of-iol-100-10.pdf": {
+"since": "2026-12-22T03:23:47+05:30",
+"last": "2026-12-26T13:37:02+05:30",
+"why": "page"
+},
+"https://cfqcti.da.gov.in/": {
+"since": "2026-12-20T00:24:20+05:30",
+"last": "2026-12-26T13:37:02+05:30",
+"why": "page"
+},
+"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtDEAL27112026.pdf": {
+"since": "2026-12-20T00:24:20+05:30",
+"last": "2026-12-26T13:37:02+05:30",
+"why": "page"
+},
+"https://cdnbbsr.s3waas.gov.in/s3ca43108ded5aabc7793d3f9b928cdd54/uploads/2026/11/20261130448565753.pdf": {
+"since": "2026-12-21T00:15:39+05:30",
+"last": "2026-12-26T13:37:02+05:30",
+"why": "page"
+},
+"https://npcindia.gov.in/api/v1/careers/files/career_20261127172235_95722401f80343f69249971ab3ee7e85.pdf": {
+"since": "2026-12-21T00:15:39+05:30",
+"last": "2026-12-26T13:37:02+05:30",
+"why": "page"
+},
+"https://career.uidai.gov.in/en/opportunities": {
+"since": "2026-12-22T04:54:07+05:30",
+"last": "2026-12-26T13:37:02+05:30",
+"why": "page"
+},
+"https://www.nhsrcl.in/Uploads/CurrentOpening/EN/Pdf1/Vacancy%20Notice%2054-2026.pdf": {
+"since": "2026-12-23T10:13:09+05:30",
+"last": "2026-12-26T13:37:02+05:30",
+"why": "page"
+},
+"https://www.mea.gov.in/Portal/Vacancy/145_1_Advertisement_for_Consultant_in_CCCS.pdf": {
+"since": "2026-12-20T16:47:39+05:30",
+"last": "2026-12-26T13:37:02+05:30",
+"why": "page"
+},
+"https://sgpgi.ac.in": {
+"since": "2026-12-24T05:00:13+05:30",
+"last": "2026-12-26T13:37:02+05:30",
+"why": "page"
+},
+"https://agriwelfare.gov.in/public/agriwelfare/35/Complete_Vacancy_Circular_17.11.2026.pdf": {
+"since": "2026-12-23T10:13:09+05:30",
+"last": "2026-12-26T13:37:02+05:30",
+"why": "page"
+},
+"https://iifm.ac.in/uploads/files/ADVTFP.pdf": {
+"since": "2026-12-23T10:13:09+05:30",
+"last": "2026-12-26T13:37:02+05:30",
+"why": "page"
+},
+"https://www.echs.gov.in/assets/advertisement/ADVT%20OF%20STN%20HQ%20CLEMENT%20TOWN.pdf": {
+"since": "2026-12-25T15:17:56+05:30",
+"last": "2026-12-26T13:37:02+05:30",
+"why": "page"
+},
+"https://nhmssd.assam.gov.in/eHRMIS_latest/uploadAdmin/uploads/job229-doc-1.pdf": {
+"since": "2026-12-23T18:42:11+05:30",
+"last": "2026-12-26T13:37:02+05:30",
+"why": "page"
+},
+"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtCHESS10122026HI.pdf": {
+"since": "2026-12-23T04:23:07+05:30",
+"last": "2026-12-26T13:37:02+05:30",
+"why": "page"
+},
+"https://careers.bhel.in/static/FTA%20FSIP%20Advertisement_03.12.2026.pdf": {
+"since": "2026-12-24T05:00:13+05:30",
+"last": "2026-12-26T13:37:02+05:30",
+"why": "page"
+},
+"http://incometaxgujarat.gov.in/uploads/documents/extension_seniour_juniour_counclier_02_12_26.pdf": {
+"since": "2026-12-24T05:00:13+05:30",
+"last": "2026-12-26T13:37:02+05:30",
+"why": "page"
+},
+"https://people.iitism.ac.in/~download/projectOpening//uploads/pdfprj/896/Project%20Assistant_2026-12-04_21-08-20.pdf": {
+"since": "2026-12-24T05:00:13+05:30",
+"last": "2026-12-26T13:37:02+05:30",
+"why": "page"
+},
+"https://iifm.ac.in/uploads/files/advtap.pdf": {
+"since": "2026-12-23T10:13:09+05:30",
+"last": "2026-12-26T13:37:02+05:30",
+"why": "page"
+},
+"https://iifm.ac.in/uploads/files/ADVTDEPUTATION.pdf": {
+"since": "2026-12-23T10:13:09+05:30",
+"last": "2026-12-26T13:37:02+05:30",
+"why": "page"
+},
+"https://www.iiitg.ac.in/uploads/2026/12/03/dbcd1acff7439febc3fae7b7a6afe4f0.pdf": {
+"since": "2026-12-25T03:53:54+05:30",
+"last": "2026-12-26T13:37:02+05:30",
+"why": "page"
+},
+"https://baksa.assam.gov.in/sites/default/files/public_utility/WhatsApp%20Image%202026-12-22%20at%2012.20.41%20PM%20%281%29.pdf": {
+"since": "2026-12-26T13:37:02+05:30",
+"last": "2026-12-26T13:37:02+05:30",
+"why": "page"
 },
 "https://bbci.in/Content/uploads/advertisement/Walk%20in%20Interview%20for%20Quality%20Manager.pdf": {
 "since": "2026-12-24T05:00:13+05:30",
@@ -107,11 +217,6 @@
 "last": "2026-12-26T03:24:14+05:30",
 "why": "page"
 },
-"https://indiaoptel.in/sites/default/files/2026-12/advertisement-for-engagement-of-superannuated-employees-of-iol-100-10.pdf": {
-"since": "2026-12-22T03:23:47+05:30",
-"last": "2026-12-26T03:24:14+05:30",
-"why": "page"
-},
 "https://www.aiimsbhopal.edu.in/AIIMSFiles/career/jonUnderProject/Download/Annexure-II_Advertisement_HTAIn_AIIMS_Bhopal_HE_12112026.pdf": {
 "since": "2026-12-19T01:15:20+05:30",
 "last": "2026-12-26T03:24:14+05:30",
@@ -129,56 +234,6 @@
 },
 "http://iitmandi.ac.in/recruitment/Advertisement_Parimala_ANRF_2026.pdf": {
 "since": "2026-12-20T17:19:53+05:30",
-"last": "2026-12-25T22:33:14+05:30",
-"why": "page"
-},
-"https://cfqcti.da.gov.in/": {
-"since": "2026-12-20T00:24:20+05:30",
-"last": "2026-12-25T22:33:14+05:30",
-"why": "page"
-},
-"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtDEAL27112026.pdf": {
-"since": "2026-12-20T00:24:20+05:30",
-"last": "2026-12-25T22:33:14+05:30",
-"why": "page"
-},
-"https://cdnbbsr.s3waas.gov.in/s3ca43108ded5aabc7793d3f9b928cdd54/uploads/2026/11/20261130448565753.pdf": {
-"since": "2026-12-21T00:15:39+05:30",
-"last": "2026-12-25T22:33:14+05:30",
-"why": "page"
-},
-"https://npcindia.gov.in/api/v1/careers/files/career_20261127172235_95722401f80343f69249971ab3ee7e85.pdf": {
-"since": "2026-12-21T00:15:39+05:30",
-"last": "2026-12-25T22:33:14+05:30",
-"why": "page"
-},
-"https://career.uidai.gov.in/en/opportunities": {
-"since": "2026-12-22T04:54:07+05:30",
-"last": "2026-12-25T22:33:14+05:30",
-"why": "page"
-},
-"https://www.nhsrcl.in/Uploads/CurrentOpening/EN/Pdf1/Vacancy%20Notice%2054-2026.pdf": {
-"since": "2026-12-23T10:13:09+05:30",
-"last": "2026-12-25T22:33:14+05:30",
-"why": "page"
-},
-"https://www.mea.gov.in/Portal/Vacancy/145_1_Advertisement_for_Consultant_in_CCCS.pdf": {
-"since": "2026-12-20T16:47:39+05:30",
-"last": "2026-12-25T22:33:14+05:30",
-"why": "page"
-},
-"https://sgpgi.ac.in": {
-"since": "2026-12-24T05:00:13+05:30",
-"last": "2026-12-25T22:33:14+05:30",
-"why": "page"
-},
-"https://agriwelfare.gov.in/public/agriwelfare/35/Complete_Vacancy_Circular_17.11.2026.pdf": {
-"since": "2026-12-23T10:13:09+05:30",
-"last": "2026-12-25T22:33:14+05:30",
-"why": "page"
-},
-"https://iifm.ac.in/uploads/files/ADVTFP.pdf": {
-"since": "2026-12-23T10:13:09+05:30",
 "last": "2026-12-25T22:33:14+05:30",
 "why": "page"
 },
@@ -217,36 +272,6 @@
 "last": "2026-12-25T22:33:14+05:30",
 "why": "page"
 },
-"https://www.echs.gov.in/assets/advertisement/ADVT%20OF%20STN%20HQ%20CLEMENT%20TOWN.pdf": {
-"since": "2026-12-25T15:17:56+05:30",
-"last": "2026-12-25T15:17:56+05:30",
-"why": "page"
-},
-"https://nhmssd.assam.gov.in/eHRMIS_latest/uploadAdmin/uploads/job229-doc-1.pdf": {
-"since": "2026-12-23T18:42:11+05:30",
-"last": "2026-12-25T08:23:34+05:30",
-"why": "page"
-},
-"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtCHESS10122026HI.pdf": {
-"since": "2026-12-23T04:23:07+05:30",
-"last": "2026-12-25T08:23:34+05:30",
-"why": "page"
-},
-"https://careers.bhel.in/static/FTA%20FSIP%20Advertisement_03.12.2026.pdf": {
-"since": "2026-12-24T05:00:13+05:30",
-"last": "2026-12-25T08:23:34+05:30",
-"why": "page"
-},
-"http://incometaxgujarat.gov.in/uploads/documents/extension_seniour_juniour_counclier_02_12_26.pdf": {
-"since": "2026-12-24T05:00:13+05:30",
-"last": "2026-12-25T08:23:34+05:30",
-"why": "page"
-},
-"https://people.iitism.ac.in/~download/projectOpening//uploads/pdfprj/896/Project%20Assistant_2026-12-04_21-08-20.pdf": {
-"since": "2026-12-24T05:00:13+05:30",
-"last": "2026-12-25T08:23:34+05:30",
-"why": "page"
-},
 "https://www.cipet.gov.in/job-opportunities/downloads/04-12-2026-001/Advertisement.pdf": {
 "since": "2026-12-25T08:23:34+05:30",
 "last": "2026-12-25T08:23:34+05:30",
@@ -265,21 +290,6 @@
 "https://esic.gov.in/attachments/recruitmentfile/Walk_in_Interview_for_Engagement_of_Full_Time_Specialists_and_Senior_Residents_on_Contract_Basis_1796895823.pdf": {
 "since": "2026-12-25T08:23:34+05:30",
 "last": "2026-12-25T08:23:34+05:30",
-"why": "page"
-},
-"https://iifm.ac.in/uploads/files/advtap.pdf": {
-"since": "2026-12-23T10:13:09+05:30",
-"last": "2026-12-25T03:53:54+05:30",
-"why": "page"
-},
-"https://iifm.ac.in/uploads/files/ADVTDEPUTATION.pdf": {
-"since": "2026-12-23T10:13:09+05:30",
-"last": "2026-12-25T03:53:54+05:30",
-"why": "page"
-},
-"https://www.iiitg.ac.in/uploads/2026/12/03/dbcd1acff7439febc3fae7b7a6afe4f0.pdf": {
-"since": "2026-12-25T03:53:54+05:30",
-"last": "2026-12-25T03:53:54+05:30",
 "why": "page"
 },
 "https://www.iitk.ac.in/dord/project/me-pe-v-04-12-26.html": {
@@ -710,46 +720,6 @@
 "https://rrpdocuments.aiimsexams.ac.in/1797432885157-761401498.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAVRUVRLXWMSLVSAP7%2F20261217%2Fap-south-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T063034Z&amp;X-Amz-Expires=604800&amp;X-Amz-Signature=7504e6716958562be51b8cab7f92cef49cc3c19d12eebe82bbda6e3db32a64f6&amp;X-Amz-SignedHeaders=host&amp;response-content-type=application%2Fpdf": {
 "since": "2026-12-23T14:21:42+05:30",
 "last": "2026-12-23T14:21:42+05:30",
-"why": "page"
-},
-"https://www.careerpower.in/blog/bel-probationary-engineer-syllabus": {
-"since": "2026-12-23T13:28:42+05:30",
-"last": "2026-12-23T13:28:42+05:30",
-"why": "page"
-},
-"https://dkdcollege.ac.in/recruitment-notice-assistant-professor-vacancies-at-d-k-d-college-autonomous-dergaon/": {
-"since": "2026-12-22T23:05:14+05:30",
-"last": "2026-12-23T12:05:15+05:30",
-"why": "page"
-},
-"https://vmmc-sjh.mohfw.gov.in/sites/default/files/Notice%20dated%2012.12.2026%20-%20Advertisement%20for%20the%20post%20of%20Project%20Research%20Scientist-III%20(Medical)%20on%20Contract%20basis%20in%20Sports%20Injury%20Centre.pdf": {
-"since": "2026-12-23T12:05:15+05:30",
-"last": "2026-12-23T12:05:15+05:30",
-"why": "page"
-},
-"https://www.careerpower.in/blog/nmdc-je-recruitment": {
-"since": "2026-12-23T12:05:15+05:30",
-"last": "2026-12-23T12:05:15+05:30",
-"why": "page"
-},
-"https://dme.assam.gov.in/sites/default/files/swf_utility_folder/departments/dme_lipl_in_oid_8/latest/admission_notice_after_special_stray_round_online_counselling_session_2025.pdf": {
-"since": "2026-12-23T09:18:51+05:30",
-"last": "2026-12-23T10:13:09+05:30",
-"why": "page"
-},
-"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtDRDE01122026.pdf": {
-"since": "2026-12-22T05:34:25+05:30",
-"last": "2026-12-23T10:13:09+05:30",
-"why": "page"
-},
-"https://cochinport.gov.in/uploads/tenders_attachments/career_1216_1795671825_268.pdf": {
-"since": "2026-12-22T04:08:18+05:30",
-"last": "2026-12-23T10:13:09+05:30",
-"why": "page"
-},
-"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtCABS_JRF27112026.pdf": {
-"since": "2026-12-23T10:13:09+05:30",
-"last": "2026-12-23T10:13:09+05:30",
 "why": "page"
 }
 }
