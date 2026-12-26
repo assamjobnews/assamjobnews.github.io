@@ -2,7 +2,7 @@
  "site": "https://assamjobnews.github.io/",
  "status": "problem",
  "since": "2026-12-24T03:37:21+05:30",
- "lastAlert": "2026-12-25T21:58:14+05:30",
+ "lastAlert": "2026-12-26T07:11:29+05:30",
  "lastChange": "2026-12-24T03:37:21+05:30",
  "issues": [
   "Jobs have not been updated for 4 hours — the auto-update has stopped (open GitHub → Actions → 'Auto-update jobs' and press 'Run workflow' / 'Enable workflow')"
@@ -12,50 +12,50 @@
   {
    "name": "Home page",
    "ok": true,
-   "ms": 176,
+   "ms": 300,
    "info": ""
   },
   {
    "name": "Photo tools page",
    "ok": true,
-   "ms": 199,
+   "ms": 232,
    "info": ""
   },
   {
    "name": "Settings file",
    "ok": true,
-   "ms": 117,
+   "ms": 119,
    "info": ""
   },
   {
    "name": "Guides page",
    "ok": true,
-   "ms": 156,
+   "ms": 95,
    "info": ""
   },
   {
    "name": "Background-remover AI file",
    "ok": true,
-   "ms": 487,
+   "ms": 1098,
    "info": ""
   },
   {
    "name": "Job list",
    "ok": false,
-   "ms": 237,
-   "info": "433 jobs, updated 4.5 h ago, 14 sources working"
+   "ms": 194,
+   "info": "411 jobs, updated 3.8 h ago, 14 sources working"
   },
   {
    "name": "Accuracy check",
    "ok": true,
    "ms": 0,
-   "info": "1791 posts checked, 44 corrected, 50 taken off, 1688 links open"
+   "info": "1735 posts checked, 43 corrected, 47 taken off, 1634 links open"
   },
   {
    "name": "Date check",
    "ok": false,
    "ms": 0,
-   "info": "1218 last dates confirmed, 90 need checking"
+   "info": "1168 last dates confirmed, 85 need checking"
   },
   {
    "name": "Auto doctor",
@@ -73,13 +73,13 @@
    "name": "HTTPS certificate",
    "ok": true,
    "ms": 0,
-   "info": "63 days left"
+   "info": "62 days left"
   }
  ],
  "jobs": {
-  "count": 433,
-  "updatedAt": "2026-12-25T22:33:14+05:30",
-  "ageHours": 4.5,
+  "count": 411,
+  "updatedAt": "2026-12-26T03:24:14+05:30",
+  "ageHours": 3.8,
   "sources": [
    "FreeJobAlert (100)",
    "GovtJobsBlog (50)",
@@ -89,12 +89,12 @@
    "DailyAssamJob (100)",
    "GyaanJob (50)",
    "Education News (6)",
-   "Education News India (10)",
+   "Education News India (9)",
    "Scholarship News (20)",
    "GK & Exam Preparation (9)",
-   "Exam Preparation (5)",
+   "Exam Preparation (4)",
    "Official websites (15 sites, 2 new)",
-   "JobAssam (53, 6 already here)"
+   "JobAssam (52, 6 already here)"
   ]
  },
  "dateMailed": []
