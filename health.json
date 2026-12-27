@@ -1,49 +1,47 @@
 {
  "site": "https://assamjobnews.github.io/",
- "status": "problem",
- "since": "2026-12-27T04:28:49+05:30",
+ "status": "ok",
+ "since": "2026-12-27T07:56:44+05:30",
  "lastAlert": "2026-12-27T04:28:49+05:30",
- "lastChange": "2026-12-27T04:28:49+05:30",
- "issues": [
-  "Jobs have not been updated for 4 hours — the auto-update has stopped (open GitHub → Actions → 'Auto-update jobs' and press 'Run workflow' / 'Enable workflow')"
- ],
+ "lastChange": "2026-12-27T07:56:44+05:30",
+ "issues": [],
  "warnings": [],
  "checks": [
   {
    "name": "Home page",
    "ok": true,
-   "ms": 208,
+   "ms": 327,
    "info": ""
   },
   {
    "name": "Photo tools page",
    "ok": true,
-   "ms": 228,
+   "ms": 126,
    "info": ""
   },
   {
    "name": "Settings file",
    "ok": true,
-   "ms": 122,
+   "ms": 274,
    "info": ""
   },
   {
    "name": "Guides page",
    "ok": true,
-   "ms": 129,
+   "ms": 119,
    "info": ""
   },
   {
    "name": "Background-remover AI file",
    "ok": true,
-   "ms": 540,
+   "ms": 577,
    "info": ""
   },
   {
    "name": "Job list",
-   "ok": false,
-   "ms": 392,
-   "info": "395 jobs, updated 3.7 h ago, 14 sources working"
+   "ok": true,
+   "ms": 302,
+   "info": "398 jobs, updated 0.2 h ago, 14 sources working"
   },
   {
    "name": "Accuracy check",
@@ -55,7 +53,7 @@
    "name": "Date check",
    "ok": false,
    "ms": 0,
-   "info": "1167 last dates confirmed, 89 need checking"
+   "info": "1169 last dates confirmed, 88 need checking"
   },
   {
    "name": "Auto doctor",
@@ -73,13 +71,13 @@
    "name": "HTTPS certificate",
    "ok": true,
    "ms": 0,
-   "info": "62 days left"
+   "info": "61 days left"
   }
  ],
  "jobs": {
-  "count": 395,
-  "updatedAt": "2026-12-27T00:49:45+05:30",
-  "ageHours": 3.7,
+  "count": 398,
+  "updatedAt": "2026-12-27T07:42:56+05:30",
+  "ageHours": 0.2,
   "sources": [
    "FreeJobAlert (100)",
    "GovtJobsBlog (50)",
