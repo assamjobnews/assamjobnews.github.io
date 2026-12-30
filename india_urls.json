@@ -1,51 +1,66 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-30T03:55:52+05:30",
+"updatedAt": "2026-12-30T08:38:48+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-30T03:55:52+05:30",
+"last": "2026-12-30T08:38:48+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-30T03:55:52+05:30",
+"last": "2026-12-30T08:38:48+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-30T03:55:52+05:30",
+"last": "2026-12-30T08:38:48+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-30T03:55:52+05:30",
+"last": "2026-12-30T08:38:48+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-30T03:55:52+05:30",
+"last": "2026-12-30T08:38:48+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-12-25T03:53:54+05:30",
-"last": "2026-12-30T03:55:52+05:30",
+"last": "2026-12-30T08:38:48+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-12-25T03:53:54+05:30",
-"last": "2026-12-30T03:55:52+05:30",
+"last": "2026-12-30T08:38:48+05:30",
 "why": "official"
 },
 "https://dee.assam.gov.in/": {
 "since": "2026-12-27T21:30:16+05:30",
-"last": "2026-12-30T03:55:52+05:30",
+"last": "2026-12-30T08:38:48+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/": {
 "since": "2026-11-30T10:44:13+05:30",
 "last": "2026-12-30T03:55:52+05:30",
 "why": "official"
+},
+"https://www.joinindiannavy.gov.in/files/SSC_Jan_28_Notification.pdf": {
+"since": "2026-12-28T22:06:06+05:30",
+"last": "2026-12-30T08:38:48+05:30",
+"why": "page"
+},
+"https://careers.bhel.in": {
+"since": "2026-12-23T10:13:09+05:30",
+"last": "2026-12-30T08:38:48+05:30",
+"why": "page"
+},
+"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtISSA14122026.pdf": {
+"since": "2026-12-27T07:42:57+05:30",
+"last": "2026-12-30T08:38:48+05:30",
+"why": "page"
 },
 "https://indiaoptel.in/sites/default/files/2026-12/advertisement-for-engagement-of-superannuated-employees-of-iol-100-10.pdf": {
 "since": "2026-12-22T03:23:47+05:30",
@@ -197,22 +212,12 @@
 "last": "2026-12-29T21:44:10+05:30",
 "why": "page"
 },
-"https://www.joinindiannavy.gov.in/files/SSC_Jan_28_Notification.pdf": {
-"since": "2026-12-28T22:06:06+05:30",
-"last": "2026-12-29T06:23:43+05:30",
-"why": "page"
-},
 "https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtINMAS30112026.pdf": {
 "since": "2026-12-24T09:15:39+05:30",
 "last": "2026-12-29T06:23:43+05:30",
 "why": "page"
 },
 "https://www.joinindianarmy.nic.in/writereaddata/Portal/Images/pdf/DIRECT_ENTRY_HAVILDAR_AND_NAIB_SUBEDAR_(SPORTS)_INTAKE_SER_NO_07_2026.pdf": {
-"since": "2026-12-23T10:13:09+05:30",
-"last": "2026-12-29T06:23:43+05:30",
-"why": "page"
-},
-"https://careers.bhel.in": {
 "since": "2026-12-23T10:13:09+05:30",
 "last": "2026-12-29T06:23:43+05:30",
 "why": "page"
@@ -240,11 +245,6 @@
 "https://niamt.ac.in/WriteReadData/Advt-AP-MME-28122026.pdf": {
 "since": "2026-12-28T22:06:06+05:30",
 "last": "2026-12-28T22:06:06+05:30",
-"why": "page"
-},
-"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtISSA14122026.pdf": {
-"since": "2026-12-27T07:42:57+05:30",
-"last": "2026-12-28T11:43:43+05:30",
 "why": "page"
 },
 "https://www.kamdhenuuni.edu.in/Content/images/2026/2248.pdf": {
@@ -455,21 +455,6 @@
 "https://www.iiitg.ac.in/uploads/2026/12/03/dbcd1acff7439febc3fae7b7a6afe4f0.pdf": {
 "since": "2026-12-25T03:53:54+05:30",
 "last": "2026-12-27T14:25:44+05:30",
-"why": "page"
-},
-"https://itat.gov.in/public/files/upload/1796733344-dhUGZj4H-CMS.pdf": {
-"since": "2026-12-21T01:37:51+05:30",
-"last": "2026-12-27T07:42:57+05:30",
-"why": "page"
-},
-"https://mrvc.indianrailways.gov.in/uploads/VN%2028_2026%20AGM_JGM_DGM%2013_11_2026(2).pdf": {
-"since": "2026-12-27T04:29:01+05:30",
-"last": "2026-12-27T04:29:01+05:30",
-"why": "page"
-},
-"https://nims.edu.in/NIMSWP/upload/recruitment_uploads/2026-12-12/NotificationforpostofSystemAdministrator.pdf": {
-"since": "2026-12-27T04:29:01+05:30",
-"last": "2026-12-27T04:29:01+05:30",
 "why": "page"
 }
 }
