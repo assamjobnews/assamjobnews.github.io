@@ -1,45 +1,45 @@
 {
 "note": "Pages the robot could not open from outside India – india_helper.py opens them from India.",
-"updatedAt": "2026-12-31T09:25:06+05:30",
+"updatedAt": "2026-12-31T17:26:10+05:30",
 "urls": {
 "https://apsc.nic.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-31T09:25:06+05:30",
+"last": "2026-12-31T17:26:10+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/index.php/recruitment/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-31T09:25:06+05:30",
+"last": "2026-12-31T17:26:10+05:30",
 "why": "official"
 },
 "https://aiimsguwahati.ac.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-31T09:25:06+05:30",
+"last": "2026-12-31T17:26:10+05:30",
 "why": "official"
 },
 "https://assamrifles.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-31T09:25:06+05:30",
+"last": "2026-12-31T17:26:10+05:30",
 "why": "official"
 },
 "https://nhm.assam.gov.in/": {
 "since": "2026-11-29T11:18:00+05:30",
-"last": "2026-12-31T09:25:06+05:30",
+"last": "2026-12-31T17:26:10+05:30",
 "why": "official"
 },
 "https://dhs.assam.gov.in/": {
 "since": "2026-12-25T03:53:54+05:30",
-"last": "2026-12-31T09:25:06+05:30",
+"last": "2026-12-31T17:26:10+05:30",
 "why": "official"
 },
 "https://dme.assam.gov.in/": {
 "since": "2026-12-25T03:53:54+05:30",
-"last": "2026-12-31T09:25:06+05:30",
+"last": "2026-12-31T17:26:10+05:30",
 "why": "official"
 },
 "https://dee.assam.gov.in/": {
 "since": "2026-12-27T21:30:16+05:30",
-"last": "2026-12-31T09:25:06+05:30",
+"last": "2026-12-31T17:26:10+05:30",
 "why": "official"
 },
 "https://ghconline.gov.in/": {
@@ -52,13 +52,93 @@
 "last": "2026-12-31T09:25:06+05:30",
 "why": "official"
 },
-"https://blw.indianrailways.gov.in/admin/cms/downloadCmsDoc?path=/opt/mount/pu/blw/department/Features/1797250529122Para-Medical_Notification.pdf": {
-"since": "2026-12-28T01:56:25+05:30",
-"last": "2026-12-31T09:25:06+05:30",
-"why": "page"
-},
 "https://baksa.assam.gov.in": {
 "since": "2026-12-31T04:40:15+05:30",
+"last": "2026-12-31T17:26:10+05:30",
+"why": "page"
+},
+"https://indiaoptel.in/sites/default/files/2026-12/advertisement-for-engagement-of-superannuated-employees-of-iol-100-10.pdf": {
+"since": "2026-12-22T03:23:47+05:30",
+"last": "2026-12-31T17:26:10+05:30",
+"why": "page"
+},
+"http://dfccil.gov.in/dfccil_app/Careers": {
+"since": "2026-12-27T00:49:46+05:30",
+"last": "2026-12-31T17:26:10+05:30",
+"why": "page"
+},
+"https://career.uidai.gov.in/en/opportunities": {
+"since": "2026-12-22T04:54:07+05:30",
+"last": "2026-12-31T17:26:10+05:30",
+"why": "page"
+},
+"https://www.nhsrcl.in/Uploads/CurrentOpening/EN/Pdf1/Vacancy%20Notice%2054-2026.pdf": {
+"since": "2026-12-23T10:13:09+05:30",
+"last": "2026-12-31T17:26:10+05:30",
+"why": "page"
+},
+"https://agriwelfare.gov.in/public/agriwelfare/35/Complete_Vacancy_Circular_17.11.2026.pdf": {
+"since": "2026-12-23T10:13:09+05:30",
+"last": "2026-12-31T17:26:10+05:30",
+"why": "page"
+},
+"https://iifm.ac.in/uploads/files/ADVTFP.pdf": {
+"since": "2026-12-23T10:13:09+05:30",
+"last": "2026-12-31T17:26:10+05:30",
+"why": "page"
+},
+"https://sgpgi.ac.in": {
+"since": "2026-12-24T05:00:13+05:30",
+"last": "2026-12-31T17:26:10+05:30",
+"why": "page"
+},
+"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtDRDE01122026.pdf": {
+"since": "2026-12-30T03:55:52+05:30",
+"last": "2026-12-31T17:26:10+05:30",
+"why": "page"
+},
+"https://nrida.dord.gov.in/sites/default/files/vacancy/Advt.%20No.%20092026.pdf": {
+"since": "2026-12-27T00:49:46+05:30",
+"last": "2026-12-31T17:26:10+05:30",
+"why": "page"
+},
+"https://nrida.dord.gov.in/sites/default/files/vacancy/Advt.%20No.%20082026.pdf": {
+"since": "2026-12-27T00:49:46+05:30",
+"last": "2026-12-31T17:26:10+05:30",
+"why": "page"
+},
+"https://www.joinindianarmy.nic.in/writereaddata/Portal/Images/pdf/DIRECT_ENTRY_HAVILDAR_AND_NAIB_SUBEDAR_(SPORTS)_INTAKE_SER_NO_07_2026.pdf": {
+"since": "2026-12-23T10:13:09+05:30",
+"last": "2026-12-31T17:26:10+05:30",
+"why": "page"
+},
+"https://nhmssd.assam.gov.in/eHRMIS_latest/uploadAdmin/uploads/job229-doc-1.pdf": {
+"since": "2026-12-23T18:42:11+05:30",
+"last": "2026-12-31T17:26:10+05:30",
+"why": "page"
+},
+"https://www.nlcindia.in/nlcilapi/cmp/static/downloadfile/99399": {
+"since": "2026-12-28T01:56:25+05:30",
+"last": "2026-12-31T17:26:10+05:30",
+"why": "page"
+},
+"https://people.iitism.ac.in/~download/projectOpening//uploads/pdfprj/896/Project%20Assistant_2026-12-04_21-08-20.pdf": {
+"since": "2026-12-24T05:00:13+05:30",
+"last": "2026-12-31T17:26:10+05:30",
+"why": "page"
+},
+"https://www.iitkgp.ac.in/assets/uploads/ntp/1798542950_Advertisement%20No%20R-19-2026%20Dated%2029-12-2026.pdf": {
+"since": "2026-12-31T17:26:10+05:30",
+"last": "2026-12-31T17:26:10+05:30",
+"why": "page"
+},
+"https://sschhingchhip.mizoram.gov.in/uploads/attachments/2026/12/7e2855f4241a54ef61ff1542f91a3d33/new-dec-advt-1.pdf": {
+"since": "2026-12-31T17:26:10+05:30",
+"last": "2026-12-31T17:26:10+05:30",
+"why": "page"
+},
+"https://blw.indianrailways.gov.in/admin/cms/downloadCmsDoc?path=/opt/mount/pu/blw/department/Features/1797250529122Para-Medical_Notification.pdf": {
+"since": "2026-12-28T01:56:25+05:30",
 "last": "2026-12-31T09:25:06+05:30",
 "why": "page"
 },
@@ -67,63 +147,8 @@
 "last": "2026-12-31T09:25:06+05:30",
 "why": "page"
 },
-"https://indiaoptel.in/sites/default/files/2026-12/advertisement-for-engagement-of-superannuated-employees-of-iol-100-10.pdf": {
-"since": "2026-12-22T03:23:47+05:30",
-"last": "2026-12-31T09:25:06+05:30",
-"why": "page"
-},
-"http://dfccil.gov.in/dfccil_app/Careers": {
-"since": "2026-12-27T00:49:46+05:30",
-"last": "2026-12-31T09:25:06+05:30",
-"why": "page"
-},
-"https://career.uidai.gov.in/en/opportunities": {
-"since": "2026-12-22T04:54:07+05:30",
-"last": "2026-12-31T09:25:06+05:30",
-"why": "page"
-},
-"https://www.nhsrcl.in/Uploads/CurrentOpening/EN/Pdf1/Vacancy%20Notice%2054-2026.pdf": {
-"since": "2026-12-23T10:13:09+05:30",
-"last": "2026-12-31T09:25:06+05:30",
-"why": "page"
-},
-"https://agriwelfare.gov.in/public/agriwelfare/35/Complete_Vacancy_Circular_17.11.2026.pdf": {
-"since": "2026-12-23T10:13:09+05:30",
-"last": "2026-12-31T09:25:06+05:30",
-"why": "page"
-},
-"https://iifm.ac.in/uploads/files/ADVTFP.pdf": {
-"since": "2026-12-23T10:13:09+05:30",
-"last": "2026-12-31T09:25:06+05:30",
-"why": "page"
-},
-"https://sgpgi.ac.in": {
-"since": "2026-12-24T05:00:13+05:30",
-"last": "2026-12-31T09:25:06+05:30",
-"why": "page"
-},
-"https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtDRDE01122026.pdf": {
-"since": "2026-12-30T03:55:52+05:30",
-"last": "2026-12-31T09:25:06+05:30",
-"why": "page"
-},
-"https://nrida.dord.gov.in/sites/default/files/vacancy/Advt.%20No.%20092026.pdf": {
-"since": "2026-12-27T00:49:46+05:30",
-"last": "2026-12-31T09:25:06+05:30",
-"why": "page"
-},
-"https://nrida.dord.gov.in/sites/default/files/vacancy/Advt.%20No.%20082026.pdf": {
-"since": "2026-12-27T00:49:46+05:30",
-"last": "2026-12-31T09:25:06+05:30",
-"why": "page"
-},
 "http://sportsauthorityofindia.nic.in": {
 "since": "2026-12-30T03:55:52+05:30",
-"last": "2026-12-31T09:25:06+05:30",
-"why": "page"
-},
-"https://www.joinindianarmy.nic.in/writereaddata/Portal/Images/pdf/DIRECT_ENTRY_HAVILDAR_AND_NAIB_SUBEDAR_(SPORTS)_INTAKE_SER_NO_07_2026.pdf": {
-"since": "2026-12-23T10:13:09+05:30",
 "last": "2026-12-31T09:25:06+05:30",
 "why": "page"
 },
@@ -327,23 +352,8 @@
 "last": "2026-12-30T15:41:38+05:30",
 "why": "page"
 },
-"https://nhmssd.assam.gov.in/eHRMIS_latest/uploadAdmin/uploads/job229-doc-1.pdf": {
-"since": "2026-12-23T18:42:11+05:30",
-"last": "2026-12-30T15:41:38+05:30",
-"why": "page"
-},
 "https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtINMAS30112026.pdf": {
 "since": "2026-12-24T09:15:39+05:30",
-"last": "2026-12-30T15:41:38+05:30",
-"why": "page"
-},
-"https://www.nlcindia.in/nlcilapi/cmp/static/downloadfile/99399": {
-"since": "2026-12-28T01:56:25+05:30",
-"last": "2026-12-30T15:41:38+05:30",
-"why": "page"
-},
-"https://people.iitism.ac.in/~download/projectOpening//uploads/pdfprj/896/Project%20Assistant_2026-12-04_21-08-20.pdf": {
-"since": "2026-12-24T05:00:13+05:30",
 "last": "2026-12-30T15:41:38+05:30",
 "why": "page"
 },
@@ -395,46 +405,6 @@
 "https://niamt.ac.in/WriteReadData/Advt-AP-MME-28122026.pdf": {
 "since": "2026-12-28T22:06:06+05:30",
 "last": "2026-12-28T22:06:06+05:30",
-"why": "page"
-},
-"https://www.kamdhenuuni.edu.in/Content/images/2026/2248.pdf": {
-"since": "2026-12-22T00:33:23+05:30",
-"last": "2026-12-28T11:43:43+05:30",
-"why": "page"
-},
-"https://foodcraftinstituteassam.in/wp-content/uploads/2026/12/accountent.jpeg": {
-"since": "2026-12-25T08:23:34+05:30",
-"last": "2026-12-28T11:43:43+05:30",
-"why": "page"
-},
-"http://iitmandi.ac.in/recruitment/Advertisement_2026_Assistant%20Professor_SCEE.pdf": {
-"since": "2026-12-27T04:29:01+05:30",
-"last": "2026-12-28T11:43:43+05:30",
-"why": "page"
-},
-"https://www.joinindiannavy.gov.in": {
-"since": "2026-12-28T11:43:43+05:30",
-"last": "2026-12-28T11:43:43+05:30",
-"why": "page"
-},
-"https://mnnit.ac.in/images/newstories/2026/Project_Project/Advertisement_12.pdf": {
-"since": "2026-12-28T11:43:43+05:30",
-"last": "2026-12-28T11:43:43+05:30",
-"why": "page"
-},
-"https://aiteccsds.assam.gov.in/sites/default/files/public_utility/ToR%20Engagement%20of%20Contract%20Management%20Specialist%20%28CMS%29.pdf": {
-"since": "2026-12-28T11:43:43+05:30",
-"last": "2026-12-28T11:43:43+05:30",
-"why": "page"
-},
-"https://www.dvc.gov.in/storage/app/notice_qr/notice_5877522e2520262dbba0cd609c5896ed819.pdf": {
-"since": "2026-12-28T11:43:43+05:30",
-"last": "2026-12-28T11:43:43+05:30",
-"why": "page"
-},
-"https://www.aiimsbhopal.edu.in/AIIMSFiles/career/jonUnderProject/Download/ICMR_SMRITI_Project_Staff_Recruitment_Ad_15th_dec.pdf": {
-"since": "2026-12-28T11:43:43+05:30",
-"last": "2026-12-28T11:43:43+05:30",
 "why": "page"
 }
 }
